@@ -1,0 +1,1008 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable}
+\usepackage{xurl,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\KL}{D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lean}[1]{{\small\nolinkurl{#1}}}
+\setlength{\emergencystretch}{3em}
+\title{R\'enyi Moments at Capacity:\\
+Verified Finite Envelopes and Classical--Quantum Asymptotics}
+\author{Willy Nilsson\\Research direction
+\and ChatGPT\\Mathematical development and Lean formalization}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study positive likelihood moments at inputs that attain Shannon or
+Holevo capacity. A classical channel of positive capacity $C$, with $n$
+indexed inputs and $m$ used outputs and equal row divergences from its
+output law, satisfies the strict order-two bound
+\[
+ \sum_{x,y}p_xW_{xy}\frac{W_{xy}}{q_y}
+ <1+C\frac{(d-1)^2}{d\log d-d+1},\qquad d=\min(n,m).
+\]
+The full finite classical envelope and its KL-cost-mean refinement at
+orders $1+t\in(1,2]$ are certified in Lean directly from global capacity
+maximization, including zero input probabilities and unused outputs.
+Strictness throughout this range,
+zero-capacity equality and an exact rational binary witness are also
+formalized. We establish, at fixed $C>0$ and $0<t\le1$,
+$A_t(d,C)\sim Cd^t/\log d$ and
+$Q_t(d,C)\sim C^{1-t}d^t/(\log d)^{1-t}$ for the classical and quantum
+moment envelopes. We also obtain a fixed-dimension, vanishing-capacity
+comparison and an unboundedness construction above order two.
+The exact quantum Fourier profiles and global-capacity witnesses, the
+quantum order-two maximum, a strict binary separation, matching classical
+and quantum large-alphabet limits, and the fixed-alphabet supercritical
+construction are Lean-certified, including singular quantum averages and
+actual global capacity maximizers. A faithful noisy family and persistence
+of separation connect the results to finite spectral resources. The
+fixed-dimension small-capacity quantum asymptotic is formalized in both
+directions as well. The actual diagonal quantum embedding is formalized
+for all $t\ge0$. The fixed-dimension quantum supercritical construction
+is certified for $t>1$ and $0<C<\log(d-1)$, including global optimality, faithful
+averages and commuting outputs. The scalar
+likelihood-capped inequality has substantial prior art, and priority for
+the combined capacity-constrained results is not established.
+\end{abstract}
+
+\section{Quantities, certificates, and scope}
+
+All logarithms are natural. For a finite channel $W$, an input probability
+vector $p$, and output $q=pW$, set
+\begin{equation}\label{eq:classical-moment}
+ R_{xy}=\frac{W_{xy}}{q_y},\qquad
+ M_t(p,W)=\sum_{x,y}p_xW_{xy}R_{xy}^{t},\qquad t>0.
+\end{equation}
+An unused output has zero joint probability. One may remove it or set
+$R_{xy}=0$ there and retain the original alphabets, as the formal
+definitions do. A zero transition probability contributes zero to $M_t$.
+The associated joint and product laws are
+$P_{xy}=p_xW_{xy}$ and $\mu_{xy}=p_xq_y$; hence
+$t^{-1}\log M_t$ is their R\'enyi divergence of order $1+t$.
+
+For a classical--quantum channel $x\mapsto\rho_x$, let
+$\sigma=\sum_xp_x\rho_x$ and define
+\begin{equation}\label{eq:quantum-moment}
+ M_t^{\rm q}(p,\rho)=
+ \sum_xp_x\Tr\bigl(\rho_x^{1+t}\sigma^{-t}\bigr).
+\end{equation}
+The inverse is restricted to the support of $\sigma$. This is a Petz
+moment of the joint state relative to the product of its marginals. We
+do not optimize the reference marginal separately. In particular these
+quantities are not definitions of Sibson, Arimoto, or optimized R\'enyi
+channel capacity; see \cite{nakiboglu} for those distinctions. No identity
+with a coding error exponent is asserted.
+
+Let $A_t(d,C)$ be the supremum of \eqref{eq:classical-moment} over
+classical channels with at most $d$ inputs and at most $d$ outputs,
+Shannon capacity $C$, and capacity-achieving input $p$. Let $Q_t(d,C)$ be
+the corresponding supremum of \eqref{eq:quantum-moment} for output
+dimension at most $d$ and Holevo capacity $C$. Its input alphabet may be
+arbitrarily large; our lower constructions use at most $d$ inputs.
+Statements about these envelopes concern feasible capacities. In all
+large-$d$ limits $C>0$ and $t$ are held fixed.
+
+\begin{definition}[Balanced capacity certificate]\label{def:balanced}
+A quadruple $(p,W,q,C)$ is balanced if $p$ and each row of $W$ are
+probability vectors, $q=pW$ is a strictly positive probability vector,
+and
+\begin{equation}\label{eq:balanced}
+ \KL(W_x\Vert q)=\sum_yW_{xy}\log\frac{W_{xy}}{q_y}=C
+ \quad\hbox{for every indexed input }x.
+\end{equation}
+The input weights are permitted to vanish, but \eqref{eq:balanced} is
+required even for an indexed zero-weight row.
+\end{definition}
+
+This is the explicit hypothesis of the initial cost-budget module, using
+\lean{Extensions.Dispersion.Balanced}. The usual application indexes only
+active inputs. At a capacity optimum, delete inactive inputs and unused
+outputs. The retained prior is interior to its input simplex, and
+differentiating mutual information in a direction $e_x-e_z$ gives
+$\KL(W_x\Vert q)-\KL(W_z\Vert q)=0$. Their $p$-weighted average is $C$,
+so \eqref{eq:balanced} follows. Deleting the unused letters preserves
+the achieved information and cannot increase capacity, so the retained
+channel still has capacity $C$. The necessity of balance for a strictly
+positive globally optimal prior, with strictly positive induced output,
+is formalized in
+\lean{InformationUnification.CapacityOptimality.balanced_of_interior_optimizer}.
+The associated strict envelope is also formalized directly from actual
+global Shannon optimality. The module \lean{InformationUnification.CapacitySupport}
+proves the generic restriction and reindexing, extension of all competing
+priors, and return to the original alphabet sizes. The final theorem therefore
+accepts any globally maximizing prior. The converse certificate is formalized:
+
+\begin{proposition}[Global optimality certificate]\label{prop:certificate}
+If $(p,W,q,C)$ is balanced, then
+\[
+ I(p,W)=C,\qquad I(a,W)\le C
+ \quad\hbox{for every input probability vector }a.
+\]
+Competitor priors may have zero probabilities and unused output symbols.
+\end{proposition}
+\begin{proof}
+Writing $q_a=aW$, expand the logarithms to obtain
+\begin{equation}\label{eq:radius}
+ I(a,W)=\sum_xa_x\KL(W_x\Vert q)-\KL(q_a\Vert q)
+       =C-\KL(q_a\Vert q)\le C.
+\end{equation}
+If $q_a(y)=0$, every corresponding joint cell has zero mass, so the
+expansion remains valid with the zero-cell convention. Taking $a=p$
+gives equality. Nonnegativity of the last divergence also follows
+directly by summing $q_y\phi(q_a(y)/q_y)$, where
+\begin{equation}\label{eq:phi}
+ \phi(r)=r\log r-r+1,\qquad \phi(0)=1.
+\end{equation}
+\end{proof}
+
+\section{The Lean-certified order-two core}
+
+\subsection{Capacity as a KL-cost budget}
+
+Put $k_{xy}=q_y\phi(R_{xy})$ and
+\begin{equation}\label{eq:T}
+ T=\sum_{x,y}p_xk_{xy}R_{xy}.
+\end{equation}
+Because $\phi\ge0$, every $k_{xy}$ is nonnegative. Row normalization and
+\eqref{eq:balanced} give
+\begin{equation}\label{eq:cost-mass}
+ \sum_yk_{xy}=C,\qquad \sum_{x,y}p_xk_{xy}=C.
+\end{equation}
+Thus, when $C>0$, $\nu_{xy}=p_xk_{xy}/C$ is a probability law. It weights
+cells by their contribution to the relative-entropy budget.
+
+\begin{lemma}[Exact count bounds and strictness]\label{lem:cost}
+For a balanced channel of positive capacity, both alphabet counts
+$n,m$ exceed one, and
+\begin{equation}\label{eq:cost-strict}
+ T< nC,\qquad T<mC.
+\end{equation}
+In particular $\E_\nu R=T/C<\min(n,m)$. The weak inequalities also hold
+at zero capacity.
+\end{lemma}
+\begin{proof}
+For each cell, $p_xR_{xy}\le1$, because $q_y\ge p_xW_{xy}$. Hence each
+row contributes at most $\sum_yk_{xy}=C$ to $T$, proving $T\le nC$.
+Also $k_{xy}\le C$, and $\sum_xp_xR_{xy}=1$ for each output. Each
+column contributes at most $C$, proving $T\le mC$.
+
+The exact deficits are
+\begin{align}
+ nC-T&=\sum_{x,y}k_{xy}(1-p_xR_{xy}),\label{eq:input-deficit}\\
+ mC-T&=\sum_{x,y}p_xR_{xy}(C-k_{xy}).\label{eq:output-deficit}
+\end{align}
+Every cell satisfies $k_{xy}<C$. Otherwise all other cells in that row
+would have $\phi(R)=0$, hence $R=1$. The row-mass condition then forces
+$R=1$ at the selected cell as well, contradicting $k_{xy}=C>0$.
+The column weights in \eqref{eq:output-deficit} sum to one, so its
+deficit is strictly positive.
+
+For the input deficit, choose a row $x_0$ with $p_{x_0}>0$. If it has a
+zero transition, that cell has $k=q_y>0$ and $p_{x_0}R=0$, giving a
+strictly positive summand. Otherwise that row has positive transition
+probabilities everywhere. Choose a different row $x_1$ and a cell in it
+with $k_{x_1y}>0$, which exists by its row total $C$. The positive
+contribution of $x_0$ gives
+$q_y>p_{x_1}W_{x_1y}$, so that summand in
+\eqref{eq:input-deficit} is positive. This proof includes zero prior
+weights. A single input would force its row to equal $q$ and $C=0$.
+A single output would contradict $k_{xy}<C$ and the row total.
+\end{proof}
+
+The weak KL-cost count bounds already occur in the pinned dispersion
+manuscript, now published as \emph{Extremal information variance at fixed
+capacity} \cite{pinned}; the present formal module imports those weak
+bounds and proves the strict versions and their equality consequences.
+
+\subsection{A scalar proof by integration of a square}
+
+The next argument is the fully formalized substitute for assuming a
+concavity lemma about a logarithmic quotient.
+
+\begin{lemma}[Positive-slope supporting affine function]\label{lem:majorant}
+For every real $d>1$ there are real $a_d,b_d$ with $b_d>0$ such that
+\begin{equation}\label{eq:majorant}
+ (r-1)^2\le(a_d+b_dr)\phi(r)\quad(r\ge0),\qquad
+ a_d+b_dd=\frac{(d-1)^2}{\phi(d)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r>0$ define
+\[
+ A_r(s)=1-s+sr,\qquad
+ F(r)=\int_0^1\frac{1-s}{A_r(s)}\dd s,
+ \qquad
+ S(d)=\int_0^1\frac{(1-s)s}{A_d(s)^2}\dd s.
+\]
+The denominators are positive on $[0,1]$, and $F(d),S(d)>0$.
+The primitive
+$r\log A_r(s)-(r-1)s$ has derivative
+$(r-1)^2(1-s)/A_r(s)$, so
+\begin{equation}\label{eq:integral-remainder}
+ (r-1)^2F(r)=\phi(r).
+\end{equation}
+No division by $r-1$ is used in this identity.
+For every real $z$, integration of a nonnegative square gives
+\begin{align*}
+ 0&\le\int_0^1
+ \frac{(1-s)(A_r(s)-zA_d(s))^2}{A_r(s)A_d(s)^2}\dd s\\
+ &=z^2F(r)-2zF(d)+F(d)+(r-d)S(d).
+\end{align*}
+The discriminant of this quadratic in $z$ is nonpositive. Therefore
+\begin{equation}\label{eq:harmonic-cauchy}
+ F(d)^2\le F(r)\bigl(F(d)+(r-d)S(d)\bigr).
+\end{equation}
+Multiplying by $(r-1)^2$, applying
+\eqref{eq:integral-remainder}, and dividing by $F(d)^2$ proves
+\eqref{eq:majorant} for $r>0$, with
+\[
+ a_d=\frac{F(d)-dS(d)}{F(d)^2},\qquad
+ b_d=\frac{S(d)}{F(d)^2}>0.
+\]
+The identity at $d$ gives $a_d+b_dd=1/F(d)=(d-1)^2/\phi(d)$.
+Continuity of $r\log r$ at zero extends the scalar inequality to $r=0$.
+\end{proof}
+
+\begin{theorem}[Finite classical capacity envelope]\label{thm:finite-classical-capacity-envelope}
+Let $(p,W,q,C)$ be a balanced finite channel with $C>0$, and put
+$d=\min(n,m)$. Then
+\begin{equation}\label{eq:order-two-bound}
+ M_1(p,W)<1+C\frac{(d-1)^2}{d\log d-d+1}.
+\end{equation}
+More precisely, for $a_d,b_d$ of Lemma~\ref{lem:majorant},
+\begin{equation}\label{eq:quantitative-gap}
+ M_1(p,W)\le
+ 1+C\frac{(d-1)^2}{\phi(d)}-b_d(dC-T).
+\end{equation}
+The same statements hold with either alphabet count in place of $d$.
+At $C=0$, $M_1=1$. For any output count $m>1$, equality in its
+non-strict envelope occurs if and only if $C=0$.
+\end{theorem}
+\begin{proof}
+Normalization gives the exact identity
+\[
+ M_1-1=\sum_{x,y}p_xq_y(R_{xy}-1)^2.
+\]
+Multiplying \eqref{eq:majorant} by $p_xq_y$ and summing yields
+\[
+ M_1-1\le a_dC+b_dT
+ =C\frac{(d-1)^2}{\phi(d)}-b_d(dC-T).
+\]
+By Lemma~\ref{lem:cost}, $d>1$ and $dC-T>0$, giving strictness.
+At zero capacity all row costs vanish; since $q_y>0$ and
+$\phi(r)=0$ exactly when $r=1$, every row equals $q$ and $M_1=1$.
+Conversely positive capacity gives the strict inequality.
+\end{proof}
+
+The coefficient in \eqref{eq:order-two-bound} is not asserted to be the
+exact optimum at fixed $(d,C)$. Strictness for every individual channel
+does not, without a separate compactness or uniform-gap argument, imply
+a strict bound on the supremum $A_1(d,C)$.
+
+\subsection{An exact rational witness}
+
+\begin{proposition}[A binary ratio exceeding the alphabet]\label{prop:zchannel}
+The familiar Z-channel
+\[
+ W=\begin{pmatrix}1&0\\[1pt]1/2&1/2\end{pmatrix},\qquad
+ p=(3/5,2/5),\qquad q=(4/5,1/5)
+\]
+has capacity $C=\log(5/4)$ attained by $p$. Nevertheless its largest
+positive-probability likelihood ratio is $5/2>2$. Its moment is
+\begin{equation}\label{eq:z-moment}
+ M_t=\frac35\left(\frac54\right)^t+
+     \frac15\left(\frac58\right)^t+
+     \frac15\left(\frac52\right)^t,
+\end{equation}
+and in particular
+\begin{equation}\label{eq:z-exact}
+ M_1=\frac{11}{8}
+ <1+\frac{\log(5/4)}{2\log2-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The two row divergences are
+\[
+ \log(5/4),\qquad
+ \tfrac12\log(5/8)+\tfrac12\log(5/2)=\log(5/4).
+\]
+Proposition~\ref{prop:certificate} proves global capacity optimality.
+The three positive cells have probabilities $3/5,1/5,1/5$ and ratios
+$5/4,5/8,5/2$. This gives \eqref{eq:z-moment} and $M_1=11/8$.
+The final inequality follows from Theorem~\ref{thm:finite-classical-capacity-envelope}.
+\end{proof}
+
+The optimal prior is also unique: equality in \eqref{eq:radius} forces
+$aW=q$, and the two-row output map is injective. This uniqueness
+observation is a written supplement, not a Lean export. The alphabet
+bound in \eqref{eq:z-exact} is approximately $1.577652$; the actual
+moment is $1.375$. The pointwise likelihood-capped coefficient evaluated
+at the true maximum $5/2$ gives approximately $1.634951$.
+The cost mean here is
+\[
+ \E_\nu R=
+ \frac{11\log5-19\log2-3}{8\log(5/4)}
+ \simeq0.859324.
+\]
+The example refutes the shortcut $R\le d$ at a nonuniform capacity
+optimum. It does not claim that every possible use of existing
+inequalities must be weaker.
+
+\section{The full finite family}
+
+The final finite alphabet envelope below is now certified in Lean,
+including strictness at positive capacity. For $C>0$, $0<t\le1$, and
+$d=\min(n,m)$, the complete intermediate refinement is also certified:
+\[
+ M_t\le1+Cg_t(T/C)<1+Cg_t(d).
+\]
+The formal scalar extension proves the removable value $g_t(1)=t(1+t)$,
+and the final theorem accepts every actual capacity optimizer, including
+zero priors and unused outputs. Its cost moment is identified with the
+original $T=\sum_{x,y}p_xq_y\phi(R_{xy})R_{xy}
+=\sum_{x,y}p_xW_{xy}\phi(R_{xy})$. When $q_y>0$ and $W_{xy}=0$,
+the reference cost $p_xq_y\phi(0)$ contributes to $C$, while its
+contribution to $T$ is zero.
+The formal fractional proof uses a real Stieltjes integral comparison, which
+supplies the affine majorant directly. The broader operator-concavity
+formulation in the following written argument is not separately a Lean
+export. Strictness at positive capacity, the later exact Fourier and
+erasure constructions, both matching large-alphabet limits, and the
+fixed-alphabet supercritical construction are also formalized. Each further
+regime has the precise status detailed in the verification section.
+
+Define, for $t>0$,
+\[
+ f_t(r)=r^{1+t}-(1+t)r+t,\qquad
+ g_t(r)=\frac{f_t(r)}{\phi(r)}.
+\]
+The continuous extensions are $g_t(0)=t$ and $g_t(1)=t(1+t)$.
+
+\begin{lemma}[Scalar concavity]\label{lem:all-t-concavity}
+For $0<t\le1$, the function $g_t$ is strictly increasing and concave on
+$[0,\infty)$. On $(0,\infty)$ it is also operator monotone and operator
+concave.
+\end{lemma}
+\begin{proof}
+First suppose $0<t<1$. Set $h(s)=s/(1+s)^2$ and, on the complex plane
+cut along the nonpositive real axis, define
+\[
+ F_u(z)=\int_0^\infty\frac{s^u h(s)}{z+s}\dd s,
+ \qquad 0\le u<1.
+\]
+These integrals converge locally uniformly on the slit plane, since
+the integrands have orders $s^{u+1}$ at zero and $s^{u-2}$ at infinity.
+The divided-difference identities are
+\begin{equation}\label{eq:stieltjes-identities}
+ \frac{\phi(r)}{(r-1)^2}=F_0(r),\qquad
+ \frac{f_t(r)}{(r-1)^2}=\frac{\sin(\pi t)}{\pi}F_t(r).
+\end{equation}
+To verify them, multiply by $(r-1)^2$ and differentiate twice.
+The second derivative of $(r-1)^2/(r+s)$ is
+$2(1+s)^2/(r+s)^3$. The second identity consequently reduces to
+\[
+ 2\int_0^\infty\frac{s^{1+t}}{(r+s)^3}\dd s
+ =\frac{\pi t(1+t)}{\sin(\pi t)}r^{t-1},
+\]
+which follows by substituting $s=ru$ and using the beta integral.
+The analogous first identity has second derivative $1/r$.
+At $r=1$ both multiplied integrals and their first derivatives vanish,
+so the identities follow on $(0,\infty)$.
+
+For $z=x+iy$, $y>0$, the imaginary part of $F_0(z)$ is strictly
+negative. In particular $F_0(z)\ne0$. Absolute convergence permits
+symmetrizing the product integral to obtain
+\begin{align}\label{eq:pick}
+ \operatorname{Im}\frac{F_t(z)}{F_0(z)}
+ &=\frac{y}{2|F_0(z)|^2}
+ \int_0^\infty\!\int_0^\infty
+ \frac{h(s)h(v)(s^t-v^t)(s-v)}
+ {|z+s|^2|z+v|^2}\dd s\dd v\ge0.
+\end{align}
+Thus $g_t$ is a positive Pick function on the positive axis. The
+standard L\"owner--Pick characterization \cite{loewner} makes it
+operator monotone; positivity then gives operator concavity, in
+particular ordinary concavity. Its finite limit at zero extends these
+properties to the closed half-line. The formula
+$g_t(r)\sim r^t/\log r\to\infty$ shows strict increase: a nondecreasing
+concave function with equal values at two distinct points would be
+constant thereafter.
+
+For $t=1$, $g_1=1/F$ with $F$ from
+Lemma~\ref{lem:majorant}. Differentiating the integral gives
+$F'<0$ and, by Cauchy--Schwarz,
+$(F')^2\le FF''/2$. Hence
+$g_1'>0$ and $g_1''\le0$. Equivalently, it is the harmonic integral
+mean of the positive affine functions $1-s+sr$.
+For positive matrices $A\le B$, the integral defining $F$ gives
+$F(A)\ge F(B)>0$, so $F(A)^{-1}\le F(B)^{-1}$. This proves operator
+monotonicity at $t=1$ as well; positivity again gives operator concavity.
+The supporting-line
+argument of Lemma~\ref{lem:majorant} independently proves the scalar
+inequality needed at order two, without any operator-theoretic theorem.
+\end{proof}
+
+\begin{theorem}[Finite family]\label{thm:finite-family}
+For a balanced finite channel with $C>0$, $d=\min(n,m)$, and
+$0<t\le1$,
+\begin{equation}\label{eq:finite-family}
+ M_t\le1+Cg_t(T/C)<1+Cg_t(d).
+\end{equation}
+Consequently, whenever the capacity constraint is feasible,
+\begin{equation}\label{eq:envelope-family}
+ A_t(d,C)\le1+C\frac{d^{1+t}-(1+t)d+t}{d\log d-d+1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\sum\mu R=\sum\mu=1$, normalization gives
+\[
+ M_t-1=\sum_{x,y}p_xq_yf_t(R_{xy})
+       =C\E_\nu g_t(R).
+\]
+Jensen's inequality and Lemmas~\ref{lem:cost} and
+\ref{lem:all-t-concavity} yield \eqref{eq:finite-family}.
+Taking a supremum yields the non-strict envelope
+\eqref{eq:envelope-family}. A bound by an external alphabet budget uses
+monotonicity of $g_t$.
+\end{proof}
+
+An alternate proof of the input-count bound makes its relation to
+functional domination transparent. For each active row,
+$R_{xy}\le1/p_x$. Applying the known pointwise-capped inequality row by
+row, then Jensen, gives
+\[
+ M_t\le1+C\sum_xp_xg_t(1/p_x)
+ \le1+Cg_t\!\left(\sum_xp_x/p_x\right)=1+Cg_t(n).
+\]
+The output-count improvement uses the KL-cost argument.
+
+\section{Fixed capacity and growing alphabet or dimension}
+
+\begin{theorem}[Large-dimension envelopes]\label{thm:large-d}
+For fixed $C>0$ and fixed $0<t\le1$, as the integer $d\to\infty$,
+\begin{equation}\label{eq:large-d}
+ A_t(d,C)\sim\frac{Cd^t}{\log d},\qquad
+ Q_t(d,C)\sim\frac{C^{1-t}d^t}{(\log d)^{1-t}}.
+\end{equation}
+For $0<C<\log d$, the endpoint identity is exact:
+\begin{equation}\label{eq:quantum-endpoint}
+ Q_1(d,C)=d.
+\end{equation}
+\end{theorem}
+
+\subsection{Classical upper and lower bounds}
+
+The upper bound follows from \eqref{eq:envelope-family} and
+$g_t(d)\sim d^t/\log d$; the added constant one is negligible.
+For the lower bound, take $n=d-1$ and retention
+$\eta=C/\log n\le1$, valid for large enough $d$. An $n$-symbol erasure
+channel reveals its input with probability $\eta$ and otherwise emits
+one common erasure symbol. Its capacity is $\eta\log n=C$, attained
+by a uniform input. Under that input its information ratio is $n$ with
+probability $\eta$ and one otherwise, so
+\begin{equation}\label{eq:erasure}
+ M_t=1+\frac{C(n^t-1)}{\log n}\sim\frac{Cd^t}{\log d}.
+\end{equation}
+There are $n$ inputs and $n+1=d$ outputs.
+
+The classical asymptotic upper bound also admits a real-variable proof
+that does not use the global Pick-function argument. With $x=\log r$,
+\[
+ g_t(e^x)=\frac{e^{tx}-(1+t)+te^{-x}}{x-1+e^{-x}}.
+\]
+Direct differentiation gives, for fixed $0<t<1$,
+\[
+ g_t'(r)\sim\frac{tr^{t-1}}{\log r},\quad
+ g_t''(r)\sim\frac{t(t-1)r^{t-2}}{\log r},\quad
+ g_t(r)-rg_t'(r)\sim\frac{(1-t)r^t}{\log r}\to\infty.
+\]
+At $t=1$ the corresponding quantities are asymptotic to
+$1/\log r$, $-1/[r(\log r)^2]$, and $r/(\log r)^2$.
+Choose $R$ beyond which $g_t$ is increasing and concave. For all
+sufficiently large $d$, the tangent at $d$ has positive slope and an
+intercept greater than $\max_{[0,R]}g_t$. It majorizes $g_t$ on that
+compact interval, while concavity gives the same majorization on
+$[R,\infty)$. Integrating the tangent against $\nu$ proves the needed
+asymptotic upper bound independently of
+Lemma~\ref{lem:all-t-concavity}.
+
+\subsection{Quantum upper bound}
+
+Discard zero-weight inputs and restrict the common Hilbert space to
+$\operatorname{supp}\sigma$. Diagonalize $\rho_x$ and $\sigma$ with
+eigenvalues $w_{xi}$ and $q_j$ and eigenvectors $u_{xi}$ and $v_j$. The
+Nussbaum--Szko\l a representation \cite{nussbaum-szkola} is the pair
+\begin{equation}\label{eq:NS}
+ P(x,i,j)=p_xw_{xi}|\langle u_{xi},v_j\rangle|^2,\qquad
+ \mu(x,i,j)=p_xq_j|\langle u_{xi},v_j\rangle|^2.
+\end{equation}
+Both are probability laws. On $P$-positive atoms put
+$R=w_{xi}/q_j$ and $\ell=\log R$. Directly expanding the traces gives
+\begin{equation}\label{eq:NS-moments}
+ \E_P\ell=C,\quad \E_PR^t=M_t^{\rm q},\quad
+ \sum\mu\phi(R)=\KL(P\Vert\mu)=C.
+\end{equation}
+Zero eigenvalues of $\rho_x$ have zero $P$ mass and may have positive
+$\mu$ mass; the last equality retains those atoms with $\phi(0)=1$.
+
+Since $0\le\rho_x\le I$, we have $\rho_x^2\le\rho_x$. Positivity of
+the trace pairing with $\sigma^{-1}$ gives
+\begin{equation}\label{eq:quantum-budget}
+ \E_PR=\sum_xp_x\Tr(\rho_x^2\sigma^{-1})
+ \le\Tr(\sigma\sigma^{-1})\le d.
+\end{equation}
+For $k>1$, nonnegativity of the KL cost and
+$\phi(R)/R=\log R-1+1/R$ imply
+\begin{equation}\label{eq:tail}
+ P(\ell\ge k)\le\frac{C}{k-1}.
+\end{equation}
+Fix $0<t<1$, put $L=\log d$, and take
+$k=L-(2/t)\log L>1$. The contribution from $\ell<k$ is at most
+$e^{tk}=d^t/L^2$. On the complementary event H\"older's inequality
+and \eqref{eq:quantum-budget}--\eqref{eq:tail} give
+\[
+ \E_P[R^t;\ell\ge k]
+ \le(\E_PR)^tP(\ell\ge k)^{1-t}
+ \le d^t\left(\frac{C}{k-1}\right)^{1-t}.
+\]
+The first contribution is negligible and $k/L\to1$. This proves the
+quantum upper asymptotic. For $t=1$, \eqref{eq:quantum-budget} is the
+exact upper bound $d$. These upper bounds use only Holevo information
+$C$, not capacity optimality.
+
+\subsection{Quantum lower bound at an actual optimum}
+
+For $0<C<\log d$, there is a unique $u\in(0,1-1/d)$ satisfying
+\begin{equation}\label{eq:entropy-equation}
+ h(u)+u\log(d-1)=C,
+ \qquad h(u)=-u\log u-(1-u)\log(1-u).
+\end{equation}
+Indeed its left side increases continuously from zero to $\log d$;
+its derivative before the endpoint is
+$\log((1-u)(d-1)/u)>0$. Set
+\[
+ q=(1-u,u/(d-1),\ldots,u/(d-1)).
+\]
+For $x=0,\ldots,d-1$, define pure states
+\begin{equation}\label{eq:fourier-states}
+ |\psi_x\rangle=\sum_{j=0}^{d-1}
+ \sqrt{q_j}\,e^{2\pi i xj/d}|j\rangle,
+ \qquad \rho_x=|\psi_x\rangle\langle\psi_x|.
+\end{equation}
+The uniform average is $\sigma=\operatorname{diag}(q)$. Every row
+divergence is
+$\KL(\rho_x\Vert\sigma)=-\langle\psi_x|\log\sigma|\psi_x\rangle
+=H(q)=C$. For every input law $a$, direct trace-log expansion gives
+\[
+ \chi(a)=\sum_xa_x\KL(\rho_x\Vert\sigma)
+ -\KL\!\left(\sum_xa_x\rho_x\middle\Vert\sigma\right)\le C.
+\]
+The uniform law attains $C$, so this is a genuine Holevo-capacity
+optimum, not merely an ensemble of the required average information.
+Purity gives
+\begin{equation}\label{eq:quantum-lower}
+ M_t^{\rm q}=\Tr\sigma^{1-t}
+ =(1-u)^{1-t}+(d-1)^tu^{1-t}.
+\end{equation}
+With $C$ fixed, $u\le C/\log(d-1)\to0$; then
+\eqref{eq:entropy-equation} gives $u\log(d-1)\to C$.
+For $0<t<1$, \eqref{eq:quantum-lower} has the required asymptotic
+value. For $t=1$, every $q_j>0$ and the moment equals $d$ exactly.
+This completes the proof of Theorem~\ref{thm:large-d}.
+
+The same leading moment is attained by unrestricted classical joint
+laws of mutual information $C$: take $X=Y$ with law $q$. However, the
+identity channel then has capacity $\log d$, and that input is below
+capacity. This observation isolates the role of classical optimality
+in the comparison.
+
+\begin{corollary}[Difference of optimized moment divergences]\label{cor:divergence-gap}
+For each fixed $\alpha=1+t\in(1,2]$ and $C>0$,
+\[
+ \frac{Q_t(d,C)}{A_t(d,C)}\sim
+ \left(\frac{\log d}{C}\right)^t,
+ \qquad
+ \frac1t\log Q_t(d,C)-\frac1t\log A_t(d,C)
+ =\log\log d-\log C+o(1).
+\]
+\end{corollary}
+\begin{proof}
+Divide the two asymptotic equivalents in \eqref{eq:large-d} and take
+logarithms. The logarithm is increasing and continuous, so its value
+at each supremum is the corresponding supremum of moment divergences.
+\end{proof}
+
+\section{Fixed dimension and vanishing capacity}
+
+\begin{theorem}[Small-capacity comparison]\label{thm:small-C}
+For fixed integer $d\ge2$ and fixed $0<t\le1$,
+\begin{equation}\label{eq:small-C}
+ Q_t(d,C)-1\sim(d-1)^t
+       \left(\frac{C}{\log(1/C)}\right)^{1-t},\qquad C\downarrow0.
+\end{equation}
+For $t=1$, this is the exact identity $Q_1(d,C)-1=d-1$ at every
+$0<C<\log d$. In contrast,
+\begin{equation}\label{eq:classical-small-C}
+ A_t(d,C)-1\le Cg_t(d).
+\end{equation}
+Linear order in $C$ is attainable classically, but the coefficient
+$g_t(d)$ is not asserted to be optimal at fixed $d$.
+\end{theorem}
+\begin{proof}
+The endpoint and classical upper bound are already proved. Suppose
+$0<t<1$ and use the pair $(P,\mu)$ of \eqref{eq:NS}. Put
+$L=\log(1/C)$, $T=1/C$, and $H=\{R\ge T\}$.
+Pinsker's inequality gives
+$\operatorname{TV}(P,\mu)\le\sqrt{C/2}$, where total variation is half
+the $\ell_1$ distance. On $\{R\ge1+\delta\}$,
+$P-\mu\ge[\delta/(1+\delta)]P$; on
+$\{R\le1-\delta\}$, the reverse difference is at least
+$[\delta/(1-\delta)]P$ on $P$-positive atoms. With
+$\delta=C^{1/4}$, it follows uniformly that
+\[
+ P(|R-1|\le\delta)=1-O(C^{1/4}).
+\]
+For sufficiently small $C$ this typical event is contained in $H^c$.
+Together with \eqref{eq:quantum-budget}, this yields
+\begin{equation}\label{eq:rare-budget}
+ \E_P[R;H^c]\ge1-O(C^{1/4}),\qquad
+ \E_P[R;H]\le d-1+O(C^{1/4}).
+\end{equation}
+The KL-cost estimate also gives $P(H)\le C/(L-1)$.
+
+On $H^c$, monotonicity of $g_t$ and the total cost $C$ imply
+\[
+ \int_{H^c}f_t(R)\dd\mu\le Cg_t(T)
+ \sim\frac{C^{1-t}}{L}
+ =o\!\left((C/L)^{1-t}\right).
+\]
+On $H$, use $f_t(R)\le R^{1+t}+t$,
+$\mu(H)\le P(H)/T$, H\"older, and \eqref{eq:rare-budget}:
+\begin{align*}
+ \int_Hf_t(R)\dd\mu
+ &\le\bigl(\E_P[R;H]\bigr)^tP(H)^{1-t}+t\mu(H)\\
+ &\le[d-1+O(C^{1/4})]^t
+       \left(\frac{C}{L-1}\right)^{1-t}
+       +\frac{tC^2}{L-1}.
+\end{align*}
+Since $M_t^{\rm q}-1=\int f_t(R)\dd\mu$, these estimates give the
+upper equivalent in \eqref{eq:small-C}, with the sharp leading
+constant. This upper argument also applies to ensembles that are not
+capacity optimal.
+
+For the lower bound, use \eqref{eq:fourier-states} with fixed $d$.
+Equation~\eqref{eq:entropy-equation} now gives
+$C\sim u\log(1/u)$, hence $u\sim C/\log(1/C)$.
+In \eqref{eq:quantum-lower}, the term $(d-1)^tu^{1-t}$ dominates
+$(1-u)^{1-t}-1=O(u)$, proving the result at an actual capacity optimum.
+
+For classical attainability, use the $d$-symbol symmetric channel
+$W_\varepsilon=(1-\varepsilon)J/d+\varepsilon I$ with uniform input.
+Its row likelihoods are $1+(d-1)\varepsilon$ on the diagonal and
+$1-\varepsilon$ off the diagonal. Taylor expansion gives
+\[
+ C=\tfrac12(d-1)\varepsilon^2+O(\varepsilon^3),\qquad
+ M_t-1=\tfrac12t(1+t)(d-1)\varepsilon^2+O(\varepsilon^3).
+\]
+Thus $M_t-1\sim t(1+t)C$.
+\end{proof}
+
+For $t<1$ both envelopes tend to one, but their excess moments have
+different orders. At $t=1$, the quantum supremum equals $d$ for every
+positive capacity in the stated interval, whereas at capacity zero it
+equals one: a zero-capacity channel has identical output states.
+
+\section{Unbounded moments above order two}
+
+\begin{theorem}[A finite-alphabet unboundedness construction]\label{thm:unbounded}
+For $t>1$ and $0<C<\log(d-1)$,
+\[
+ A_t(d,C)=Q_t(d,C)=\infty.
+\]
+Here $d$ is fixed while the channel varies. Every individual channel
+in the construction has a finite moment.
+\end{theorem}
+\begin{proof}
+Put $m=d-1$. For small $\varepsilon>0$, let $\eta\in(0,1)$ solve
+\begin{equation}\label{eq:rare-eta}
+ (1-\varepsilon)\log\frac{1-\varepsilon}{1-\eta\varepsilon}
+       +\varepsilon\log(1/\eta)=C.
+\end{equation}
+The left side decreases continuously from infinity to zero; its
+derivative is
+$\varepsilon(\eta-1)/[\eta(1-\eta\varepsilon)]<0$.
+Existence and uniqueness follow. The first term is nonpositive, so
+\begin{equation}\label{eq:rare-eta-bound}
+ \eta\le e^{-C/\varepsilon}.
+\end{equation}
+Set $c_0=C+\log(1-\eta\varepsilon)$. For small $\varepsilon$,
+$0<c_0<\log m$. There is an $m$-input, $m$-output symmetric channel
+with capacity $c_0$ and uniform optimal output: continuously mix the
+identity channel with the completely uniform channel. Append an unused
+output to its $m$ rows. Add a new row putting total mass
+$1-\varepsilon$ uniformly on the $m$ common outputs and mass
+$\varepsilon$ on the new output.
+
+Give each old input probability $(1-\eta)/m$ and the new input
+probability $\eta$. The output probabilities are
+$(1-\eta\varepsilon)/m$ on the common outputs and
+$\eta\varepsilon$ on the new one. Every old row has divergence
+$c_0-\log(1-\eta\varepsilon)=C$ from this output law, and
+\eqref{eq:rare-eta} gives divergence $C$ for the new row.
+Proposition~\ref{prop:certificate} certifies capacity $C$ and optimality
+of the specified prior.
+
+The new-input/new-output cell alone contributes
+\[
+ \varepsilon\eta^{1-t}
+ \ge\varepsilon\exp\!\left(\frac{(t-1)C}{\varepsilon}\right)
+ \longrightarrow\infty.
+\]
+Both alphabet sizes remain $d$. Diagonal density matrices embed this
+classical channel without changing its Holevo capacity or its moments,
+giving quantum unboundedness as well. This last step is formalized by
+\lean{QuantumClassical.fixed_dimension_unbounded}; its general embedding
+identities include all nonnegative moment orders, zero prior weights,
+unused outputs, and every competing probability prior. The constructed
+family has strictly positive optimal priors, commuting positive-semidefinite
+trace-one outputs, and a positive-definite average. Individual outputs
+need not be faithful.
+\end{proof}
+
+The theorem does not settle every $(d,C)$ above order two; its capacity
+condition is part of the conclusion's scope. In particular it makes no
+claim about the binary alphabet at a fixed positive capacity.
+
+\section{Verification ledger and prior-art boundary}
+
+\subsection{Exact formal scope}
+
+The file
+\lean{research/information-unification/lean/InformationUnification/Capacity.lean}
+contains the order-two formalization. All short names below have namespace
+\lean{InformationUnification.Capacity}; explicitly prefixed module names
+use the common \lean{InformationUnification} namespace.
+
+\begingroup\small
+\begin{longtable}{@{}p{0.25\textwidth}p{0.51\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Claim & Principal Lean export & Status\\
+\midrule
+\endfirsthead
+\toprule
+Claim & Principal Lean export & Status\\
+\midrule
+\endhead
+Global capacity certificate & \lean{balanced_maximizes_mutualInformation} & Certified\\[3pt]
+Attained information & \lean{balanced_mutualInformation} & Certified\\[3pt]
+Scalar majorant & \lean{exists_chiSquare_majorant} & Certified\\[3pt]
+Strict input cost bound & \lean{input_cost_moment_strict} & Certified\\[3pt]
+Strict output cost bound & \lean{output_cost_moment_strict} & Certified\\[3pt]
+Theorem~\ref{thm:finite-classical-capacity-envelope} & \lean{finite_classical_capacity_envelope} & Certified\\[3pt]
+Channel-dependent gap & \lean{exists_orderTwo_gap} & Certified\\[3pt]
+Zero-capacity equality & \lean{orderTwo_output_equality_iff} & Certified\\[3pt]
+Exact Z-channel capacity & \lean{zChannel_capacity} & Certified\\[3pt]
+Ratio $5/2>2$ & \lean{zChannel_likelihood_exceeds_alphabet} & Certified\\[3pt]
+Moment $11/8$ & \lean{zChannel_orderTwo_exact} & Certified\\[3pt]
+Strict Z-channel envelope & \lean{zChannel_obeys_strict_envelope} & Certified\\[3pt]
+Full finite fractional envelope & \lean{CapacityFractional.capacity_envelope_of_optimizer} & Certified\\[3pt]
+Full fractional strictness & \lean{CapacityStrict.capacity_envelope_of_optimizer_strict} & Certified\\[3pt]
+Cost-mean refinement & \lean{CapacityJensen.cost_mean_refinement_of_optimizer} & Certified\\[3pt]
+Classical large-alphabet limits & \lean{ClassicalAsymptotics.eventual_classical_upper_bound_with_budget}, \lean{ClassicalAsymptotics.eventual_classical_lower_bound_output_size} & Certified\\[3pt]
+Quantum matching lower limit & \lean{QuantumLower.eventual_quantum_lower_bound} & Certified\\[3pt]
+Fixed-alphabet supercritical construction & \lean{ClassicalSupercritical.fixed_alphabet_unbounded} & Certified\\[3pt]
+Operator-concavity formulation & Lemma~\ref{lem:all-t-concavity}; no operator export & Written proof\\[3pt]
+Fixed-dimension small-capacity quantum asymptotic & \lean{QuantumSmallCapacity.eventual_quantum_upper_bound}, \lean{QuantumSmallLower.eventual_quantum_lower_bound} & Certified\\[3pt]
+Diagonal information and moment identities & \lean{QuantumClassical.information_eq_mutualInformation}, \lean{QuantumClassical.petzMoment_eq_moment} & Certified\\[3pt]
+Supercritical diagonal quantum embedding & \lean{QuantumClassical.fixed_dimension_unbounded} & Certified\\
+\bottomrule
+\end{longtable}
+\par\endgroup
+
+The companion module \lean{InformationUnification.CapacityOptimality}
+exports \lean{balanced_of_interior_optimizer} and
+\lean{capacity_envelope_of_interior_optimizer}. These theorems use
+strictly positive prior and induced-output probabilities and actual global
+maximization of the defined Shannon mutual information. The balance equations
+are conclusions, not hypotheses, in these two exports.
+
+The main build command is
+\begin{verbatim}
+lake build InformationUnification
+\end{verbatim}
+The capacity modules contain no \lean{sorry} and no new axioms. An axiom audit
+of the main envelope, capacity certificate, Z-channel certificate, and
+equality theorem reports only the standard Lean foundations
+\lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+Separate strict import audits of the diagonal embedding and cost-mean
+refinement report the same foundations.
+The pinned toolchain and mathlib revision are recorded by the repository.
+Neither successful compilation nor an axiom audit establishes novelty.
+
+The first module uses the balanced certificate explicitly. The second
+derives it from global optimality using a two-sided locally feasible
+simplex path, an entropy derivative and Fermat's theorem. Neither module
+assumes a scalar concavity result or an entropy identity supplied by an
+external computation. The support module proves the generic restriction
+for zero prior weights and unused outputs. The fractional modules establish
+both exact Stieltjes remainder representations, their integrability, a
+continuous weighted-triple comparison and the affine majorant, including
+zero likelihood ratios. This proves the full finite envelope without
+assuming the desired concavity or importing an unproved analytic bridge.
+\lean{CapacityStrict} proves that the supporting affine slope is positive
+and multiplies the unused cost budget to yield a strict gap for every
+$0<t\le1$ at positive capacity. Its final theorem accepts arbitrary global
+maximizers, including zero prior weights and unused outputs.
+
+\lean{CapacityJensen.cost_mean_refinement_of_optimizer} adds the complete
+chain in \eqref{eq:finite-family}, again from arbitrary actual global
+optimizers and for every $0<t\le1$, $C>0$. It proves the exact cost-moment
+identity on the original alphabets, the removable value $g_t(1)=t(1+t)$,
+and the supporting-line extension at cost means below one. Continuity
+handles the possible centers zero and one and the endpoint $t=1$.
+The full scalar/operator-concavity statement in
+Lemma~\ref{lem:all-t-concavity} remains a written argument; the formal
+finite refinement follows from real affine majorants and continuity.
+
+\lean{ClassicalAsymptotics} proves the uniform leading upper bound, and
+\lean{ClassicalErasure} constructs actual global-capacity witnesses at
+exactly the specified capacity with the matching constant one. The erasure
+channel has $N$ inputs and $N+1$ outputs; the lower limit is also proved
+with normalization by $N+1$, covering a common bound on both alphabets.
+\lean{ClassicalSupercritical.fixed_alphabet_unbounded} constructs actual
+square channels on $N+1$ symbols, with strictly positive optimal priors and
+induced output laws, for every $0<C<\log N$ and $t>1$. Their moments exceed
+every threshold while capacity and alphabet size stay fixed.
+
+\lean{QuantumClassical} constructs the actual diagonal density matrices
+and proves that their Holevo information equals Shannon information and
+their Petz moment equals the classical moment for all $t\ge0$. The
+identities allow zero prior weights and unused outputs; global optimality
+is transferred against every probability prior, including those with
+singular induced averages. Its final unboundedness theorem has dimension
+$d=N+1$, $t>1$, and $0<C<\log N=\log(d-1)$. It proves strict positivity
+of the selected optimal prior and of the average state, while allowing
+singular individual output states. It makes no claim for the binary case
+or the remaining capacity range up to $\log d$.
+
+The quantum modules prove actual spectral likelihood laws even for singular
+average states, deriving support compatibility from positivity. They prove
+the exact Fourier global-capacity/profile formulas and existence of a
+positive spectrum at every prescribed $0<C\le\log d$. The universal
+order-two dimension bound and those witnesses give $Q_1(d,C)=d$ exactly.
+At zero information all nonnegative-order moments equal one.
+\lean{QuantumAsymptotics.eventual_quantum_upper_bound} proves the leading
+upper direction of Theorem~\ref{thm:large-d} uniformly over actual ensembles,
+with constant one. \lean{QuantumLower} proves the matching lower limit
+using an entropy-solving spike spectrum, then connects it to actual
+Fourier matrices, exact Holevo capacity and Petz moments. The two sides
+therefore have the same leading constant.
+
+\lean{QuantumSmallCapacity} and \lean{QuantumSmallLower} prove both sides
+of the fixed-dimension quantum excess asymptotic in
+Theorem~\ref{thm:small-C}. The upper bound applies to all actual PSD
+ensembles at the stated information, without a capacity-optimality
+assumption. The lower family is globally capacity-achieving, including
+dimension two. The formal parameterization $C=e^{-L}$ ranges over all
+sufficiently small positive capacities. The inverse-entropy scaling of the
+exact entropy-solving mass is proved, rather than assumed.
+Both matching upper/lower comparisons use $0<t\le1$; the explicit
+quantum lower-limit constructions themselves hold for every $t>0$.
+
+The faithful family $\rho_x=bI+(1-db)P_x$, $0<b<1/d$, has formal exact
+capacity and moment formulas. Its capacity and each fixed nonnegative-order
+profile converge to the pure expressions as $b\downarrow0$, while its
+displayed logarithmic interval-width parameter diverges. A strict order-two
+separation persists at positive noise. The independent physical manuscript
+supplies bounds on the moments at bounded background width; the common
+argument is recorded in the companion note \emph{Information budgets}.
+
+\subsection{Known overlap and proposed increment}
+
+Sason and Verd\'u \cite[Theorem~38(b), equation~(547)]{sason-verdu}
+already give the identical coefficient $g_t(R_{\max})$ under a
+pointwise likelihood cap. Their $u_{1+t}$ is our $g_t$; Theorem~9 and
+Appendix~B establish the relevant monotonicity. Thus the uniform-prior
+input-count case is a direct consequence of known work. We claim no
+novelty for that coefficient or its monotonicity. The proposed extension
+replaces a pointwise cap by the KL-cost mean and treats arbitrary
+balanced priors with both input and output counts. The binary witness
+shows that these hypotheses differ. This is a proposed contribution,
+not an established priority finding.
+
+The KL-cost device originates in the pinned source manuscript
+\cite{pinned}. Nussbaum--Szko\l a laws, Petz moments, erasure channels,
+and Fourier phase ensembles are established ingredients.
+Sakai--Iwata's fixed-Shannon-entropy extremal norm results
+\cite{sakai-iwata} substantially overlap with the pure-state entropy
+construction and the generic quantum envelope. The main candidate
+contribution of the written family is their combination with classical
+capacity optimality, sharp leading comparisons in two limits, and the
+above-order-two construction. The general L\"owner characterization is
+used as a standard theorem, not presented as a discovery. A broader
+expert literature review may further reduce this contribution claim.
+
+\section{Interpretation and open questions}
+
+The capacity constraint fixes a first information moment. It does not
+fix the positive exponential moments of information. At a classical
+capacity optimum, row balance turns the relative-entropy budget into
+an additional useful probability measure. Its mean likelihood is
+bounded by the smaller alphabet, even when individual ratios exceed
+that alphabet. This yields the verified finite alphabet envelope, with
+strictness at positive capacity throughout $0<t\le1$.
+
+In the fixed-capacity comparison, the classical leading moment loses a
+factor $\log d$, while the quantum construction loses only its
+$(1-t)$-th power. Taking the R\'enyi logarithm produces the same leading
+$\log\log d-\log C$ difference at each fixed order in $(1,2]$.
+Above order two, the rare-row construction shows that a finite alphabet
+alone is insufficient under its stated capacity condition.
+
+These are statements about specified information functionals. They do
+not specify transmission rates per second, energy requirements, a new
+physical law, or a measurement strategy. The quantum construction can
+consist of almost parallel pure states, and a corresponding advantage
+for a fixed measurement applied separately to each output is not
+proved. The limits $t\downarrow0$, $C\downarrow0$, and $d\to\infty$ are
+not asserted to commute; differentiating a fixed-$t$ asymptotic at zero
+would not establish a variance theorem.
+
+Natural remaining questions are the exact fixed-$(d,C)$ classical
+supremum, its best small-capacity linear coefficient, a uniform finite
+gap below the displayed envelope and the unresolved above-order-two
+capacity range. These questions are separate from the
+certified finite family and the proved quantum constructions.
+
+\begin{thebibliography}{9}
+\bibitem{pinned}
+W. Nilsson, \emph{Extremal information variance at fixed capacity},
+certXiv:2612.00076, version 1 (2026).
+\href{https://certxiv.org/abs/certxiv:2612.00076/extremal-information-variance-at-fixed-capacity}{Published article}.
+The earlier source used here is \texttt{notes/dispersion.tex}, pinned commit
+\texttt{67286c6ccd2b4d862d930031dc0391fc69f4bbc7}.
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/67286c6ccd2b4d862d930031dc0391fc69f4bbc7/notes/dispersion.tex}{Source manuscript}.
+
+\bibitem{sason-verdu}
+I. Sason and S. Verd\'u, \emph{$f$-Divergence Inequalities},
+arXiv:1508.00335v7, 2016.
+\href{https://arxiv.org/abs/1508.00335v7}{arXiv:1508.00335v7}.
+
+\bibitem{sakai-iwata}
+Y. Sakai and K.-i. Iwata, \emph{Extremal Relations Between Shannon
+Entropy and $\ell_\alpha$-Norm}, 2016.
+\href{https://arxiv.org/abs/1601.07678}{arXiv:1601.07678}.
+
+\bibitem{nussbaum-szkola}
+M. Nussbaum and A. Szko\l a, \emph{The Chernoff lower bound for
+symmetric quantum hypothesis testing}, Annals of Statistics
+\textbf{37}(2), 1040--1057, 2009.
+\href{https://arxiv.org/abs/quant-ph/0607216}{arXiv:quant-ph/0607216}.
+
+\bibitem{loewner}
+K. L\"owner, \emph{\"Uber monotone Matrixfunktionen},
+Mathematische Zeitschrift \textbf{38}, 177--216, 1934.
+\href{https://doi.org/10.1007/BF01170633}{doi:10.1007/BF01170633}.
+
+\bibitem{nakiboglu}
+B. Nakibo\u{g}lu, \emph{The R\'enyi Capacity and Center},
+IEEE Transactions on Information Theory \textbf{65}(2), 841--860, 2019.
+\href{https://arxiv.org/abs/1608.02424}{arXiv:1608.02424}.
+\end{thebibliography}
+\end{document}

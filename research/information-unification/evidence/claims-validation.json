@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "claims_checked": 42,
+  "formal_claims": 36,
+  "compiled_public_theorems": 666,
+  "scope": "Claim references and status consistency; not semantic equivalence."
+}

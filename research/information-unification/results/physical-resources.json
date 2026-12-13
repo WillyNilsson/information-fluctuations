@@ -1,0 +1,87 @@
+{
+  "random_matrix_pairs": 560,
+  "random_cq_ensembles": 80,
+  "minimum_channel_inequality_margin": 0.7621146643220699,
+  "minimum_inequality_margins": {
+    "canonical_classical": 0.0003307540675770385,
+    "canonical_comparison": 1.821591498838565e-06,
+    "repaired": 0.0003344658539034956,
+    "modular_repaired": 0.001199188380025324,
+    "petz_moment": 6.621880772561875e-06
+  },
+  "maximum_family_identity_relative_residual": 1.087824275103344e-09,
+  "family_table": [
+    {
+      "B": 10.0,
+      "physical_width": 2.0,
+      "D_pair": 0.09999092042625951,
+      "V_pair": 0.9900018158323094,
+      "pair_V_over_D": 9.900917119393934,
+      "chernoff_exponent": 0.009914231154334839,
+      "capacity": 0.017283771565602502,
+      "dispersion": 0.08980741121230276,
+      "channel_V_over_C": 5.196054048239912,
+      "classical_V_over_C_upper": 3.5231883119115293
+    },
+    {
+      "B": 30.0,
+      "physical_width": 2.0,
+      "D_pair": 0.033333333333327095,
+      "V_pair": 0.9988888888888893,
+      "pair_V_over_D": 29.966666666672285,
+      "chernoff_exponent": 0.0011117281721513784,
+      "capacity": 0.0025530072221098586,
+      "dispersion": 0.01862375769545573,
+      "channel_V_over_C": 7.294831575158908,
+      "classical_V_over_C_upper": 3.5231883119115293
+    },
+    {
+      "B": 100.0,
+      "physical_width": 2.0,
+      "D_pair": 0.01,
+      "V_pair": 0.9999,
+      "pair_V_over_D": 99.99,
+      "chernoff_exponent": 0.00010000500033334732,
+      "capacity": 0.000289922179029232,
+      "dispersion": 0.0028071901991486353,
+      "channel_V_over_C": 9.682564502474971,
+      "classical_V_over_C_upper": 3.5231883119115293
+    },
+    {
+      "B": 300.0,
+      "physical_width": 2.0,
+      "D_pair": 0.0033333333333333335,
+      "V_pair": 0.9999888888888889,
+      "pair_V_over_D": 299.99666666666667,
+      "chernoff_exponent": 1.1111172839925192e-05,
+      "capacity": 3.831637072285019e-05,
+      "dispersion": 0.0004546741497238369,
+      "channel_V_over_C": 11.866315654282188,
+      "classical_V_over_C_upper": 3.5231883119115293
+    },
+    {
+      "B": 1000.0,
+      "physical_width": 2.0,
+      "D_pair": 0.001,
+      "V_pair": 0.999999,
+      "pair_V_over_D": 999.9989999999999,
+      "chernoff_exponent": 1.000000500029089e-06,
+      "capacity": 4.050452148634297e-06,
+      "dispersion": 5.7773714399020285e-05,
+      "channel_V_over_C": 14.263522263434224,
+      "classical_V_over_C_upper": 3.5231883119115293
+    },
+    {
+      "B": 10000.0,
+      "physical_width": 2.0,
+      "D_pair": 0.0001,
+      "V_pair": 0.99999999,
+      "pair_V_over_D": 9999.999899999999,
+      "chernoff_exponent": 1.0000000100247594e-08,
+      "capacity": 5.201743788334924e-08,
+      "dispersion": 9.80790656537206e-07,
+      "channel_V_over_C": 18.855035858103207,
+      "classical_V_over_C_upper": 3.5231883119115293
+    }
+  ]
+}

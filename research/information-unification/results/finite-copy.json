@@ -1,0 +1,132 @@
+{
+  "status": "all checks passed",
+  "scope": "floating-point diagnostics, not formal proofs",
+  "matrix_moment_identity_checks": 128,
+  "tensor_helstrom_checks": 80,
+  "maximum_identity_relative_error": 1.5881563346644146e-12,
+  "maximum_tensor_bound_violation": 0.0,
+  "critical_limit_a_1_tau_1": 0.10246995118967495,
+  "finite_examples": [
+    {
+      "a": 1.0,
+      "B": 2.5,
+      "n": 1,
+      "helstrom_error": 0.33034327200849745,
+      "pure_error": 0.3,
+      "allowed_difference": 0.07585818002124355
+    },
+    {
+      "a": 1.0,
+      "B": 2.5,
+      "n": 7,
+      "helstrom_error": 0.14083130722371084,
+      "pure_error": 0.08020551056422855,
+      "allowed_difference": 0.42433428349587254
+    },
+    {
+      "a": 1.0,
+      "B": 4.0,
+      "n": 1,
+      "helstrom_error": 0.3794965524905229,
+      "pure_error": 0.375,
+      "allowed_difference": 0.01798620996209156
+    },
+    {
+      "a": 1.0,
+      "B": 4.0,
+      "n": 7,
+      "helstrom_error": 0.21194228093204326,
+      "pure_error": 0.1985455142516395,
+      "allowed_difference": 0.11930991861119626
+    },
+    {
+      "a": 1.0,
+      "B": 7.0,
+      "n": 1,
+      "helstrom_error": 0.4287015787420572,
+      "pure_error": 0.4285714285714285,
+      "allowed_difference": 0.0009110511944006454
+    },
+    {
+      "a": 1.0,
+      "B": 7.0,
+      "n": 7,
+      "helstrom_error": 0.31716036820345705,
+      "pure_error": 0.3166954141507325,
+      "allowed_difference": 0.006359954503342672
+    },
+    {
+      "a": 1.0,
+      "B": 11.0,
+      "n": 1,
+      "helstrom_error": 0.4545469728565317,
+      "pure_error": 0.4545454545454546,
+      "allowed_difference": 1.670142184809518e-05
+    },
+    {
+      "a": 1.0,
+      "B": 11.0,
+      "n": 7,
+      "helstrom_error": 0.38122385229878664,
+      "pure_error": 0.38121815634267076,
+      "allowed_difference": 0.00011690409541238968
+    }
+  ],
+  "critical_scaling_examples": [
+    {
+      "B": 8,
+      "n": 64,
+      "contrast_width": 2.0,
+      "relative_entropy": 0.12491616246738338,
+      "relative_entropy_variance": 0.9843959523544222,
+      "n_times_relative_entropy": 7.994634397912536,
+      "error_lower": 0.10156133603900444,
+      "error_upper": 0.12279858890020211,
+      "mixing_error_allowance": 0.021237252861197667
+    },
+    {
+      "B": 16,
+      "n": 256,
+      "contrast_width": 2.0,
+      "relative_entropy": 0.06249998593310474,
+      "relative_entropy_variance": 0.9960937517583617,
+      "n_times_relative_entropy": 15.999996398874814,
+      "error_lower": 0.10224371623176595,
+      "error_upper": 0.10227252481989772,
+      "mixing_error_allowance": 2.8808588131772273e-05
+    },
+    {
+      "B": 32,
+      "n": 1024,
+      "contrast_width": 2.0,
+      "relative_entropy": 0.03124999999999921,
+      "relative_entropy_variance": 0.9990234375,
+      "n_times_relative_entropy": 31.99999999999919,
+      "error_lower": 0.10241344948906761,
+      "error_upper": 0.10241344950203571,
+      "mixing_error_allowance": 1.2968105522188269e-11
+    },
+    {
+      "B": 64,
+      "n": 4096,
+      "contrast_width": 2.0,
+      "relative_entropy": 0.015625,
+      "relative_entropy_variance": 0.999755859375,
+      "n_times_relative_entropy": 64.0,
+      "error_lower": 0.1024558293234405,
+      "error_upper": 0.1024558293234405,
+      "mixing_error_allowance": 6.569209407687221e-25
+    },
+    {
+      "B": 128,
+      "n": 16384,
+      "contrast_width": 2.0,
+      "relative_entropy": 0.0078125,
+      "relative_entropy_variance": 0.99993896484375,
+      "n_times_relative_entropy": 128.0,
+      "error_lower": 0.10246642094545493,
+      "error_upper": 0.10246642094545493,
+      "mixing_error_allowance": 4.2143078361373324e-52
+    }
+  ]
+}

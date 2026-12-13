@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "run": "research/information-unification/diagnostics/physical_resources.py",
+      "timeout_seconds": 240
+    },
+    {
+      "run": "research/information-unification/diagnostics/renyi_envelope.py",
+      "timeout_seconds": 240
+    },
+    {
+      "run": "research/information-unification/diagnostics/finite_copy.py",
+      "timeout_seconds": 120
+    }
+  ],
+  "lean": ["."],
+  "requirements": ["numpy==2.3.5", "scipy==1.17.0", "mpmath==1.3.0"]
+}

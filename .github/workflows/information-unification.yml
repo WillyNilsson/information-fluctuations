@@ -1,0 +1,74 @@
+name: Check information-unification research
+on:
+  push:
+    branches: ['main', 'research/information-unification-*']
+    paths:
+      - 'research/information-unification/**'
+      - '.github/workflows/information-unification.yml'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'Extensions.lean'
+      - 'Extensions/**'
+      - 'certxiv.json'
+  pull_request:
+    paths:
+      - 'research/information-unification/**'
+      - '.github/workflows/information-unification.yml'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'Extensions.lean'
+      - 'Extensions/**'
+      - 'certxiv.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: information-unification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  formal:
+    name: Build, audit and fresh replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the independent Lean library
+        run: bash research/information-unification/tools/check-lean.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: information-unification-proof-evidence
+          path: build/information-unification
+          retention-days: 30
+          if-no-files-found: error
+  numerical:
+    name: Independent matrix and channel diagnostics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Install pinned diagnostic dependencies
+        run: python3 -m pip install -r research/information-unification/requirements.txt
+      - name: Recompute all new numerical checks
+        run: |
+          mkdir -p build/information-unification/numerical
+          python3 research/information-unification/diagnostics/physical_resources.py > build/information-unification/numerical/physical-resources.json
+          python3 research/information-unification/diagnostics/renyi_envelope.py > build/information-unification/numerical/renyi-envelope.json
+          python3 research/information-unification/diagnostics/finite_copy.py > build/information-unification/numerical/finite-copy.json
+          git diff --exit-code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: information-unification-numerical-evidence
+          path: build/information-unification/numerical
+          retention-days: 30
+          if-no-files-found: error

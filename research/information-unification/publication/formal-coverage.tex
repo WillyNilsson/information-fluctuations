@@ -1,0 +1,161 @@
+The formal library uses the repository's locked Lean 4.33.1 toolchain and
+Mathlib revision. It uses no admitted project theorems. The audit checks compiled
+declarations and their recursively collected axioms; a separate fresh-kernel
+replay checks the imported proof objects. The standard logical axioms accepted
+by the audit are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+\paragraph{Sharp scalar and measure bounds.}
+The scalar exponential-remainder inequality is formalized with its exact
+coefficient, including the removable zero endpoint. Both finite laws and
+general probability measures are covered with their support, normalization
+and integrability hypotheses stated explicitly. The same integral kernel gives
+all nonnegative exponential moments.
+
+\paragraph{Arbitrary quantum states.}
+The declaration
+\nolinkurl{InformationUnification.Quantum.faithful_state_variance_bound}
+proves the bound with coefficient $\kappa(B+M)$ for arbitrary finite-dimensional
+positive-definite complex matrices of trace one. Its hypotheses are a Loewner
+interval for $\log\rho$ and the upper operator bound
+$\log\rho-\log\sigma\le M I$. The spectral support transfer, first and second
+moment identities and centered trace-variance identity are proved in Lean.
+The declaration
+\nolinkurl{InformationUnification.Quantum.faithful_state_petz_moment_bound}
+uses actual matrix real powers to prove the positive Petz-moment extension.
+The \nolinkurl{InformationUnification.Oscillation} module proves that every
+Loewner interval containing a normalized log contrast contains zero. Its
+state variance and Petz declarations therefore give the bounds directly
+under the original contrast-width hypothesis, with coefficient
+$\kappa(B+\Delta)$ and its positive-moment counterpart.
+
+\paragraph{Quantum ensembles.}
+The \nolinkurl{InformationUnification.Channel} module proves positivity and
+normalization of the actual average matrix, the operator-logarithm Jensen
+inequality, pairwise-to-mixture contrast transfer and the Holevo entropy
+identity. The ensemble variance includes fluctuations of the individual
+row means. The final \nolinkurl{InformationUnification.Oscillation}
+declarations prove the variance and all-positive-order Petz bounds for any
+normalized nonnegative prior, including zero weights, under pairwise
+log-contrast width and common background-width hypotheses.
+
+\paragraph{The two-level family.}
+The qubit module constructs strictly positive matrix exponentials, identifies
+their CFC logarithms, proves their trace normalization and exact spectra, and
+computes their relative entropy and ordinary centered information variance.
+The accompanying no-go module proves that, for every $a>0$ and every real
+threshold, there are faithful normalized complex qubits with actual
+log-contrast spectrum $\{-a,a\}$ and variance-to-information ratio above
+that threshold. Its real-to-complex positivity, logarithm, spectrum and
+trace-variance transfers are proved rather than assumed.
+
+\paragraph{Optimal growth and canonical comparison.}
+The module \nolinkurl{InformationUnification.PhysicalSharpness} proves that
+for every fixed positive contrast allowance and every positive tolerance,
+sufficiently large background width admits a universal coefficient
+$(1+\varepsilon)B$, while actual faithful qubits require more than
+$(1-\varepsilon)B$. It also proves the local lower necessity
+$B/\tanh(B/2)$ in every positive contrast neighborhood. The module
+\nolinkurl{InformationUnification.Canonical} identifies the actual matrix
+integral with its logarithmic-mean spectral expression and proves
+$c(B)V\le W\le V$. The module \nolinkurl{TraceExponential} proves the
+actual noncommutative exponential difference, Duhamel derivative, trace
+gradient, canonical second derivative and centering identities.
+\nolinkurl{LocalCanonical} uses those identities, monotonicity of the
+canonical form, and a dimension-independent Euclidean operator-norm
+estimate to prove
+\[
+ (1-\delta e^{B+\delta})(W+D^2)\le2D,
+ \qquad \delta e^{B+\delta}<1.
+\]
+It then proves the exact two-sided local coefficient for every $B>0$,
+uniformly over all finite dimensions, without using BMV. The upper estimate
+also covers $B=0$. \nolinkurl{LocalEndpoint} adds the actual maximally
+mixed qubit lower witness, closes the two-sided theorem for every $B\ge0$,
+and identifies the piecewise closed form with value two at zero. The
+sharper finite-contrast entropy-to-$W$ step using BMV is separate.
+
+\paragraph{Sharp actual-channel counterparts.}
+\nolinkurl{LocalChannel} transfers pairwise physical resource bounds to the
+actual average and proves a dimension-independent local joint-variance
+bound, including the subtraction of the square of the full information.
+\nolinkurl{LocalChannelQubit} constructs faithful binary qubit channels,
+proves that their uniform input is a global Holevo optimizer, and proves
+the matching local ratio limit. Necessity and sufficiency of the optimal
+local coefficient are certified for arbitrary priors and capacity-achieving
+priors, with $B>0$. At exactly $B=0$ the formal theorem is $I=V=0$.
+\nolinkurl{ChannelLimits} proves uniform upper and matching capacity-achieving
+lower bounds with leading large-background coefficient one for every fixed
+positive \emph{allowed} contrast. The lower witnesses need not use that
+allowance exactly. Appendix I records the full statements.
+
+\paragraph{Actual finite-copy measurements.}
+The modules \nolinkurl{TensorTesting} and \nolinkurl{FiniteSample}, under
+the common \nolinkurl{InformationUnification} namespace, define optimal
+binary error as an infimum over actual effects, construct the optimal
+pure-state effect, prove tensor-power identities and mixed-state bounds,
+and establish the finite-copy comparison and the $N/B^2\to\tau$ limit.
+The infimum-to-formula bridge is part of the proof.
+
+\paragraph{Connection to capacity and spectral boundaries.}
+The information-budget and quantum-support modules prove exact finite
+likelihood laws for arbitrary normalized PSD ensembles, including pure
+states and singular averages. The necessary support condition follows from
+the actual average. The strict full finite classical capacity envelope,
+exact quantum Fourier capacity/profile construction, exact quantum
+order-two maximum, and matching classical and quantum large-alphabet upper
+and lower constants are formalized in the companion development. Actual
+classical channels with a fixed alphabet and exactly fixed capacity give
+unbounded scores at every supercritical order covered by the stated capacity
+range. The faithful Fourier family has actual capacity,
+moment and spectral interval formulas. Both sides of the fixed-dimension
+small-capacity quantum asymptotic are also formalized, including exact
+capacity witnesses in dimension two. The faithful Fourier family's
+capacity and profiles converge
+to the pure formulas, its displayed interval-width parameter diverges,
+and a strict binary separation persists at positive noise.
+
+\paragraph{Exact state/block variational equivalence.}
+The modules \nolinkurl{FrontierDilution}, \nolinkurl{FrontierDilutionLimit},
+\nolinkurl{FrontierDilutionBoundary} and \nolinkurl{FrontierEquivalence}
+construct actual normalized faithful matrix pairs, prove their logarithms
+and centered-variance quotient limit, handle closed resource boundaries,
+and identify the strict thresholds achieved by states with those achieved
+by exceptional blocks. Dimension may grow and no second-state background
+constraint is added. \nolinkurl{FrontierZeroBackground} proves the exact
+zero-background frontier $\kappa(\Delta)$ for $\Delta>0$; every finite
+positive-information pair lies strictly below it. These conclusions are
+formulated as equivalences for every real threshold and thus identify the
+suprema without assuming a finite-dimensional maximizer.
+
+\paragraph{Written proof coverage.}
+The positive BMV representation, the resulting sharp finite-contrast
+entropy-to-canonical-variance branch and the skew-information identity
+remain written proofs.
+The background spectrum reduction, complete dimension-three reduction,
+dimension-two closure and final two-parameter
+frontier maximum also remain written proofs.
+\nolinkurl{FrontierDimension} proves the actual irreducible Hermitian-matrix
+dimension bound, including its commutator and spectral-multiplicity steps.
+\nolinkurl{FrontierBlocks} proves strict remainder positivity, normalization,
+actual block logarithm/exponential identities and selection of a normalized
+block with at least the full quotient and inherited resource widths.
+\nolinkurl{BoundaryMinimum} proves the boundary minimum principle from the
+actual Frechet Hessian of a globally $C^2$ function.
+\nolinkurl{FrontierSaturation} proves the scalar shift, reflection, scaling,
+affine-ratio and probability-measure comparisons used by the internal
+contrast saturation argument. These ingredients do not certify the complete
+optimizer, Lieb, cubic divided-difference, log-concave varentropy and
+normalization chain. Internal contrast saturation now has a written proof;
+the remaining two-variable optimizer has not been solved in a closed
+elementary formula. Numerical searches are diagnostic.
+
+\paragraph{Reproduction.}
+Run the repository's
+\nolinkurl{research/information-unification/tools/check-lean.sh}
+to build the library, audit the exact compiled statements, replay the proofs
+in a fresh kernel environment and check the recorded source hashes.
+\nolinkurl{research/information-unification/VERIFICATION.md}
+and the accompanying claim registry record the exact revision and evidence.
+Numerical scripts check examples and matrix identities separately; their
+floating-point outputs are not proof certificates.

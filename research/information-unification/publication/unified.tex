@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont[Scale=0.83]{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,longtable,array,calc,fvextra}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Information budgets}
+\fancyhead[R]{\small Companion argument}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\title{Information budgets:\\Physical resources, capacity and fluctuations}
+\author{Research direction: Willy Nilsson\\[3pt]
+\small Mathematical development, formalization and writing: ChatGPT}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We express the physical-resource and fixed-capacity results through one
+finite likelihood law and its nonnegative relative-entropy cost. Reweighting
+by this cost distinguishes a hard support constraint, the classical
+capacity-induced cost-weighted ratio budget, and the quantum dimension
+budget under the compared law. These yield different fluctuation and
+positive-moment bounds. The finite scalar argument and its actual-matrix
+quantum specialization are formalized, including singular average states.
+A faithful version of the Fourier ensemble connects the capacity construction
+to finite spectral resources, with exact capacity and moment formulas,
+convergence to purity and a persistent separation at positive noise. The
+underlying changes of measure and standard inequalities are credited as
+established tools; the note makes their role in the specific results explicit.
+\end{abstract}
+\input{unified-body.tex}
+\end{document}

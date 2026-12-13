@@ -1,0 +1,197 @@
+{
+  "schema": 2,
+  "recorded_at_utc": "2026-12-13T22:03:14.344830+00:00",
+  "repository": "WillyNilsson/OpenAIAnthropicMathExtensions",
+  "verified_commit": "e5900af18b338b9b95fa8eee762286a640919f43",
+  "workflow_run_id": 49168220473,
+  "workflow_run_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49168220473",
+  "conclusion": "success",
+  "formal_job_id": 151252630513,
+  "formal_job_conclusion": "success",
+  "numerical_job_id": 151252630131,
+  "numerical_job_conclusion": "success",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_build": "passed; autoImplicit=false, warningAsError=true; 3513 build jobs",
+  "compiled_axiom_audit": "Passed in hosted Audit.lean for all project declarations, including private helpers and definitions; public theorem axioms also checked during packaging.",
+  "public_theorem_count": 666,
+  "public_theorems_by_module": {
+    "InformationUnification.BoundaryMinimum": 7,
+    "InformationUnification.Canonical": 16,
+    "InformationUnification.Capacity": 29,
+    "InformationUnification.CapacityFractional": 13,
+    "InformationUnification.CapacityIntegral": 13,
+    "InformationUnification.CapacityOptimality": 2,
+    "InformationUnification.CapacityOrders": 2,
+    "InformationUnification.CapacityStrict": 8,
+    "InformationUnification.CapacitySupport": 17,
+    "InformationUnification.Channel": 9,
+    "InformationUnification.ClassicalAsymptotics": 9,
+    "InformationUnification.ClassicalErasure": 7,
+    "InformationUnification.ClassicalSupercritical": 17,
+    "InformationUnification.ClassicalSymmetric": 11,
+    "InformationUnification.Core": 26,
+    "InformationUnification.FiniteSample": 23,
+    "InformationUnification.Frontier": 8,
+    "InformationUnification.FrontierBlocks": 33,
+    "InformationUnification.FrontierDimension": 25,
+    "InformationUnification.FrontierSaturation": 11,
+    "InformationUnification.InformationBudget": 18,
+    "InformationUnification.LocalCanonical": 25,
+    "InformationUnification.LocalEndpoint": 6,
+    "InformationUnification.Oscillation": 9,
+    "InformationUnification.PhysicalSharpness": 13,
+    "InformationUnification.Quantum": 19,
+    "InformationUnification.QuantumAsymptotics": 11,
+    "InformationUnification.QuantumBudget": 6,
+    "InformationUnification.QuantumBudgetPSD": 14,
+    "InformationUnification.QuantumDepolarized": 20,
+    "InformationUnification.QuantumDepolarizedLimit": 10,
+    "InformationUnification.QuantumDimension": 4,
+    "InformationUnification.QuantumFourier": 31,
+    "InformationUnification.QuantumLower": 21,
+    "InformationUnification.QuantumSeparation": 18,
+    "InformationUnification.QuantumSmallCapacity": 11,
+    "InformationUnification.QuantumSmallLower": 19,
+    "InformationUnification.QuantumSupport": 6,
+    "InformationUnification.Qubit": 17,
+    "InformationUnification.QubitNoGo": 17,
+    "InformationUnification.SharpScalar": 23,
+    "InformationUnification.SmallCapacity": 9,
+    "InformationUnification.TensorTesting": 34,
+    "InformationUnification.TraceExponential": 19
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fresh_kernel_replay": "passed in hosted run: lake env leanchecker --fresh -v InformationUnification",
+  "input_hash_recheck": "passed; hosted manifest matches both the verified Git commit and publication checkout",
+  "claim_reference_validation": {
+    "status": "passed",
+    "claims_checked": 42,
+    "formal_claims": 36,
+    "compiled_public_theorems": 666,
+    "scope": "Claim references and status consistency; not semantic equivalence."
+  },
+  "compiled_statements_match_local_registry": true,
+  "local_theorem_catalogue_sha256": "b9494133fdaeadee5552d332e167aaf1ac4d65855f3775ab2b25de88494ceaad",
+  "hosted_input_hashes_file": "hosted-inputs.sha256",
+  "hosted_input_hashes_sha256": "ee37b5ff3c18198814874f43e0262d74d376a61b66d230ab397bb8d3fe0ce96a",
+  "verification_input_count": 78,
+  "all_verification_inputs_match_publication_checkout_at_packaging": true,
+  "diagnostic_sources_requirements_workflow_and_results_match_verified_commit": true,
+  "additional_checked_inputs_sha256": {
+    ".github/workflows/information-unification.yml": "8efae64560174fdad88eba29121528a700bf7af5600ca026e49d2b8cb8ccbb60",
+    "research/information-unification/requirements.txt": "27f380bf2dd635980e7def117527c35d71191f806b2eed48ec5bc720c05735c8",
+    "research/information-unification/diagnostics/physical_resources.py": "b8406a56c7858a254b108329be8d34cd7ef92c64580816720dbada8275262228",
+    "research/information-unification/diagnostics/renyi_envelope.py": "71cd315ba9a997e7fdeeca49acbae21ea544663f1d6f84bf7a06c8f933a91245",
+    "research/information-unification/diagnostics/finite_copy.py": "ba1b7e09534b248cf75a494545f2d8907280cc75786f451283f1cb61feb55bd3",
+    "research/information-unification/results/finite-copy.json": "bf1ca833df3b2a14fb40321f27efee010bde3ccccaaf74b5dc28fadee3eb328f",
+    "research/information-unification/results/physical-resources.json": "48faa245bbcbb18ca303d117a09f1a13fa1548eb2c919172a2da8347fa4a6bef",
+    "research/information-unification/results/renyi-envelope.json": "e6c3e56fa6964d40f1eb6fe8aae7a66632bb1e7b8074e60613d2914d36d5cb45"
+  },
+  "proof_artifact": {
+    "github_artifact_id": 16699004336,
+    "github_digest": "sha256:07081012243e40dad588f19aad4a02146668dca7aba1a47b1544b36a5d68230e",
+    "filename": "hosted-proof-evidence.zip",
+    "sha256": "07081012243e40dad588f19aad4a02146668dca7aba1a47b1544b36a5d68230e"
+  },
+  "numerical_artifact": {
+    "github_artifact_id": 16698532327,
+    "github_digest": "sha256:69a8a64c0791ee14bf344a1e69b05dcedab194cb1bcf45edbe7d0aab1b592f2f",
+    "filename": "hosted-numerical-evidence.zip",
+    "sha256": "69a8a64c0791ee14bf344a1e69b05dcedab194cb1bcf45edbe7d0aab1b592f2f"
+  },
+  "numerical_comparison": {
+    "status": "passed",
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "policy": "Byte equality preferred. Typed JSON structure and non-floating values must match exactly; only finite floats may use the stated tolerances. Every tolerated difference is listed.",
+    "files": {
+      "finite-copy.json": {
+        "match": "within_float_tolerance",
+        "hosted_sha256": "3f9dc8d651d29c97aa03c90b1a5eb2d5b409b2c7d753a9c62faad38f33e2a5d4",
+        "tracked_sha256": "bf1ca833df3b2a14fb40321f27efee010bde3ccccaaf74b5dc28fadee3eb328f",
+        "floating_difference_count": 4,
+        "floating_differences": [
+          {
+            "json_pointer": "/finite_examples/1/helstrom_error",
+            "hosted": 0.1408313072237108,
+            "tracked": 0.14083130722371084,
+            "absolute_difference": 5.551115123125783e-17
+          },
+          {
+            "json_pointer": "/finite_examples/3/helstrom_error",
+            "hosted": 0.21194228093204315,
+            "tracked": 0.21194228093204326,
+            "absolute_difference": 1.1102230246251565e-16
+          },
+          {
+            "json_pointer": "/finite_examples/5/helstrom_error",
+            "hosted": 0.31716036820345717,
+            "tracked": 0.31716036820345705,
+            "absolute_difference": 1.1102230246251565e-16
+          },
+          {
+            "json_pointer": "/finite_examples/7/helstrom_error",
+            "hosted": 0.3812238522987866,
+            "tracked": 0.38122385229878664,
+            "absolute_difference": 5.551115123125783e-17
+          }
+        ]
+      },
+      "physical-resources.json": {
+        "match": "within_float_tolerance",
+        "hosted_sha256": "df4ba0baf5e62b150842ab55b68a3d0dbec55035b75a7e5bd29922d214f1c200",
+        "tracked_sha256": "48faa245bbcbb18ca303d117a09f1a13fa1548eb2c919172a2da8347fa4a6bef",
+        "floating_difference_count": 4,
+        "floating_differences": [
+          {
+            "json_pointer": "/minimum_channel_inequality_margin",
+            "hosted": 0.7621146643220703,
+            "tracked": 0.7621146643220699,
+            "absolute_difference": 4.440892098500626e-16
+          },
+          {
+            "json_pointer": "/minimum_inequality_margins/canonical_comparison",
+            "hosted": 1.8215914988368304e-06,
+            "tracked": 1.821591498838565e-06,
+            "absolute_difference": 1.734723475976807e-18
+          },
+          {
+            "json_pointer": "/minimum_inequality_margins/modular_repaired",
+            "hosted": 0.0011991883800253223,
+            "tracked": 0.001199188380025324,
+            "absolute_difference": 1.734723475976807e-18
+          },
+          {
+            "json_pointer": "/minimum_inequality_margins/repaired",
+            "hosted": 0.00033446585390349386,
+            "tracked": 0.0003344658539034956,
+            "absolute_difference": 1.734723475976807e-18
+          }
+        ]
+      },
+      "renyi-envelope.json": {
+        "match": "within_float_tolerance",
+        "hosted_sha256": "58d4ee524a24dbc962539eaba8775b4b05e17cace58cfabb7f24c0f10f2e8e16",
+        "tracked_sha256": "e6c3e56fa6964d40f1eb6fe8aae7a66632bb1e7b8074e60613d2914d36d5cb45",
+        "floating_difference_count": 1,
+        "floating_differences": [
+          {
+            "json_pointer": "/fixed_three_symbol_unbounded_family/0/M_1_5",
+            "hosted": 4.452156558705363,
+            "tracked": 4.452156558705364,
+            "absolute_difference": 8.881784197001252e-16
+          }
+        ]
+      }
+    }
+  },
+  "metadata_sha256": "939d4e6cc38edc3d4cd8542b73e38ae82544857b4f602876117f24b354c5051b",
+  "packaging_script_sha256": "3c90f97066be3288cb83ad34a1fc2d1a3d3c6e48834c72af4ad0f8fd06ffee3d",
+  "provenance": "Run/job conclusions and artifact IDs/digests come from the supplied normalized GitHub metadata; this tool does not query GitHub. Both original ZIP digests match that metadata. Archived inputs match the named Git commit and publication checkout; compiled statements match the local catalogue. Diagnostic sources, dependencies, workflow and tracked results also match the named commit, and archived numerical outputs passed the recorded comparison policy.",
+  "scope": "Formal claim references are checked, not semantic equivalence or novelty. Written proofs and conjectures have no implied formal certification. No Lean compilation, kernel replay or numerical computation is rerun by this packager. Later packaging/documentation commits may share these exact verified inputs without becoming the named checked commit."
+}

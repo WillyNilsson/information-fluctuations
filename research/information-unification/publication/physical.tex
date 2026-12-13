@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,longtable,array,calc}
+\usepackage{fvextra}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Information resources and fluctuations}
+\fancyhead[R]{\small Research manuscript}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\title{Physical resources, quantum information fluctuations\\and distinguishability}
+\author{Research direction: Willy Nilsson\\[3pt]
+\small Mathematical development, implementation and formalization: ChatGPT}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study relative information variance under constraints on the logarithmic
+contrast of two faithful quantum states and the spectral width of the reference
+state. An explicit two-level family has fixed contrast, relative entropy tending
+to zero, and ordinary information variance approaching a positive constant.
+The background spectrum is therefore essential in a variance-to-information
+bound. We give dimension-independent bounds in terms of both resources,
+including a bound proved directly through the Nussbaum--Szkoła information
+spectrum and a refinement using canonical covariance and the BMV theorem.
+The same resources control every positive Petz likelihood moment. Matching
+constructions determine two optimal limiting regimes. Further results give
+finite-copy discrimination bounds and an exact variational reduction of the
+finite-resource frontier to exceptional blocks of dimension at most two.
+The latter gives a maximum over two bounded scalar parameters. Its proof
+connects a trace-exponential Hessian to the established log-concave
+varentropy bound, then proves saturation of the internal contrast through
+an affine-ratio coordinate and a projection remainder inequality.
+The direct quantum bound, positive-moment extension, exact local and
+large-background coefficients, noncommutative trace-exponential calculus,
+canonical covariance comparison and finite-copy testing limit have Lean
+proofs with actual matrices and measurements. The local upper coefficient
+has a separate proof that avoids BMV. The sharp local and large-background
+channel counterparts now also have complete formal proofs, including actual
+capacity-achieving binary qubit witnesses. The exact normalized-state/block
+variational equivalence and zero-background state frontier are formalized
+as well. The complete
+frontier reduction and BMV entropy comparison remain written proofs.
+A verification appendix records the exact boundary. Novelty and priority
+have not been independently established.
+\end{abstract}
+
+\paragraph{Research context and credit.}
+This work was developed under Willy Nilsson's direction using ChatGPT for the
+mathematical work, implementation, formalization, internal review and writing.
+The accompanying repository contains the complete proof sources, numerical
+diagnostics and verification evidence. Internal AI review is distinct from
+independent human review. The information quantities and energy widths below
+are explicitly defined; no hardware speedup or physical preparation-cost
+identity is inferred from them.
+
+\paragraph{Organization.}
+The principal inequality and counterexample are stated first, followed by their
+proofs and the channel and positive-moment extensions. Appendix A states the
+formal verification coverage. Appendices B and C give the finite-copy result
+and initial variational reductions. Appendices D and E give the dimension-three
+step and dimension-two closure. Appendix F proves internal-contrast saturation
+and gives the final two-variable maximum. Appendix G gives the fully
+formalized direct proof of the local coefficient, and Appendix H closes
+its zero-background endpoint. Appendix I gives the complete actual-channel
+local bound and matching capacity-achieving witnesses, including the
+large-background limit. A companion manuscript studies fixed-capacity
+classical and quantum Rényi moment envelopes; a separate information-budget
+note develops their common argument and an explicit faithful family linking
+the physical and capacity constraints.
+
+\input{physical-body.tex}
+
+\clearpage
+\appendix
+\section{Formal verification and reproduction}
+\begingroup\small
+\input{formal-coverage.tex}
+\par\endgroup
+
+\clearpage
+\section{Finite-copy discrimination and higher moments}
+\input{finite-copy-body.tex}
+
+\clearpage
+\section{Finite-resource variational reductions}
+\input{frontier-body.tex}
+\clearpage
+\section{Reduction to exceptional blocks of dimension three}
+\input{frontier-three-body.tex}
+\clearpage
+\section{The dimension-two frontier and its scalar characterization}
+\input{frontier-two-body.tex}
+\clearpage
+\section{Full internal contrast and the exact two-variable maximum}
+\input{frontier-saturation-body.tex}
+\clearpage
+\section{A direct proof of the exact local physical coefficient}
+\input{local-canonical-body.tex}
+\clearpage
+\section{The maximally mixed endpoint and complete local coefficient}
+\input{local-endpoint-body.tex}
+\clearpage
+\section{Sharp coefficients for actual quantum channels}
+\input{local-channel-body.tex}
+\end{document}

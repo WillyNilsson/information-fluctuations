@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "numerical diagnostic only; not a global optimization certificate",
+  "seed": 20261213,
+  "decimal_precision": 70,
+  "cases": 612,
+  "endpoint_types": {
+    "commuting": 118,
+    "full_width": 353,
+    "semidefinite": 141
+  },
+  "minimum_quotient_gain": "-2.0864284597616745295e-66",
+  "maximum_direct_matrix_formula_error": "4.4916168230980493343e-68"
+}
