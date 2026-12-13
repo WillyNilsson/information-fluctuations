@@ -10,7 +10,7 @@ the size of a classical or quantum information system.
 ## Read the work
 
 - [Physical resources, quantum information fluctuations and distinguishability](research/information-unification/publication/Physical_Information_Resources.pdf)
-- [Rényi moments at capacity: verified finite envelopes and asymptotics](research/information-unification/publication/Fixed_Capacity_Renyi_Envelopes.pdf)
+- [Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics](research/information-unification/publication/Fixed_Capacity_Renyi_Envelopes.pdf)
 - [The common information-budget argument](research/information-unification/publication/Information_Budgets.pdf)
 - [Plain-language guide](research/information-unification/PLAIN_LANGUAGE.md)
 - [Exact formal coverage and verification evidence](research/information-unification/VERIFICATION.md)

@@ -87,6 +87,14 @@ of capacity and the smaller input or output alphabet. The order-two bound
 lies strictly below its displayed ceiling whenever capacity is positive.
 That strictness is now proved for the entire claimed range of moment orders.
 
+The latest refinement uses more of what we know about an individual
+classical channel. An alphabet-size bound treats every channel with the
+same number of symbols alike. The stronger bound accounts for how the
+channel distributes its information cost across possible events. This
+gives a tighter ceiling on the rare-event score, and Lean now checks the
+whole argument, including symbols that are never used and events with
+zero probability.
+
 The quantum construction is also an actual matrix construction in Lean.
 In dimension d, its order-two score can reach d at every positive capacity
 up to the dimension's maximum capacity. No quantum ensemble in that

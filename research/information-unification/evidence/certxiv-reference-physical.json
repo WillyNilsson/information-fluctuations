@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "earned_tcb": "TCB-0",
+  "proof_system": "Lean 4",
+  "merkle_root": "af7bb8c7fe39e70777d251e967b528c51f54338b90009ed4f42b9b0bffaef554",
+  "citation_summary": {
+    "total": 14,
+    "verified": 14,
+    "ghost_or_mismatch": 0,
+    "unresolved": 0,
+    "unparsed": 0,
+    "lookup_failed": 0
+  },
+  "findings": [],
+  "citations": [
+    {
+      "cite_key": "stahl2013",
+      "raw_title": "Proof of the BMV conjecture",
+      "doi": "10.1007/s11511-013-0104-z",
+      "doi_url": "https://doi.org/10.1007/s11511-013-0104-z",
+      "arxiv_id": "1107.4875",
+      "status": "verified",
+      "resolved_title": "Proof of the BMV conjecture",
+      "resolver": "crossref",
+      "similarity": 1
+    },
+    {
+      "cite_key": "reybellet2026",
+      "raw_title": "Quantum Robustness via Sandwiched Rényi Divergences",
+      "doi": null,
+      "arxiv_id": "2611.12738",
+      "status": "verified",
+      "resolved_title": "Quantum Robustness via Sandwiched Rényi Divergences",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "sasonverdu2016",
+      "raw_title": "f-Divergence Inequalities",
+      "doi": null,
+      "arxiv_id": "1508.00335",
+      "status": "verified",
+      "resolved_title": "$f$-divergence Inequalities",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "scandi2020",
+      "raw_title": "Quantum work statistics close to equilibrium",
+      "doi": null,
+      "arxiv_id": "1911.04306",
+      "status": "verified",
+      "resolved_title": "Quantum work statistics close to equilibrium",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "li2014",
+      "raw_title": "Second-order asymptotics for quantum hypothesis testing",
+      "doi": null,
+      "arxiv_id": "1208.1400",
+      "status": "verified",
+      "resolved_title": "Second-order asymptotics for quantum hypothesis testing",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "tomamicheltan2015",
+      "raw_title": "Second-Order Asymptotics for the Classical Capacity of Image-Additive Quantum Channels",
+      "doi": null,
+      "arxiv_id": "1308.6503",
+      "status": "verified",
+      "resolved_title": "Second-Order Asymptotics for the Classical Capacity of Image-Additive Quantum Channels",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "schmitt2026",
+      "raw_title": "Relative entropy representations via tracial joint spectral measures",
+      "doi": null,
+      "arxiv_id": "2609.12547",
+      "status": "verified",
+      "resolved_title": "Relative entropy representations via tracial joint spectral measures",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "laracuentesmith2026",
+      "raw_title": "Information Fragility or Robustness Under Quantum Channels",
+      "doi": "10.1007/s00220-026-05754-7",
+      "doi_url": "https://doi.org/10.1007/s00220-026-05754-7",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "Information Fragility or Robustness Under Quantum Channels",
+      "resolver": "crossref",
+      "similarity": 1
+    },
+    {
+      "cite_key": "lambertsorensen2023",
+      "raw_title": "From Classical to Quantum Information Geometry: A Guide for Physicists",
+      "doi": "10.1088/1367-2630/aceb14",
+      "doi_url": "https://doi.org/10.1088/1367-2630/aceb14",
+      "arxiv_id": "2302.13515",
+      "status": "verified",
+      "resolved_title": "From classical to quantum information geometry: a guide for physicists",
+      "resolver": "crossref",
+      "similarity": 1
+    },
+    {
+      "cite_key": "deboor2005",
+      "raw_title": "Divided Differences",
+      "doi": "10.48550/arXiv.math/0502036",
+      "doi_url": "https://doi.org/10.48550/arXiv.math/0502036",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "Divided Differences",
+      "resolver": "datacite",
+      "similarity": 1
+    },
+    {
+      "cite_key": "fradelizimadimanwang2015",
+      "raw_title": "Optimal Concentration of Information Content For Log-Concave Densities",
+      "doi": null,
+      "arxiv_id": "1508.04093",
+      "status": "verified",
+      "resolved_title": "Optimal Concentration of Information Content For Log-Concave Densities",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "lieb1973",
+      "raw_title": "Convex trace functions and the Wigner-Yanase-Dyson conjecture",
+      "doi": "10.1016/0001-8708(73)90011-X",
+      "doi_url": "https://doi.org/10.1016/0001-8708(73)90011-X",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "Convex trace functions and the Wigner-Yanase-Dyson conjecture",
+      "resolver": "crossref",
+      "similarity": 1
+    },
+    {
+      "cite_key": "halmos1969",
+      "raw_title": "Two Subspaces",
+      "doi": "10.1007/978-1-4613-8208-9_26",
+      "doi_url": "https://doi.org/10.1007/978-1-4613-8208-9_26",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "Two Subspaces",
+      "resolver": "openalex",
+      "similarity": 1
+    },
+    {
+      "cite_key": "crawleyboevey2002",
+      "raw_title": "On matrices in prescribed conjugacy classes with no common invariant subspace and sum zero",
+      "doi": "10.48550/arXiv.math/0103101",
+      "doi_url": "https://doi.org/10.48550/arXiv.math/0103101",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "On matrices in prescribed conjugacy classes with no common invariant subspace and sum zero",
+      "resolver": "datacite",
+      "similarity": 1
+    }
+  ],
+  "unparsed_lines": [],
+  "artifact": null
+}

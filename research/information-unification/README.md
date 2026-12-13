@@ -26,7 +26,7 @@ Priority and independent expert review remain outstanding.
 - [Completion release: new results and remaining formal boundary](RELEASE_NOTES.md)
 - [Plain-language guide to both papers](PLAIN_LANGUAGE.md)
 - [Physical information resources, fluctuations and distinguishability (PDF)](publication/Physical_Information_Resources.pdf)
-- [Rényi moments at capacity: verified finite envelopes and asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
+- [Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics (PDF)](publication/Fixed_Capacity_Renyi_Envelopes.pdf)
 - [Information budgets: the common argument (PDF)](publication/Information_Budgets.pdf)
 - [The common information-budget argument (source)](UNIFIED_ARGUMENT.md)
 - [Verification evidence and exact limits](VERIFICATION.md)

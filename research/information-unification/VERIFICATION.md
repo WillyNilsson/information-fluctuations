@@ -4,8 +4,11 @@
 
 The independent `InformationUnification` library is checked with the locked
 **Lean 4.33.1** toolchain and Mathlib revision
-`0df444a360eaa60ab8c11dca51a86af692955474`. The exact public theorem count,
-module counts and source hashes are in the [local receipt](evidence/lean-local-receipt.json).
+`0df444a360eaa60ab8c11dca51a86af692955474`. The current release contains
+**807 public theorem declarations in 54 modules**, with **89 hashed proof
+inputs**. Both the complete local verification and independent hosted
+verification passed. The exact module counts and source hashes are in the
+[local receipt](evidence/lean-local-receipt.json).
 The [compiled statement catalogue](evidence/theorems.json) records every
 public theorem's actual type and recursively collected axioms. Supporting
 lemmas contribute to the count; it is not a count of scientific discoveries.
@@ -20,7 +23,11 @@ claim names a compiled declaration; semantic agreement also requires reading
 that declaration's exact statement.
 
 The [hosted receipt](evidence/hosted-ci-receipt.json) identifies the successful
-GitHub Actions run and checked commit. The archived proof and numerical
+GitHub Actions run and checked commit
+`c12e44d469301191c494d3b801f0a79e4e64e7d0` in
+`WillyNilsson/information-fluctuations`. Its compiled statements match the
+local catalogue exactly. All three numerical outputs match the tracked
+results byte for byte. The archived proof and numerical
 artifacts preserve its raw evidence independently of GitHub's retention period.
 The [hosted input manifest](evidence/hosted-inputs.sha256) binds verification
 to file contents. A later documentation or evidence-packaging commit can

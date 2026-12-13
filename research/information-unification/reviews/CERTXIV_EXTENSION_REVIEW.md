@@ -380,3 +380,33 @@ No new formal endpoint in this extension assumes BMV, Lieb concavity, an
 optimizer decomposition, or its own desired conclusion as an undeclared
 axiom. The remaining written interfaces must continue to be labeled as such
 in the manuscripts, registry, and publication metadata.
+
+## Final hosted compiled-statement gate
+
+The independent GitHub Actions run
+[49175295929](https://github.com/WillyNilsson/information-fluctuations/actions/runs/49175295929)
+passed the strict build, recursive all-declaration axiom audit, claim-reference
+check, fresh-kernel replay and input-hash recheck for commit
+`c12e44d469301191c494d3b801f0a79e4e64e7d0`. Its downloaded artifact records
+807 public theorem declarations across 54 modules and 89 hashed proof inputs.
+All 89 inputs match the local frozen sources byte for byte. The compiled
+catalogue confirms the 141 newly added public theorem declarations, including
+all 66 frontier declarations whose earlier targeted audit was resource-terminated.
+
+A final independent AI-agent read-only comparison inspected all 24 distinct
+compiled declarations cited by the five new or expanded registry groups,
+and the underlying definitions needed to read their abbreviated predicates.
+It found no concrete mismatch in the capacity range, probability boundaries,
+actual optimizer quantifiers, channel endpoint degeneracy, first-state-only
+background condition, growing-dimension quantifiers or nonattainment clauses.
+Each of those declarations records only `propext`, `Classical.choice` and
+`Quot.sound`. The five written-proof groups remain outside the formal claim.
+
+This final statement review supplements the earlier source reviews. It does
+not constitute independent human peer review or a novelty determination.
+
+## Final publication metadata review
+
+A separate read-only review found and corrected two presentation inconsistencies: the capacity metadata now includes the manuscript subtitle “Classical–Quantum Asymptotics”, and the physical abstract calls the background-constrained matrix the first state, avoiding the conventional ambiguity of “reference state”. The physical PDF and complete source were regenerated together. These are documentation changes; none of the 89 frozen proof inputs changed. The submission manifest records the final file hashes.
+
+The final local repeat also passed the complete strict build, recursive axiom audit, claim-reference check, fresh-kernel replay and input-hash check. Its 807 public statements in 54 modules match the hosted compiled catalogue exactly. All three hosted numerical outputs match the tracked results byte for byte. The refreshed local and hosted receipts supersede the historical counts and preserve the actual checked source commit.

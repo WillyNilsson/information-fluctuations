@@ -422,7 +422,8 @@ The commutator/centralizer dimension estimate above belongs to the
 established additive Deligne–Simpson and Scott-type dimension machinery.
 See W. Crawley-Boevey, *On matrices in prescribed conjugacy classes with
 no common invariant subspace and sum zero*,
-[arXiv:math/0103101](https://arxiv.org/abs/math/0103101).
+[arXiv:math/0103101](https://arxiv.org/abs/math/0103101),
+[DOI:10.48550/arXiv.math/0103101](https://doi.org/10.48550/arXiv.math/0103101).
 The formal implementation of this estimate and its application to the
 present spectral restrictions do not assert a new general dimension
 inequality.

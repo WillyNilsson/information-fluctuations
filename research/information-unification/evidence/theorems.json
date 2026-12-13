@@ -785,6 +785,166 @@
       "Quot.sound",
       "propext"
     ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.coefficient_tendsto_one",
+    "statement": "∀ (t : ℝ),\n  Filter.Tendsto (InformationUnification.CapacityFractional.coefficient t) (nhdsWithin 1 {1}ᶜ)\n    (nhds (t * (1 + t)))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.costMoment_eq_charge",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {p : X → ℝ} {W : X → Y → ℝ}\n  {q : Y → ℝ} {C : ℝ},\n  Extensions.Dispersion.Balanced p W q C →\n    InformationUnification.CapacityJensen.costMoment p W q =\n      ∑ i, ∑ j, p i * Extensions.Dispersion.charge q W i j * (W i j / q j)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.costMoment_eq_charge_at_output",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (i : X), 0 ≤ p i) →\n    (∀ (i : X) (j : Y), 0 ≤ W i j) →\n      InformationUnification.CapacityJensen.costMoment p W\n          (InformationUnification.Capacity.outputLaw p W) =\n        ∑ i,\n          ∑ j,\n            p i *\n                Extensions.Dispersion.charge (InformationUnification.Capacity.outputLaw p W) W i j *\n              (W i j / InformationUnification.Capacity.outputLaw p W j)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.costMoment_nonneg",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {p : X → ℝ} {W : X → Y → ℝ}\n  {q : Y → ℝ} {C : ℝ},\n  Extensions.Dispersion.Balanced p W q C →\n    0 ≤ InformationUnification.CapacityJensen.costMoment p W q"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.costMoment_restriction",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (i : X), 0 ≤ p i) →\n    (∀ (i : X) (j : Y), 0 ≤ W i j) →\n      InformationUnification.CapacityJensen.costMoment\n          (InformationUnification.CapacitySupport.restrictedPrior p)\n          (InformationUnification.CapacitySupport.restrictedChannel p W)\n          (InformationUnification.Capacity.outputLaw\n            (InformationUnification.CapacitySupport.restrictedPrior p)\n            (InformationUnification.CapacitySupport.restrictedChannel p W)) =\n        InformationUnification.CapacityJensen.costMoment p W\n          (InformationUnification.Capacity.outputLaw p W)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.cost_mean_bound",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {p : X → ℝ} {W : X → Y → ℝ}\n  {q : Y → ℝ} {C : ℝ},\n  Extensions.Dispersion.Balanced p W q C →\n    0 < C →\n      ∀ {t : ℝ},\n        0 < t →\n          t ≤ 1 →\n            InformationUnification.CapacityFractional.moment p W q t ≤\n              1 +\n                C *\n                  InformationUnification.CapacityJensen.extendedCoefficient t\n                    (InformationUnification.CapacityJensen.costMoment p W q / C)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.cost_mean_bound_fractional",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {p : X → ℝ} {W : X → Y → ℝ}\n  {q : Y → ℝ} {C : ℝ},\n  Extensions.Dispersion.Balanced p W q C →\n    0 < C →\n      ∀ {t : ℝ},\n        t ∈ Set.Ioo 0 1 →\n          InformationUnification.CapacityFractional.moment p W q t ≤\n            1 +\n              C *\n                InformationUnification.CapacityJensen.extendedCoefficient t\n                  (InformationUnification.CapacityJensen.costMoment p W q / C)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.cost_mean_bound_of_optimizer",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (i : X), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : X) (j : Y), 0 ≤ W i j) →\n        (∀ (i : X), ∑ j, W i j = 1) →\n          (∀ (r : X → ℝ),\n              (∀ (i : X), 0 ≤ r i) →\n                ∑ i, r i = 1 →\n                  InformationUnification.Capacity.mutualInformation r W ≤\n                    InformationUnification.Capacity.mutualInformation p W) →\n            0 < InformationUnification.Capacity.mutualInformation p W →\n              ∀ {t : ℝ},\n                0 < t →\n                  t ≤ 1 →\n                    InformationUnification.CapacityFractional.moment p W\n                        (InformationUnification.Capacity.outputLaw p W) t ≤\n                      1 +\n                        InformationUnification.Capacity.mutualInformation p W *\n                          InformationUnification.CapacityJensen.extendedCoefficient t\n                            (InformationUnification.CapacityJensen.costMoment p W\n                                (InformationUnification.Capacity.outputLaw p W) /\n                              InformationUnification.Capacity.mutualInformation p W)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.cost_mean_refinement_of_optimizer",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (i : X), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : X) (j : Y), 0 ≤ W i j) →\n        (∀ (i : X), ∑ j, W i j = 1) →\n          (∀ (r : X → ℝ),\n              (∀ (i : X), 0 ≤ r i) →\n                ∑ i, r i = 1 →\n                  InformationUnification.Capacity.mutualInformation r W ≤\n                    InformationUnification.Capacity.mutualInformation p W) →\n            0 < InformationUnification.Capacity.mutualInformation p W →\n              ∀ {t : ℝ},\n                0 < t →\n                  t ≤ 1 →\n                    InformationUnification.CapacityFractional.moment p W\n                          (InformationUnification.Capacity.outputLaw p W) t ≤\n                        1 +\n                          InformationUnification.Capacity.mutualInformation p W *\n                            InformationUnification.CapacityJensen.extendedCoefficient t\n                              (InformationUnification.CapacityJensen.costMoment p W\n                                  (InformationUnification.Capacity.outputLaw p W) /\n                                InformationUnification.Capacity.mutualInformation p W) ∧\n                      1 +\n                          InformationUnification.Capacity.mutualInformation p W *\n                            InformationUnification.CapacityJensen.extendedCoefficient t\n                              (InformationUnification.CapacityJensen.costMoment p W\n                                  (InformationUnification.Capacity.outputLaw p W) /\n                                InformationUnification.Capacity.mutualInformation p W) <\n                        1 +\n                          InformationUnification.Capacity.mutualInformation p W *\n                            InformationUnification.CapacityFractional.coefficient t\n                              ↑(min (Fintype.card X) (Fintype.card Y))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.extendedCoefficient_continuousAt",
+    "statement": "∀ {t r : ℝ},\n  0 < t → 0 ≤ r → ContinuousAt (InformationUnification.CapacityJensen.extendedCoefficient t) r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.extendedCoefficient_le_affine",
+    "statement": "∀ {t a b : ℝ},\n  0 < t →\n    (∀ (r : ℝ),\n        0 ≤ r →\n          InformationUnification.CapacityFractional.powerRemainder t r ≤\n            (a + b * r) * Extensions.Dispersion.phi r) →\n      ∀ {r : ℝ}, 0 ≤ r → InformationUnification.CapacityJensen.extendedCoefficient t r ≤ a + b * r"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.extendedCoefficient_lt_at_budget",
+    "statement": "∀ {t d r : ℝ},\n  0 < t →\n    t ≤ 1 →\n      1 < d →\n        0 ≤ r →\n          r < d →\n            InformationUnification.CapacityJensen.extendedCoefficient t r <\n              InformationUnification.CapacityFractional.coefficient t d"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.extendedCoefficient_order_continuousAt",
+    "statement": "∀ (r : ℝ), ContinuousAt (fun t => InformationUnification.CapacityJensen.extendedCoefficient t r) 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.fractional_bound_at_budget",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {p : X → ℝ} {W : X → Y → ℝ}\n  {q : Y → ℝ} {C : ℝ},\n  Extensions.Dispersion.Balanced p W q C →\n    ∀ {t d : ℝ},\n      t ∈ Set.Ioo 0 1 →\n        0 < d →\n          d ≠ 1 →\n            InformationUnification.CapacityJensen.costMoment p W q ≤ d * C →\n              InformationUnification.CapacityFractional.moment p W q t ≤\n                1 + C * InformationUnification.CapacityFractional.coefficient t d"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.moment_order_continuousAt_one",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ)\n  (q : Y → ℝ), ContinuousAt (InformationUnification.CapacityFractional.moment p W q) 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.CapacityJensen",
+    "name": "InformationUnification.CapacityJensen.power_remainder_majorant_away_one",
+    "statement": "∀ (t d : ℝ),\n  t ∈ Set.Ioo 0 1 →\n    0 < d →\n      d ≠ 1 →\n        ∃ α β,\n          0 ≤ β ∧\n            α + β * d = (d ^ (1 + t) - (1 + t) * d + t) / (d * Real.log d - d + 1) ∧\n              ∀ (r : ℝ),\n                0 ≤ r → r ^ (1 + t) - (1 + t) * r + t ≤ (α + β * r) * (r * Real.log r - r + 1)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "module": "InformationUnification.CapacityOptimality",
     "name": "InformationUnification.CapacityOptimality.balanced_of_interior_optimizer",
     "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (i : X), 0 < p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : X) (j : Y), 0 ≤ W i j) →\n        (∀ (i : X), ∑ j, W i j = 1) →\n          (∀ (j : Y), 0 < InformationUnification.Capacity.outputLaw p W j) →\n            (∀ (r : X → ℝ),\n                (∀ (i : X), 0 ≤ r i) →\n                  ∑ i, r i = 1 →\n                    InformationUnification.Capacity.mutualInformation r W ≤\n                      InformationUnification.Capacity.mutualInformation p W) →\n              Extensions.Dispersion.Balanced p W (InformationUnification.Capacity.outputLaw p W)\n                (InformationUnification.Capacity.mutualInformation p W)"
@@ -1158,6 +1318,36 @@
     "module": "InformationUnification.Channel",
     "name": "InformationUnification.Channel.trace_average_mul",
     "statement": "∀ {X : Type u_1} {n : Type u_2} [inst : Fintype X] [inst_1 : Fintype n] (p : X → ℝ)\n  (ρ : X → Matrix n n ℂ) (A : Matrix n n ℂ),\n  (InformationUnification.Channel.averageState p ρ * A).trace.re = ∑ x, p x * (ρ x * A).trace.re"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.ChannelLimits",
+    "name": "InformationUnification.ChannelLimits.asymptotically_sharp_resource_growth",
+    "statement": "∀ (Δ ε : ℝ),\n  0 < Δ →\n    0 < ε →\n      ∃ B₀ > 0,\n        ∀ (B : ℝ),\n          B₀ ≤ B →\n            InformationUnification.LocalChannel.UniformChannelCoefficient B Δ ((1 + ε) * B) ∧\n              ∃ c s,\n                InformationUnification.LocalChannel.AdmissibleEnsemble\n                    InformationUnification.LocalChannelQubit.prior\n                    (InformationUnification.LocalChannelQubit.output B c s) B Δ ∧\n                  0 <\n                      InformationUnification.Channel.information\n                        InformationUnification.LocalChannelQubit.prior\n                        (InformationUnification.LocalChannelQubit.output B c s) ∧\n                    (1 - ε) * B *\n                          InformationUnification.Channel.information\n                            InformationUnification.LocalChannelQubit.prior\n                            (InformationUnification.LocalChannelQubit.output B c s) <\n                        InformationUnification.Channel.informationVariance\n                          InformationUnification.LocalChannelQubit.prior\n                          (InformationUnification.LocalChannelQubit.output B c s) ∧\n                      ∀ (p : Fin 2 → ℝ),\n                        (∀ (x : Fin 2), 0 ≤ p x) →\n                          ∑ x, p x = 1 →\n                            InformationUnification.Channel.information p\n                                (InformationUnification.LocalChannelQubit.output B c s) ≤\n                              InformationUnification.Channel.information\n                                InformationUnification.LocalChannelQubit.prior\n                                (InformationUnification.LocalChannelQubit.output B c s)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.ChannelLimits",
+    "name": "InformationUnification.ChannelLimits.fixed_contrast_capacity_ratio_unbounded",
+    "statement": "∀ (Δ K : ℝ),\n  0 < Δ →\n    ∃ B c s,\n      InformationUnification.LocalChannel.AdmissibleEnsemble\n          InformationUnification.LocalChannelQubit.prior\n          (InformationUnification.LocalChannelQubit.output B c s) B Δ ∧\n        0 <\n            InformationUnification.Channel.information\n              InformationUnification.LocalChannelQubit.prior\n              (InformationUnification.LocalChannelQubit.output B c s) ∧\n          K *\n                InformationUnification.Channel.information\n                  InformationUnification.LocalChannelQubit.prior\n                  (InformationUnification.LocalChannelQubit.output B c s) <\n              InformationUnification.Channel.informationVariance\n                InformationUnification.LocalChannelQubit.prior\n                (InformationUnification.LocalChannelQubit.output B c s) ∧\n            ∀ (p : Fin 2 → ℝ),\n              (∀ (x : Fin 2), 0 ≤ p x) →\n                ∑ x, p x = 1 →\n                  InformationUnification.Channel.information p\n                      (InformationUnification.LocalChannelQubit.output B c s) ≤\n                    InformationUnification.Channel.information\n                      InformationUnification.LocalChannelQubit.prior\n                      (InformationUnification.LocalChannelQubit.output B c s)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.ChannelLimits",
+    "name": "InformationUnification.ChannelLimits.resource_coefficient_uniform",
+    "statement": "∀ (B Δ : ℝ),\n  InformationUnification.LocalChannel.UniformChannelCoefficient B Δ\n    (InformationUnification.SharpScalar.coefficient (B + Δ))"
   },
   {
     "axioms": [
@@ -2245,6 +2435,666 @@
       "Quot.sound",
       "propext"
     ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.blockExceeds_to_stateExceeds",
+    "statement": "∀ (B Δ R : ℝ),\n  0 < Δ →\n    InformationUnification.FrontierDilution.BlockExceeds B Δ R →\n      InformationUnification.FrontierDilution.StateExceeds B Δ R"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.bulkContrast_derivative",
+    "statement": "∀ (T : ℝ), HasDerivAt (InformationUnification.FrontierDilution.bulkContrast T) (T - 1) 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.bulkContrast_scaled_tendsto",
+    "statement": "∀ (T : ℝ) (d : ℕ) [NeZero d],\n  Filter.Tendsto\n    (fun n =>\n      InformationUnification.FrontierDilution.bulkContrast T\n          (InformationUnification.FrontierDilution.weight d (n + 1)) /\n        InformationUnification.FrontierDilution.weight d (n + 1))\n    Filter.atTop (nhds (T - 1))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.bulkContrast_tendsto_zero",
+    "statement": "∀ (T : ℝ) (d : ℕ),\n  Filter.Tendsto\n    (fun n =>\n      InformationUnification.FrontierDilution.bulkContrast T\n        (InformationUnification.FrontierDilution.weight d (n + 1)))\n    Filter.atTop (nhds 0)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.bulkContrast_zero",
+    "statement": "∀ (T : ℝ), InformationUnification.FrontierDilution.bulkContrast T 0 = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_mono",
+    "statement": "∀ {d k : ℕ} {A C : Matrix (Fin d) (Fin d) ℂ} {B D : Matrix (Fin k) (Fin k) ℂ},\n  A ≤ C →\n    B ≤ D →\n      InformationUnification.FrontierDilution.directSum A B ≤\n        InformationUnification.FrontierDilution.directSum C D"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_mul",
+    "statement": "∀ {d k : ℕ} (A C : Matrix (Fin d) (Fin d) ℂ) (B D : Matrix (Fin k) (Fin k) ℂ),\n  InformationUnification.FrontierDilution.directSum A B *\n      InformationUnification.FrontierDilution.directSum C D =\n    InformationUnification.FrontierDilution.directSum (A * C) (B * D)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_nonnegative",
+    "statement": "∀ {d k : ℕ} {A : Matrix (Fin d) (Fin d) ℂ} {B : Matrix (Fin k) (Fin k) ℂ},\n  0 ≤ A → 0 ≤ B → 0 ≤ InformationUnification.FrontierDilution.directSum A B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_posDef",
+    "statement": "∀ {d k : ℕ} {A : Matrix (Fin d) (Fin d) ℂ} {B : Matrix (Fin k) (Fin k) ℂ},\n  A.PosDef → B.PosDef → (InformationUnification.FrontierDilution.directSum A B).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_scalar",
+    "statement": "∀ (d k : ℕ) (x : ℝ),\n  InformationUnification.FrontierDilution.directSum ((algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) x)\n      ((algebraMap ℝ (Matrix (Fin k) (Fin k) ℂ)) x) =\n    (algebraMap ℝ\n        (Matrix (InformationUnification.FrontierDilution.Space d k)\n          (InformationUnification.FrontierDilution.Space d k) ℂ))\n      x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_star",
+    "statement": "∀ {d k : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin k) (Fin k) ℂ),\n  star (InformationUnification.FrontierDilution.directSum A B) =\n    InformationUnification.FrontierDilution.directSum (star A) (star B)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_sub",
+    "statement": "∀ {d k : ℕ} (A C : Matrix (Fin d) (Fin d) ℂ) (B D : Matrix (Fin k) (Fin k) ℂ),\n  InformationUnification.FrontierDilution.directSum A B -\n      InformationUnification.FrontierDilution.directSum C D =\n    InformationUnification.FrontierDilution.directSum (A - C) (B - D)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.directSum_trace",
+    "statement": "∀ {d k : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin k) (Fin k) ℂ),\n  (InformationUnification.FrontierDilution.directSum A B).trace = A.trace + B.trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.eventual_admissible",
+    "statement": "∀ {d : ℕ} [NeZero d] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      L.IsHermitian →\n        L ≠ 0 →\n          ∀ (a B c Δ : ℝ),\n            (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) a ≤ CFC.log ω →\n              CFC.log ω ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (a + B) →\n                (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) c ≤ L →\n                  L ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (c + Δ) →\n                    c < 0 →\n                      0 < c + Δ →\n                        ∀ᶠ (n : ℕ) in Filter.atTop,\n                          InformationUnification.PhysicalSharpness.AdmissiblePair\n                              (InformationUnification.FrontierDilution.dilutedFirst ω n)\n                              (InformationUnification.FrontierDilution.dilutedSecond ω L n) B Δ ∧\n                            0 <\n                              InformationUnification.Quantum.relativeEntropy\n                                (InformationUnification.FrontierDilution.dilutedFirst ω n)\n                                (InformationUnification.FrontierDilution.dilutedSecond ω L n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.eventual_relativeEntropy_positive",
+    "statement": "∀ {d : ℕ} [NeZero d] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      L.IsHermitian →\n        L ≠ 0 →\n          ∀ᶠ (n : ℕ) in Filter.atTop,\n            0 <\n              InformationUnification.Quantum.relativeEntropy\n                (InformationUnification.FrontierDilution.dilutedFirst ω n)\n                (InformationUnification.FrontierDilution.dilutedSecond ω L n)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.eventual_weight_admissible",
+    "statement": "∀ (T : ℝ) (d : ℕ),\n  ∀ᶠ (n : ℕ) in Filter.atTop, InformationUnification.FrontierDilution.weight d (n + 1) * T < 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionBoundary",
+    "name": "InformationUnification.FrontierDilution.exists_admissible_approximation",
+    "statement": "∀ {d : ℕ} [NeZero d] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      L.IsHermitian →\n        L ≠ 0 →\n          ∀ (a B c Δ : ℝ),\n            (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) a ≤ CFC.log ω →\n              CFC.log ω ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (a + B) →\n                (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) c ≤ L →\n                  L ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (c + Δ) →\n                    c ≤ 0 →\n                      0 ≤ c + Δ →\n                        0 < Δ →\n                          ∀ (ε : ℝ),\n                            0 < ε →\n                              ∃ n ρ σ,\n                                InformationUnification.PhysicalSharpness.AdmissiblePair ρ σ B Δ ∧\n                                  0 < InformationUnification.Quantum.relativeEntropy ρ σ ∧\n                                    InformationUnification.FrontierBlocks.quotient ω L - ε <\n                                      InformationUnification.Quantum.relativeVariance ρ σ /\n                                        InformationUnification.Quantum.relativeEntropy ρ σ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.firstState_background",
+    "statement": "∀ {d k : ℕ} [NeZero d] [NeZero k] {ω : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      ∀ (a B : ℝ),\n        (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) a ≤ CFC.log ω →\n          CFC.log ω ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (a + B) →\n            InformationUnification.PhysicalSharpness.HasBackgroundBound\n              (InformationUnification.FrontierDilution.firstState ω\n                (InformationUnification.FrontierDilution.weight d k) k)\n              B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.firstState_posDef",
+    "statement": "∀ {d k : ℕ} [NeZero k] {ω : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ∀ {w : ℝ}, 0 < w → w < 1 → (InformationUnification.FrontierDilution.firstState ω w k).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.firstState_trace",
+    "statement": "∀ {d k : ℕ} [NeZero k] {ω : Matrix (Fin d) (Fin d) ℂ},\n  ω.trace = 1 → ∀ (w : ℝ), (InformationUnification.FrontierDilution.firstState ω w k).trace = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.logContrast",
+    "statement": "∀ {d k : ℕ} [NeZero k] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    L.IsHermitian →\n      ∀ {w : ℝ},\n        0 < w →\n          w < 1 →\n            w * InformationUnification.FrontierDilution.tiltedTrace ω L < 1 →\n              CFC.log (InformationUnification.FrontierDilution.firstState ω w k) -\n                  CFC.log (InformationUnification.FrontierDilution.secondState ω L w k) =\n                InformationUnification.FrontierDilution.directSum L\n                  ((algebraMap ℝ (Matrix (Fin k) (Fin k) ℂ))\n                    (InformationUnification.FrontierDilution.bulkContrast\n                      (InformationUnification.FrontierDilution.tiltedTrace ω L) w))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.log_directSum",
+    "statement": "∀ {d k : ℕ} {A : Matrix (Fin d) (Fin d) ℂ} {B : Matrix (Fin k) (Fin k) ℂ},\n  A.PosDef →\n    B.PosDef →\n      CFC.log (InformationUnification.FrontierDilution.directSum A B) =\n        InformationUnification.FrontierDilution.directSum (CFC.log A) (CFC.log B)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.log_mean_in_interval",
+    "statement": "∀ {d : ℕ} [NeZero d] {ω : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      ∀ (a B : ℝ),\n        (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) a ≤ CFC.log ω →\n          CFC.log ω ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (a + B) →\n            a ≤ Real.log (1 / ↑d) ∧ Real.log (1 / ↑d) ≤ a + B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.pair_contrast",
+    "statement": "∀ {d k : ℕ} [NeZero k] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    L.IsHermitian →\n      ∀ {w : ℝ},\n        0 < w →\n          w < 1 →\n            w * InformationUnification.FrontierDilution.tiltedTrace ω L < 1 →\n              ∀ (c Δ : ℝ),\n                (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) c ≤ L →\n                  L ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (c + Δ) →\n                    InformationUnification.FrontierDilution.bulkContrast\n                          (InformationUnification.FrontierDilution.tiltedTrace ω L) w ∈\n                        Set.Icc c (c + Δ) →\n                      InformationUnification.Oscillation.HasLogOscillationBound\n                        (InformationUnification.FrontierDilution.firstState ω w k)\n                        (InformationUnification.FrontierDilution.secondState ω L w k) Δ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionBoundary",
+    "name": "InformationUnification.FrontierDilution.quotient_scaling_continuousAt",
+    "statement": "∀ {d : ℕ} {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    L.IsHermitian →\n      L ≠ 0 → ContinuousAt (fun s => InformationUnification.FrontierBlocks.quotient ω (s • L)) 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.relativeEntropy_formula",
+    "statement": "∀ {d k : ℕ} [NeZero k] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    L.IsHermitian →\n      ∀ {w : ℝ},\n        0 < w →\n          w < 1 →\n            w * InformationUnification.FrontierDilution.tiltedTrace ω L < 1 →\n              InformationUnification.Quantum.relativeEntropy\n                  (InformationUnification.FrontierDilution.firstState ω w k)\n                  (InformationUnification.FrontierDilution.secondState ω L w k) =\n                w * (ω * L).trace.re +\n                  (1 - w) *\n                    InformationUnification.FrontierDilution.bulkContrast\n                      (InformationUnification.FrontierDilution.tiltedTrace ω L) w"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.relativeEntropy_scaled_tendsto",
+    "statement": "∀ {d : ℕ} [NeZero d] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      L.IsHermitian →\n        Filter.Tendsto\n          (fun n =>\n            InformationUnification.Quantum.relativeEntropy\n                (InformationUnification.FrontierDilution.dilutedFirst ω n)\n                (InformationUnification.FrontierDilution.dilutedSecond ω L n) /\n              InformationUnification.FrontierDilution.weight d (n + 1))\n          Filter.atTop (nhds (InformationUnification.FrontierBlocks.denominator ω L))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.relativeRatio_tendsto",
+    "statement": "∀ {d : ℕ} [NeZero d] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    ω.trace = 1 →\n      L.IsHermitian →\n        L ≠ 0 →\n          Filter.Tendsto\n            (fun n =>\n              InformationUnification.Quantum.relativeVariance\n                  (InformationUnification.FrontierDilution.dilutedFirst ω n)\n                  (InformationUnification.FrontierDilution.dilutedSecond ω L n) /\n                InformationUnification.Quantum.relativeEntropy\n                  (InformationUnification.FrontierDilution.dilutedFirst ω n)\n                  (InformationUnification.FrontierDilution.dilutedSecond ω L n))\n            Filter.atTop (nhds (InformationUnification.FrontierBlocks.quotient ω L))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.relativeVariance_formula",
+    "statement": "∀ {d k : ℕ} [NeZero k] {ω L : Matrix (Fin d) (Fin d) ℂ},\n  ω.PosDef →\n    L.IsHermitian →\n      ∀ {w : ℝ},\n        0 < w →\n          w < 1 →\n            w * InformationUnification.FrontierDilution.tiltedTrace ω L < 1 →\n              InformationUnification.Quantum.relativeVariance\n                  (InformationUnification.FrontierDilution.firstState ω w k)\n                  (InformationUnification.FrontierDilution.secondState ω L w k) =\n                w * InformationUnification.FrontierBlocks.numerator ω L +\n                    (1 - w) *\n                      InformationUnification.FrontierDilution.bulkContrast\n                          (InformationUnification.FrontierDilution.tiltedTrace ω L) w ^\n                        2 -\n                  (w * (ω * L).trace.re +\n                      (1 - w) *\n                        InformationUnification.FrontierDilution.bulkContrast\n                          (InformationUnification.FrontierDilution.tiltedTrace ω L) w) ^\n                    2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.scalarMean_scaled_eq",
+    "statement": "∀ (T μ w : ℝ),\n  w ≠ 0 →\n    InformationUnification.FrontierDilution.scalarMean T μ w / w =\n      μ + (1 - w) * (InformationUnification.FrontierDilution.bulkContrast T w / w)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.scalarMean_scaled_tendsto",
+    "statement": "∀ (T μ : ℝ) (d : ℕ) [NeZero d],\n  Filter.Tendsto\n    (fun n =>\n      InformationUnification.FrontierDilution.scalarMean T μ\n          (InformationUnification.FrontierDilution.weight d (n + 1)) /\n        InformationUnification.FrontierDilution.weight d (n + 1))\n    Filter.atTop (nhds (μ + T - 1))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.scalarRatio_tendsto",
+    "statement": "∀ (T μ ν : ℝ) (d : ℕ) [NeZero d],\n  μ + T - 1 ≠ 0 →\n    Filter.Tendsto\n      (fun n =>\n        InformationUnification.FrontierDilution.scalarVariance T μ ν\n            (InformationUnification.FrontierDilution.weight d (n + 1)) /\n          InformationUnification.FrontierDilution.scalarMean T μ\n            (InformationUnification.FrontierDilution.weight d (n + 1)))\n      Filter.atTop (nhds (ν / (μ + T - 1)))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.scalarVariance_scaled_eq",
+    "statement": "∀ (T μ ν w : ℝ),\n  w ≠ 0 →\n    InformationUnification.FrontierDilution.scalarVariance T μ ν w / w =\n      ν +\n          (1 - w) * InformationUnification.FrontierDilution.bulkContrast T w *\n            (InformationUnification.FrontierDilution.bulkContrast T w / w) -\n        w * (InformationUnification.FrontierDilution.scalarMean T μ w / w) ^ 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.scalarVariance_scaled_tendsto",
+    "statement": "∀ (T μ ν : ℝ) (d : ℕ) [NeZero d],\n  Filter.Tendsto\n    (fun n =>\n      InformationUnification.FrontierDilution.scalarVariance T μ ν\n          (InformationUnification.FrontierDilution.weight d (n + 1)) /\n        InformationUnification.FrontierDilution.weight d (n + 1))\n    Filter.atTop (nhds ν)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierZeroBackground",
+    "name": "InformationUnification.FrontierDilution.scalar_one_exceptional",
+    "statement": "∀ (Δ : ℝ),\n  0 < Δ →\n    InformationUnification.FrontierDilution.ExceptionalAdmissible 1\n      ((algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℂ)) Δ) 0 Δ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierZeroBackground",
+    "name": "InformationUnification.FrontierDilution.scalar_one_quotient",
+    "statement": "∀ (Δ : ℝ),\n  Δ ≠ 0 →\n    InformationUnification.FrontierBlocks.quotient 1 ((algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℂ)) Δ) =\n      InformationUnification.SharpScalar.coefficient Δ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.scalar_posDef",
+    "statement": "∀ (d : ℕ) {x : ℝ}, 0 < x → ((algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) x).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.scalar_trace",
+    "statement": "∀ (d : ℕ) (x : ℝ), ((algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) x).trace = ↑d * ↑x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionBoundary",
+    "name": "InformationUnification.FrontierDilution.scaled_contrast_interval",
+    "statement": "∀ {d : ℕ} {L : Matrix (Fin d) (Fin d) ℂ} (c Δ s : ℝ),\n  0 < Δ →\n    c ≤ 0 →\n      0 ≤ c + Δ →\n        s ∈ Set.Ioo 0 1 →\n          (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) c ≤ L →\n            L ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (c + Δ) →\n              ∃ c' < 0,\n                0 < c' + Δ ∧\n                  (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) c' ≤ s • L ∧\n                    s • L ≤ (algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (c' + Δ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.secondState_posDef",
+    "statement": "∀ {d k : ℕ} [NeZero k] (ω : Matrix (Fin d) (Fin d) ℂ) {L : Matrix (Fin d) (Fin d) ℂ},\n  L.IsHermitian →\n    ∀ {w : ℝ},\n      0 < w →\n        w * InformationUnification.FrontierDilution.tiltedTrace ω L < 1 →\n          (InformationUnification.FrontierDilution.secondState ω L w k).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.secondState_trace",
+    "statement": "∀ {d k : ℕ} [NeZero d] [NeZero k] (ω : Matrix (Fin d) (Fin d) ℂ) {L : Matrix (Fin d) (Fin d) ℂ},\n  L.IsHermitian → ∀ (w : ℝ), (InformationUnification.FrontierDilution.secondState ω L w k).trace = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.stateExceeds_to_blockExceeds",
+    "statement": "∀ (B Δ R : ℝ),\n  InformationUnification.FrontierDilution.StateExceeds B Δ R →\n    InformationUnification.FrontierDilution.BlockExceeds B Δ R"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.state_block_quotient",
+    "statement": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ},\n  σ.PosDef →\n    ρ.trace = 1 →\n      σ.trace = 1 →\n        0 < InformationUnification.Quantum.relativeEntropy ρ σ →\n          InformationUnification.FrontierBlocks.quotient ρ (CFC.log ρ - CFC.log σ) =\n            InformationUnification.Quantum.relativeVariance ρ σ /\n                InformationUnification.Quantum.relativeEntropy ρ σ +\n              InformationUnification.Quantum.relativeEntropy ρ σ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.state_block_threshold_equivalence",
+    "statement": "∀ (B Δ R : ℝ),\n  0 < Δ →\n    (InformationUnification.FrontierDilution.StateExceeds B Δ R ↔\n      InformationUnification.FrontierDilution.BlockExceeds B Δ R)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.state_denominator",
+    "statement": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ},\n  σ.PosDef →\n    ρ.trace = 1 →\n      σ.trace = 1 →\n        InformationUnification.FrontierBlocks.denominator ρ (CFC.log ρ - CFC.log σ) =\n          InformationUnification.Quantum.relativeEntropy ρ σ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.state_to_exceptional",
+    "statement": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ} {B Δ : ℝ},\n  InformationUnification.PhysicalSharpness.AdmissiblePair ρ σ B Δ →\n    0 < InformationUnification.Quantum.relativeEntropy ρ σ →\n      InformationUnification.FrontierDilution.ExceptionalAdmissible ρ (CFC.log ρ - CFC.log σ) B Δ ∧\n        InformationUnification.Quantum.relativeVariance ρ σ /\n            InformationUnification.Quantum.relativeEntropy ρ σ <\n          InformationUnification.FrontierBlocks.quotient ρ (CFC.log ρ - CFC.log σ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.tiltedTrace_complex",
+    "statement": "∀ {d : ℕ} [NeZero d] (ω : Matrix (Fin d) (Fin d) ℂ) {L : Matrix (Fin d) (Fin d) ℂ},\n  L.IsHermitian →\n    ↑(InformationUnification.FrontierDilution.tiltedTrace ω L) =\n      (InformationUnification.FrontierDilution.tilted ω L).trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.tiltedTrace_positive",
+    "statement": "∀ {d : ℕ} [NeZero d] (ω : Matrix (Fin d) (Fin d) ℂ) {L : Matrix (Fin d) (Fin d) ℂ},\n  L.IsHermitian → 0 < InformationUnification.FrontierDilution.tiltedTrace ω L"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.tilted_log",
+    "statement": "∀ {d : ℕ} (ω : Matrix (Fin d) (Fin d) ℂ) {L : Matrix (Fin d) (Fin d) ℂ},\n  L.IsHermitian → CFC.log (InformationUnification.FrontierDilution.tilted ω L) = CFC.log ω - L"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.tilted_posDef",
+    "statement": "∀ {d : ℕ} (ω : Matrix (Fin d) (Fin d) ℂ) {L : Matrix (Fin d) (Fin d) ℂ},\n  L.IsHermitian → (InformationUnification.FrontierDilution.tilted ω L).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_admissible",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) {ρ σ : Matrix n n ℂ} {B Δ : ℝ},\n  InformationUnification.PhysicalSharpness.AdmissiblePair ρ σ B Δ →\n    InformationUnification.PhysicalSharpness.AdmissiblePair\n      ((InformationUnification.FrontierDilution.transport e) ρ)\n      ((InformationUnification.FrontierDilution.transport e) σ) B Δ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_exp",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) (A : Matrix n n ℂ),\n  (InformationUnification.FrontierDilution.transport e) (NormedSpace.exp A) =\n    NormedSpace.exp ((InformationUnification.FrontierDilution.transport e) A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_log",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) {A : Matrix n n ℂ},\n  A.PosDef →\n    CFC.log ((InformationUnification.FrontierDilution.transport e) A) =\n      (InformationUnification.FrontierDilution.transport e) (CFC.log A)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_mono",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) {A B : Matrix n n ℂ},\n  A ≤ B →\n    (InformationUnification.FrontierDilution.transport e) A ≤\n      (InformationUnification.FrontierDilution.transport e) B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_posDef",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) {A : Matrix n n ℂ},\n  A.PosDef → ((InformationUnification.FrontierDilution.transport e) A).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_relativeEntropy",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) {ρ σ : Matrix n n ℂ},\n  ρ.PosDef →\n    σ.PosDef →\n      InformationUnification.Quantum.relativeEntropy\n          ((InformationUnification.FrontierDilution.transport e) ρ)\n          ((InformationUnification.FrontierDilution.transport e) σ) =\n        InformationUnification.Quantum.relativeEntropy ρ σ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_relativeVariance",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) {ρ σ : Matrix n n ℂ},\n  ρ.PosDef →\n    σ.PosDef →\n      InformationUnification.Quantum.relativeVariance\n          ((InformationUnification.FrontierDilution.transport e) ρ)\n          ((InformationUnification.FrontierDilution.transport e) σ) =\n        InformationUnification.Quantum.relativeVariance ρ σ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierEquivalence",
+    "name": "InformationUnification.FrontierDilution.transport_trace",
+    "statement": "∀ {n : Type u_1} {m : Type u_2} [inst : Fintype n] [inst_1 : Fintype m] [inst_2 : DecidableEq n]\n  [inst_3 : DecidableEq m] (e : n ≃ m) (A : Matrix n n ℂ),\n  ((InformationUnification.FrontierDilution.transport e) A).trace = A.trace"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.uniform_trace",
+    "statement": "∀ (d : ℕ) [NeZero d], ((algebraMap ℝ (Matrix (Fin d) (Fin d) ℂ)) (1 / ↑d)).trace = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.weight_bulk",
+    "statement": "∀ (d k : ℕ) [NeZero d] [NeZero k],\n  (1 - InformationUnification.FrontierDilution.weight d k) / ↑k =\n    InformationUnification.FrontierDilution.weight d k * (1 / ↑d)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.weight_lt_one",
+    "statement": "∀ (d k : ℕ) [NeZero d] [NeZero k], InformationUnification.FrontierDilution.weight d k < 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilution",
+    "name": "InformationUnification.FrontierDilution.weight_positive",
+    "statement": "∀ (d k : ℕ) [NeZero d], 0 < InformationUnification.FrontierDilution.weight d k"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.weight_tendsto_right",
+    "statement": "∀ (d : ℕ) [NeZero d],\n  Filter.Tendsto (fun n => InformationUnification.FrontierDilution.weight d (n + 1)) Filter.atTop\n    (nhdsWithin 0 (Set.Ioi 0))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierDilutionLimit",
+    "name": "InformationUnification.FrontierDilution.weight_tendsto_zero",
+    "statement": "∀ (d : ℕ),\n  Filter.Tendsto (fun n => InformationUnification.FrontierDilution.weight d (n + 1)) Filter.atTop\n    (nhds 0)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierZeroBackground",
+    "name": "InformationUnification.FrontierDilution.zero_background_ratio_strict_upper",
+    "statement": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ} {Δ : ℝ},\n  InformationUnification.PhysicalSharpness.AdmissiblePair ρ σ 0 Δ →\n    0 < InformationUnification.Quantum.relativeEntropy ρ σ →\n      InformationUnification.Quantum.relativeVariance ρ σ /\n          InformationUnification.Quantum.relativeEntropy ρ σ <\n        InformationUnification.SharpScalar.coefficient Δ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.FrontierZeroBackground",
+    "name": "InformationUnification.FrontierDilution.zero_background_threshold",
+    "statement": "∀ (Δ R : ℝ),\n  0 < Δ →\n    (InformationUnification.FrontierDilution.StateExceeds 0 Δ R ↔\n      R < InformationUnification.SharpScalar.coefficient Δ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "module": "InformationUnification.FrontierDimension",
     "name": "InformationUnification.FrontierDimension.card_sq_le_levels_mul_centralizer",
     "statement": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {A : Matrix n n ℂ}\n  (hA : A.IsHermitian),\n  Fintype.card n ^ 2 ≤\n    (Finset.image hA.eigenvalues Finset.univ).card *\n      Module.finrank ℂ ↥(InformationUnification.FrontierDimension.commMap A).ker"
@@ -3035,6 +3885,406 @@
       "Quot.sound",
       "propext"
     ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.information_nonnegative",
+    "statement": "∀ {X : Type u_1} {n : Type u_2} [inst : Fintype X] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  (p : X → ℝ) (ρ : X → Matrix n n ℂ),\n  (∀ (x : X), 0 ≤ p x) →\n    ∑ x, p x = 1 →\n      (∀ (x : X), (ρ x).PosDef) →\n        (∀ (x : X), (ρ x).trace = 1) → 0 ≤ InformationUnification.Channel.information p ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.information_variance_bound",
+    "statement": "∀ {X : Type u_1} {n : Type u_2} [inst : Fintype X] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  (p : X → ℝ) (ρ : X → Matrix n n ℂ) (a : X → ℝ) (B Δ : ℝ),\n  0 ≤ B →\n    0 ≤ Δ →\n      (∀ (x : X), 0 ≤ p x) →\n        ∑ x, p x = 1 →\n          (∀ (x : X), (ρ x).PosDef) →\n            (∀ (x : X), (ρ x).trace = 1) →\n              (∀ (x : X), (algebraMap ℝ (Matrix n n ℂ)) (a x) ≤ CFC.log (ρ x)) →\n                (∀ (x : X), CFC.log (ρ x) ≤ (algebraMap ℝ (Matrix n n ℂ)) (a x + B)) →\n                  (∀ (x y : X),\n                      InformationUnification.Oscillation.HasLogOscillationBound (ρ x) (ρ y) Δ) →\n                    InformationUnification.LocalChannel.mixtureWidth B Δ *\n                          Real.exp (B + InformationUnification.LocalChannel.mixtureWidth B Δ) <\n                        1 →\n                      InformationUnification.Channel.informationVariance p ρ ≤\n                        InformationUnification.LocalCanonical.localCoefficient B\n                              (InformationUnification.LocalChannel.mixtureWidth B Δ) *\n                            InformationUnification.Channel.information p ρ -\n                          InformationUnification.Channel.information p ρ ^ 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.localCoefficient_tendsto_zero",
+    "statement": "∀ (B : ℝ),\n  0 ≤ B →\n    Filter.Tendsto (InformationUnification.LocalChannel.localCoefficient B) (nhds 0)\n      (nhds (2 / InformationUnification.Canonical.coherenceFactor B))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.local_coefficient_sufficient",
+    "statement": "∀ (B ε : ℝ),\n  0 ≤ B →\n    0 < ε →\n      ∃ Δ > 0,\n        InformationUnification.LocalChannel.UniformChannelCoefficient B Δ\n          (2 / InformationUnification.Canonical.coherenceFactor B + ε)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.local_coefficient_uniform",
+    "statement": "∀ (B Δ : ℝ),\n  0 ≤ B →\n    0 ≤ Δ →\n      InformationUnification.LocalChannel.mixtureWidth B Δ *\n            Real.exp (B + InformationUnification.LocalChannel.mixtureWidth B Δ) <\n          1 →\n        InformationUnification.LocalChannel.UniformChannelCoefficient B Δ\n          (InformationUnification.LocalChannel.localCoefficient B Δ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.mixtureWidth_tendsto_zero",
+    "statement": "∀ (B : ℝ), Filter.Tendsto (InformationUnification.LocalChannel.mixtureWidth B) (nhds 0) (nhds 0)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.row_mixture_oscillation",
+    "statement": "∀ {X : Type u_1} {n : Type u_2} [inst : Fintype X] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  (p : X → ℝ) (ρ : X → Matrix n n ℂ) (a : X → ℝ) (B Δ : ℝ),\n  0 ≤ Δ →\n    (∀ (x : X), 0 ≤ p x) →\n      ∑ x, p x = 1 →\n        (∀ (x : X), (ρ x).PosDef) →\n          (∀ (x : X), (ρ x).trace = 1) →\n            (∀ (x : X), (algebraMap ℝ (Matrix n n ℂ)) (a x) ≤ CFC.log (ρ x)) →\n              (∀ (x : X), CFC.log (ρ x) ≤ (algebraMap ℝ (Matrix n n ℂ)) (a x + B)) →\n                (∀ (x y : X),\n                    InformationUnification.Oscillation.HasLogOscillationBound (ρ x) (ρ y) Δ) →\n                  ∀ (x : X),\n                    InformationUnification.Oscillation.HasLogOscillationBound (ρ x)\n                      (InformationUnification.Channel.averageState p ρ)\n                      (InformationUnification.LocalChannel.mixtureWidth B Δ)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.state_le_scaled_of_logContrast",
+    "statement": "∀ {n : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ},\n  ρ.PosDef →\n    σ.PosDef →\n      ρ.trace = 1 →\n        σ.trace = 1 →\n          ∀ (a B Δ : ℝ),\n            0 ≤ Δ →\n              (algebraMap ℝ (Matrix n n ℂ)) a ≤ CFC.log ρ →\n                CFC.log ρ ≤ (algebraMap ℝ (Matrix n n ℂ)) (a + B) →\n                  InformationUnification.Oscillation.HasLogOscillationBound ρ σ Δ →\n                    σ ≤ (1 + InformationUnification.LocalChannel.perturbation B Δ) • ρ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.state_local_secondMoment_bound",
+    "statement": "∀ {n : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ},\n  ρ.PosDef →\n    σ.PosDef →\n      ρ.trace = 1 →\n        σ.trace = 1 →\n          ∀ (a B δ : ℝ),\n            0 ≤ B →\n              0 ≤ δ →\n                (algebraMap ℝ (Matrix n n ℂ)) a ≤ CFC.log ρ →\n                  CFC.log ρ ≤ (algebraMap ℝ (Matrix n n ℂ)) (a + B) →\n                    InformationUnification.Oscillation.HasLogOscillationBound ρ σ δ →\n                      δ * Real.exp (B + δ) < 1 →\n                        InformationUnification.Quantum.relativeVariance ρ σ +\n                            InformationUnification.Quantum.relativeEntropy ρ σ ^ 2 ≤\n                          InformationUnification.LocalCanonical.localCoefficient B δ *\n                            InformationUnification.Quantum.relativeEntropy ρ σ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.uniform_coefficient_mono",
+    "statement": "∀ (B Δ K K' : ℝ),\n  InformationUnification.LocalChannel.UniformChannelCoefficient B Δ K →\n    K ≤ K' → InformationUnification.LocalChannel.UniformChannelCoefficient B Δ K'"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.zero_background_information",
+    "statement": "∀ {X : Type u_1} {n : Type u_2} [inst : Fintype X] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  (p : X → ℝ) (ρ : X → Matrix n n ℂ),\n  ∑ x, p x = 1 →\n    (∀ (x : X), (ρ x).PosDef) →\n      (∀ (x : X), (ρ x).trace = 1) →\n        (∀ (x : X), InformationUnification.PhysicalSharpness.HasBackgroundBound (ρ x) 0) →\n          InformationUnification.Channel.information p ρ = 0 ∧\n            InformationUnification.Channel.informationVariance p ρ = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannel",
+    "name": "InformationUnification.LocalChannel.zero_background_rows_equal",
+    "statement": "∀ {X : Type u_1} {n : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n] (ρ : X → Matrix n n ℂ),\n  (∀ (x : X), (ρ x).PosDef) →\n    (∀ (x : X), (ρ x).trace = 1) →\n      (∀ (x : X), InformationUnification.PhysicalSharpness.HasBackgroundBound (ρ x) 0) →\n        ∀ (x y : X), ρ x = ρ y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.actual_sharp_channel_witness",
+    "statement": "∀ (B Δ K : ℝ),\n  0 < B →\n    0 < Δ →\n      K < B / InformationUnification.Qubit.polarization B →\n        ∃ c s,\n          InformationUnification.LocalChannel.AdmissibleEnsemble\n              InformationUnification.LocalChannelQubit.prior\n              (InformationUnification.LocalChannelQubit.output B c s) B Δ ∧\n            0 <\n                InformationUnification.Channel.information\n                  InformationUnification.LocalChannelQubit.prior\n                  (InformationUnification.LocalChannelQubit.output B c s) ∧\n              K *\n                    InformationUnification.Channel.information\n                      InformationUnification.LocalChannelQubit.prior\n                      (InformationUnification.LocalChannelQubit.output B c s) <\n                  InformationUnification.Channel.informationVariance\n                    InformationUnification.LocalChannelQubit.prior\n                    (InformationUnification.LocalChannelQubit.output B c s) ∧\n                ∀ (p : Fin 2 → ℝ),\n                  (∀ (x : Fin 2), 0 ≤ p x) →\n                    ∑ x, p x = 1 →\n                      InformationUnification.Channel.information p\n                          (InformationUnification.LocalChannelQubit.output B c s) ≤\n                        InformationUnification.Channel.information\n                          InformationUnification.LocalChannelQubit.prior\n                          (InformationUnification.LocalChannelQubit.output B c s)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.admissible",
+    "statement": "∀ (B c s Δ : ℝ),\n  0 ≤ B →\n    0 ≤ s →\n      c ^ 2 + s ^ 2 = 1 →\n        2 * B * s ≤ Δ →\n          InformationUnification.LocalChannel.AdmissibleEnsemble\n            InformationUnification.LocalChannelQubit.prior\n            (InformationUnification.LocalChannelQubit.output B c s) B Δ"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.averageState_eq",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    InformationUnification.Channel.averageState InformationUnification.LocalChannelQubit.prior\n        (InformationUnification.LocalChannelQubit.output B c s) =\n      InformationUnification.LocalChannelQubit.average B c"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.average_log",
+    "statement": "∀ (B c : ℝ),\n  CFC.log (InformationUnification.LocalChannelQubit.average B c) =\n    Matrix.diagonal\n      ![↑(InformationUnification.LocalChannelQubit.logPlus B c),\n        ↑(InformationUnification.LocalChannelQubit.logMinus B c)]"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.capacity_attained",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    InformationUnification.Channel.information InformationUnification.LocalChannelQubit.prior\n          (InformationUnification.LocalChannelQubit.output B c s) =\n        InformationUnification.LocalChannelQubit.information B c ∧\n      ∀ (p : Fin 2 → ℝ),\n        (∀ (x : Fin 2), 0 ≤ p x) →\n          ∑ x, p x = 1 →\n            InformationUnification.Channel.information p\n                (InformationUnification.LocalChannelQubit.output B c s) ≤\n              InformationUnification.LocalChannelQubit.information B c"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.capacity_coefficient_necessary",
+    "statement": "∀ (B Δ K : ℝ),\n  0 < B →\n    0 < Δ →\n      InformationUnification.LocalChannelQubit.UniformCapacityCoefficient B Δ K →\n        B / InformationUnification.Qubit.polarization B ≤ K"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.capacity_coefficient_sufficient",
+    "statement": "∀ (B ε : ℝ),\n  0 < B →\n    0 < ε →\n      ∃ Δ > 0,\n        InformationUnification.LocalChannelQubit.UniformCapacityCoefficient B Δ\n          (B / InformationUnification.Qubit.polarization B + ε)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.center_one",
+    "statement": "∀ (B : ℝ),\n  InformationUnification.LocalChannelQubit.center B 1 = InformationUnification.Qubit.logCenter B"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.channel_information",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    InformationUnification.Channel.information InformationUnification.LocalChannelQubit.prior\n        (InformationUnification.LocalChannelQubit.output B c s) =\n      InformationUnification.LocalChannelQubit.information B c"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.channel_variance",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    InformationUnification.Channel.informationVariance\n        InformationUnification.LocalChannelQubit.prior\n        (InformationUnification.LocalChannelQubit.output B c s) =\n      InformationUnification.LocalChannelQubit.variance B c"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.exact_local_capacity_coefficient",
+    "statement": "∀ (B : ℝ),\n  0 < B →\n    (∀ ε > 0,\n        ∃ Δ > 0,\n          InformationUnification.LocalChannelQubit.UniformCapacityCoefficient B Δ\n            (B / InformationUnification.Qubit.polarization B + ε)) ∧\n      ∀ (Δ K : ℝ),\n        0 < Δ →\n          InformationUnification.LocalChannelQubit.UniformCapacityCoefficient B Δ K →\n            B / InformationUnification.Qubit.polarization B ≤ K"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.exact_local_channel_coefficient",
+    "statement": "∀ (B : ℝ),\n  0 < B →\n    (∀ ε > 0,\n        ∃ Δ > 0,\n          InformationUnification.LocalChannel.UniformChannelCoefficient B Δ\n            (B / InformationUnification.Qubit.polarization B + ε)) ∧\n      ∀ (Δ K : ℝ),\n        0 < Δ →\n          InformationUnification.LocalChannel.UniformChannelCoefficient B Δ K →\n            B / InformationUnification.Qubit.polarization B ≤ K"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.gap_one",
+    "statement": "∀ (B : ℝ), InformationUnification.LocalChannelQubit.gap B 1 = B / 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.information_derivative_zero",
+    "statement": "∀ (B : ℝ),\n  0 < B →\n    HasDerivAt (fun h => InformationUnification.LocalChannelQubit.information B (1 - h))\n      (InformationUnification.Qubit.polarization B * B / 2) 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.information_one",
+    "statement": "∀ (B : ℝ), InformationUnification.LocalChannelQubit.information B 1 = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.information_positive_eventually",
+    "statement": "∀ (B : ℝ),\n  0 < B →\n    ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n      0 < InformationUnification.LocalChannelQubit.information B (1 - h)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.local_coefficient_necessary",
+    "statement": "∀ (B Δ K : ℝ),\n  0 < B →\n    0 < Δ →\n      InformationUnification.LocalChannel.UniformChannelCoefficient B Δ K →\n        B / InformationUnification.Qubit.polarization B ≤ K"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.logMinus_one",
+    "statement": "∀ (B : ℝ),\n  InformationUnification.LocalChannelQubit.logMinus B 1 =\n    InformationUnification.Qubit.logCenter B - B / 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.logPlus_one",
+    "statement": "∀ (B : ℝ),\n  InformationUnification.LocalChannelQubit.logPlus B 1 =\n    InformationUnification.Qubit.logCenter B + B / 2"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.output_posDef",
+    "statement": "∀ (B c s : ℝ) (x : Fin 2), (InformationUnification.LocalChannelQubit.output B c s x).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.output_trace",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    ∀ (x : Fin 2), (InformationUnification.LocalChannelQubit.output B c s x).trace = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.prior_nonnegative",
+    "statement": "∀ (x : Fin 2), 0 ≤ InformationUnification.LocalChannelQubit.prior x"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.prior_sum",
+    "statement": "∑ x, InformationUnification.LocalChannelQubit.prior x = 1"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.ratio_tendsto_zero",
+    "statement": "∀ (B : ℝ),\n  0 < B →\n    Filter.Tendsto\n      (fun h =>\n        InformationUnification.LocalChannelQubit.variance B (1 - h) /\n          InformationUnification.LocalChannelQubit.information B (1 - h))\n      (nhdsWithin 0 (Set.Ioi 0)) (nhds (B / InformationUnification.Qubit.polarization B))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.row_information",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    ∀ (x : Fin 2),\n      InformationUnification.Quantum.relativeEntropy\n          (InformationUnification.LocalChannelQubit.output B c s x)\n          (InformationUnification.Channel.averageState\n            InformationUnification.LocalChannelQubit.prior\n            (InformationUnification.LocalChannelQubit.output B c s)) =\n        InformationUnification.LocalChannelQubit.information B c"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.row_variance",
+    "statement": "∀ (B c s : ℝ),\n  c ^ 2 + s ^ 2 = 1 →\n    ∀ (x : Fin 2),\n      InformationUnification.Quantum.relativeVariance\n          (InformationUnification.LocalChannelQubit.output B c s x)\n          (InformationUnification.Channel.averageState\n            InformationUnification.LocalChannelQubit.prior\n            (InformationUnification.LocalChannelQubit.output B c s)) =\n        InformationUnification.LocalChannelQubit.variance B c"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.variance_derivative_zero",
+    "statement": "∀ (B : ℝ),\n  0 < B →\n    HasDerivAt (fun h => InformationUnification.LocalChannelQubit.variance B (1 - h)) (B ^ 2 / 2) 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.LocalChannelQubit",
+    "name": "InformationUnification.LocalChannelQubit.variance_one",
+    "statement": "∀ (B : ℝ), InformationUnification.LocalChannelQubit.variance B 1 = 0"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "module": "InformationUnification.LocalEndpoint",
     "name": "InformationUnification.LocalEndpoint.actual_zero_background_witness",
     "statement": "∀ (a : ℝ),\n  0 < a →\n    ∃ ρ σ,\n      InformationUnification.PhysicalSharpness.AdmissiblePair ρ σ 0 (2 * a) ∧\n        InformationUnification.Quantum.relativeEntropy ρ σ = Real.log (Real.cosh a) ∧\n          InformationUnification.Quantum.relativeVariance ρ σ = a ^ 2 ∧\n            0 < InformationUnification.Quantum.relativeEntropy ρ σ ∧\n              2 * InformationUnification.Quantum.relativeEntropy ρ σ ≤\n                InformationUnification.Quantum.relativeVariance ρ σ"
@@ -3808,6 +5058,166 @@
     "module": "InformationUnification.QuantumBudgetPSD",
     "name": "InformationUnification.QuantumBudgetPSD.trace_log_difference",
     "statement": "∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {ρ σ : Matrix n n ℂ}\n  (hρ : ρ.IsHermitian) (hσ : σ.IsHermitian),\n  InformationUnification.Quantum.relativeEntropy ρ σ =\n    ∑ i,\n      ∑ j,\n        hρ.eigenvalues i * (Real.log (hρ.eigenvalues i) - Real.log (hσ.eigenvalues j)) *\n          InformationUnification.Quantum.overlap hρ hσ i j"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.averageState_eq",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq Y] (p : X → ℝ)\n  (W : X → Y → ℝ),\n  InformationUnification.Channel.averageState p (InformationUnification.QuantumClassical.state W) =\n    Matrix.diagonal fun y => ↑(InformationUnification.Capacity.outputLaw p W y)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.averageState_log",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq Y]\n  (p : X → ℝ) (W : X → Y → ℝ),\n  CFC.log\n      (InformationUnification.Channel.averageState p\n        (InformationUnification.QuantumClassical.state W)) =\n    Matrix.diagonal fun y => ↑(Real.log (InformationUnification.Capacity.outputLaw p W y))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.averageState_posDef",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq Y] (p : X → ℝ)\n  (W : X → Y → ℝ),\n  (∀ (y : Y), 0 < InformationUnification.Capacity.outputLaw p W y) →\n    (InformationUnification.Channel.averageState p\n        (InformationUnification.QuantumClassical.state W)).PosDef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.averageState_rpow",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq Y]\n  (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X) (y : Y), 0 ≤ W x y) →\n      ∀ (t : ℝ),\n        InformationUnification.Channel.averageState p\n              (InformationUnification.QuantumClassical.state W) ^\n            t =\n          Matrix.diagonal fun y => ↑(InformationUnification.Capacity.outputLaw p W y ^ t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.fixed_dimension_unbounded",
+    "statement": "∀ (N : ℕ) [NeZero N] (C t : ℝ),\n  0 < C →\n    C < Real.log ↑N →\n      1 < t →\n        ∀ (R : ℝ),\n          ∃ p ρ,\n            (∀ (x : Option (Fin N)), 0 < p x) ∧\n              ∑ x, p x = 1 ∧\n                (∀ (x : Option (Fin N)), (ρ x).PosSemidef) ∧\n                  (∀ (x : Option (Fin N)), (ρ x).trace = 1) ∧\n                    (∀ (x z : Option (Fin N)), Commute (ρ x) (ρ z)) ∧\n                      (InformationUnification.Channel.averageState p ρ).PosDef ∧\n                        (InformationUnification.Channel.averageState p ρ).trace = 1 ∧\n                          InformationUnification.Channel.information p ρ = C ∧\n                            (∀ (r : Option (Fin N) → ℝ),\n                                (∀ (x : Option (Fin N)), 0 ≤ r x) →\n                                  ∑ x, r x = 1 →\n                                    InformationUnification.Channel.information r ρ ≤ C) ∧\n                              R < InformationUnification.Channel.petzMoment p ρ t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.information_eq_mutualInformation",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq Y]\n  (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X) (y : Y), 0 ≤ W x y) →\n      InformationUnification.Channel.information p\n          (InformationUnification.QuantumClassical.state W) =\n        InformationUnification.Capacity.mutualInformation p W"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.joint_le_outputLaw",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X) (y : Y), 0 ≤ W x y) →\n      ∀ (x : X) (y : Y), p x * W x y ≤ InformationUnification.Capacity.outputLaw p W y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.optimizer_preserved",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq Y]\n  (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X) (y : Y), 0 ≤ W x y) →\n      (∀ (r : X → ℝ),\n          (∀ (x : X), 0 ≤ r x) →\n            ∑ x, r x = 1 →\n              InformationUnification.Capacity.mutualInformation r W ≤\n                InformationUnification.Capacity.mutualInformation p W) →\n        ∀ (r : X → ℝ),\n          (∀ (x : X), 0 ≤ r x) →\n            ∑ x, r x = 1 →\n              InformationUnification.Channel.information r\n                  (InformationUnification.QuantumClassical.state W) ≤\n                InformationUnification.Channel.information p\n                  (InformationUnification.QuantumClassical.state W)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.outputLaw_nonneg",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X) (y : Y), 0 ≤ W x y) → ∀ (y : Y), 0 ≤ InformationUnification.Capacity.outputLaw p W y"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.petzMoment_eq_moment",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq Y]\n  (p : X → ℝ) (W : X → Y → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X) (y : Y), 0 ≤ W x y) →\n      ∀ (t : ℝ),\n        0 ≤ t →\n          InformationUnification.Channel.petzMoment p\n              (InformationUnification.QuantumClassical.state W) t =\n            InformationUnification.CapacityFractional.moment p W\n              (InformationUnification.Capacity.outputLaw p W) t"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.row_relativeEntropy",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq Y]\n  (p : X → ℝ) (W : X → Y → ℝ) (x : X),\n  InformationUnification.Quantum.relativeEntropy (InformationUnification.QuantumClassical.state W x)\n      (InformationUnification.Channel.averageState p\n        (InformationUnification.QuantumClassical.state W)) =\n    ∑ y, W x y * (Real.log (W x y) - Real.log (InformationUnification.Capacity.outputLaw p W y))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.state_commute",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype Y] [inst_1 : DecidableEq Y] (W : X → Y → ℝ)\n  (x z : X),\n  Commute (InformationUnification.QuantumClassical.state W x)\n    (InformationUnification.QuantumClassical.state W z)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.state_log",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype Y] [inst_1 : DecidableEq Y] (W : X → Y → ℝ) (x : X),\n  CFC.log (InformationUnification.QuantumClassical.state W x) =\n    Matrix.diagonal fun y => ↑(Real.log (W x y))"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.state_posSemidef",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : DecidableEq Y] (W : X → Y → ℝ),\n  (∀ (x : X) (y : Y), 0 ≤ W x y) →\n    ∀ (x : X), (InformationUnification.QuantumClassical.state W x).PosSemidef"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.state_rpow",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype Y] [inst_1 : DecidableEq Y] (W : X → Y → ℝ),\n  (∀ (x : X) (y : Y), 0 ≤ W x y) →\n    ∀ (x : X) (t : ℝ),\n      InformationUnification.QuantumClassical.state W x ^ t = Matrix.diagonal fun y => ↑(W x y ^ t)"
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "module": "InformationUnification.QuantumClassical",
+    "name": "InformationUnification.QuantumClassical.state_trace",
+    "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype Y] [inst_1 : DecidableEq Y] (W : X → Y → ℝ),\n  (∀ (x : X), ∑ y, W x y = 1) →\n    ∀ (x : X), (InformationUnification.QuantumClassical.state W x).trace = 1"
   },
   {
     "axioms": [

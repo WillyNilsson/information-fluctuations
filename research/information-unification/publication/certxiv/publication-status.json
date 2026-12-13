@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "publication_state": "prepared; not yet submitted",
+  "repository": "https://github.com/WillyNilsson/information-fluctuations",
+  "candidate_commit": "c12e44d469301191c494d3b801f0a79e4e64e7d0",
+  "hosted_run": "https://github.com/WillyNilsson/information-fluctuations/actions/runs/49175295929",
+  "agreement_accepted": false,
+  "reference_checks": {
+    "physical": {
+      "total": 14,
+      "verified": 14,
+      "ghost_or_mismatch": 0,
+      "unresolved": 0,
+      "unparsed": 0,
+      "lookup_failed": 0
+    },
+    "capacity": {
+      "total": 6,
+      "verified": 6,
+      "ghost_or_mismatch": 0,
+      "unresolved": 0,
+      "unparsed": 0,
+      "lookup_failed": 0
+    }
+  },
+  "submission_manifest": "publication/certxiv/submission-manifest.json",
+  "papers": [
+    {
+      "key": "physical",
+      "title": "Physical resources, quantum information fluctuations and distinguishability",
+      "pdf": "publication/Physical_Information_Resources.pdf",
+      "source": "publication/physical-submission.tex",
+      "bibliography": "publication/physical.bib",
+      "pdf_sha256": "8fe4b5784bd3a56a6de5a6b93f8719ce8b47a1fe120b8e54ce118da43f03418a",
+      "source_sha256": "e04307e8cf74f7f734458926b60cb37b42fb82306e96e0bfb79d3957742526f0",
+      "bibliography_sha256": "555d25fd507e1d74f925dbbfbeaac06be616ea68deac6cbec3919d9bfc0a92b6",
+      "preview_file": "physical-preview.json",
+      "preview_sha256": "665594971c37473ea66d9c9a47c4e226a38b01c6be7cddf36f1614588b53ef2d"
+    },
+    {
+      "key": "capacity",
+      "title": "Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics",
+      "pdf": "publication/Fixed_Capacity_Renyi_Envelopes.pdf",
+      "source": "publication/capacity-submission.tex",
+      "bibliography": "publication/capacity.bib",
+      "pdf_sha256": "9435a607da6af38888357f3ce91d8a66d03162d2e69621691034be602c6759b4",
+      "source_sha256": "16714109c4254e8114799e099de28ac6c6e3576817f83f5dce9aa6eab72afae8",
+      "bibliography_sha256": "4ddfa80474202e7b8bc8336c2e1b20fc2f31edfe081edecc1f546dfac4ce72a6",
+      "preview_file": "capacity-preview.json",
+      "preview_sha256": "a4b57c28e8a2d3daa232bd001e4bf386541f63186ba3e4d3bc5ffa0897a72156"
+    }
+  ],
+  "reference_warning_resolution": "Explicit DOI links added for de Boor and Crawley-Boevey; both reference checks repeated on the final source.",
+  "verification_state": "Local and hosted strict builds, recursive axiom audits, fresh-kernel replays and input-hash checks passed. Hosted and local compiled statement catalogues agree.",
+  "public_theorems": 807,
+  "modules": 54,
+  "proof_input_count": 89,
+  "publication_blocker": "Temporary author connection and article-specific author agreements await user approval; no terms accepted and no articles submitted.",
+  "reference_findings": {
+    "physical": [],
+    "capacity": []
+  }
+}

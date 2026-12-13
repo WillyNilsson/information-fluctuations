@@ -588,7 +588,8 @@ Primary references:
 
 - C. de Boor, *Divided Differences*, Surveys in Approximation Theory 1
   (2005), 46–69, Section 9. [Author PDF](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf),
-  [arXiv:math/0502036](https://arxiv.org/abs/math/0502036).
+  [arXiv:math/0502036](https://arxiv.org/abs/math/0502036),
+  [DOI](https://doi.org/10.48550/arXiv.math/0502036).
 - M. Fradelizi, M. Madiman, L. Wang, *Optimal Concentration of Information
   Content for Log-Concave Densities*, Theorem 2.3 and Definition 2.2.
   [Author PDF](https://perso.math.u-pem.fr/fradelizi.matthieu/pdf/FMW15-hdp-revised.pdf),

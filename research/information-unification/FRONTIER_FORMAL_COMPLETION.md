@@ -187,8 +187,10 @@ dimensions, the threshold quantifiers, and the zero-background endpoint;
 it found no mathematical or scope issue. This was not an external human
 peer review. A separate targeted compiled-declaration audit was
 resource-terminated with exit code 137 before emitting catalogue rows;
-that attempt is not counted as a pass. The release-wide compiled-declaration
-audit and fresh kernel replay are the authoritative record for the final
+that attempt is not counted as a pass. The subsequent local and hosted
+release-wide compiled-declaration audits and fresh kernel replays both
+passed, including all 66 public declarations in these five modules. Those
+release-wide checks are the authoritative record for the final
 theorem catalogue, axiom checks, and replay status; see
 [VERIFICATION.md](VERIFICATION.md).
 

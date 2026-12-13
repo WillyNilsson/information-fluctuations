@@ -31,7 +31,7 @@ PAPERS = {
         "keywords": ["quantum information", "relative entropy variance", "spectral resources", "Lean", "matrix inequalities"],
     },
     "capacity": {
-        "title": "Rényi moments at capacity: verified finite envelopes and asymptotics",
+        "title": "Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics",
         "pdf": "Fixed_Capacity_Renyi_Envelopes.pdf",
         "plain_summary": (
             "The same best average information rate can conceal very different "

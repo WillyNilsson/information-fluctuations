@@ -1,6 +1,6 @@
 # Formalization and certXiv release: channels, cost distributions and the frontier
 
-13 December 2026. Research direction: Willy Nilsson. Mathematical
+14 December 2026. Research direction: Willy Nilsson. Mathematical
 development, formalization, implementation, writing and internal review:
 ChatGPT.
 
@@ -84,10 +84,17 @@ replay and checked GitHub commit. The registry contains 46 claim groups:
 41 formal groups and five written-proof groups. These groups, and the
 supporting theorem count, are not counts of independent discoveries.
 
-The complete strict build, recursive axiom audit, claim validation,
-fresh-kernel replay and final source-hash check are being rerun for this
-release. The receipts will be replaced only after those checks pass;
-the preceding receipts identify the preceding source bytes explicitly.
+The independent [hosted verification run](https://github.com/WillyNilsson/information-fluctuations/actions/runs/49175295929)
+passed for source commit `c12e44d469301191c494d3b801f0a79e4e64e7d0`.
+It checks **807 public theorem declarations in 54 modules**, including
+**141 additions in ten new modules**, against **89 hashed proof inputs**.
+The strict build, recursive axiom audit, claim validation, fresh-kernel
+replay and final input-hash recheck all passed. Every archived input hash
+matches the local frozen source. The complete local repeat also passed,
+using a two-thread limit after a concurrent build exceeded the local memory
+budget. Its compiled statement catalogue matches the hosted catalogue exactly.
+Both receipts now describe this release. All three hosted numerical outputs
+match the tracked results byte for byte, with no tolerated differences needed.
 
 The [extension review](reviews/CERTXIV_EXTENSION_REVIEW.md) records the
 cross-agent examination of the actual channel, classical refinement,

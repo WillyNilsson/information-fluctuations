@@ -14,15 +14,15 @@
       "pdf": "publication/Physical_Information_Resources.pdf",
       "source": "publication/physical-submission.tex",
       "bibliography": "publication/physical.bib",
-      "pdf_sha256": "8fda31029c749d23e976dec1b82b44378dd960b3e9b8dde690326451769a9a88",
-      "source_sha256": "487b0fc6d56db2f77f5fab7941a7976c1630dae1d6d109e04f1053962a2ba7e8",
+      "pdf_sha256": "8fe4b5784bd3a56a6de5a6b93f8719ce8b47a1fe120b8e54ce118da43f03418a",
+      "source_sha256": "e04307e8cf74f7f734458926b60cb37b42fb82306e96e0bfb79d3957742526f0",
       "bibliography_sha256": "555d25fd507e1d74f925dbbfbeaac06be616ea68deac6cbec3919d9bfc0a92b6",
       "preview_file": "physical-preview.json",
-      "preview_sha256": "748677f12bbbd1128af4e8a676f631a113377af18f8802e1e8d75de6ba095593"
+      "preview_sha256": "665594971c37473ea66d9c9a47c4e226a38b01c6be7cddf36f1614588b53ef2d"
     },
     {
       "key": "capacity",
-      "title": "Rényi moments at capacity: verified finite envelopes and asymptotics",
+      "title": "Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics",
       "pdf": "publication/Fixed_Capacity_Renyi_Envelopes.pdf",
       "source": "publication/capacity-submission.tex",
       "bibliography": "publication/capacity.bib",
@@ -30,7 +30,7 @@
       "source_sha256": "16714109c4254e8114799e099de28ac6c6e3576817f83f5dce9aa6eab72afae8",
       "bibliography_sha256": "4ddfa80474202e7b8bc8336c2e1b20fc2f31edfe081edecc1f546dfac4ce72a6",
       "preview_file": "capacity-preview.json",
-      "preview_sha256": "c6768c9ad03913514a1fc42a77657608b906b602a6e3b06dce09a92af3e61cbb"
+      "preview_sha256": "a4b57c28e8a2d3daa232bd001e4bf386541f63186ba3e4d3bc5ffa0897a72156"
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "earned_tcb": "TCB-0",
+  "proof_system": "Lean 4",
+  "merkle_root": "1f6b572e6362db502f3f28b0428f3b4ff4f03cc4ca4c34528c093e1498059cbb",
+  "citation_summary": {
+    "total": 6,
+    "verified": 6,
+    "ghost_or_mismatch": 0,
+    "unresolved": 0,
+    "unparsed": 0,
+    "lookup_failed": 0
+  },
+  "findings": [],
+  "citations": [
+    {
+      "cite_key": "pinned",
+      "raw_title": "Extremal information variance at fixed capacity",
+      "doi": null,
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "Extremal information variance at fixed capacity",
+      "resolver": "certxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "sason-verdu",
+      "raw_title": "f-Divergence Inequalities",
+      "doi": null,
+      "arxiv_id": "1508.00335v7",
+      "status": "verified",
+      "resolved_title": "$f$-divergence Inequalities",
+      "resolver": "arxiv",
+      "similarity": 1
+    },
+    {
+      "cite_key": "sakai-iwata",
+      "raw_title": "Extremal Relations Between Shannon Entropy and l_alpha-Norm",
+      "doi": null,
+      "arxiv_id": "1601.07678",
+      "status": "verified",
+      "resolved_title": "Extremal Relations Between Shannon Entropy and $\\ell_α$-Norm",
+      "resolver": "arxiv",
+      "similarity": 0.929
+    },
+    {
+      "cite_key": "nussbaum-szkola",
+      "raw_title": "The Chernoff lower bound for symmetric quantum hypothesis testing",
+      "doi": "10.1214/08-AOS593",
+      "doi_url": "https://doi.org/10.1214/08-AOS593",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "The Chernoff lower bound for symmetric quantum hypothesis testing",
+      "resolver": "crossref",
+      "similarity": 1
+    },
+    {
+      "cite_key": "loewner",
+      "raw_title": "Über monotone Matrixfunktionen",
+      "doi": "10.1007/BF01170633",
+      "doi_url": "https://doi.org/10.1007/BF01170633",
+      "arxiv_id": null,
+      "status": "verified",
+      "resolved_title": "�ber monotone Matrixfunktionen",
+      "resolver": "crossref",
+      "similarity": 1
+    },
+    {
+      "cite_key": "nakiboglu",
+      "raw_title": "The Rényi Capacity and Center",
+      "doi": null,
+      "arxiv_id": "1608.02424",
+      "status": "verified",
+      "resolved_title": "The Renyi Capacity and Center",
+      "resolver": "arxiv",
+      "similarity": 0.583
+    }
+  ],
+  "unparsed_lines": [],
+  "artifact": null
+}
