@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-14",
+  "source_snapshot": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+  "parent_research_commit": "da2cf4f5294d46948ff0f97b85774cf6db5e8913",
+  "research_branch": "research/frontier-mechanism-20261214",
+  "research_direction": "Willy Nilsson",
+  "mathematics_computation_review_writing": "ChatGPT",
+  "prior_tracked_files_modified": [],
+  "new_lean_declarations": 0,
+  "lean_replayed_this_round": false,
+  "verification_scope": "Complete written derivations; internal ChatGPT cross-review; exact arithmetic finite counterexample and reproducible diagnostics. No external peer review, new Lean certificate, venue submission, or established novelty claim.",
+  "principal_results": [
+    {
+      "id": "sharp-small-information",
+      "note": "agent-frontier/SHARP_SMALL_INFORMATION_LAW.md",
+      "claim": "At fixed positive contrast and J<=j, the exact leading V/sqrt(D) supremum is sqrt(j/2), including prescribed exact contrast."
+    },
+    {
+      "id": "local-cubic-resource",
+      "note": "BMV_ATOMIC_LOCAL_BOUND.md",
+      "claim": "BMV atom floor and cubic V/W comparison; optimal dimension exponent one-third and large-x exponential rate two-thirds."
+    },
+    {
+      "id": "bath-bottleneck",
+      "note": "agent-locality/BATH_RESOURCE_COROLLARY.md",
+      "claim": "Cubic resource is bounded by the minimum of local spectral rarity and bath thermal concentration; joint dimension growth Theta(min(d,e)^(1/3)) at fixed x."
+    },
+    {
+      "id": "classical-critical-capacity",
+      "note": "agent-capacity/CLASSICAL_CRITICAL_ASYMPTOTIC.md",
+      "claim": "Complete leading classical high-order capacity asymptotic, including constant; resulting exact quantum/classical separation asymptotic."
+    },
+    {
+      "id": "binary-slope",
+      "note": "agent-capacity/BINARY_SLOPE_AND_INTERIOR_OPTIMA.md",
+      "claim": "Binary first correction reduces to explicit scalar maximum; an interval of orders forces interior optimizers. Global phase classification remains open."
+    },
+    {
+      "id": "conditional-bridge",
+      "note": "agent-frontier/SUBNORMALIZED_CONDITIONAL_BRIDGE.md",
+      "claim": "Subnormalized-reference extension applies to existing conditional-information variance with controlled contrast/J and faithful states. No CMI sharpness claim."
+    }
+  ],
+  "established_ingredients_credited": [
+    "Stahl BMV representation and explicit atomic component",
+    "Nussbaum-Szkola spectral law and known quantum-work third-moment defect",
+    "Shulman-Feder generalized Z-channel and binary capacity prior restriction",
+    "Functional domination of f-divergences",
+    "Established conditional reference, trace inequality and conditional-information variance"
+  ],
+  "diagnostic_records": [
+    "agent-frontier/small_information_diagnostics.json",
+    "agent-locality/locality_checks.json",
+    "bmv_local_diagnostics.json",
+    "agent-capacity/capacity-round2-diagnostics.json"
+  ],
+  "principal_limits": [
+    "Bath Hamiltonians may vary with budgets; the exponential optimization is not a cooling law for one fixed Hamiltonian.",
+    "Local resource bounds apply to the original Gibbs Hamiltonian and include all terms touching the observable support.",
+    "Sharp growth exponents do not resolve exact finite local coefficients or the large-x polynomial prefactor.",
+    "Capacity results concern Petz moments at ordinary capacity, not achievable rate or coding exponent.",
+    "Original finite (B,Delta) optimizer transition remains unresolved.",
+    "Internal independent derivations are AI checks, not external human review."
+  ],
+  "file_sha256_excluding_this_manifest": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "BMV_ATOMIC_LOCAL_BOUND.md": "b1f484e3b5a74d575703f1ff8aee6b7f1bb90fd04d7b384bb09c9bb171c28cd3",
+    "README.md": "7d0ebcc7984b2671dea9597559770dad4764394ad614cd8a65d7eccfd55f29ec",
+    "agent-capacity/BINARY_SLOPE_AND_INTERIOR_OPTIMA.md": "5f44f2094aaf10b5368374e05adead7e74cb7e0db68e5b0dc9abb079f1e53e6c",
+    "agent-capacity/CLASSICAL_CRITICAL_ASYMPTOTIC.md": "18990bc7c7fdecbde9aaad17c453bcf759afa12d921f85f8d3e9fce35cd196f9",
+    "agent-capacity/INTERNAL_REVIEW.md": "9c085754a92bf374a74915b4ad2640d56ad4778957a5eb28d27a737a8c59bbe6",
+    "agent-capacity/capacity-round2-diagnostics.json": "ceea9e7e39803d4ae04cfdd5d11f0c5acea25622b32121641617fdbed2f69381",
+    "agent-capacity/verify_capacity_round2.py": "bf136f52fbedd61695cd897075b81c2222d1fdabdcb4a6e5451f233b518387dc",
+    "agent-frontier/INTERNAL_REVIEW.md": "1ef4acd40d6dbc34288935471c253c7e5f104cbef66e475c90cb660f630a490d",
+    "agent-frontier/SHARP_SMALL_INFORMATION_LAW.md": "f932f616b5d38de02e464604e7ea5d0239e7d804296b22fb6bd4cbe963fab93f",
+    "agent-frontier/SUBNORMALIZED_CONDITIONAL_BRIDGE.md": "154c63c4bcfdcbfd2c2595305eaba3a79aabe84dd5c748e4559b7d1a3e8dca59",
+    "agent-frontier/check_small_information_law.py": "81a9910e98390169735f402e9a46885630b5a479c394648acb536e7702c02ac5",
+    "agent-frontier/small_information_diagnostics.json": "5f41e23c620b659c1e5061f213bc9f0ae6a103e048788991dd2d0be19ec58a0a",
+    "agent-locality/BATH_ASSISTED_LOCAL_FLUCTUATIONS.md": "e9ede93b2c0fe4714a695252d6511325e01c5d7b6e10b33ea6538d5aca3c374f",
+    "agent-locality/BATH_RESOURCE_COROLLARY.md": "9a9267737f60cecca77dba22bb500c66eb459428b96087a48dcea814326255fa",
+    "agent-locality/check_locality.py": "44d3cb443eb7227501d1b8b0658bd14219b9dbbdf81d6d8ee4196c8a3383a340",
+    "agent-locality/locality_checks.json": "c5571a03d6d8fc360243f2edbfe1d06eeb7023370f15c5861b77477afa3220bf",
+    "bmv_local_diagnostics.json": "200d6b8693ce8c7f7de033c0406d3f73f42ad0bc5ed41eac55fecd5288f1e44b",
+    "check_bmv_local_bound.py": "d0a608363c2d434bd568fd58e7b20a772051aa7505c7662db1c4474807e82d3c",
+    "plot_round2.py": "5c9004b332addcd745f59325cf048ad8f49a53791252d21c4c9e2d8624e976cc",
+    "plot_values.json": "0adf08a52603c5a7aa0cd4e7e2c73b738caea3c5a0bbf34c53e7e91688971557",
+    "round2_overview.png": "2e7b0a97a43ba45833526eb76ceba21d9b12eede812f2cd012530271469d9f13",
+    "round2_overview.svg": "c334ea1433d3e872d8f68c1f25c1c4e12f3fd39d6c5abbe1a635a58cba26e48d"
+  }
+}
