@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "publication_state": "prepared; not yet submitted",
+  "publication_state": "Both version1 articles are published on certXiv and earned TCB-0 on the exact submitted source; both AI reviews completed.",
   "repository": "https://github.com/WillyNilsson/information-fluctuations",
   "candidate_commit": "c12e44d469301191c494d3b801f0a79e4e64e7d0",
   "hosted_run": "https://github.com/WillyNilsson/information-fluctuations/actions/runs/49175295929",
-  "agreement_accepted": false,
+  "agreement_accepted": true,
   "reference_checks": {
     "physical": {
       "total": 14,
@@ -55,9 +55,52 @@
   "public_theorems": 807,
   "modules": 54,
   "proof_input_count": 89,
-  "publication_blocker": "Temporary author connection and article-specific author agreements await user approval; no terms accepted and no articles submitted.",
   "reference_findings": {
     "physical": [],
     "capacity": []
-  }
+  },
+  "venue_publications": [
+    {
+      "key": "physical",
+      "id": "certxiv:2612.00085",
+      "url": "https://certxiv.org/abs/certxiv:2612.00085/physical-resources-quantum-information-fluctuations-and-distinguishability",
+      "version": 1,
+      "requested_tcb": "TCB-0",
+      "earned_tcb_at_publication": "TCB-3",
+      "pdf_matches_approved_file": true,
+      "earned_tcb_current": "TCB-0",
+      "verified_commit": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+      "verification_report": "https://certxiv.org/objects/verifications/job-3b356d45a608/X6BMOFR7GVX4HI646INBADETLA/report.json",
+      "ai_review": {
+        "review_id": "rev-b6e94ff8b582",
+        "status": "completed",
+        "composite_score": 71,
+        "ai_generated": true
+      }
+    },
+    {
+      "key": "capacity",
+      "id": "certxiv:2612.00086",
+      "url": "https://certxiv.org/abs/certxiv:2612.00086/r%C3%A9nyi-moments-at-capacity-verified-finite-envelopes-and-classical-quantum",
+      "version": 1,
+      "requested_tcb": "TCB-0",
+      "earned_tcb_at_publication": "TCB-3",
+      "pdf_matches_approved_file": true,
+      "earned_tcb_current": "TCB-0",
+      "verified_commit": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+      "verification_report": "https://certxiv.org/objects/verifications/job-78c0da91572c/JZQCGDIAUW2P5JXRFXEMOBYMRV/report.json",
+      "ai_review": {
+        "review_id": "rev-7b82d9c464d2",
+        "status": "completed",
+        "composite_score": 69,
+        "ai_generated": true
+      }
+    }
+  ],
+  "venue_verification_note": "The independent certXiv GitHub replays both passed at82c81a5ae7fff7dee0ab80725f712930a6995d0c and earned TCB-0. The edition retains the explicitly listed written-proof gaps.",
+  "venue_github_replay_jobs": {
+    "physical": "job-3b356d45a608",
+    "capacity": "job-78c0da91572c"
+  },
+  "temporary_connection": "Revoked after publishing both articles; access and refresh tokens revoked, account probe returned401, and credential files removed."
 }

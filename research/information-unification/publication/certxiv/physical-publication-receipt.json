@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "replay_job_id": "job-0630d17e1458",
+  "replay_status_url": "https://certxiv.org/api/v1/jobs/job-0630d17e1458",
+  "poll_after_seconds": 30,
+  "paper": {
+    "id": "certxiv:2612.00085",
+    "title": "Physical resources, quantum information fluctuations and distinguishability",
+    "authors": [
+      "Willy Nilsson"
+    ],
+    "canonical_url": "https://certxiv.org/abs/certxiv:2612.00085/physical-resources-quantum-information-fluctuations-and-distinguishability",
+    "pdf_url": "/pdf/certxiv:2612.00085.pdf",
+    "source_repo_url": "https://github.com/WillyNilsson/information-fluctuations",
+    "tcb_grade": "TCB-3",
+    "declared_tcb": "TCB-0",
+    "version": 1,
+    "published_at": "2026-12-13"
+  },
+  "key": "physical",
+  "source_repository_commit_at_submission": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+  "verified_proof_commit": "c12e44d469301191c494d3b801f0a79e4e64e7d0",
+  "submission_payload_sha256": "fd02ff36d54d90a572076884c5ba899856814fd0f5f2ffd3cd2f75fbb390db90",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author_agreement_accepted": true,
+  "published_pdf_sha256": "8fe4b5784bd3a56a6de5a6b93f8719ce8b47a1fe120b8e54ce118da43f03418a",
+  "published_pdf_matches_approved_file": true
+}

@@ -21,6 +21,10 @@ claim from the written extensions. The former internal-contrast conjecture
 now has a written proof and yields a two-variable maximum.
 Priority and independent expert review remain outstanding.
 
+## Publication and external verification
+
+Both version1 papers are published on certXiv: [physical resources](https://certxiv.org/abs/certxiv:2612.00085) and [capacity moments](https://certxiv.org/abs/certxiv:2612.00086). Both earned **TCB-0** through independent venue builds and kernel replay of the exact submitted source. The [publication record](CERTXIV_PUBLICATION.md) preserves the edition hashes, verification reports and completed AI reviews. The written-proof gaps listed below remain outside the formal coverage.
+
 ## Read the papers
 
 - [Completion release: new results and remaining formal boundary](RELEASE_NOTES.md)

@@ -1,0 +1,104 @@
+{
+  "review_id": "rev-7b82d9c464d2",
+  "paper_id": "certxiv:2612.00086",
+  "version": 1,
+  "rubric_version": "1.0",
+  "reviewer_model": "gpt-6.2-astra (codex-cli, repository read at commit 82c81a5ae7ff)",
+  "status": "completed",
+  "composite_score": 69,
+  "verdict_code": "major_revisions",
+  "verdict_label": "Conditional — Major Revisions Needed (50–69)",
+  "dimensions": {
+    "clarity_calibration": {
+      "score": 3,
+      "rationale": "The paper explains which information functional it studies and limits its operational claims appropriately. The abstract devotes substantial space to repeated certification statements, while the closing discussion leaves two mathematical questions open that the paper's own estimates can settle."
+    },
+    "evidence_reproducibility": {
+      "score": 3,
+      "rationale": "The dependency pins, build instructions and recorded theorem types support reproduction of the order-two core. The supplied excerpt does not expose the final types for several headline claims or establish proof-input identity between the hosted and submitted commits. No independent replay was performed for this review."
+    },
+    "literature_grounding": {
+      "score": 3,
+      "rationale": "All six references serve identifiable purposes. The earlier weak count bounds and the fixed-entropy spectral overlap are substantive. The exact Sason–Verdú pinpoint attribution could not be checked from the supplied source record, and the paper could identify more precisely which optimization Sakai–Iwata already solves."
+    },
+    "methodological_soundness": {
+      "score": 4,
+      "rationale": "The written proofs establish the stated finite inequality, leading constants and unboundedness on the claimed interval. The quantum upper estimates are uniform over the ensembles in question, and the lower constructions attain exactly the specified capacity. The main corrections concern consequences the authors overlooked when describing the remaining problems."
+    },
+    "originality_significance": {
+      "score": 3,
+      "rationale": "The cost-mean refinement at arbitrary classical optimizers, the comparison of sharp classical and quantum scales, and the fixed-size rare-row construction form a substantive contribution. The capped scalar coefficient, weak count estimates and pure-state entropy extremization have close antecedents. Priority for the combined results remains unresolved."
+    },
+    "problem_formulation": {
+      "score": 4,
+      "rationale": "The resource limits, reference marginals, global optimizer condition, support convention and fixed parameters in each limit are explicit. Minor improvements are to specify extended-real suprema for unbounded families and to use the continuous coefficient at the feasible endpoint d=1, C=0."
+    }
+  },
+  "public_summary": "Recommend revision of certxiv:2612.00086 v1. The written arguments support the strict finite classical bound, the two sharp asymptotic comparisons and the fixed-capacity unboundedness construction as stated. Two conclusions deserve correction before publication: the finiteness threshold above order two can be classified, and a positive classical gap exists at every fixed feasible (d,C,t) in the subcritical and critical range with C>0. The recorded Lean evidence directly supports the balanced order-two core. Certification of the broader abstract claims at the submitted revision is only partially assessable from the supplied artifact. The weighted rubric score is 3.45/5.",
+  "public_strengths": [
+    "The finite classical proof identifies exactly where capacity optimality enters. Equal divergence on active rows gives a common KL budget. The two deficit identities prove T<min(n,m)C, and the positive slope of the supporting line turns that deficit into strictness. The Z-channel verifies why a pointwise replacement R≤min(n,m) fails: it has R=5/2 on a positive cell and M₁=11/8 at its global optimum.",
+    "The large-alphabet comparison has matching constants. The erasure witness uses d−1 inputs and d outputs, so it respects both classical budgets. On the quantum side, the trace inequality gives E_P R≤rank(σ), the KL tail estimate controls the high-likelihood probability, and the Fourier ensemble attains its prescribed entropy as a global Holevo capacity.",
+    "The small-capacity argument explains the sharp factor (d−1)^t. Typical cells consume at least 1−o(1) of the order-two budget, leaving at most d−1+o(1) for the rare event. The exact Fourier profile supplies the matching lower bound. The manuscript also correctly distinguishes a faithful average from faithfulness of each output.",
+    "There is direct formal evidence for part of the paper. Extensions/Dispersion.lean exposes Balanced, charge, tilted_moment and input_moment. Extensions/Laws.lean gives the change-of-output identity and balanced_capacity. The supplied portion of research/information-unification/evidence/audit.log records the strict balanced order-two theorem, global optimality for the Z-channel, its exact moment, and the interior-optimizer theorem with its positivity assumptions."
+  ],
+  "public_weaknesses": [
+    "The closing discussion understates what follows above order two. At C=log(d−1)>0, the old-channel capacity c₀=C+log(1−ηε) is still strictly below log(d−1) and positive for small ε. Every subsequent step of the rare-row construction goes through. For C>log(d−1), the opposite conclusion follows from C≤S(σ). In dimension at most d, any spectrum approaching rank ≤d−1 has limiting entropy at most log(d−1). Thus σ has a uniform positive least eigenvalue at the specified capacity, and σ^(−t) gives a uniform moment bound. This settles finiteness for both envelopes, including d=2 at every positive feasible capacity. The exact finite values are a separate optimization question.",
+    "The requested uniform classical gap already follows at fixed feasible d, C>0 and t. The graph of capacity-achieving channel/prior pairs at capacity C is compact because finite-alphabet mutual information and capacity are continuous. Continuity of M_t at a disappearing output is the step that needs proof. For t<1 that column contributes at most q_y^(1−t). For t=1 it contributes a posterior-weighted average of W_xy over active rows. Binary coarse-graining gives C=D(W_x‖q)≥W_xy log(1/q_y)−log 2 for each such row, so the column tends uniformly to zero as q_y tends to zero. The supremum is therefore attained, and strictness at the maximizer gives a positive gap. Its magnitude is undetermined by this argument.",
+    "The supplied formal evidence has a revision and coverage boundary. lean-toolchain, lakefile.toml and lake-manifest.json identify Lean 4.33.1 and the locked Mathlib revision. research/information-unification/VERIFICATION.md reports hosted success for c12e44d46930, while the submission names 82c81a5ae7ff. The proof-input manifests, hosted receipt, full theorem catalogue and kernel log are listed but omitted from the supplied contents. The visible audit does not display the final arbitrary-support fractional refinement, singular-average quantum limits or supercritical diagonal theorem. The commits may share identical proof inputs. Their identity and the exact types of those exports remain unconfirmed here. TCB-3 is the author's declaration, and the TCB-0 keyword has no claim-specific explanation.",
+    "The abstract advertises faithful-noise persistence and a strict binary separation, while the body gives these claims chiefly as ledger prose. The research README supplies the pure binary witness and explains comparison at the actual noisy capacity. Moving those specifications into the paper would make clear which capacity varies with noise. The displayed finite coefficient also needs its removable value if the feasibility statement is read to include d=1, C=0."
+  ],
+  "reference_assessments": [
+    {
+      "cite_key": "pinned",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "Both citations credit the predecessor for KL-cost weighting and the weak input and output count bounds. The registered variance paper concerns the same capacity constraint, and the retained Extensions/Dispersion.lean exhibits precisely these two weak inequalities. The manuscript reserves strictness and the fractional refinement for the present work. The historical source bytes at the earlier pin were not independently compared."
+    },
+    {
+      "cite_key": "sason-verdu",
+      "verdict": "unverifiable",
+      "cited_in_text": true,
+      "interpretation": "The reference directly concerns functional domination under bounded relative information. With natural logarithms, integrating f_t(r)≤g_t(R_max)φ(r) does give M_t−1≤g_t(R_max)D, and a uniform input gives the pointwise input-count cap. The supplied abstract does not reproduce v7 Theorem 38(b), equation (547), the definition of u_(1+t), or Theorem 9 and Appendix B. The mathematical comparison checks out, but the precise identification of notation, normalization and theorem locations cannot be confirmed from this record."
+    },
+    {
+      "cite_key": "sakai-iwata",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "For the full-support pure Fourier ensemble, C=H(q) and M_t=Σq_j^(1−t). For 0<t<1 this is the power sum of order α=1−t, so the cited fixed-Shannon-entropy norm extremization applies directly to the spectrum problem. A mixed ensemble generally has C=S(σ)−Σp_x S(ρ_x), and the paper supplies a separate upper proof for that class. Its attribution of substantial overlap is fair."
+    },
+    {
+      "cite_key": "nussbaum-szkola",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The eigenvalue laws weighted by squared overlaps are the Nussbaum–Szkoła construction. Mixing the rowwise laws with p_x gives the displayed joint spectral laws. The manuscript derives its entropy and Petz identities by trace expansion and uses the citation specifically for the representation."
+    },
+    {
+      "cite_key": "loewner",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The written proof constructs a holomorphic upper-half-plane function with nonnegative imaginary part and real positive-axis values. These are the conditions needed for the stated application of Löwner's characterization of operator monotonicity. Positivity on the positive half-line then gives operator concavity. The ledger identifies the operator formulation as a written proof."
+    },
+    {
+      "cite_key": "nakiboglu",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "Nakiboğlu studies Rényi information, means, capacity, radius and center, including optimization over priors and reference laws. This directly supports the definitional distinction drawn in the introduction. The manuscript attributes neither its Petz moment bounds nor an operational coding exponent to that paper."
+    }
+  ],
+  "private_feedback_sent": true,
+  "created_at": "2026-12-13T23:58:24+00:00",
+  "ai_generated": {
+    "model": "gpt-6.2-astra (codex-cli, repository read at commit 82c81a5ae7ff)",
+    "digital_source_type": "https://schema.org/TrainedAlgorithmicMediaDigitalSource",
+    "fields": [
+      "composite_score",
+      "verdict_code",
+      "verdict_label",
+      "dimensions",
+      "public_summary",
+      "public_strengths",
+      "public_weaknesses",
+      "reference_assessments"
+    ]
+  }
+}

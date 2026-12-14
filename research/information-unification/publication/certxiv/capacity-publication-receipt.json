@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "replay_job_id": "job-093e95d0e14b",
+  "replay_status_url": "https://certxiv.org/api/v1/jobs/job-093e95d0e14b",
+  "poll_after_seconds": 30,
+  "paper": {
+    "id": "certxiv:2612.00086",
+    "title": "Rényi Moments at Capacity: Verified Finite Envelopes and Classical–Quantum Asymptotics",
+    "authors": [
+      "Willy Nilsson"
+    ],
+    "canonical_url": "https://certxiv.org/abs/certxiv:2612.00086/r%C3%A9nyi-moments-at-capacity-verified-finite-envelopes-and-classical-quantum",
+    "pdf_url": "/pdf/certxiv:2612.00086.pdf",
+    "source_repo_url": "https://github.com/WillyNilsson/information-fluctuations",
+    "tcb_grade": "TCB-3",
+    "declared_tcb": "TCB-0",
+    "version": 1,
+    "published_at": "2026-12-13"
+  },
+  "key": "capacity",
+  "source_repository_commit_at_submission": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+  "verified_proof_commit": "c12e44d469301191c494d3b801f0a79e4e64e7d0",
+  "submission_payload_sha256": "4556bf84d3729732b512471768d5b8e7a85592e86c384f161978a12ae46aa2d4",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author_agreement_accepted": true,
+  "published_pdf_sha256": "9435a607da6af38888357f3ce91d8a66d03162d2e69621691034be602c6759b4",
+  "published_pdf_matches_approved_file": true
+}

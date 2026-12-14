@@ -1,0 +1,16 @@
+{
+  "connection": "Temporary certXiv author connection for articles 2612.00085 and 2612.00086",
+  "revocation_requests": [
+    {
+      "kind": "refresh_token",
+      "status": 200
+    },
+    {
+      "kind": "access_token",
+      "status": 200
+    }
+  ],
+  "post_revocation_account_request_status": 401,
+  "credentials_removed": true,
+  "scope_used": "Publish the two approved manuscripts; no profile changes."
+}

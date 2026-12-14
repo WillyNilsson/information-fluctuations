@@ -28,6 +28,12 @@ This repository contains two manuscripts and their Lean proofs on the relation
 between average information, fluctuations, physical spectral resources and
 the size of a classical or quantum information system.
 
+Both version1 papers are published on certXiv and earned **TCB-0** through
+independent venue replay: [physical resources](https://certxiv.org/abs/certxiv:2612.00085)
+and [capacity moments](https://certxiv.org/abs/certxiv:2612.00086). The
+[publication record](research/information-unification/CERTXIV_PUBLICATION.md)
+links the exact source, edition hashes, verification reports and AI reviews.
+
 ## Read the work
 
 - [Physical resources, quantum information fluctuations and distinguishability](research/information-unification/publication/Physical_Information_Resources.pdf)

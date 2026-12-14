@@ -1,0 +1,155 @@
+{
+  "review_id": "rev-b6e94ff8b582",
+  "paper_id": "certxiv:2612.00085",
+  "version": 1,
+  "rubric_version": "1.0",
+  "reviewer_model": "gpt-6.2-astra (codex-cli, repository read at commit 82c81a5ae7ff)",
+  "status": "completed",
+  "composite_score": 71,
+  "verdict_code": "sound_minor_revisions",
+  "verdict_label": "Sound — Minor Revisions (70–84)",
+  "dimensions": {
+    "clarity_calibration": {
+      "score": 3,
+      "rationale": "The abstract correctly assigns the BMV comparison and complete frontier reduction to written proofs. The qubit example is easy to follow. Historical status statements, reused equation numbers, and ambiguous channel-dispersion notation make the integrated manuscript harder to interpret."
+    },
+    "evidence_reproducibility": {
+      "score": 3,
+      "rationale": "The pinned toolchain, dependency manifest, reproduction instructions, and visible audited theorem types provide substantial evidence for the direct matrix bound, Petz moments, and qubit obstruction. The supplied extract omits the later endpoint types, full receipts, scripts, and manifest comparison needed to bind all reported results to the submitted revision. This review performed no replay."
+    },
+    "literature_grounding": {
+      "score": 3,
+      "rationale": "All 14 dossier works receive substantive prose discussion. The central uses of Stahl, Lieb, divided differences, and log-concave varentropy are faithful. Three detailed attributions exceed what their supplied records establish, one DOI identifies a different edition, and the dossier omits several works used in the appendices."
+    },
+    "methodological_soundness": {
+      "score": 4,
+      "rationale": "The scalar remainder, two quantum variance comparisons, matching limits, finite-copy estimate, and exceptional-block reduction have coherent derivations. The frontier proof handles the zero-block puncture, constrained variations, repeated cubic roots, and closed contrast boundary. The identified support and zero-capacity qualifications are local and leave the faithful-state results intact."
+    },
+    "originality_significance": {
+      "score": 4,
+      "rationale": "The fixed-contrast qubit obstruction and sharp limiting coefficients give a concrete answer to the physical-resource question. Reducing the unrestricted-dimensional frontier to an attained two-variable block maximum adds a substantial structural result. The scalar domination, covariance kernels, and pure-state testing mechanism have established antecedents. Priority for the combination remains open."
+    },
+    "problem_formulation": {
+      "score": 4,
+      "rationale": "The manuscript specifies faithfulness, normalization, log base, the asymmetric background constraint, and the positive-information domain of the all-dimensional supremum. It distinguishes an allowed contrast from an exact contrast and treats the state and channel endpoints at B = 0 separately. The general channel variance needs an explicit optimizing-prior quantifier."
+    }
+  },
+  "public_summary": "I recommend revision of certxiv:2612.00085 v1. The weighted rubric score is 3.55/5. The fixed-contrast counterexample, the background-dependent bounds, and the two sharp limiting regimes follow from the written arguments. The most substantial result is the reduction of the finite-resource supremum to two scalar variables. Its maximum belongs to an exceptional block, and dilution transfers its value to a sequence of normalized state pairs. The abstract correctly describes the full reduction and the finite-contrast BMV comparison as written proofs. The main issue for formal certification is traceability between the submitted revision, the hosted run, and the exact declarations supporting the later claims. The submission declares TCB-3. The recorded outputs support part of the claimed formal coverage, and this review assigns no independently replayed tier.",
+  "public_strengths": [
+    "The counterexample isolates the two resources exactly. In the qubit family L = aX, so the raw second moment is a², while D = a² tanh(b/2)/b. At fixed contrast 2a, the ordinary variance approaches a² = Δ²/4 as D tends to zero. The three-atom Nussbaum–Szkoła law also explains how higher Petz moments can diverge despite the bounded spectrum of L.",
+    "The two branches of (1) control different quantities by identifiable steps. The support bound U ≤ B + M and the first two spectral moment identities give the direct ordinary-variance branch. Tilting Stahl’s compactly supported measure at the normalized endpoint gives canonical variance W. Comparing the logarithmic and arithmetic means then gives c(B)V ≤ W. These steps preserve the centering term and the direction of each inequality.",
+    "The written dimension reduction addresses its hardest cases. The endpoint multipliers yield at most three spectral values each for L and BP−L on a common fiber. The multiplicity count for the resulting (3,3,2) triple gives d² ≤ 12. In the remaining cubic problem, the determinant is A² times Varν(Z)−5. The tilted density lives on a five-dimensional simplex and its log density equals Z up to a constant, so the cited varentropy bound gives precisely the sign required for a boundary minimum. The projection remainder then handles the semidefinite endpoints of the saturation step.",
+    "The testing statement has a quantitative error estimate for the varying states. The pure-tensor overlap is (1−a²/B²)ⁿ and the mixed-state correction is bounded by n exp(−B). Both terms have controlled limits when n/B² tends to a finite τ. The channel analysis likewise distinguishes the fixed-a example, whose V_ch/C grows as 2 log B, from optimization over all channels within a fixed contrast allowance, whose leading growth is B.",
+    "The visible part of research/information-unification/evidence/audit.log contains inspectable types for Quantum.faithful_state_variance_bound, Quantum.faithful_state_petz_moment_bound, the spectral moment identities, and QubitNoGo.complex_state_variance_ratio_unbounded. They quantify over matrices with positivity and trace hypotheses. The last statement includes the actual contrast spectrum {−a,a} and D > 0. The files lean-toolchain, lake-manifest.json, and lakefile.toml identify the build configuration and both default targets."
+  ],
+  "public_weaknesses": [
+    "The submitted artifact is identified as 82c81a5ae7ff. The supplied research/information-unification/VERIFICATION.md identifies c12e44d469301191c494d3b801f0a79e4e64e7d0 as the hosted checked commit. Identical proof inputs would allow that run to support a later documentation revision, but the relevant manifests and receipts are listed without their contents. The audit excerpt ends during the Channel entries. Coverage of the local channel and state endpoints, finite-copy limit, and frontier equivalence is therefore author-reported in this packet. The TCB-0 keyword and the aggregate count of 807 declarations across the research library do not resolve those claim-specific questions.",
+    "Section 3 says exponential normalization is automatic for a classical likelihood. For U = log(P/Q), the exact identity is E_P exp(−U) = Q(supp P). For example, P = (1,0) and Q = (1/2,1/2) give 1/2. Common support suffices and holds in the faithful applications. Section 6 also divides (20) by C before specifying positive capacity. Identical channel rows give C = V = 0.",
+    "Corollary 4 bounds the joint information variance at each given optimizing prior. A channel with several optimizing priors can have several such variances. In the fixed-error operational interpretation, the minimum applies below error 1/2 and the maximum above error 1/2. The single symbol V_ch obscures this distinction outside the unique-prior binary example. The pointwise bound applies to either extremum.",
+    "Appendix C says the finite frontier is undetermined, while Appendix F gives its exact variational characterization. Both appendices use the label (F1) for different identities. There is also a stronger attainment conclusion already available from Appendix C. For any admissible normalized pair, its block quotient is V/D + D ≤ F(B,Δ). Since D > 0, every such pair lies strictly below the frontier, for every finite B and positive Δ.",
+    "The sentence following (24) says the direct variance bound may improve (1). At the same value of M, the direct expression is already one branch of the minimum in (1). The possible gains are over the canonical branch alone or from replacing Δ by the smaller one-sided bound M.",
+    "The supplied records leave theorem-level details unresolved for reybellet2026, schmitt2026, and lambertsorensen2023. The latter two abstracts in particular omit the displayed variance comparison or qubit formulas needed for the manuscript’s specific attribution. The DOI attached to halmos1969 identifies a 1983 reprint. Guţă–Kahn, Nussbaum–Szkoła, Audenaert et al., Fisher, Yu, and Krugljak–Popovych–Samoilenko appear in appendix prose outside the 14-entry dossier. The numerical counts and residuals in MAIN_RESULT.md and VERIFICATION.md are reported diagnostics. Their scripts and raw result files are listed but not shown."
+  ],
+  "reference_assessments": [
+    {
+      "cite_key": "stahl2013",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "Stahl’s finite-matrix BMV theorem supplies a positive Laplace measure for a Hermitian generator and positive semidefinite direction, with support in the spectral interval of that direction. Taking K = MI−L and reflecting the measure gives (12). Taking the direction to be a projection gives support in [0,1] in Appendix F. The normalization, endpoint tilt, and quotient comparisons are derived in this manuscript."
+    },
+    {
+      "cite_key": "reybellet2026",
+      "verdict": "unverifiable",
+      "cited_in_text": true,
+      "interpretation": "The abstract confirms the close overlap in classicalization, the role of Stahl’s measure at order one, the variance reduction, and Bernstein-type refinements for expectation shifts. It does not give the kernel ordering, its hypotheses, or the individually cited lemma, theorem, and corollary statements. The specific set of attributions cannot be fully authenticated from this record. This leaves the independent application of Stahl in (12) intact."
+    },
+    {
+      "cite_key": "sasonverdu2016",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The paper explicitly develops functional domination, best constants for divergence ratios, and bounds under restrictions on relative information. That is the method used to compare the quadratic or exponential remainder with e^(−u)−1+u. The manuscript appropriately limits its attribution to the scalar method."
+    },
+    {
+      "cite_key": "scandi2020",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The cited work treats quasi-isothermal work statistics, coherence corrections to fluctuation–dissipation relations, and higher work cumulants. It supplies relevant precedent for the skew-information discussion. The present manuscript independently identifies its auxiliary-law cumulants as Petz quantities and does not import a work-distribution theorem into the state-pair proof."
+    },
+    {
+      "cite_key": "li2014",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "Li’s spectral random variable has mean D and variance V for quantum hypothesis testing. Expanding its second moment gives Tr ρ(log ρ−log σ)², with centering supplying −D². The manuscript uses these identities at orders one and two and correctly restricts Li’s operational asymptotic to fixed states."
+    },
+    {
+      "cite_key": "tomamicheltan2015",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The cited second-order coding result covers memoryless classical-to-quantum channels and gives channel dispersion its operational role at fixed error. The unique optimal prior of the binary witness makes that use faithful. For the general corollary, taking extrema over optimal priors clarifies the operational notation. The paper claims no uniform coding expansion along the varying qubit family."
+    },
+    {
+      "cite_key": "schmitt2026",
+      "verdict": "unverifiable",
+      "cited_in_text": true,
+      "interpretation": "The verified abstract confirms a tracial joint spectral measure and an application to relative entropy variance. It omits Proposition 6.5, the definition of its classicalized variance, and the direction of the comparison with ordinary variance. The cited comparison note is also outside the supplied extract. The work is relevant, but the specific inequality attribution remains unresolved."
+    },
+    {
+      "cite_key": "laracuentesmith2026",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The abstract explicitly describes an arbitrarily large multiplicative loss of mutual information under arbitrarily weak noise. The manuscript uses this as a concrete limit on a broader fragility claim and distinguishes its own V/D ratio from a before-and-after noise ratio. This comparison serves a scientific purpose and supplies no premise in the variance proof."
+    },
+    {
+      "cite_key": "lambertsorensen2023",
+      "verdict": "unverifiable",
+      "cited_in_text": true,
+      "interpretation": "The guide is relevant to qubit information geometry. Its supplied abstract does not give Appendix B.1 equations (B2) and (B4), identify their variance conventions, or show the substitution producing the stated hyperbolic factor. The manuscript’s logarithmic-mean calculation establishes the factor directly. Its attribution to those particular formulas is unverified."
+    },
+    {
+      "cite_key": "deboor2005",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The contour formula for confluent divided differences and the Genocchi–Hermite simplex representation apply to the entire function e^z(az−b)², including repeated real knots. Six knots give a fifth divided difference and a factor 1/5! with normalized uniform simplex measure. These are the identities needed in (E8)–(E10)."
+    },
+    {
+      "cite_key": "fradelizimadimanwang2015",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The sharp varentropy bound is Var(log f(X)) ≤ n for a log-concave Lebesgue density in dimension n. The exponentially tilted uniform simplex has a log-affine density on its five-dimensional convex support, where log f and Z differ by a constant. Thus n = 5 gives the required determinant sign in (E11)."
+    },
+    {
+      "cite_key": "lieb1973",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "Lieb’s trace concavity applies to ω ↦ Tr exp(H+log ω) for fixed Hermitian H and positive definite ω. Setting H = −L keeps the required variable fixed during the background decomposition. Together with numerator linearity and denominator positivity, its concavity gives the asserted extreme-point comparison in the correct direction."
+    },
+    {
+      "cite_key": "halmos1969",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "Halmos’s two-subspace decomposition gives common blocks of size at most two for two orthogonal projections in finite dimension. The manuscript applies it where L is scalar or affine in a second projection. Its explicit three-dimensional example explains why a two-level background alone is insufficient. The supplied DOI resolves to the 1983 reprint, whereas the manuscript links the 1969 Transactions article. This is an edition metadata error."
+    },
+    {
+      "cite_key": "crawleyboevey2002",
+      "verdict": "accurate_and_relevant",
+      "cited_in_text": true,
+      "interpretation": "The cited work treats the additive Deligne–Simpson problem for prescribed conjugacy classes, irreducibility, and a zero matrix sum. It is direct prior art for the orbit and centralizer dimension argument in Appendix D. The manuscript gives its own rank-nullity proof of the needed inequality and its (3,3,2) specialization."
+    }
+  ],
+  "private_feedback_sent": true,
+  "created_at": "2026-12-13T23:54:00+00:00",
+  "ai_generated": {
+    "model": "gpt-6.2-astra (codex-cli, repository read at commit 82c81a5ae7ff)",
+    "digital_source_type": "https://schema.org/TrainedAlgorithmicMediaDigitalSource",
+    "fields": [
+      "composite_score",
+      "verdict_code",
+      "verdict_label",
+      "dimensions",
+      "public_summary",
+      "public_strengths",
+      "public_weaknesses",
+      "reference_assessments"
+    ]
+  }
+}

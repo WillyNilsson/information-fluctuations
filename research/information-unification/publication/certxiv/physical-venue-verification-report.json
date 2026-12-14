@@ -1,0 +1,197 @@
+{
+  "status": "verified",
+  "commit_sha": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+  "earned_tcb": "TCB-0",
+  "proof_system": "Lean 4 (v4.33.1)",
+  "merkle_root": "3faad096b808e734fc748c2798eb9b67d67cbfb2d6f9bbc015d39e5162b459f5",
+  "docker_isolated": true,
+  "lean_kernel_replayed": true,
+  "python_scripts_ran": true,
+  "claims": [
+    {
+      "claim_key": "jump",
+      "statement": "Verified Lean declaration `jump` in commit 82c81a5ae7",
+      "lean_declaration": "jump",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "log_estimate",
+      "statement": "Verified Lean declaration `log_estimate` in commit 82c81a5ae7",
+      "lean_declaration": "log_estimate",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "relative_error",
+      "statement": "Verified Lean declaration `relative_error` in commit 82c81a5ae7",
+      "lean_declaration": "relative_error",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "large_alphabet",
+      "statement": "Verified Lean declaration `large_alphabet` in commit 82c81a5ae7",
+      "lean_declaration": "large_alphabet",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "small_alphabet",
+      "statement": "Verified Lean declaration `small_alphabet` in commit 82c81a5ae7",
+      "lean_declaration": "small_alphabet",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "alphabet_bound",
+      "statement": "Verified Lean declaration `alphabet_bound` in commit 82c81a5ae7",
+      "lean_declaration": "alphabet_bound",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "six_tight",
+      "statement": "Verified Lean declaration `six_tight` in commit 82c81a5ae7",
+      "lean_declaration": "six_tight",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "rho_eq",
+      "statement": "Verified Lean declaration `rho_eq` in commit 82c81a5ae7",
+      "lean_declaration": "rho_eq",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "log_ge",
+      "statement": "Verified Lean declaration `log_ge` in commit 82c81a5ae7",
+      "lean_declaration": "log_ge",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "rho_anti",
+      "statement": "Verified Lean declaration `rho_anti` in commit 82c81a5ae7",
+      "lean_declaration": "rho_anti",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "calibrated",
+      "statement": "Verified Lean declaration `calibrated` in commit 82c81a5ae7",
+      "lean_declaration": "calibrated",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "recover",
+      "statement": "Verified Lean declaration `recover` in commit 82c81a5ae7",
+      "lean_declaration": "recover",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "of_field",
+      "statement": "Verified Lean declaration `of_field` in commit 82c81a5ae7",
+      "lean_declaration": "of_field",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "of_prime_power",
+      "statement": "Verified Lean declaration `of_prime_power` in commit 82c81a5ae7",
+      "lean_declaration": "of_prime_power",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    },
+    {
+      "claim_key": "exists_generator",
+      "statement": "Verified Lean declaration `exists_generator` in commit 82c81a5ae7",
+      "lean_declaration": "exists_generator",
+      "verifier_kind": "lean4-kernel",
+      "verified": true,
+      "artifact_sha256": null
+    }
+  ],
+  "inspection": {
+    "file_count": 183,
+    "merkle_root": "3faad096b808e734fc748c2798eb9b67d67cbfb2d6f9bbc015d39e5162b459f5",
+    "lean_file_count": 82,
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_theorems": [
+      "jump",
+      "log_estimate",
+      "relative_error",
+      "large_alphabet",
+      "small_alphabet",
+      "alphabet_bound",
+      "six_tight",
+      "rho_eq",
+      "log_ge",
+      "rho_anti",
+      "calibrated",
+      "recover",
+      "of_field",
+      "of_prime_power",
+      "exists_generator",
+      "column_bound",
+      "input_prob",
+      "channel_prob",
+      "input_unique",
+      "cells",
+      "optimized",
+      "capacity_variance",
+      "slack_identity",
+      "certificate_bound",
+      "loss_budget",
+      "sym",
+      "fiber_size",
+      "unique_partner",
+      "together_trans",
+      "append_column",
+      "completion",
+      "mem_block",
+      "own",
+      "eq_block",
+      "constant_block",
+      "classes_parts",
+      "colors_le",
+      "count_anti",
+      "connected_iff",
+      "connected_cuts",
+      "equal_if",
+      "strict_if",
+      "count_insert",
+      "diminishing",
+      "diminish_set",
+      "count_super",
+      "total_anti",
+      "total_super",
+      "select_connected",
+      "total_insert"
+    ],
+    "sorry_hits": [],
+    "custom_axioms": [],
+    "cert_file_count": 0,
+    "code_file_count": 15,
+    "inferred_tcb": "TCB-0",
+    "proof_system": "Lean 4 (v4.33.1)"
+  },
+  "log_text": "Commit: 82c81a5ae7fff7dee0ab80725f712930a6995d0c\nFiles hashed: 183 · SHA-256 Merkle Root: 3faad096b808e734fc748c2798eb9b67d67cbfb2d6f9bbc015d39e5162b459f5\n[lean] certxiv.json lists 1 Lean folder to build.\n[machine] before lake build: memory 7.7 GB total, 6.9 GB available, disk 16.4 GB free.\n[lake build] exit 0 (peak memory 3.6 GB)\n  | 60/3571] Built InformationUnification.QuantumClassical (4.3s)\n  | ✔ [3561/3571] Built InformationUnification.FrontierDilutionLimit (3.9s)\n  | ✔ [3562/3571] Built InformationUnification.QuantumSmallCapacity (4.1s)\n  | ✔ [3563/3571] Built InformationUnification.BoundaryMinimum (4.4s)\n  | ✔ [3564/3571] Built InformationUnification.FrontierDilutionBoundary (5.4s)\n  | ✔ [3565/3571] Built InformationUnification.LocalChannelQubit (9.8s)\n  | ✔ [3566/3571] Built InformationUnification.QuantumSmallLower (5.8s)\n  | ✔ [3567/3571] Built InformationUnification.FrontierEquivalence (5.5s)\n  | ✔ [3568/3571] Built InformationUnification.ChannelLimits (3.5s)\n  | ✔ [3569/3571] Built InformationUnification.FrontierZeroBackground (2.9s)\n  | ✔ [3570/3571] Built InformationUnification (1.8s)\n  | Build completed successfully (3571 jobs).\n[leanchecker] exit 0 (peak memory 6.5 GB)\n  | $ lake env leanchecker Extensions.Alphabets Extensions.Arrays Extensions.Binary Extensions.Certificate Extensions.Completion Extensions.Components Extensions.Design Extensions.Dispersion Extensions.Elementary Extensions.Endpoints Extensions.Entropy Extensions.Fields Extensions.Laws Extensions.OptimalZ Extensions.Packing Extensions.Partition Extensions.Potential Extensions.Prescribe Extensions.Pruning Extensions.Rectangle Extensions.RefinedAlphabet Extensions.Representatives Extensions.Six Extensions.Tree Extensions.Valuations Extensions InformationUnification.BoundaryMinimum InformationUnification.Canonical InformationUnification.Capacity InformationUnification.CapacityFractional InformationUnification.CapacityIntegral InformationUnification.CapacityJensen InformationUnification.CapacityOptimality InformationUnification.CapacityOrders InformationUnification.CapacityStrict InformationUnification.CapacitySupport InformationUnification.Channel InformationUnification.ChannelLimits InformationUnification.ClassicalAsymptotics InformationUnification.ClassicalErasure InformationUnification.ClassicalSupercritical InformationUnification.ClassicalSymmetric InformationUnification.Core InformationUnification.FiniteSample InformationUnification.Frontier InformationUnification.FrontierBlocks InformationUnification.FrontierDilution InformationUnification.FrontierDilutionBoundary InformationUnification.FrontierDilutionLimit InformationUnification.FrontierDimension InformationUnification.FrontierEquivalence InformationUnification.FrontierSaturation InformationUnification.FrontierZeroBackground InformationUnification.InformationBudget InformationUnification.LocalCanonical InformationUnification.LocalChannel InformationUnification.LocalChannelQubit InformationUnification.LocalEndpoint InformationUnification.Oscillation InformationUnification.PhysicalSharpness InformationUnification.Quantum InformationUnification.QuantumAsymptotics InformationUnification.QuantumBudget InformationUnification.QuantumBudgetPSD InformationUnification.QuantumClassical InformationUnification.QuantumDepolarized InformationUnification.QuantumDepolarizedLimit InformationUnification.QuantumDimension InformationUnification.QuantumFourier InformationUnification.QuantumLower InformationUnification.QuantumSeparation InformationUnification.QuantumSmallCapacity InformationUnification.QuantumSmallLower InformationUnification.QuantumSupport InformationUnification.Qubit InformationUnification.QubitNoGo InformationUnification.SharpScalar InformationUnification.SmallCapacity InformationUnification.TensorTesting InformationUnification.TraceExponential InformationUnification\n[lean-build] 81 Lean files compiled; 50 theorems in them were checked by the kernel.\n[lean-build] 1 files with theorems were not compiled by lake build (no library imports them), or could not be told apart from another file of the same module name, so their theorems were not credited as kernel-checked and are not listed: research/information-unification/tools/Audit.lean\n[scripts] certxiv.json lists 3 checks to run.\n[packages] Installed from pypi.org before the scripts ran, by a step that holds no file of the repository and unpacks prebuilt packages without running them: mpmath-1.3.0, numpy-2.3.5, scipy-1.17.0.\n[docker(--network=none,cap-drop=ALL,ro)] research/information-unification/diagnostics/physical_resources.py -> exit 0\n  | 0500029089e-06,\n  |       \"capacity\": 4.050452148634297e-06,\n  |       \"dispersion\": 5.7773714399020285e-05,\n  |       \"channel_V_over_C\": 14.263522263434224,\n  |       \"classical_V_over_C_upper\": 3.5231883119115293\n  |     },\n  |     {\n  |       \"B\": 10000.0,\n  |       \"physical_width\": 2.0,\n  |       \"D_pair\": 0.0001,\n  |       \"V_pair\": 0.99999999,\n  |       \"pair_V_over_D\": 9999.999899999999,\n  |       \"chernoff_exponent\": 1.0000000100247594e-08,\n  |       \"capacity\": 5.201743788334924e-08,\n  |       \"dispersion\": 9.80790656537206e-07,\n  |       \"channel_V_over_C\": 18.855035858103207,\n  |       \"classical_V_over_C_upper\": 3.5231883119115293\n  |     }\n  |   ]\n  | }\n[docker(--network=none,cap-drop=ALL,ro)] research/information-unification/diagnostics/renyi_envelope.py -> exit 0\n  | \"dimension\": 5,\n  |       \"negative_log_capacity\": 10,\n  |       \"order_shift\": 0.5,\n  |       \"quantum_excess_over_scale\": 0.8134072156269785\n  |     },\n  |     {\n  |       \"dimension\": 5,\n  |       \"negative_log_capacity\": 30,\n  |       \"order_shift\": 0.5,\n  |       \"quantum_excess_over_scale\": 0.9132648423789199\n  |     },\n  |     {\n  |       \"dimension\": 5,\n  |       \"negative_log_capacity\": 100,\n  |       \"order_shift\": 0.5,\n  |       \"quantum_excess_over_scale\": 0.9664669961143154\n  |     },\n  |     {\n  |       \"dimension\": 5,\n  |       \"negative_log_capacity\": 300,\n  |       \"order_shift\": 0.5,\n  |       \"quantum_excess_over_scale\": 0.986740506833874\n  |     }\n  |   ]\n  | }\n[docker(--network=none,cap-drop=ALL,ro)] research/information-unification/diagnostics/finite_copy.py -> exit 0\n  | opy\": 0.015625,\n  |       \"relative_entropy_variance\": 0.999755859375,\n  |       \"n_times_relative_entropy\": 64.0,\n  |       \"error_lower\": 0.1024558293234405,\n  |       \"error_upper\": 0.1024558293234405,\n  |       \"mixing_error_allowance\": 6.569209407687221e-25\n  |     },\n  |     {\n  |       \"B\": 128,\n  |       \"n\": 16384,\n  |       \"contrast_width\": 2.0,\n  |       \"relative_entropy\": 0.0078125,\n  |       \"relative_entropy_variance\": 0.99993896484375,\n  |       \"n_times_relative_entropy\": 128.0,\n  |       \"error_lower\": 0.10246642094545493,\n  |       \"error_upper\": 0.10246642094545493,\n  |       \"mixing_error_allowance\": 4.2143078361373324e-52\n  |     }\n  |   ]\n  | }"
+}
