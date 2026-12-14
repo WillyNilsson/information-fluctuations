@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-14",
+  "source_commit": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+  "research_branch": "research/frontier-mechanism-20261214",
+  "research_direction": "Willy Nilsson",
+  "mathematics_computation_review_writing": "ChatGPT",
+  "existing_tracked_files_modified": [],
+  "proof_status": "Written derivations; internally cross-reviewed by ChatGPT agents. Not newly Lean-certified, externally peer-reviewed, or established for literature priority.",
+  "source_recovery": {
+    "source_commit": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+    "independent_source_hash_check": {
+      "proof_inputs_checked": 89,
+      "evidence_files_checked": 7,
+      "mismatches": []
+    },
+    "public_theorem_count_in_catalogue": 807,
+    "module_count_in_catalogue": 54,
+    "axioms_in_catalogue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hosted_checked_commit": "c12e44d469301191c494d3b801f0a79e4e64e7d0",
+    "this_turn_recompiled_lean": false,
+    "written_claim_ids": [
+      "canonical-refinement",
+      "exceptional-block-reduction",
+      "two-dimensional-block-sufficiency",
+      "frontier-dimension-three",
+      "frontier-internal-contrast-saturation"
+    ],
+    "conjecture_ids_in_registry": []
+  },
+  "result_notes": [
+    {
+      "path": "agent-frontier/FRONTIER_DECOMPOSITION.md",
+      "scope": "Exact remainder decomposition, additive upper bound, leading large-background frontier expansion; depends on source written exceptional-block reduction."
+    },
+    {
+      "path": "DIMENSION_AND_SAMPLE_COST.md",
+      "scope": "Fixed-resource dimension gap Theta(1/d) and matching-order discrimination copy cost; depends on source written block equivalence and local coefficient."
+    },
+    {
+      "path": "agent-mechanism/MECHANISM_CONNECTIONS.md",
+      "scope": "RMS modular-frequency comparison, known Falk-Bruch application, local Gibbs information consequences, finite-gate computational obstruction."
+    },
+    {
+      "path": "agent-recovery/SUPERCRITICAL_PHASE_DIAGRAM.md",
+      "scope": "Exact supercritical quantum capacity moment envelope, critical separation, nonmatching classical lower construction; related entropy-extremization prior art credited."
+    }
+  ],
+  "diagnostic_records": [
+    "agent-frontier/frontier_decomposition_diagnostics.json",
+    "dimension_cost_results.json",
+    "agent-mechanism/mechanism_checks.json",
+    "agent-recovery/supercritical-diagnostics.json"
+  ],
+  "limitations": [
+    "No fresh Lean replay; the recovered 89 proof-input and seven evidence hashes match the source receipt.",
+    "Numerical optimizer outputs are diagnostics, including explicitly recorded failures; they are not universal certificates.",
+    "Exact finite-parameter frontier optimizer and transition remain open.",
+    "The exact finite classical supercritical moment envelope and its critical logarithmic correction remain open.",
+    "The local Gibbs coefficient is volume-independent but deliberately non-sharp.",
+    "The circuit-counting example is existential and gives no efficiently preparable explicit hard-state family."
+  ],
+  "file_sha256_excluding_this_manifest": {
+    "DIMENSION_AND_SAMPLE_COST.md": "940336680cf89d615b9fb4931321adf05d8064ddb8ca8613e3385933140e70fc",
+    "README.md": "a71e86e4dd5884c59e6400c6b9f7c631a37552843a04ea30821617b2cb6c7a0d",
+    "agent-frontier/FRONTIER_DECOMPOSITION.md": "075e001d940e6f01441d2d4f959d41f082b9cec6a9db4b3bcfb7c5968c974f89",
+    "agent-frontier/INTERNAL_REVIEW.md": "0830aa993d6f6213c10990373ab5e3c211a8c99897bfd8c6d9908797684b45f2",
+    "agent-frontier/check_frontier_decomposition.py": "d8981443df761efa5ac9cd76873d485b758fd35196c0d8073a85d4b6528eab3d",
+    "agent-frontier/frontier_decomposition_diagnostics.json": "d3875399f82a0d72addcb526524d6edc6e60cb4c98c9e5a2ae8894a5e2cef917",
+    "agent-mechanism/MECHANISM_CONNECTIONS.md": "9adada1296d792c44af9f2d311af7e9b72d73922ffc70e8602f52c8a46acf98d",
+    "agent-mechanism/check_mechanisms.py": "0f839fcd881f5b70a31064ec4faa05bfed38588be2cb72fb7daef986e0129e25",
+    "agent-mechanism/mechanism_checks.json": "5c8788da025b768b27e380a384dbd717b5ee65860d54bdd2631d552d2d19bf40",
+    "agent-recovery/RECOVERY_LEDGER.md": "8a8e204ae85e2b19ea71045f35b1714be9d13c7184db7601ee1f47f1b9626303",
+    "agent-recovery/SUPERCRITICAL_PHASE_DIAGRAM.md": "f1e4c0c0f64a422d87ebc6c99b6629d1bbbbcad021db7bf2a0e5fe538a96aaf5",
+    "agent-recovery/recovery-status.json": "3097fcf74ec2584a92487433d6761d5a74fd52f77d5102351b75cd620740620f",
+    "agent-recovery/supercritical-diagnostics.json": "406e14ceb112dc1a2a1602b5bb00f9e82eea49cdfc85adfc01239d264f871a50",
+    "agent-recovery/verify_supercritical.py": "677d47d79bb9c7343a88273431bfd61275efa3a386f6887606de59319c6f412a",
+    "check_dimension_cost.py": "6ab725dbec0a5cafba90851182ac6070c5a38b75eedbe2b5b431f6e833024b0e",
+    "dimension_cost_results.json": "b5de15f44996ed6ecaf3da677197f2c602f048a98e3edc8cf3ee8ed69a0e1a32",
+    "discovery_overview.png": "92b0d238f49ec7cd2de787cb7db3a3b8e53af06a3995792b7a441e6c62e56107",
+    "discovery_overview.svg": "97eefade6b1eb8ddcc0ec24c73c0ea141a587bb08b5bf1f4e6091104c483a124",
+    "plot_discovery.py": "02f190ae6e98c39c55b361baaabff7d1ab1d262491f641fd625e7a18927c8a91"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source_commit": "82c81a5ae7fff7dee0ab80725f712930a6995d0c",
+  "independent_source_hash_check": {
+    "proof_inputs_checked": 89,
+    "evidence_files_checked": 7,
+    "mismatches": []
+  },
+  "public_theorem_count_in_catalogue": 807,
+  "module_count_in_catalogue": 54,
+  "axioms_in_catalogue": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "hosted_checked_commit": "c12e44d469301191c494d3b801f0a79e4e64e7d0",
+  "this_turn_recompiled_lean": false,
+  "written_claim_ids": [
+    "canonical-refinement",
+    "exceptional-block-reduction",
+    "two-dimensional-block-sufficiency",
+    "frontier-dimension-three",
+    "frontier-internal-contrast-saturation"
+  ],
+  "conjecture_ids_in_registry": []
+}

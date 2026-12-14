@@ -1,0 +1,215 @@
+{
+  "status": "passed",
+  "scope": "high-precision diagnostic only; not a numerical global certificate",
+  "seed": 2026121401,
+  "decimal_precision": 90,
+  "identities": {
+    "case_count": 348,
+    "direct_matrix_cases": 87,
+    "max_scalar_relative_error": "1.85063526948e-70",
+    "max_direct_matrix_relative_error": "3.812909064e-74",
+    "minimum_additive_upper_gap": "0.020297016536"
+  },
+  "asymptotic_witnesses": [
+    {
+      "B": "12.0",
+      "Delta": "0.1",
+      "explicit_block_ratio": "12.084202334447372046",
+      "normalized_qubit_ratio": "12.084164516523503498",
+      "block_gap_over_predicted_leading_gap": "0.853742216732729251",
+      "qubit_gap_over_predicted_leading_gap": "0.855785984405123902",
+      "block_G": "3.67908195559e-5",
+      "normalized_D": "3.67908194139e-5"
+    },
+    {
+      "B": "20.0",
+      "Delta": "0.1",
+      "explicit_block_ratio": "20.099464066923811266",
+      "normalized_qubit_ratio": "20.099463361451466341",
+      "block_gap_over_predicted_leading_gap": "0.948797608478964725",
+      "qubit_gap_over_predicted_leading_gap": "0.95004655261667812",
+      "block_G": "7.05081600282e-7",
+      "normalized_D": "7.05081600282e-7"
+    },
+    {
+      "B": "40.0",
+      "Delta": "0.1",
+      "explicit_block_ratio": "40.099999949972456928",
+      "normalized_qubit_ratio": "40.09999994994040146",
+      "block_gap_over_predicted_leading_gap": "0.975409582983240569",
+      "qubit_gap_over_predicted_leading_gap": "0.976034582919267606",
+      "block_G": "3.20554677503e-11",
+      "normalized_D": "3.20554677503e-11"
+    },
+    {
+      "B": "80.0",
+      "Delta": "0.1",
+      "explicit_block_ratio": "80.099999999999999791",
+      "normalized_qubit_ratio": "80.099999999999999791",
+      "block_gap_over_predicted_leading_gap": "0.987704884447570607",
+      "qubit_gap_over_predicted_leading_gap": "0.988017384447570607",
+      "block_G": "6.6071251902e-20",
+      "normalized_D": "6.6071251902e-20"
+    },
+    {
+      "B": "120.0",
+      "Delta": "0.1",
+      "explicit_block_ratio": "120.1",
+      "normalized_qubit_ratio": "120.1",
+      "block_gap_over_predicted_leading_gap": "0.991803256298380919",
+      "qubit_gap_over_predicted_leading_gap": "0.992011589631714252",
+      "block_G": "1.36183000197e-28",
+      "normalized_D": "1.36183000197e-28"
+    },
+    {
+      "B": "12.0",
+      "Delta": "0.5",
+      "explicit_block_ratio": "12.465191708919147527",
+      "normalized_qubit_ratio": "12.464789823095475675",
+      "block_gap_over_predicted_leading_gap": "0.896336429868806792",
+      "qubit_gap_over_predicted_leading_gap": "0.906685254623466085",
+      "block_G": "0.000397269263947",
+      "normalized_D": "0.000397269261198"
+    },
+    {
+      "B": "20.0",
+      "Delta": "0.5",
+      "explicit_block_ratio": "20.498870244638311903",
+      "normalized_qubit_ratio": "20.498862838141616284",
+      "block_gap_over_predicted_leading_gap": "0.95301982469852693",
+      "qubit_gap_over_predicted_leading_gap": "0.959267671287139164",
+      "block_G": "7.4048769966e-6",
+      "normalized_D": "7.4048769966e-6"
+    },
+    {
+      "B": "40.0",
+      "Delta": "0.5",
+      "explicit_block_ratio": "40.499999894846261109",
+      "normalized_qubit_ratio": "40.499999894509890799",
+      "block_gap_over_predicted_leading_gap": "0.976915648760638864",
+      "qubit_gap_over_predicted_leading_gap": "0.98004064862771779",
+      "block_G": "3.36370307107e-10",
+      "normalized_D": "3.36370307107e-10"
+    },
+    {
+      "B": "80.0",
+      "Delta": "0.5",
+      "explicit_block_ratio": "80.499999999999999561",
+      "normalized_qubit_ratio": "80.499999999999999561",
+      "block_gap_over_predicted_leading_gap": "0.988457860941489732",
+      "qubit_gap_over_predicted_leading_gap": "0.990020360941489731",
+      "block_G": "6.93310913354e-19",
+      "normalized_D": "6.93310913354e-19"
+    },
+    {
+      "B": "120.0",
+      "Delta": "0.5",
+      "explicit_block_ratio": "120.5",
+      "normalized_qubit_ratio": "120.5",
+      "block_gap_over_predicted_leading_gap": "0.992305240627660021",
+      "qubit_gap_over_predicted_leading_gap": "0.993346907294326688",
+      "block_G": "1.42902030054e-27",
+      "normalized_D": "1.42902030054e-27"
+    },
+    {
+      "B": "12.0",
+      "Delta": "2.0",
+      "explicit_block_ratio": "13.941316325387450683",
+      "normalized_qubit_ratio": "13.938678805981774726",
+      "block_gap_over_predicted_leading_gap": "0.925786583456054781",
+      "qubit_gap_over_predicted_leading_gap": "0.967395771965487719",
+      "block_G": "0.0026270111456",
+      "normalized_D": "0.00262701113163"
+    },
+    {
+      "B": "20.0",
+      "Delta": "2.0",
+      "explicit_block_ratio": "21.998139275799491886",
+      "normalized_qubit_ratio": "21.998090907014036133",
+      "block_gap_over_predicted_leading_gap": "0.961622832156821862",
+      "qubit_gap_over_predicted_leading_gap": "0.986619835175993719",
+      "block_G": "4.83652222386e-5",
+      "normalized_D": "4.83652222386e-5"
+    },
+    {
+      "B": "40.0",
+      "Delta": "2.0",
+      "explicit_block_ratio": "41.999999827649015381",
+      "normalized_qubit_ratio": "41.999999825452812676",
+      "block_gap_over_predicted_leading_gap": "0.980960121319068605",
+      "qubit_gap_over_predicted_leading_gap": "0.993460121113811173",
+      "block_G": "2.19620269808e-9",
+      "normalized_D": "2.19620269808e-9"
+    },
+    {
+      "B": "80.0",
+      "Delta": "2.0",
+      "explicit_block_ratio": "81.999999999999999283",
+      "normalized_qubit_ratio": "81.999999999999999278",
+      "block_gap_over_predicted_leading_gap": "0.990480073050552841",
+      "qubit_gap_over_predicted_leading_gap": "0.996730073050552841",
+      "block_G": "4.52671123623e-18",
+      "normalized_D": "4.52671123623e-18"
+    },
+    {
+      "B": "120.0",
+      "Delta": "2.0",
+      "explicit_block_ratio": "122.0",
+      "normalized_qubit_ratio": "122.0",
+      "block_gap_over_predicted_leading_gap": "0.993653382033701959",
+      "qubit_gap_over_predicted_leading_gap": "0.997820048700368626",
+      "block_G": "9.33024726229e-27",
+      "normalized_D": "9.33024726229e-27"
+    },
+    {
+      "B": "12.0",
+      "Delta": "8.0",
+      "explicit_block_ratio": "19.925424097221586417",
+      "normalized_qubit_ratio": "19.912284850824343363",
+      "block_gap_over_predicted_leading_gap": "0.94759931614507135",
+      "qubit_gap_over_predicted_leading_gap": "1.1145532575232111",
+      "block_G": "0.0131269880742",
+      "normalized_D": "0.0131269880553"
+    },
+    {
+      "B": "20.0",
+      "Delta": "8.0",
+      "explicit_block_ratio": "27.997666478675767471",
+      "normalized_qubit_ratio": "27.997426238562026539",
+      "block_gap_over_predicted_leading_gap": "0.971330824828623501",
+      "qubit_gap_over_predicted_leading_gap": "1.07133103713165418",
+      "block_G": "0.000240235993048",
+      "normalized_D": "0.000240235993048"
+    },
+    {
+      "B": "40.0",
+      "Delta": "8.0",
+      "explicit_block_ratio": "47.999999784977830246",
+      "normalized_qubit_ratio": "47.999999774070969148",
+      "block_gap_over_predicted_leading_gap": "0.985719755228855147",
+      "qubit_gap_over_predicted_leading_gap": "1.03571975506328964",
+      "block_G": "1.09068610898e-8",
+      "normalized_D": "1.09068610898e-8"
+    },
+    {
+      "B": "80.0",
+      "Delta": "8.0",
+      "explicit_block_ratio": "87.999999999999999107",
+      "normalized_qubit_ratio": "87.999999999999999085",
+      "block_gap_over_predicted_leading_gap": "0.992859881196344624",
+      "qubit_gap_over_predicted_leading_gap": "1.01785988119634462",
+      "block_G": "2.24807163365e-17",
+      "normalized_D": "2.24807163365e-17"
+    },
+    {
+      "B": "120.0",
+      "Delta": "8.0",
+      "explicit_block_ratio": "128.0",
+      "normalized_qubit_ratio": "128.0",
+      "block_gap_over_predicted_leading_gap": "0.995239920797563099",
+      "qubit_gap_over_predicted_leading_gap": "1.01190658746422977",
+      "block_G": "4.63362099121e-26",
+      "normalized_D": "4.63362099121e-26"
+    }
+  ]
+}
