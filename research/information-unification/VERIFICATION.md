@@ -1,10 +1,18 @@
+# Rényi fourth edition
+
+The historical counts and logs below describe earlier snapshots. For this revision run `bash research/information-unification/tools/check-lean.sh` from the repository root. Consult the CI artifact for this exact commit.
+
+The main inequality is `InformationUnification.Renyi.unit_envelope` in [RenyiUnit](lean/InformationUnification/RenyiUnit.lean). It allows every optimizer, including unused outputs. Its proof uses unit_row, unit_cost and strict_at_one. [RenyiBinary](lean/InformationUnification/RenyiBinary.lean) proves binary_lower, the matching small-capacity lower bound for every strictly smaller coefficient. The upper and lower theorems are the two inequalities defining the limiting coefficient. The paper explains their combination. Arbitrary unrelated declarations from Extensions do not certify these claims.
+
+## Historical baseline
+
 # Verification and limits of the certificate
 
 ## The formal result
 
 The independent `InformationUnification` library is checked with the locked
 **Lean 4.33.1** toolchain and Mathlib revision
-`0df444a360eaa60ab8c11dca51a86af692955474`. The current release contains
+`0df444a360eaa60ab8c11dca51a86af692955474`. The baseline contains
 **807 public theorem declarations in 54 modules**, with **89 hashed proof
 inputs**. Both the complete local verification and independent hosted
 verification passed. The exact module counts and source hashes are in the
