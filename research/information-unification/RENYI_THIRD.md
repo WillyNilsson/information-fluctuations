@@ -1,6 +1,6 @@
 # Rényi moments at capacity, supplementary Lean proofs
 
-This local increment targets [paper v2](https://certxiv.org/abs/certxiv:2612.00086v2) on the [original proof repository](https://github.com/WillyNilsson/information-fluctuations/tree/82c81a5ae7fff7dee0ab80725f712930a6995d0c). It adds seven modules to the existing namespace and leaves the published snapshot untouched.
+This local increment targets [paper v2](https://certxiv.org/abs/certxiv:2612.00086v2) on the [original proof repository](https://github.com/WillyNilsson/information-fluctuations/tree/82c81a5ae7fff7dee0ab80725f712930a6995d0c). It adds eight modules to the existing namespace and leaves the published snapshot untouched.
 
 ## A shorter route to the quantum maximum
 
@@ -30,7 +30,7 @@ The remaining finite assertions are now formalized as follows. All names in this
 | square_representative | Every admissible classical experiment with both alphabet sizes at most d has a square representative with the same moment. |
 | full_dimension | When information exceeds log(d−1), any allowed quantum output space of dimension at most d has dimension exactly d. |
 
-RenyiCompact.lean encodes a feasible experiment using the continuous entropy difference and a closed family of inequalities against **all** competing priors. The equivalence feasible_iff verifies the relation to the original mutual information. At disappearing outputs the row bound is W(−log q) ≤ C+1 on active cells, from the nonnegative divergence cost and x log x ≥ x−1. For 0<t≤1 each moment summand is bounded by W^t because pW≤q≤q^t. Together these prove continuity even at t=1. The proof gives existence of a positive gap, with no numerical estimate.
+RenyiCompact.lean encodes a feasible experiment using the continuous entropy difference and a closed family of inequalities against **all** competing priors. The equivalence feasible_iff verifies the relation to the original mutual information. At disappearing outputs the row bound is W(−log q) ≤ C+1 on active cells, from the nonnegative divergence cost and x log x ≥ x−1. For 0<t≤1 each moment summand is bounded by W^t because pW≤q≤q^t. Together these prove continuity even at t=1. The compactness proof gives existence of a positive gap. RenyiDeficit.lean separately proves a quantitative bound. For each active row the deficit is at least C/2. Averaging gives T ≤ (m−1/2)C for m used outputs, and half_envelope transfers this to every optimizing prior with any output budget d ≥ m.
 
 For higher orders the entropy bound forces all outputs to be used. Some output has probability at most 1/d. A deterministic active row reaching it would have divergence at least log d, contradicting balance. Thus a genuinely fractional active cell forces strictness. RenyiPadding.lean handles the alphabet quantifiers. It duplicates input rows with zero prior, pushes competitors back by merging copies, and inserts zero columns. The quantum dimension argument uses the entropy tangent at 1/(d−1).
 
@@ -39,4 +39,4 @@ The Lean statements use a maximum witness and IsMaxOn, rather than a separate ex
 
 ## Replay
 
-From the repository root run `bash research/information-unification/tools/check-lean.sh` on Linux. For just the new dependencies use `lake build InformationUnification.RenyiEndpoint InformationUnification.RenyiPadding InformationUnification.RenyiV2`.
+From the repository root run `bash research/information-unification/tools/check-lean.sh` on Linux. For just the new dependencies use `lake build InformationUnification.RenyiDeficit InformationUnification.RenyiEndpoint InformationUnification.RenyiPadding InformationUnification.RenyiV2`.

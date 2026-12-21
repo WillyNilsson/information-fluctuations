@@ -561,6 +561,17 @@
         "InformationUnification.Renyi.strict_classical",
         "InformationUnification.Renyi.square_representative"
       ]
+    },
+    {
+      "id": "renyi-third-half",
+      "statement": "For positive capacity and 0 < t ≤ 1, every optimizing prior obeys the envelope with the output budget reduced by one half.",
+      "status": "lean_verified",
+      "source": "RENYI_THIRD.md",
+      "lean_declarations": [
+        "InformationUnification.Renyi.row_deficit",
+        "InformationUnification.Renyi.half_cost",
+        "InformationUnification.Renyi.half_envelope"
+      ]
     }
   ]
 }

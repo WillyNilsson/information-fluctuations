@@ -56,6 +56,7 @@ import InformationUnification.BoundaryMinimum
 
 import InformationUnification.RenyiEndpoint
 import InformationUnification.RenyiPadding
+import InformationUnification.RenyiDeficit
 
 /-! Audited entry point for the independent information-resource research.
 Each imported module supplies complete Lean proof terms. The publication's
