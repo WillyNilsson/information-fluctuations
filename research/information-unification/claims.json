@@ -518,6 +518,49 @@
         "InformationUnification.BoundaryMinimum.secondAlong_eq_hessian",
         "InformationUnification.BoundaryMinimum.boundary_minimum"
       ]
+    },
+    {
+      "id": "renyi-third-interior",
+      "statement": "Finite quantum maximum in the open high-order range, parameter uniqueness, and exclusion of smaller output dimensions.",
+      "status": "lean_verified",
+      "source": "RENYI_THIRD.md",
+      "lean_declarations": [
+        "InformationUnification.Renyi.sharp_quantum_interior",
+        "InformationUnification.Renyi.parameters_unique",
+        "InformationUnification.Renyi.full_dimension"
+      ]
+    },
+    {
+      "id": "renyi-third-threshold",
+      "statement": "Unbounded moments above order two for positive capacity through log(d-1), inclusive.",
+      "status": "lean_verified",
+      "source": "RENYI_THIRD.md",
+      "lean_declarations": [
+        "InformationUnification.ClassicalSupercritical.fixed_alphabet_unbounded_le",
+        "InformationUnification.QuantumClassical.fixed_dimension_unbounded_le"
+      ]
+    },
+    {
+      "id": "renyi-third-maximum",
+      "statement": "Both models attain the endpoint value d^t at capacity log d for t>1.",
+      "status": "lean_verified",
+      "source": "RENYI_THIRD.md",
+      "lean_declarations": [
+        "InformationUnification.Renyi.quantum_endpoint",
+        "InformationUnification.Renyi.classical_endpoint",
+        "InformationUnification.Renyi.endpoint_attained"
+      ]
+    },
+    {
+      "id": "renyi-third-compact",
+      "statement": "Classical attainment and strict gaps in their respective ranges, with reduction to square channels.",
+      "status": "lean_verified",
+      "source": "RENYI_THIRD.md",
+      "lean_declarations": [
+        "InformationUnification.Renyi.uniform_gap",
+        "InformationUnification.Renyi.strict_classical",
+        "InformationUnification.Renyi.square_representative"
+      ]
     }
   ]
 }

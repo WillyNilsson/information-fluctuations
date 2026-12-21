@@ -54,6 +54,9 @@ import InformationUnification.FrontierZeroBackground
 import InformationUnification.FrontierSaturation
 import InformationUnification.BoundaryMinimum
 
+import InformationUnification.RenyiEndpoint
+import InformationUnification.RenyiPadding
+
 /-! Audited entry point for the independent information-resource research.
 Each imported module supplies complete Lean proof terms. The publication's
 claim registry distinguishes these statements from remaining written proofs.
