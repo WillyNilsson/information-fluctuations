@@ -1,5 +1,7 @@
 # Information fluctuations under physical and alphabet constraints
 
+[Research branch update — binary switch manuscript and square-alphabet bounds](research/information-unification/exploration/renyi-extrema/RESULTS.md)
+
 **Research direction: Willy Nilsson. Mathematical development, implementation,
 formalization, internal review and writing: ChatGPT.**
 

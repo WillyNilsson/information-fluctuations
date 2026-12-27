@@ -1,0 +1,16 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BinaryPrior.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPlanes.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPlanes.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPlanes.beat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPlanes.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTransition.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTransition.winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTransition.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryTransition.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Prior, Planes, Transition compiled and 14 axiom reports match Lean core.

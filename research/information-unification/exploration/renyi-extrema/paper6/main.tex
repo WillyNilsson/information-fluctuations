@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A last switch between three and two outputs in binary likelihood moments at capacity},pdfauthor={Willy Nilsson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ZV}{M_{\mathrm Z}}
+\newcommand{\NZ}{N_{\mathrm Z}}
+\newcommand{\NU}{N_{\mathrm U}}
+\newcommand{\win}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\allowdisplaybreaks
+\title{A last switch between three and two outputs\\in binary likelihood moments at capacity}
+\author{Willy Nilsson}
+\date{Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We maximize a likelihood moment over binary-input channels of a prescribed Shannon capacity, with any finite output alphabet and a capacity-achieving input law. At the capacity of a Z-channel with error probability $1/320$, we locate the final change of optimizer in an order interval of length $10^{-14}$. Exactly two posterior laws maximize at the change. One uses independent erasure after symmetric transmission, the other is the Z-channel. The optimal value has a corner and the maximizing input law jumps. We prove persistence on an open interval of capacities. The proof uses analytic estimates at the contacts and at unbounded orders, together with finite interval calculations on the remaining sets.
+\end{abstract}
+
+\section{Problem and result}
+Write $W_i$ for the rows of a channel, $\pi$ for an input distribution attaining its Shannon capacity $C$, and $\mu=\pi W$. Use natural logarithms and omit unused outputs. With $t=\alpha-1>0$ and $T=1+t$, the objective is
+\[
+ M_T=\sum_{i,y}\pi_i W_i(y)^{1+t}\mu(y)^{-t},
+ \qquad N=2^{-t}M_T .
+\]
+Thus $t^{-1}\log M_T$ is the R\'enyi divergence of the joint law from the product of its marginals. The normalization $N$ makes the uniform-input comparison especially simple. We identify channels up to relabeling, deletion of null columns and merging or splitting columns with identical posterior distributions.
+
+Let $L=\log 2$, $H(x)=-x\log x-(1-x)\log(1-x)$, with $0\log0=0$, and put
+\[
+ C_0=\log\left(1+\frac{319}{320}\exp\left(-\frac{\log320}{319}\right)\right),
+ \qquad \win=[26.307735,26.31].
+\]
+The following two designs have capacity $C_0$.
+\begin{itemize}
+\item In $\mathrm Z$, the first input gives a private symbol with probability $319/320$ and the common symbol otherwise. The second input always gives the common symbol.
+\item In $\mathrm U_t$, $t\in\win$, use a binary symmetric channel with crossover $z=z_t$ and independently keep its output with probability $C_0/(L-H(z))$. Otherwise give a distinct erasure symbol. Here $z$ is the root in $(5\cdot10^{-9},7\cdot10^{-9})$ of
+\begin{equation}\label{tangent}
+ F'(z)=\frac{F(1/2)-F(z)}{L-H(z)}H'(z),\qquad
+ F(w)=1-w^T-(1-w)^T .
+\end{equation}
+\end{itemize}
+\begin{theorem}\label{main}
+At $C_0$ there is an order
+\[
+ 27.30773513924514<\alpha_*<27.30773513924515
+\]
+with precisely the following maximizers among all binary-input channels of arbitrary finite output size.
+\begin{enumerate}
+\item For $27.307735\le\alpha<\alpha_*$ only $\mathrm U_{\alpha-1}$ maximizes.
+\item At $\alpha_*$ exactly $\mathrm U_{\alpha_*-1}$ and $\mathrm Z$ maximize.
+\item For every real $\alpha>\alpha_*$ only $\mathrm Z$ maximizes.
+\end{enumerate}
+The smaller input probability changes from $1/2$ to $0.49624787245\ldots$. The right derivative of the maximum of $N$ exceeds the left derivative by more than $0.0005$. This form of the last switch persists for capacities in an open interval about $C_0$, allowing the Z error, retention probability and crossing order to vary.
+\end{theorem}
+The numerical enclosure concerns $C_0$. We give neither a width for the capacity interval nor a classification below order $27.307735$. Since multiplication by $2^t$ is smooth and positive, the maximum of $M_T$ also has a corner. At the tie the two designs require different priors, so merely revealing a random choice between them does not give a family of additional maximizing laws.
+
+\paragraph{Context.}
+The objective with a capacity-achieving law occurs in Nilsson \cite{nilsson}. The endpoint of the feasible prior range has a close precedent in Shulman and Feder \cite{sf}. Their comparison of uniform-input information at fixed capacity also yields the minimum prior with equality. Indeed, match the second-row divergence at the optimal first-input mass $p$ by choosing Z success $s=(1-e^{-C})/p$. Their crossing argument for Lemma 3 bounds the Z second-row divergence from above by the original divergence at input masses $u>p$, strictly except for an effective Z. Integrating $(I(u)/u)'=-D(W_2\Vert\mu_u)/u^2$ to $1$, with $I$ mutual information and $\mu_u=uW_1+(1-u)W_2$, gives $I_{\mathrm Z}(p)\le C$. Thus $I'_{\mathrm Z}(p)\le0$ and the maximizing Z mass is at most $p$. At that mass the second-row divergence gives a Z capacity at most $C$. Z capacity increases strictly with success, as follows by differentiating $H(us)-uH(s)$ in $s$. This yields the minimum-prior assertion. We give an independent argument in the specific range needed here.
+
+Earlier bounds on optimal input masses include Majani's two-output result \cite{majani} and Liang's general bound \cite{liang}. Extremal comparisons within binary symmetric-output classes include Gallager quantities \cite{gfm} and Sibson information \cite{hirche}. The latter optimizes an output reference. Our reference is fixed by the joint law, and asymmetric competitors are essential. The comparison here concerns the full optimizer set near a particular final switch. We make no priority claim.
+
+\section{Posterior laws and the Z endpoint}
+Write $p\le1/2$ for the first input mass, $q=1-p$, and $X$ for its posterior under the output law. Put $h(x)=x\log x$, $g(x)=h(1-x)$. For positive capacity both inputs occur. The exact constraints are
+\begin{equation}\label{constraints}
+ \E X=p,\qquad \E h(X)=p(C+\log p),\qquad
+ \E g(X)=q(C+\log q).
+\end{equation}
+Indeed, mutual information has derivative equal to the difference of the two row divergences, so both divergences equal $C$. Conversely, an atom of mass $v$ at $x$ specifies a column $(vx/p,v(1-x)/q)$. Equation \eqref{constraints} gives stochastic rows and equal divergences, hence optimality by concavity. We have
+\begin{equation}\label{moment}
+ M_T=p^{-t}\E P(X)+q^{-t}\E B(X),\qquad
+ P(x)=x^T,\quad B(x)=(1-x)^T .
+\end{equation}
+
+For Z error $\varepsilon$ near $1/320$, set
+\[
+ u=\varepsilon^{\varepsilon/(1-\varepsilon)},\quad
+ C=\log(1+(1-\varepsilon)u),\quad e_0=e^{-C},\quad
+ a=e_0u,\quad q_a=1-a,\quad b=\varepsilon u .
+\]
+The Z posterior is $b,1$ with masses $e_0,1-e_0$, respectively. Substitution verifies \eqref{constraints} at $p=a$, using $q_a=e_0(1-b)$ and $\log u=\varepsilon\log b$. This parametrizes nearby capacities since the logarithmic derivative of $(1-\varepsilon)u$ is $\log\varepsilon/(1-\varepsilon)^2<0$. In particular
+\begin{equation}\label{Zval}
+ \NZ=2^{-t}\ZV=(1-e_0)(2a)^{-t}
+ +e_0 b\left(\frac b{2a}\right)^t
+ +e_0(1-b)\left(\frac{1-b}{2q_a}\right)^t .
+\end{equation}
+
+Hold $b$ fixed as $p$ varies. For $j=h,g,P,B$ define
+\[
+ D_j(x)=j(x)-j(b)-j'(b)(x-b),\quad
+ d=D_h(1)=-\log b-1+b,\quad
+ \beta_j=D_j(1)/d,\qquad R_j=\beta_jD_h-D_j .
+\]
+Then $R_j$ vanishes doubly at $b$ and vanishes at $1$. The sum $j+R_j$ interpolates $j$ in the span of $1,x,h$. Its expectation is
+\begin{align*}
+ A_j(p)&=j(1)+q\frac{j(b)-j(1)}{1-b}+\beta_j U(p),\\
+ U(p)&=p(C+\log p)-q h(b)/(1-b),\\
+ W(p)&=A_g(p)-q(C+\log q)=\E R_g(X).
+\end{align*}
+Both $U(a)$ and $W(a)$ vanish. The ratios $D_g/D_h$ and $D_P/D_h$ increase strictly. To see this, integrate the increasing ratios $g''/h''=x/(1-x)$ and $P''/h''=tT x^t$ from $b$ to $x$ as weighted averages, first for derivative differences and again for function remainders. On the left of $b$ the averages increase as the lower endpoint moves right. Thus $R_g,R_P$ are positive except at $b,1$.
+
+\begin{lemma}\label{floor}
+At $C_0$ and throughout a neighborhood, $p\ge a$ with equality only for the Z law.
+\end{lemma}
+\begin{proof}
+From \eqref{constraints}, $p\ge1-e_0>.494$. Directly,
+\[
+ U'=1+C+\log p+h(b)/(1-b),\qquad
+ W'=1+\log(q/q_a)+\beta_g U',\quad \beta_g=(1-b)/d.
+\]
+At $C_0$ we have $.68259<C<.68260$, $.00306<b<.00307$, $.49624<a<.49625$. Thus $U',W'>0$ on $[.494,.5]$, with slack. Since $W(p)\ge0$, $p\ge a$. At equality the zeros of $R_g$ and the mean determine the law.
+\end{proof}
+
+\section{A comparison close to the uniform prior}
+For this section $t\in\win$. Write $\delta=L-C$, and set
+\[
+ J(w)=-w\log w+(1-w)\log(1-w),\qquad
+ G(w)=1-2w+w^T-(1-w)^T.
+\]
+Define $\lambda=(F(1/2)-F(z))/(L-H(z))$ and
+\[
+ Q(w)=F(w)-F(z)-\lambda(H(w)-H(z)),\quad
+ b_Y=\frac{Y(z)}{1-2z},\quad R_Y(w)=Y(w)-b_Y(1-2w)\quad(Y=J,G).
+\]
+Here $R_J,R_G$ use this separate two-point definition.
+
+\begin{lemma}\label{chord}
+Equation \eqref{tangent} has exactly one root in the specified interval. For $0\le w\le1/2$, $Q\ge0$ with equality precisely at $z,1/2$. For every $26\le k\le27$, setting $V=900R_J+kR_G$, we have
+\begin{equation}\label{either}
+ V^2\le4(15+47000H)Q\qquad\text{or}\qquad Q\ge10^{-4}|V|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The finite calculation described in Section~\ref{replay} gives opposite signs $-,+$ for the left minus right side of \eqref{tangent} at the stated endpoints. Across the entire root interval it gives
+\[
+ 1.4426<\lambda<1.44270,\quad 0<b_J<2\cdot10^{-7},
+ \quad 0<b_G<3\cdot10^{-7},\quad H(z)<\delta<.01056.
+\]
+At any root the derivative of the secant slope with respect to $z$ vanishes. The derivative of the root equation there is therefore $Q''(z)>0$ by the next estimate. This proves uniqueness in that interval and smooth dependence on $t$.
+
+On $0<w\le10^{-7}$,
+\[
+ Q''(w)=\frac{\lambda}{w(1-w)}-Tt(w^{t-1}+(1-w)^{t-1})\ge1.43/w.
+\]
+The double zero gives $Q\ge1.43(w-z)^2/(2\cdot10^{-7})$, including at zero. By concavity of $J$ its secant slopes from $z$ are positive and bounded by $J(z)/z<20$ there. Since $|G'|<30$, $|V|\le(900\cdot21+27\cdot31)|w-z|$, sufficient for \eqref{either}.
+
+On $[.49,.5]$, $Q''>5.74$, $H>.69$, $-.614\le R_J'\le-.61$ and $-2\le R_G'\le-1.99$ by differentiation. Thus $|V'|<607$. Both residuals vanish at $1/2$, where $Q$ has a double zero, proving the first inequality again.
+
+On the remaining interval we have $Q\ge F-\lambda H$ by $Q(0)>0$. Enclosing $w$ by repeated bisection and retaining the full intervals for $t,k,z$ proves one of the two strict inequalities in \eqref{either} with $F-\lambda H$ in place of $Q$ on each of 3408 cells. This gives strict positivity there as well.
+\end{proof}
+
+\begin{lemma}\label{uniform}
+For $.49995\le p\le1/2$ the unique optimum allowing this whole prior range is $\mathrm U_t$, with normalized value
+\[
+ \NU=1-F(z)-\lambda(\delta-H(z)).
+\]
+\end{lemma}
+\begin{proof}
+Put $m=1-2p$, $w=\min(X,1-X)$, $\sigma=\operatorname{sign}(X-1/2)$. Let $I_m,J_m$ be the half sum and half difference of $(1+m)\log(1+m)$ and $(1-m)\log(1-m)$, in that order. Equation \eqref{constraints} gives
+\[
+ \E\sigma(1-2w)=-m,\quad \E H(w)=\delta-I_m,\quad
+ \E\sigma J(w)=m\delta-J_m .
+\]
+At $m=0$, $N=1-\E F\le\NU$. Equality requires $w=z$ or $1/2$ almost surely. The mean fixes equal masses at $z,1-z$ and the entropy fixes their sum to $C/(L-H(z))$. These masses realize the stated channel and satisfy both entropy constraints.
+
+For $0<m\le10^{-4}$ let $S,D$ be the half sum and half difference of $(1-m)^{-t},(1+m)^{-t}$. Then
+\[
+ k=\frac{D}{mS}=\frac{\tanh(t\operatorname{atanh}m)}m\in[26,27],
+ \qquad 0\le1-1/S\le\log S\le370m^2 .
+\]
+Indeed $m\le\operatorname{atanh}m\le m/(1-m^2)$, $x-x^3/3\le\tanh x\le x$ for $x\ge0$, and $\log S=-(t/2)\log(1-m^2)+\log\cosh(t\operatorname{atanh}m)$ with $\log\cosh x\le x^2/2$. Differentiation gives $0\le I_m\le m^2$ and $J_m\ge.999m$.
+
+Expanding \eqref{moment} gives $N=S(1-\E F)-mD-D\E\sigma G$. Consequently
+\begin{align*}
+ \frac{N-\NU}{S}
+ &=(1-1/S)\NU+\lambda I_m-km^2(1-b_G)
+       -\E[Q+km\sigma R_G],\\
+ \E\sigma R_J&=m(\delta+b_J)-J_m .
+\end{align*}
+By \eqref{either}, $Q+m\sigma V\ge-m^2(15+47000H)$, by completing the square in the first case and using $m\le10^{-4}$ in the second. Hence
+\[
+ \E[Q+km\sigma R_G]\ge
+ m^2[900(.999-.01056-.0000002)-15-47000(.01056)]>378m^2 .
+\]
+The two positive terms in the difference sum to at most $(370+1.443)m^2$, proving strict loss.
+\end{proof}
+
+\section{Intermediate priors}
+\begin{lemma}\label{planes}
+Every feasible law in either rectangle below has $M_T<\ZV$.
+\[
+ \begin{array}{c|c|r|r}
+ t&p&\text{planes}&\text{spatial nodes visited}\\ \hline
+ \win &[.4967,.49995]&64&7410\\
+ {}[26.31,50]&[.4967,.5]&217&16565
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Put $\xi=(q/p)^t$, $\eta(x)=-h(x)$ and define
+\[
+ \mathcal L_{p,t}(x)=\xi(x-x^T)+(1-x)-(1-x)^T,\qquad
+ f(p,t)=q+p\xi-q^t\ZV .
+\]
+By \eqref{moment} we need $\E\mathcal L_{p,t}>f(p,t)$. The integrand decreases with $p$ and increases with $t$. For each box $[l,r]\times[s,t_1]$ in $(p,t)$ the certificate supplies $u,v,d_1,d_0$ with $|u|,|v|<100$ such that
+\[
+ \mathcal L_{r,s}(x)\ge u\eta(x)+v\eta(1-x)+d_1x+d_0(1-x).
+\]
+To verify this on $[x,y]$ of width $w$, bound the gap below by its smaller endpoint value minus
+\[
+ u_+\psi(x,w)+v_+\psi(1-y,w),\qquad
+ \psi(x,w)=
+ \begin{cases}w^2/(8x)&x>0,\\w&x=0.\end{cases}
+\]
+Indeed $\mathcal L$ is concave, and the interpolation error for $\eta$ follows from $-\eta''(x)=1/x$, or at zero from $z\log(w/z)\le w/e$. Bisect until the resulting lower bound is positive.
+
+The expectation of the plane is
+\[
+ D(p)=up(-C-\log p)+vq(-C-\log q)+d_1p+d_0q .
+\]
+For fixed $p$, $f$ is strictly concave in $t$. The positive second derivative of $p\xi$ is dominated by that of $(1-e_0)(q/a)^t$ in $q^t\ZV$, since $\xi\le(q/a)^t$ and
+\[
+ \frac12\left(\frac{\log(.5033/.4967)}{\log(.5033/a)}\right)^2<1-e_0 .
+\]
+Here $\log(q/p)/\log(q/a)=1-\log(p/a)/\log(q/a)$ decreases with $p$. At $p=l,r$ the verifier checks both $D>f(p,s)$ and $D>f(p,s)+(t_1-s)f_t(p,s)$, sufficient by tangency.
+
+Finally $D''\le404$ while
+\[
+ f_{pp}=\frac{t(t-1)}{q^2}\left(\frac{\xi}{p}-q^t\ZV\right)
+ \ge \frac{t(t-1)}{q^2}\xi(2-1.5)>404.
+\]
+Indeed $a^t\ZV\le1$ by the maximum likelihood ratio, and $(.5/a)^{50}<1.5$. Concavity of $D-f$ now covers the entire prior interval. The verification includes coverage of both rectangles.
+\end{proof}
+
+\section{Priors near the Z endpoint}
+Write $\Delta=p-a$, $r=(p/q)^t$, $A(p)=A_P(p)+r A_B(p)$. Then $A(a)=a^t\ZV$.
+\begin{lemma}\label{near}
+For each row of the table, every law with $a<p\le p_0$ loses strictly to Z. The last three columns refer to the finite computation.
+\[
+ \begin{array}{c|c|r|r|r}
+ t&p_0&\text{prior cells}&\text{order boxes}&\text{spatial visits}\\ \hline
+ {}[26.307735,50]&.4967&40&47&1328\\
+ {}[50,55]&.49818&40&13&443\\
+ {}[55,200]&.498&20&60&1493\\
+ {}[200,\infty)&.498&-&-&-
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+It suffices to find $\kappa>0$ with
+\begin{align}
+ R_P+rR_B+t\kappa R_g&\ge0\quad\text{on }[0,1],\label{res}\\
+ (p/a)^t A(a)-A(p)&>t\kappa W(p).\label{gain}
+\end{align}
+Indeed \eqref{res} gives $p^tM_T\le A(p)+t\kappa W(p)$. We first bound \eqref{gain}. From the derivatives in Lemma~\ref{floor} and direct interval substitution at $a,p_0$,
+\[
+ 0<U(p)<.97\Delta,\qquad 0<W(p)<1.21\Delta .
+\]
+For the upper bounds use $U'(a)+\log(p_0/a)$ and $W'(a)+\beta_g\log(p_0/a)$, respectively. Define
+\begin{align*}
+ J_\Delta&=1-\frac{(t-1)\Delta}{2q_a}
+              +\frac{(t-1)(t-2)\Delta^2}{6q_a^2},\\
+ \B&=\frac{1-e_0}{a}\left(1+\frac{(t-1)\Delta}{2a}\right)
+ -\frac{r(1-b)^t e_0}{q_a}J_\Delta
+ +\frac{r(1-b)^t}{t}-\frac1{t(1-b)}
+ -\frac{.97}d\left[\frac1t+r(1-b)^T\right].
+\end{align*}
+Then the left side of \eqref{gain} divided by $t\Delta$ is at least $\B$. In detail, write the numerator as
+\begin{align*}
+ &[(1+\Delta/a)^t-1]A_P(a)
+ -r[1-(1-\Delta/q_a)^t]A_B(a)\\
+ &\hspace{12mm}-\Delta\frac{1-b^T}{1-b}+r\Delta(1-b)^t
+ -(\beta_P+r\beta_B)U(p).
+\end{align*}
+Use $A_P(a)\ge1-e_0$, $A_B(a)=e_0(1-b)^T$, $\beta_P\le1/d$, $\beta_B=t(1-b)^T/d$. The first bracket has a quadratic Taylor lower bound. The second has a cubic Taylor upper bound $t\Delta J_\Delta/q_a$. Weakening $(1-b)^T$ to $(1-b)^t$ in the negative term gives the display.
+
+For each finite order box take $\kappa$ to be the smallest lower endpoint of the interval bounds for $\B/1.21$ over equal subdivisions of $[0,p_0-a]$. In the third row discard the positive $r(1-b)^t/t$ term. The checks give $\kappa>0$, sufficient for strictness in \eqref{gain}.
+
+For \eqref{res}, affinity in $r$ reduces the problem to $0$ and $\rho=(p_0/(1-p_0))^t$. At zero use $R_P,R_g\ge0$. At $\rho$ put
+\[
+ K=t\kappa,\quad \beta=\beta_P+\rho\beta_B,\quad
+ k=\beta+K\beta_g,\quad R=kD_h-KD_g-D_P-\rho D_B .
+\]
+For each accepted order box the following tests hold.
+\begin{itemize}
+\item On $0<x\le c=.0038$, $R''\ge k/c-K/(1-c)-tT(c^{t-1}+\rho)>0$. Use the double zero at $b<c$ and continuity at zero.
+\item On $.97\le x<1$ drop $KR_g$ and use $D_h(1)-D_h(x)\le-\log b\,(1-x)$ and the increasing secant slope of $x^T$ to $1$. This gives
+\[
+ \frac{R(x)}{1-x}\ge
+ \frac{1-.97^T}{.03}-Tb^t+\beta\log b
+ +T\rho(1-b)^t-\rho(.03)^t>0 .
+\]
+\item On each accepted cell $[x,y]\subset[c,.97]$, $R''\le k/x$, so
+\[
+ R\ge\min(R(x),R(y))-k(y-x)^2/(8x)>0 .
+\]
+A failed endpoint test triggers order subdivision, and an insufficient interpolation bound triggers spatial subdivision.
+\end{itemize}
+
+For $t\ge200$ use $J_\Delta=1$ by Bernoulli's inequality. Here $r<.202$, $(1-b)^t<.55$, $4.78<d<4.80$ and $.505<e_0<.506$. Thus
+\[
+ \B>.988-.202(.55)(1.012)-.006
+ -(.005+.202(.55))(.97)/4.78>1.21(.65).
+\]
+Take $\kappa=.65$. Up to $x=1/2$ we have $R_g\ge.133D_h$ by monotonicity of $D_g/D_h$ and evaluation at $1/2$. Also
+\[
+ B''/h''=tT x(1-x)^{t-1}\le T(1-1/t)^{t-1}<.38t ,
+\]
+so $R_B\ge-.38tD_h$. Above $1/2$, $R_g''=\beta_g/x-1/(1-x)<0$ and $R_g(1/2)>.27$, giving $R_g\ge.54(1-x)$. Since $\beta_g\log(1/b)<1.21$,
+\[
+ R_B'(x)\le(1-b)^t[t\beta_g\log(1/b)-T]+T2^{-t}<.22t .
+\]
+Integration from $1$ yields $R_B\ge-.22t(1-x)$. Both regions satisfy \eqref{res} since $.202(.38)<.65(.133)$ and $.202(.22)<.65(.54)$.
+\end{proof}
+
+\section{Completion and stability}
+For $50\le t\le55$ use $p_0=.49818$ and for $t\ge55$ use $p_0=.498$. For $p\ge p_0$, \eqref{moment} implies $M_T\le p^{1-t}+q^{1-t}$, decreasing up to $1/2$. Put $x=a/p_0$, $y=a/(1-p_0)$ and $c=a(1-b)/q_a$. Dropping $e_0b^T$ from $a^t\ZV$, it suffices to prove
+\[
+ f(t)=1-e_0+e_0(1-b)c^t-p_0x^t-(1-p_0)y^t>0 .
+\]
+We have $c<y<x<1$. At the respective left endpoints the checks give $f(50)>.0001$, $f(55)>.004$, and $f'>.001$ in each case with its own $p_0$. Since $f'(t)/c^t$ increases, this suffices for both ranges.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemmas~\ref{floor}, \ref{planes} and \ref{near} and the preceding estimate leave only Z for $t\ge26.31$. Within $\win$ they reduce the comparison, by Lemma~\ref{uniform}, to $\max(\NU,\NZ)$. For every fixed uniform-input law $N=\E[X^T+(1-X)^T]$ is nonincreasing in $t$, hence so is $\NU$. It is differentiable by Lemma~\ref{chord}. Differentiating \eqref{Zval}, interval evaluation gives $.0005<\NZ'<.0006$ on $\win$. At $t=26.30773513$ and $26.30773514$, respectively, the difference $\NU-\NZ$ lies in
+\[
+ (4.77,4.78)\cdot10^{-12},\qquad (-3.90,-3.89)\cdot10^{-13}.
+\]
+Thus there is exactly one crossing. A further 48 bisections give the order enclosure stated in the theorem. The derivative bounds give the jump.
+
+For stability, all strict finite inequalities above persist in a common capacity neighborhood. More explicitly, keep the same planes and the same order and posterior subdivisions. Parametrize the prior cells in Lemma~\ref{near} by fixed fractions of $p_0-a(C)$, using the corresponding exact real interval bounds, which depend continuously on $C$ and are no weaker than the outward-rounded bounds at $C_0$. Equivalently one may freeze slightly smaller multipliers, by strictness of the spatial tests. The moving double zero remains below $.0038$. The tangent and residual estimates of Lemma~\ref{chord} are independent of capacity except for strict bounds on $\delta$. For the unbounded range the constants used at $200$, the comparisons at $1/2$ and the strict base ordering for $f$ persist, so no compactness assumption at infinite order is required. The two initial crossing signs and derivative bound persist as well. This proves the claimed neighborhood statement.
+\end{proof}
+
+\section{Reproducing the finite bounds}\label{replay}
+This is a computer-assisted proof. The accompanying source tree supplies the two lists of plane coefficients and the verification code. From its root run the following with standard Python 3, assertions enabled.
+\begin{verbatim}
+python3 -B chord5/cert.py
+python3 -B chord5/near.py
+python3 -B z5/patch/boxes.py
+python3 -B z5/boxes.py
+python3 -B z4/lower.py
+python3 -B z4/cert.py
+python3 -B test3/tail_check.py
+\end{verbatim}
+The first program checks Lemma~\ref{chord}, \eqref{Zval}'s derivative and the crossing. It encloses the root by 84 bisections per test order and evaluates
+\[
+ \NU=\frac{C}{L-H(z)}(z^T+(1-z)^T)
+       +\left(1-\frac{C}{L-H(z)}\right)2^{-t}.
+\]
+Each bisection requires a strict interval sign. In the residual check it bisects $[10^{-7},.49]$ until one strict alternative holds throughout each cell. The next program covers the first row of Lemma~\ref{near}. The two plane programs use the adjacent files named \texttt{data.json} and verify the rows of Lemma~\ref{planes} in order. The two programs in \texttt{z4} cover the remaining finite rows of Lemma~\ref{near} and the distant-prior tests at $50,55$. The last program checks constants for the analytic tail.
+
+All import \texttt{test3/verify.py}. It uses 55-digit decimal arithmetic, expanding rounded bounds to adjacent representable numbers, with positive denominators and monotone logarithms and exponentials. Products enclose all four endpoint combinations. Noninteger powers at positive arguments use $\exp(t\log x)$, with zero values handled separately. The calculations rely on the implementation of decimal arithmetic, including correctly rounded logarithm and exponential. Counts in the tables distinguish accepted order boxes from spatial visits, which can include unsuccessful trials. Plane discovery and auxiliary order-15 diagnostics in the shared module are unnecessary for the argument.
+
+\paragraph{Scope of the Lean checks.}
+Three separate deductions have been checked in Lean 4.36.0.
+\texttt{BinaryPrior.strict} derives strict loss from the finite posterior identities and supplied coefficient and residual bounds.
+\texttt{BinaryPlanes.row} uses supplied concavity and plane certificates to deduce a strict comparison.
+\texttt{BinaryTransition.transition} deduces the switch and its equality cases given the window and tail comparisons, crossing signs, intermediate value property and monotonicity hypotheses.
+These modules do not verify the decimal computations, establish the analytic hypotheses or combine to give a formal proof of the main theorem.
+
+\paragraph{Acknowledgment.}
+OpenAI's Codex assisted with mathematical development, computational checks and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{nilsson} W. Nilsson, ChatGPT and Codex, \emph{R\'enyi Moments at Capacity: Verified Finite Envelopes and Classical--Quantum Asymptotics}, \href{https://certxiv.org/abs/certxiv:2612.00086v4}{certXiv:2612.00086v4}.
+\bibitem{sf} N. Shulman and M. Feder, \emph{The Uniform Distribution as a Universal Prior}, IEEE Transactions on Information Theory 50 (2004), 1356--1362, Lemmas 3--4 and Theorem 3.
+\bibitem{majani} E. Majani, \href{https://thesis.library.caltech.edu/4461/4/Majani_ee_1988.pdf}{A Model for the Study of Very Noisy Channels, and Applications}, California Institute of Technology (1988), Theorem 2.3 and Conjecture 1.
+\bibitem{liang} X.-B. Liang, \href{https://repository.lsu.edu/eecs_pubs/841/}{On a conjecture of Majani and Rumsey} (2004).
+\bibitem{gfm} A. Guill\'en i F\`abregas, I. Land and A. Martinez, \emph{Extremes of Error Exponents}, \href{https://arxiv.org/abs/1212.1098}{arXiv:1212.1098}.
+\bibitem{hirche} C. Hirche, \emph{R\'enyi partial orders for BISO channels}, \href{https://arxiv.org/abs/2508.19951}{arXiv:2508.19951}, Sections 2--3.
+\end{thebibliography}
+\end{document}

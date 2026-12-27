@@ -1,0 +1,118 @@
+python3 -B chord5/cert.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+normalized Z derivative .0005 .0006
+26.30773513 4.774935496065590562705400809777064219953759899999999999E-12 4.774935496065590562711255767645362260913312800000000001E-12
+26.30773514 -3.898684949492218939725381166036832438007927000000000001E-13 -3.898684949492218939666831587333487276650622999999999999E-13
+Certified alpha bounds 27.30773513924514367755318033914591069333255290985107421 27.30773513924514367755321586628269869834184646606445313
+Z smaller prior 0.4962478724518807106828009069750556103639182545540381685 0.4962478724518807106828009069750556103639182545540381695
+PASS 3408 posterior intervals
+python3 -B chord5/near.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+certified t boxes 47 z boxes visited 1328
+python3 -B z5/patch/boxes.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+PASS 64 support planes 7410 nodes
+python3 -B z5/boxes.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+PASS 217 support planes 16565 nodes
+python3 -B z4/lower.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+far value .0001 .005
+far slope .001 .002
+certified t boxes 13 z boxes visited 443
+python3 -B z4/cert.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+far value .004 .005
+far slope .001 .002
+certified t boxes 60 z boxes visited 1493
+python3 -B test3/tail_check.py
+C .68259 .68260
+b .00306 .00307
+a .49 .50
+W prime 1 2
+K .398 .399
+beta total 1 6
+R curvature at b 100 2000
+R slope 0.29 -.1 0
+R slope 0.30 0 .001
+R value 0.30 .045 .046
+R curvature whole interval 1 12
+BEC gain, normalized .000482 .000483
+erasure mass parameter .505 .506
+d 4.78 4.80
+hp .96 1
+wp 1.20 1.21
+rho100 .22 .224
+rho150 .10 .106
+power151 .62 .64
+curvature coefficient .37 .38
+Rg at half .27 .29
+Rg/Dh at half .133 .135
+derivative bound 1.20 1.21
+K/t lower estimate .57 .59

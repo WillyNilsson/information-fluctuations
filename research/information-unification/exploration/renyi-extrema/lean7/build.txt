@@ -1,0 +1,10 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BinaryPrior.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.residualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPrior.strictFromRegions' depends on axioms: [propext, Classical.choice, Quot.sound]
