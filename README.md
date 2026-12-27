@@ -1,5 +1,7 @@
 # Information fluctuations under physical and alphabet constraints
 
+[Square channels — unique candidate crossing, comparison bounds and counterexample](research/information-unification/exploration/renyi-extrema/square8/README.md)
+
 [Research branch update — binary switch manuscript and square-alphabet bounds](research/information-unification/exploration/renyi-extrema/RESULTS.md)
 
 **Research direction: Willy Nilsson. Mathematical development, implementation,
