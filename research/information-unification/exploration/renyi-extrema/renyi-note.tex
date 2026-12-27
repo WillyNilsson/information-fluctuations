@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\pagestyle{plain}
+\begin{document}
+\noindent Research note for Willy Nilsson \hfill 26 December 2026 \quad / \quad Unpublished
+\par\medskip
+{\LARGE\bfseries A gap on both sides of the classical\\[3pt]small-capacity coefficient\par}
+\medskip
+\noindent This note concerns Proposition 3.3 and (33) of
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{R\'enyi Moments at Capacity, v4}.
+The certXiv referee supplied the column mass estimate and a three-output lower
+construction. Here we optimize the use of that mass by conditioning, and extend
+the construction to arbitrary finite alphabet budgets. These are written arguments
+checked by AI, outside the existing Lean verification. No priority claim is made.
+
+\paragraph{Result.}
+Fix an integer $d\ge3$ and $0<t\le1$. For Shannon capacity $C$ in nats, let
+$A_t(d,C)$ be the supremum of $\sum_{x,y}p_x W_{xy}(W_{xy}/q_y)^t$ over
+classical channels with at most $d$ inputs and outputs, capacity $C$, and
+a capacity-achieving prior $p$ with $q=pW$. Remove unused symbols. Write
+\[
+ \ph(r)=r\log r-r+1,\quad f_t(r)=r^{1+t}-(1+t)r+t,\quad
+ g(r)=f_t(r)/\ph(r),\qquad g(1)=\kappa=t(1+t).
+\]
+Use continuous extensions and put $D=d-1$, $\lambda=1/(d+1)$,
+$Y=(D-\lambda)/(1-\lambda)$. With $S(C)=(A_t(d,C)-1)/C$,
+\[
+ \boxed{\quad\kappa<\liminf_{C\downarrow0}S(C)
+ \le\limsup_{C\downarrow0}S(C)\le
+ \lambda\kappa+(1-\lambda)g(Y)<g(D).\quad}
+\]
+The upper estimate holds for every feasible positive $C$. Thus neither the
+binary slope nor the previous upper coefficient is optimal for $d\ge3$.
+The companion note proves existence and evaluates the ternary order-two case.
+
+\paragraph{The necessary mass below one.}
+Set $R_{xy}=W_{xy}/q_y$, $c_{xy}=q_y\ph(R_{xy})/C$ and
+$\nu_{xy}=p_xc_{xy}$. Balance gives $\sum_y c_{xy}=1$ for every active input.
+By v4, Eq.~(7), Lemma 3.1 and Proposition 3.3, $\nu$ is a probability law,
+the channel's slope is $\E_\nu g(R)$, $\E_\nu R<D$ and $g$ is increasing and
+concave. At a fixed used column suppress $y$ and put
+$a=\sum_{R>1}p_xc_x$, $b=\sum_{R<1}p_xc_x$. We have
+\[
+ a\le\sum_{R>1}p_x\sqrt{c_x}
+ \le\sum_{R<1}p_x\sqrt{c_x}\le\sqrt{(1-a)b}.
+\]
+Indeed $c_x\le1$. The middle inequality uses
+$2\ph(r)\le(r-1)^2$ for $r\ge1$, the reverse for $0\le r\le1$,
+and $\sum_xp_x(R_{xy}-1)=0$. The last step is Cauchy--Schwarz,
+since $\sum_{R<1}p_x\le1-a$. Thus $a\le(a+b)/(1+a+b)$.
+Summing by concavity over $m$ used columns with total $\sum_y(a_y+b_y)=1$
+gives $\nu(R<1)\ge1/(m+1)\ge\lambda$.
+
+\paragraph{Conditioning.}
+Split off exactly mass $\lambda$ from $R<1$, splitting atoms if necessary.
+Let $x\le1$ be its mean. Conditional Jensen and monotonicity bound the slope by
+$\lambda g(x)+(1-\lambda)g((D-\lambda x)/(1-\lambda))$.
+This increases up to $x=1$ by the decreasing derivative of $g$ and continuity at
+zero. Strict Jensen between $1$ and $Y>D$ gives the strict final gap. Indeed $g$
+is analytic on the positive axis with a removable singularity at one, sublinear
+at infinity and strictly increasing, hence affine on no interval.
+\newpage
+{\Large\bfseries A family attaining slopes above the binary value\par}
+\medskip
+\noindent Put $k=d-1\ge2$ and choose a small fixed $a>0$ with $\ph(1+a)<k$.
+There is a unique $b_0\in(0,1)$ satisfying
+$k\ph(1-b_0)=\ph(1+a)$. Fix $0<s<1/(k+a)$ and set
+\[
+ q=(s,\ldots,s,1-ks),\qquad
+ p=(b,\ldots,b,a)/(a+kb), \qquad 0<b<1 .
+\]
+For $i\le k$ take $R_{ij}=1+a\,1_{i=j}$ for $j\le k$ and
+$R_{i,d}=1-as/(1-ks)$. For the last row put $R_{d,j}=1-b$ for $j\le k$
+and $R_{d,d}=1+kbs/(1-ks)$. All entries are positive and
+$W_{ij}=q_jR_{ij}$ is row stochastic. The chosen prior gives $pW=q$
+by column balance.
+
+\paragraph{Attaining every small capacity.}
+The two distinct row divergences from $q$ are
+\begin{align*}
+ C_+(s)&=s\ph(1+a)+(1-ks)\ph(1-as/(1-ks)),\\
+ C_-(s,b)&=ks\ph(1-b)+(1-ks)\ph(1+kbs/(1-ks)).
+\end{align*}
+Dividing $C_--C_+$ by $s$ gives an analytic extension at zero with value
+$k\ph(1-b)-\ph(1+a)$. Its $b$ derivative at $b_0$ is
+$-k\log(1-b_0)>0$. The implicit function theorem supplies $b(s)\to b_0$
+with equal divergences. As in Proposition 1.2 of v4, for any prior $u$,
+$I(u,W)=C_+(s)-D(uW\Vert q)$. Therefore $p$ is optimal and
+$C=C_+(s)$ is the capacity. Since $C_+'(0)=\ph(1+a)>0$, these channels
+realize every sufficiently small positive capacity.
+
+\paragraph{Slope.}
+The last column contributes $O(s^2)$ to the excess moment, since
+$f_t(1)=f_t'(1)=0$. Dividing by $C$ and letting $s$ decrease to zero gives
+\[
+ L_{k,t}(a)=\frac{k[b_0 f_t(1+a)+a f_t(1-b_0)]}{(a+kb_0)\ph(1+a)}
+ =\frac{kb_0 g(1+a)+a g(1-b_0)}{a+kb_0}.
+\]
+Thus $\liminf S(C)\ge L_{k,t}(a)$ for each such $a$. Using
+$\ph(1+z)=z^2/2-z^3/6+O(z^4)$ gives $b_0=a/\sqrt{k}+O_k(a^2)$.
+Division of Taylor expansions gives $g(1+z)=\kappa(1+tz/3+O_t(z^2))$,
+so
+\[
+ L_{k,t}(a)=\kappa+\frac{\kappa t}{3}(1-1/\sqrt{k})a+O_{k,t}(a^2)>\kappa
+\]
+for sufficiently small $a>0$. The order of choices is fixed $d,t$, then $a$,
+then $s\downarrow0$.
+
+\paragraph{Example.}
+At $d=3,t=1$ we may separately use $a=1$. Numerically $b_0\approx0.553087$.
+The resulting lower slope is about $2.11158$, and the conditional upper bound
+is about $2.57137$, compared with $2$ and $2.58870$ previously.
+These decimals illustrate the formulas. The general strict inequalities above
+do not rely on numerical evidence. For $d=2$ the argument gives no improvement,
+consistent with Corollary 3.4.
+\end{document}

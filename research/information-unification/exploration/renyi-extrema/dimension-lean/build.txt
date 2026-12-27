@@ -1,0 +1,29 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Profiles.lean
+'Dimension.Profile.sizes' depends on axioms: [propext]
+'Dimension.Profile.cost_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.cost_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension.lean
+'Dimension.Profile.extend_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.extend_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.extend_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.extend_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scalar.lean
+'Dimension.gain_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.improves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.large_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Increase.lean
+'Dimension.improving_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.attained' does not depend on any axioms
+'Dimension.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.relaxed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.exact_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.relaxed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.slope_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Renyi.lean
+'Dimension.quadratic_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.renyi_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.renyi_slope_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.renyi_relaxed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: five modules compiled, 22 axiom reports match Lean core or use no axioms.

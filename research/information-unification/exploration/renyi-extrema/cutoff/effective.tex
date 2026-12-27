@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{An explicit upper bound on the last possible exception\\[2pt]
+\large Order-two small-capacity slopes}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Use the classical channel and Shannon-optimal prior of
+\textnormal{\texttt{pressure.pdf}}, with natural logarithms. For every integer
+$d$ with $\log(d-2)\ge1024$,
+\[
+ K_1(d)=B_{d-1}=\frac{(d-1)(d-3)}{(d-2)\log(d-2)}.
+\]
+Every maximizing limiting profile is the permutation profile, up to
+relabeling and merging duplicate rows.
+\end{theorem}
+The bound is deliberately conservative. It makes the range left by
+\texttt{exact-large.pdf} finite but far too large to enumerate.
+In particular it gives no evidence that one needs so many symbols.
+
+\section{Two applications of the same estimate}
+Let $k$ count rare columns, $\ell=\log k\ge1024$, $N=k^{.96}$,
+and $M=k/\ell$. Write $V$ for the gain above two.
+We use two problems:
+\begin{enumerate}
+\item the relaxation $V=R(k)$ with costs at most one,
+\item a maximizing saturated profile for $K_1(k+1)=2+V$.
+\end{enumerate}
+For the second application we first establish saturation from the
+first application. We will use the hypotheses
+\begin{equation}\label{hyp}
+ B_k\le 2+V,\qquad v_j:=a_j\E h(r_j)\ge .99/\ell
+ \quad\text{for every column}.
+\end{equation}
+We impose \eqref{hyp} on the weight-reduced optimizer. Reduction
+can change individual gains. The deletion arguments in Section 5
+give the bounds for every optimizer, including each reduced law.
+We prove that the original scales, unchanged by reduction, coincide.
+
+Use the weight reduction, compatible prices and multipliers of
+\texttt{price-extension.md} for the first problem and Sections 2--3
+of \texttt{exact-large.pdf} for the second. They apply by
+nonconstancy from \eqref{hyp}. In the relaxation the row arguments
+are as in \texttt{orders.pdf}, Theorem 4. In either problem
+there are at most $k+1$ rows. Each has at most one high entry,
+every high row costs one, every column has a high, at most one
+column is repeated, and no ratio equals one. A low row means a
+row with no high. All the previous notation for $H_i$ (the largest
+entry of column $i$), $m$, $\lambda$, $W$ and $U$ is used with
+$s=m+2$ as in \texttt{pressure.pdf}. In particular
+$\E m=V$, $0<\lambda_i<2(H_i-1)$ and $m<H-1$ on a high row.
+
+We have
+\begin{equation}\label{V}
+ .999M<V<1.002M .
+\end{equation}
+The lower bound follows from $B_k$. For the upper bound put $H=1$
+on low rows. Each row has gain at most $g(H)-2$, where
+$g(x)=(x-1)^2/\ph(x)$ is increasing and concave.
+Indeed the reciprocal of $g$ is the integral of
+$(1-t)/(1+t(x-1))$ on $[0,1]$. Differentiating twice, concavity
+of $g$ is Cauchy--Schwarz with this integrand as weight.
+We have $\E H\le k+1$ by column balance, so Jensen gives the upper
+bound via $g(k+1)\le k/(\ell-1)$.
+The same upper bound by $g(k+1)-2$ holds independently of the deletion
+hypothesis whenever the one-high row structure holds.
+
+\section{Common estimates}
+Call a column large if $H_i\ge N$. The following elementary margins
+will be used throughout:
+\[
+ \ell^5 N/k<.00184,\quad \ell^4 N/k<.0000018,\quad
+ 1/\ell<.001 .
+\]
+They follow at the left endpoint and decrease thereafter.
+For $H>1$, $h(H)/\ph(H)=g(H)-2\le H-1$
+by $\log H\ge2(H-1)/(H+1)$. Thus $H_i-1\ge .99/\ell$,
+$v_i\le p_i^+ H_i$ with $p_i^+$ the combined mass high there,
+and at most $1.02\ell N$ columns are small.
+Also $a_iH_i\ge v_i$ by $h(H)\le H_i H$ on its highs.
+Writing $b_i=W(\lambda_i,2)\le\lambda_i$, we have
+$a_i b_i\le2(H_i-1)/\ph(H_i)\le4H_i/(H_i-1)\le5\ell$.
+
+For a large column write $Z_i=\log H_i$. We have
+\begin{align}
+ .96\ell\le Z_i&\le1.012\ell,\qquad
+ \sum_{\alpha:\,r_{\alpha i}>1}p_\alpha r_{\alpha i}\ge.949,
+ & \sum_{\rm large}a_i&\le1.11/\ell .\label{count}
+\end{align}
+Indeed $v_i\le a_i H_i\sum_{\rm high}p_\alpha r_{\alpha i}$ and
+$a_iH_i\le1/(Z_i-1)$. For the last bound use
+$p_i^+ H_i\ge.949$ and $a_i\le1/(H_i(Z_i-1))$.
+In particular many singleton large columns exist.
+
+Define $\Omega=V-\sum_j a_j b_j$.
+For a row high at $H$ in column $i$, put
+$Z=\log H$, $\epsilon=mZ-H+2$, $u=U(\lambda_i,s)$.
+We recall two identities from Sections 4--5 of
+\texttt{exact-large.pdf}, with shifted multiplier in $U$:
+\begin{align}
+ a_iH\epsilon &=\Omega+a_i L_i(2-L_i)+
+          \sum_{j\ne i}a_jD_j(U(\lambda_j,s)),\label{eps}\\
+ \Lambda(\lambda_i)&=\left\langle m-2Z+2-\epsilon-u\right\rangle_i .
+ \label{pair}
+\end{align}
+Here $L_i=U(\lambda_i,2)$, $D_j(r)=b_j-h(r)+\lambda_j(r-1)\ge0$
+on $[0,1]$, and the average uses weights proportional to
+$p_\alpha(H-u)$. Write $P(\lambda)=\E W(\lambda,s)$,
+$\Lambda=\lambda-P/P'$. For a singleton large column,
+$P'(\lambda_i)=p_i^+(H_i-u)\ge.948$. Also
+\begin{equation}\label{lam}
+ P'\Lambda=\E[m\ph(U)-h(U)]\le V+3
+\end{equation}
+because $U=0$ for $m\le-2$. In particular
+$\Lambda(\lambda_i)\le1.056V$ on these columns.
+For a nonnegative $m$ we have $0\le D_j(U)\le b_j$ and
+$D_j(U)\le m U(-\log U)\le m/e$
+by the low-root calculation in \texttt{pressure.pdf}.
+For a singleton large high with $m\ge .1V$, it follows that
+\begin{equation}\label{upper}
+ \epsilon\le \frac{\Omega}{a_iH}+.42m.
+\end{equation}
+In fact the terms beside $\Omega$ before division are bounded
+by $a_i+6\ell^2N+1.11m/(e\ell)$. Use
+$1/(a_iH)\le\ell/.99$ and $\ell^4N/k<.0000018$.
+
+\section{Eliminating small columns}
+Suppose there is a small column. Then
+\begin{equation}\label{small}
+ -10\ell^2N\le\Omega\le N .
+\end{equation}
+The upper bound follows by contact on a high in a small column,
+using $a_i h(H)\le g(H)-2$. For the lower bound test the support
+with entries $L_j$ on large columns and ones on small columns.
+In the relaxation this is feasible by \eqref{count}. In the
+saturated problem change one small entry $i$ to a high $T$ to
+fill the budget. Let $a_i\ph(T_*)=1$, so $T,H_i\le T_*$.
+Then $T_*\le 8+1/a_i\le8+\ell N/.99$ since $\log8>2$.
+The price loss is at most $a_i\lambda_i(T-1)\le2g(T_*)\le
+2(T_*+1)$. The missing terms $a_j b_j$ sum to at most
+$6\ell^2N$. This proves \eqref{small}.
+
+Call a row main if it is the unique high of a large column.
+For such a row $m\le1.9V$: if $m\ge V$, use
+\eqref{pair}, \eqref{upper}, \eqref{small} to get
+$.58m\le1.056V+2.024\ell+\ell N/.99$.
+Outside the main rows, highs in small columns have $m\le N$,
+and a low row has $m\le7\ell^2N$.
+Indeed a positive multiplier implies cost one and
+$m\ph(U)\le b_j$, so $m\le6\ell^2N+1.11m/\ell$.
+Rows high in a repeated large column contribute at most one to
+$\E\max(m,0)$ by balance.
+
+At a main price, $\E U\le.052$ and therefore
+\[
+ P'\Lambda\ge V-1.9V(1-\ph(.052))-1>.60V
+\]
+by concavity of $1-\ph$ and \eqref{lam}.
+Equation \eqref{eps} gives $\epsilon\ge-11\ell^3N$.
+Thus $m>.59V$ by \eqref{pair}, and now \eqref{upper}
+gives $\epsilon\le .42m+\ell N/.99$. It follows that
+$H>.55k$ and $\lambda_i=H-2Z-\epsilon>.54k$.
+Every main-column low root is then at most $k^{-.27}$ whenever
+$m\le1.9V$, by $U\le\exp(-\lambda_i/(m+2))$ for $m>-2$.
+The exceptions have total positive weighted multiplier at most one
+and mass at most $1/(1.9V)$.
+
+For clarity, these estimates imply on all main rows
+\[
+ |\Lambda-(V+1)|<N,\qquad
+ |\epsilon|<20\ell^3N,\qquad |m-V|<21\ell^3N .
+\]
+For the first inequality compare \eqref{lam} to $\E(m+1)$.
+At $m\le-2$ the error is zero. At other nonexceptional multipliers
+use $1-\ph(U)\le(1+.27\ell)k^{-.27}$ and
+$|1+h(U)|\le(1+.54\ell)k^{-.27}$. Allow error three in the
+numerator for the exceptions and $1-P'\le k^{-.27}+1/(1.9V)$.
+For the second inequality use \eqref{eps} and \eqref{small}.
+The small columns contribute at most $6\ell^2N$, the repeated
+large column at most $5\ell$, and all remaining columns together
+at most $1.11m(.27\ell)k^{-.27}/\ell$ before division.
+The third inequality is \eqref{pair}.
+
+If $\rho$ is the mass outside the main rows, $\E m=V$ gives
+$\rho(V-7\ell^2N)\le21\ell^3N+1$. Thus
+$\rho\le23\ell^4N/k<.043/\ell$.
+In a small column $j$ the deficit $1-U$ on main rows is at most
+$(2N+2)/(.59V)\le4\ell N/k$.
+The sum of $p_\alpha H$ over its highs is therefore at most
+$2\rho+4\ell N/k$ by balance. This is less than $.99/\ell$,
+contradicting \eqref{hyp} since $h(H)/\ph(H)\le H$.
+All columns are large.
+
+\section{All columns large}
+Now $S=\sum a_j\le1.11/\ell$. Hence a low row can only occur
+in the relaxation and then has slack, $m=0$ and $\Omega=0$.
+Every high $H$ satisfies $a_i\ph(H)\ge1-S$ and $H\ge(1-S)H_i$.
+In particular
+\begin{equation}\label{high}
+ .959\ell\le Z\le1.012\ell,\quad
+ .958\ell\le 1/(a_iH)\le1.014\ell.
+\end{equation}
+By \eqref{count}, $P'(\lambda_i)\ge.948$ also on a repeated
+column since the sum of high masses there is at most $1/((1-S)N)$.
+Equation \eqref{upper} holds on every high with $m\ge .1V$,
+using $1.11\cdot1.014/e<.415$.
+
+\paragraph{If $\Omega\le0$.}
+Singleton highs have $m\le1.9V$ as before.
+At least one singleton has $m\ge V-1$ since the repeated column
+contributes at most one in weighted positive multipliers. There
+\eqref{upper} and \eqref{pair} imply
+\[
+ \Omega/(a_iH)\ge .58m-2Z-1.056V\ge-.477V .
+\]
+Thus $\Omega\ge-.50V/\ell$ by \eqref{high}, and
+$\epsilon\ge-.507V$ everywhere.
+For a stronger lower bound on $\Lambda$ use the exact formula
+\[
+ P'(\Lambda+2)=\E[s\ph(U)+1-U^2].
+\]
+The only possible negative $s$ occurs in a repeated column. Its
+negative weighted contribution in absolute value is at most one:
+indeed $(-s)_+\le2H_i/\log H$ and $p_\alpha H_i\le1/(1-S)$.
+The total positive weighted $s$ is at least $V+2$, and the part
+from repeated highs is at most three. At any column price the
+average of $U$ weighted by $p_\alpha s_\alpha^+$ and normalized
+by their sum is therefore at most
+$((1.9V+2)\cdot .052+3)/(V+2)<.100$.
+Convexity of $\ph$ gives $\Lambda\ge .66V$ since
+$\ph(.100)>.669$. By \eqref{pair}, the weighted average of $m$
+in each column is at least $.15V$.
+
+\paragraph{Removing repetitions.}
+In the case just considered each high has $m\ge .01 H/\ell$.
+Indeed for $H_i>10k$ use $mZ=H-2+\epsilon$ directly.
+Otherwise the highs in one column differ by at most $SH_i$.
+The derivative $m'(H)=(2\ph(H)+\lambda_i)/(H\log^2 H)$
+is positive and at most $3/\ell$ between them. The difference
+in multipliers is thus below $.04V$, giving the claim from the
+average. For $\Omega>0$ the same lower bound follows directly
+from $\epsilon\ge0$. If there are two different highs in a column,
+between them $m(H)\ge.009H/\ell$. The derivative of the sum
+of the other costs with respect to $H$ is bounded in absolute value by
+\[
+ (3/\ell)2S/m(H)<.73/H,
+\]
+because $|\partial_m\ph(U)|\le2\ph(U)/m$ as in
+\texttt{noslack.pdf}. The derivative of the high cost is
+$a_i\log H\ge (1-S)/H$. This contradicts equal total costs.
+Equal highs give identical rows. Thus all highs are singletons.
+
+\paragraph{If $\Omega>0$.}
+There is no low row and all $m$ are positive. At the smallest high
+$H\le k$ by balance. Here $\epsilon\le m$ by \eqref{pair},
+so $\Omega\le a_i H m\le 2.2V/\ell$ by \eqref{high} and
+$m<2H/Z$. On any high with $m\ge V$ it follows that
+$.58m\le1.056V+2.2\cdot1.014V+2.024\ell$.
+Thus $m\le6V$ everywhere. Weighting $U$ by $p_\alpha s_\alpha$
+as before gives an average at most $.312$.
+Since $\ph(.312)>.32$, we have $\Lambda\ge.31 V$
+and $m\ge .31 V$.
+
+\paragraph{Applying the contraction.}
+In all cases $.15V\le m\le6V$ on highs and
+$-.507V\le\epsilon\le5V$ by \eqref{upper}. Consequently
+$.13k\le H\le6.2k$. We can use the proof of Sections 3--5
+of \texttt{pressure.pdf} directly, without its initial scale
+restriction. Use its saturated comparison whenever every row
+has a high, including in the relaxation. Use its relaxed comparison
+only with a low contact giving $Q(2)=0$. In its notation $w=\log\min H\ge1020$ and
+$r\le50$. Take $Z=w+4$, $l=.99$, $a=e^{-w}$,
+$\sigma=50/(w-1)$, $t=.99(w-1)/50$, $u=e^{-t}$.
+These bounds follow from the first scalar equation and $F\ge1$.
+Use $S_0=1.11/\ell$, so $S_0/(1-S_0)\le1.2/w$.
+As in the infinite range calculation there,
+$D_\lambda\le1.30w$, $D_H\le1.25w$, and both contraction factors
+are bounded by
+\[
+ 1.33wtu+1.3t^2u+1.30w(2a+61tu/w^2)<.001 .
+\]
+All terms decrease from $w=1020$, and $g_0>.999$.
+This proves equal scales under \eqref{hyp}.
+
+\section{Verifying the deletion hypotheses}
+\paragraph{The relaxation.}
+Here $V=R(k)\ge B_k-2$. Append the column of Section 2 of
+\texttt{rigidity.pdf} to a maximizer of $R(k-1)$ using
+$H=k\ell$, $a=1/\ph(H)$. Thus
+\[
+ R(k)-R(k-1)\ge a(H-1-2\log H)-(1/H+a)R(k-1).
+\]
+Since $\log\ell/\ell<.0068$, the first term exceeds
+$.993/\ell$. The second is at most $1.01/\ell^2$ by Jensen
+as in Section 1. Deleting any column proves \eqref{hyp}.
+Hence $2+R(k)=E_k$ for $\ell\ge1024$.
+
+\paragraph{An explicit comparison.}
+For $\log n=w\ge1024$, we need
+$E_n<B_{n+1}-.99/w$. We record the constants to avoid
+relying on a nonquantitative expansion. Use Section 3 of
+\texttt{crossover.pdf} with $n$ equal scales and target
+$2+V_*=B_{n+1}-.99/w$. Its only initial requirements are
+$2+V_*>.99n/w$, $V_*>.97n/w>66$ and
+$2+V_*>B_n$. In fact by that section's derivative bound
+$\delta=2+V_*-B_n>.008/w$.
+The cutoff, low price and cases $t\le1$ and
+$(B_n-V_*)t\le2$ apply directly. In the remaining case set
+$z=t-1>0$. The upper bound on the priced excess there is at most
+\[
+ -.008+(2w+2)z-V_*\ph(1+z)
+ \le -.008+ V_*(e^{(2w+2)/V_*}-1-(2w+2)/V_*)<0.
+\]
+Use $e^x-1-x\le x^2$ on $[0,1]$ and
+$(2w+2)^2/V_*<.001$. Strictness follows as in the cited proof.
+
+\paragraph{The exact profile.}
+Now let $\log(k-1)\ge1024$. All profiles with at most $k-1$
+columns have slope at most $2+R(k-1)=E_{k-1}<B_k-.99/\log(k-1)$.
+A profile with $k$ columns attains $B_k$. Thus all maximizers
+are saturated with $k$ columns, and deleting any column gives
+$v_j>.99/\ell$. This verifies \eqref{hyp} in the second application.
+Section 4 of \texttt{crossover.pdf} gives the sharp equality
+bound and the last paragraph of \texttt{exact-large.pdf} gives
+uniqueness. Taking $d=k+1$ proves the theorem.
+
+\paragraph{Status.}
+Unpublished research proof with explicit elementary estimates,
+outside the present Lean verification. It uses the intermediate
+lemmas of the named companion notes, independently of their
+eventual conclusions.
+\end{document}

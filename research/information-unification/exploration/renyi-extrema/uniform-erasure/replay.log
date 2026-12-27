@@ -1,0 +1,6 @@
+center [2, 2.875]  margin > 18
+center [2.875, 3.25]  margin > 28
+center [3.25, 3.5]  margin > 21
+center [3.5, 3.71875]  margin > 2
+outer positive 1337 decreasing 225 depth 17
+PASS

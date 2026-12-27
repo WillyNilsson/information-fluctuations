@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{The binary likelihood moment through order four\\[3pt]
+\large A classification at every Shannon capacity and a returning asymmetric optimum}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We maximize the product-law likelihood moment of a binary-input
+channel at a given Shannon capacity, allowing arbitrary finite output
+alphabets and optimizing also over capacity-achieving priors. For
+orders above $8/3$ and through four, two scalar threshold functions
+describe the answer. The first determines when the binary symmetric
+channel is optimal. The second determines when one channel entry
+vanishes. In a narrow range of orders a zero entry occurs only at
+intermediate capacities. For instance, at order $3.48$, an optimizer
+with all entries positive gives way to a Z-channel, then returns to
+the positive asymmetric regime before becoming symmetric. The proof
+reduces the global question to an orientation test at possible
+stationary points. Analytic comparisons and directed Taylor bounds
+certify this test over the continuum of orders and capacities.
+\end{abstract}
+
+\section{Statement}
+
+Let a channel $W$ with two input letters and any finite output
+alphabet be used at a Shannon-capacity-achieving law $p$. Set
+$q=pW$. Under the product law $p\otimes q$ use
+\[
+ R_{ij}=W_{ij}/q_j,\qquad C=\E R\log R,\qquad
+ M_\alpha=\E R^\alpha,\qquad t=\alpha-1.
+\]
+We omit unused outputs and take natural logarithms. Our question
+is the maximum of $M_\alpha$ at fixed $C$. At capacity zero the
+moment is one, and at capacity $\log2$ it is $2^t$. At order one
+it is always one. For $0<\alpha<1$ the conversion to R\'enyi
+divergence reverses inequalities.
+
+
+For the rest of the paper fix $0<C<\log2$. Define
+\begin{equation}\label{cap}
+ y_0=1-e^{-C}\le y\le1/2,\qquad
+ D(u\Vert y)=D(v\Vert y)=C,\qquad 0\le v<y<u\le1
+\end{equation}
+using binary relative entropy. Each $y$ specifies unique $u,v$.
+The corresponding channel has rows $(u,1-u)$ and $(v,1-v)$, the
+prior mass on the first input is $p_1=(y-v)/(u-v)$ and the output
+law is $(y,1-y)$. Let $J_{C,t}(y)$ be its value of $M_{1+t}$.
+The left endpoint gives a Z-channel with $v=0$, and the right
+endpoint gives a binary symmetric channel.
+
+\begin{theorem}\label{main}
+For every $0<\alpha\le4$ other than one, the maximizing channel is
+unique up to relabeling, deletion of unused outputs and splitting
+of identical posteriors. It is the channel in \eqref{cap} at the
+following $y$.
+\begin{enumerate}
+\item Through order $8/3$, use $y=1/2$.
+\item For $5/3<t\le3$, use the two thresholds $t_A(C)$ and
+$t_Z(C)$ specified below. The alternatives are disjoint.
+\[
+ \begin{array}{ll}
+ t\le t_A(C) & y=1/2 ,\\
+ t\ge t_Z(C) & y=y_0 ,\\
+ t_A(C)<t<t_Z(C) & y\text{ is the unique critical point of }
+             J_{C,t}\text{ in }(y_0,1/2).
+ \end{array}
+\]
+In the last case the critical point is a strict, nondegenerate
+maximum. In each endpoint case the objective is strictly monotone
+in the interior.
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{How to evaluate the answer}
+
+Let $s>0$ satisfy $C=s\tanh s-\log\cosh s$. Write
+$L(x)=\coth x-1/x$ for $x>0$. By the local calculation
+\cite[Section 1]{phase}, $t_A$ is the unique positive solution of
+\[
+  L(ts)-\tanh s+
+   \frac{2(1-\tanh(s)/s)}{(\sinh(s)/s)^2-1}
+            \frac{tL(ts)-L(s)}{t+1}=0 .
+\]
+This function of capacity increases strictly from $5/3$ to infinity.
+At $t=t_A$ the quadratic term of $J$ at the symmetric channel
+vanishes. At smaller positive $t$ this term is negative and at
+larger $t$ it is positive.
+
+The number $t_Z$ is the unique positive order parameter for which
+the right derivative of $J$ at $y_0$ vanishes. The endpoint
+calculation \cite[Theorem 1]{edge} gives its explicit scalar
+equation and proves that the derivative has the sign of $t_Z-t$.
+As $C$ increases, $t_Z$ starts at $t_c=2.493753530376\ldots$,
+decreases to a unique minimum $t_m\simeq2.473362321196$ at
+$C_m\simeq0.1206813426$, then increases to infinity. Here
+$t_c$ solves $t_c=e(1-e^{-t_c})$.
+Thus for $t_m<t<t_c$ the Z-channel wins on a closed interval
+strictly inside the capacity range. At $t=t_m$ it wins at just
+one capacity. For $t_c\le t\le3$ it wins from zero up to the
+capacity specified by the increasing branch.
+
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order $\alpha$ & Capacities selecting $v=0$ & Symmetry starts at\\\midrule
+$3$ & none & $.5057701539\ldots$\\
+$3.48$ & $[.0530445164\ldots,.1843403991\ldots]$
+        & unique $t_A(C)=2.48$\\
+$4$ & $(0,.5140456260\ldots]$ & $.6550136928\ldots$\\\bottomrule
+\end{tabular}
+\end{center}
+The displayed decimals illustrate the inverse definitions. Certified
+enclosures are in \cite{edge,cubic,fourth}. The order-four gain over
+the Z-channel starts on an exponentially small scale \cite{fourth}.
+The corresponding endpoint expansion in \cite{edge} now applies to
+global maximizers throughout the present range.
+
+\section{A derivative valid at all orders in the test}
+
+The first case of Theorem~\ref{main} follows from \cite[Theorem 2]{lower}.
+For the rest take $5/3\le t\le3$. By the fixed-prior theorem
+of \cite{order}, two outputs suffice with uniqueness after merging.
+The active row conditions then give \eqref{cap}, and its converse
+holds because both row divergences equal $C$ at the displayed prior.
+This reduces the entire problem to $J$.
+
+Put $\eta=\log(y/(1-y))$, $Y=y(1-y)$,
+$X=(u-y)/Y$, $Z=(y-v)/Y$. For $v>0$ use
+\[
+ r=\log(u/v),\qquad z=\log((1-v)/(1-u)),
+\]
+\[
+ a(s)=\frac{s}{e^s-1},\quad b(s)=\frac12+\frac1{e^s-1}-\frac1s,\quad
+ g(s)=(1-e^{-s})e^{-a(s)} ,
+\]
+using continuous values at zero.
+
+
+By the parametrization in \cite[Section 2]{cubic},
+\[
+ u=\frac{1-e^{-z}}{1-e^{-r-z}},\quad v=ue^{-r},\qquad
+ y=\frac{g(z)}{g(r)+g(z)},\qquad
+ \mathcal E=e^C=\frac{g(r)+g(z)}{g(r+z)} .
+\]
+In particular $r\ge z$, $\mathcal E_z>0$ and on any fixed interior
+level, $y$ strictly decreases as $r$ increases from the diagonal to
+infinity. Its limiting value is $y_0$. These facts follow by
+differentiation, using that $s(\log g)'(s)$ decreases strictly and
+$1/(\log g)'(s)=2(\cosh s-1)/s$ is strictly superadditive.
+
+Write
+\[
+ \tau=a(z)-a(r),\qquad \rho=r-\tau,\quad \xi=z+\tau,\qquad
+ \ell=e^{-t\tau},\qquad S=b(\rho)+b(\xi) .
+\]
+The following two scalar functions are evaluated by continuous
+extension at zero.
+\[
+ E_t(s)=\frac{1-e^{-(1+t)s}}{(1+t)(1-e^{-s})},\qquad
+ F_t(s)=tE_t(s)-\frac{1-e^{-ts}}s
+       =\frac{t(1-e^{-ts})}{1+t}\,[b(ts)+b(s)] .
+\]
+Define
+\begin{equation}\label{D}
+ D_{\rm sep}=\ell F_t(\rho)-F_t(\xi)+
+                S[E_t(r)-\ell E_t(z)] .
+\end{equation}
+
+\begin{lemma}
+At fixed capacity,
+\[
+   \frac{X+Z}{Y XZ}\,\partial_\eta J_{C,t}
+               =(1+t)(u/y)^t\,D_{\rm sep}.
+\]
+\end{lemma}
+
+
+\begin{proof}
+Put $f(x)=x^{1+t}$. The first row has ratios $H=u/y$ and
+$L=(1-u)/(1-y)$. The second has $l=v/y$ and $H'=(1-v)/(1-y)$,
+where the prime is a label. The log ratios $H/L,H'/l,H/l,H'/L$
+have logarithms $\xi,\rho,r,z$, respectively, and $H'/H=e^{-\tau}$.
+For example $\log(H/L)=\log(u/(1-u))-\eta$ by definition.
+Use a dot for differentiation in $\eta$ along the capacity level.
+The row equations give $\dot u=YX/\xi$, $\dot v=YZ/\rho$, and thus,
+writing $A=b(\rho)$, $B=b(\xi)$,
+\[
+ \begin{array}{ll}
+ \dot H=-(1-y)X(1/2+B), & \dot L=-yX(1/2-B),\\
+ \dot l=(1-y)Z(1/2-A), & \dot H'=yZ(1/2+A).
+ \end{array}
+\]
+Also $\dot p_1=p_1(1-p_1)S$ since $p_1=Z/(X+Z)$.
+Write $[a,b]_f=(f(a)-f(b))/(a-b)$. Multiplying the derivative
+of the objective by $(X+Z)/(YXZ)$ gives
+\begin{align*}
+ &[H,L]_f-(1/2+B)f'(H)-(1/2-B)f'(L)\\
+ &\quad-[H',l]_f+(1/2+A)f'(H')+(1/2-A)f'(l)\\
+ &\quad+S\big([H,l]_f-[H',L]_f\big).
+\end{align*}
+The last line is the contribution of the varying prior. Now
+$[a,ae^{-s}]_f=(1+t)a^t E_t(s)$ and
+\[
+  (1/2+b(s))+(1/2-b(s))e^{-ts}-E_t(s)=F_t(s).
+\]
+Substitution proves the formula.
+\end{proof}
+
+
+\section{Why two endpoint tests suffice}
+
+Let $w=(r+z)/2$, $h=(r-z)/2$, $B=h^2$.
+The quantity $e^{t\tau/2}D_{\rm sep}$ changes sign when $r,z$
+are exchanged. Therefore
+\[
+             D_c=e^{t\tau/2}D_{\rm sep}/(2h)
+\]
+is an analytic function of $w,B$ near $B=0$ for $w>0$.
+Here and below all coordinate derivatives keep $t$ fixed.
+
+\begin{lemma}[Orientation]\label{orientation}
+For $5/3\le t\le3$ the following strict inequalities hold.
+\begin{enumerate}
+\item At a zero of $D_{\rm sep}$ off the diagonal, $r>z>0$,
+\[
+   (D_{\rm sep})_r\mathcal E_z-(D_{\rm sep})_z\mathcal E_r>0 .
+\]
+\item At a zero of $D_c$ on the diagonal,
+\[
+               (D_c)_B\mathcal E_w-(D_c)_w\mathcal E_B>0 .
+\]
+\item At the left endpoint use $q=1/r$. At a zero of the
+continued derivative $D_{\rm sep}$ at $q=0$, its $q$ derivative
+along $\mathcal E=e^C$ is negative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{orientation}]
+As $r$ increases at fixed capacity, each interior zero of
+$D_{\rm sep}$ is simple and crosses from negative to positive by
+part 1 and $\mathcal E_z>0$. Thus there can be at most one.
+Since $y$ decreases with nonzero derivative, this crossing
+is a strict nondegenerate maximum of $J$.
+
+
+At the symmetric channel the sign of $D_c$ is the sign of
+$t_A(C)-t$ by the quadratic calculation in \cite{phase}. Indeed
+$\eta=-2h(\log g)'(w)+O(h^3)$ and the prefactor in the
+derivative lemma is positive. At equality the derivative of
+$D_c$ with respect to $B$ along the level is positive by part 2
+and $\mathcal E_w>0$. Thus the sign just off the diagonal is
+positive for $t\le t_A$ and negative otherwise.
+
+At the other endpoint the continued derivative has the sign of
+$t_Z(C)-t$ by \cite{edge}. When it vanishes, part 3 makes the
+sign negative for large finite $r$. Thus the sign as one approaches
+this endpoint is negative for $t\ge t_Z$ and positive otherwise.
+In order of increasing $r$, the pair of signs positive then
+negative is impossible. The other
+three possibilities give the three alternatives in the theorem.
+The same reasoning shows that $t_A(C)<t_Z(C)$ whenever
+$t_Z(C)\le3$. For example, at $t=2.48$ the entire closed Z-channel
+interval precedes the final transition to symmetry.
+\end{proof}
+
+Multiplication by any strictly positive smooth factor preserves the
+orientation at zeros. For $h>0$ the determinant of the transformation
+from $(r,z)$ to $(w,B)$ is $-h$. Thus the positive test in part 2
+works in that chart also off the diagonal. The same test applies
+with $W=w^2$ in place of $w$ when $w>0$.
+
+\section{Verification of the orientation lemma}
+
+There are five overlapping regions. The first is analytic. The next
+three use a Taylor test at the origin and two finite charts. The
+last region extends to $r=\infty$ and is covered by the analytic
+estimate in Appendix~\ref{app:tail}. These regions exhaust
+$r\ge z\ge0$. At the point $r=z=0$ no positive-capacity
+statement is needed.
+
+
+\subsection{Large $z$}
+
+For $r>z\ge9$ put $j=\min(1,r-z)$. The coordinate estimates
+of \cite{cubic} give
+\[
+  0\le\tau\le1.001ze^{-z}j,\quad
+  \rho-\xi\ge .997(r-z),\quad z\le\xi\le1.001z,\quad \rho\le r .
+\]
+For $s\ge9$, $b'(s)\ge.98/s^2$ since
+$s^2e^{-s}/(1-e^{-s})^2<.02$. Differentiating the second formula
+for $F_t$ yields $F_t'(s)\ge.97/s^2$ and $0<F_t(s)<.75$
+for $5/3\le t\le3$. Hence
+\[
+ F_t(\rho)-F_t(\xi)\ge .96(r-z)/(rz).
+\]
+Also $1-\ell\le3\tau$, $0<S<1$, and
+$E_t(z)-E_t(r)\le .38 e^{-z}j$. For the last bound, replace
+the numerator of $E_t(r)$ by the smaller numerator at $z$ and
+use $e^{-z}-e^{-r}\le e^{-z}j$. It follows that
+\[
+ D_{\rm sep}\ge j\left[\frac{.96}{z(z+1)}-
+                      2.64(z+1)e^{-z}\right]>0 ,
+\]
+using $(r-z)/r\ge j/(1+z)$ and $z(z+1)^2e^{-z}<.12$ from
+nine onward. This includes the limit $r=\infty$ and, after
+division by $h$, the diagonal.
+
+\input{../uniform-origin/small.tex}
+
+
+\paragraph{Matching the formula.}
+In the notation of this small chart,
+$R(s^2)=s b(s)=a(s)+s/2-1$ and $g(s)=s A(s^2)/e$.
+Thus $\delta=R(r^2)-R(z^2)=whd$ satisfies
+$\tau=h-\delta$, $\rho=w+\delta$ and $\xi=w-\delta$.
+Now
+\[
+ E_t(s)=e^{-ts/2}U(s^2),\qquad F_t(s)=t e^{-ts/2}s^2P(s^2).
+\]
+Substitution in \eqref{D} and taking the odd part in $h$
+gives $2h W D=e^{t(w+\tau)/2}D_{\rm sep}$. For example, the
+two terms containing $P$ after multiplying by the exponential are
+$t W(e^{-th/2}F_+-e^{th/2}F_-)$. The other two give
+$2w G_e(e^{-t\delta/2}U_+-e^{t\delta/2}U_-)$.
+In particular $D=e^{tw/2}D_c/W$ for $w>0$. This verifies
+the matching also at the diagonal by continuity.
+
+\subsection{Finite separated and diagonal charts}
+
+For $w\ge1$, $r\le14$, $z\le9$ use two charts.
+For $r-z\ge1$ evaluate \eqref{D} in $r,z,t$. For $r-z\le1$ use
+$1\le w\le10$ and $0\le B\le 1/4$. For this second chart, pairs
+represent $p_e\pm h p_o$ and multiplication uses $h^2=B$.
+Start with $(r,z)$ represented by $(w,1)$, and write $\tau=hk$,
+so $\rho,\xi=w\pm h(1-k)$. Let the pairs for $F_t(\rho),F_t(\xi)$
+and $E_t(r),E_t(z)$ be $F,E$ respectively in this paragraph.
+
+
+With $u_0=tk/2$ and $\operatorname{sinhc}(x)=\sinh(x)/x$
+continuously at zero, the code evaluates
+\[
+  D_c=\cosh(hu_0) F_o-u_0\operatorname{sinhc}(hu_0) F_e
+      +S[\cosh(hu_0) E_o+u_0\operatorname{sinhc}(hu_0) E_e].
+\]
+The two signs in this expression come from the factors
+$e^{\mp t\tau/2}$ in \eqref{D} after normalization.
+
+In both charts we discard a box only when it is outside the
+region, the derivative excludes zero, or the appropriate determinant
+is strictly positive at every possible zero. Otherwise we bisect.
+The initial separated tiles have $i\le r\le i+1$ for $1\le i\le13$
+and $j\le z\le j+1$ for $0\le j<\min(i,9)$. They cover the
+region because $z\le r-1$ and $w\ge1$. The diagonal tiles have
+$i\le w\le i+1$ for $1\le i\le9$. All tiles take the entire order
+interval, rounding $5/3$ downward.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Chart & Initial tiles & Visited boxes & Excludes zero & Determinant\\
+\midrule
+Separated & 81 & 4,056 & 1,018 & 994\\
+Diagonal & 9 & 585 & 158 & 139\\
+\bottomrule
+\end{tabular}
+\end{center}
+Visited boxes include internal nodes and omit boxes discarded by
+the geometric cutoffs. The counts come from the default full MPFR
+replay in \file{uniform-continuum/complete.log}.
+
+
+\subsection{Enclosure rules for the two finite charts}
+
+The implementation in \file{taylor.hpp} maps each of the three
+coordinate intervals to a center plus a positive scale times a
+variable in $[-1,1]$. Rounding is outward. It propagates a Taylor
+polynomial of total degree $N=4$ on this cube with interval
+coefficients. In addition, for a power series $f=\sum c_\nu x^\nu$,
+it stores an upper bound $e_f$ on
+\[
+             \sum_{|\nu|>N}|\nu|\,|c_\nu|.
+\]
+This bounds the omitted part of each first derivative and, after
+division by $N+1$, the omitted function values. Use $f_i$ to
+denote a bound on the sum of absolute coefficients of degree
+$i\le N$. Put $P_f=\sum f_i$, $D_f=\sum i f_i$,
+$V_f=P_f+e_f/(N+1)$, $G_f=D_f+e_f$.
+
+Add and subtract by interval operations and addition of the two error
+bounds. For products convolve through degree $N$. The omitted
+derivative norm is at most $X(f,g)+X(g,f)$, where
+\[
+ X(f,g)= e_f V_g+D_f e_g/(N+1)+
+         \sum_{\substack{i,j\le N\\i+j>N}} i f_i g_j .
+\]
+This follows by splitting the total degree between the factors.
+Equivalently $X$ bounds the absolute tail of $(\mathcal L f)g$
+for $\mathcal L=\sum x_i\partial_i$.
+
+For inversion require the lower bound on $|c_0|$ to exceed the
+sum of all nonconstant absolute bounds. The reciprocal of the gap,
+$\beta$, bounds the norm of $1/f$ by a geometric series. Solve
+$fQ=1$ through degree $N$, with $Q$ a polynomial. The residual
+$1-fQ$ starts above degree $N$ and has weighted norm bounded
+by $e=X(f,Q)+X(Q,f)$, with $e_Q=0$. Since
+$\mathcal L(1/f)=-(\mathcal L f)/f^2$, the omitted derivative norm
+of $1/f$ is at most
+\[
+                    \beta e[1+\beta G_f/(N+1)] .
+\]
+For exponentiation solve $\mathcal L Q=Q\,\mathcal L f$ through
+degree $N$ with $Q(0)=e^{f(0)}$. The remaining weighted norm is
+bounded by $X(f,Q)$ plus at most $G_f/(N+1)$ times itself.
+Divide by $1-G_f/(N+1)$ when positive, otherwise subdivide.
+
+
+Three entire functions are needed for paired exponentials and
+arguments near zero. The series for $\cosh\sqrt{x}$ and
+$\operatorname{sinhc}\sqrt{x}$ are used through degree 23 and that
+for $(e^x-1)/x$ through degree 44. Require $V_x\le6$. For each
+tail, twice the first omitted absolute term at six bounds its
+coefficient norm after composition. Multiplying that bound by the
+first omitted degree and $G_x$ bounds the weighted norm as well,
+by differentiating termwise. Both geometric ratios are smaller
+than $1/2$. Add these uncertainties to the retained coefficients
+and to the weighted error since composition can affect low degrees.
+
+To test a determinant, differentiate the two retained polynomials.
+Each resulting polynomial has degree at most $N-1$ with a uniform
+value error bounded by the original weighted error. Multiply these
+polynomials, adding all contributions from the uniform errors and
+all discarded terms to the final uniform bound. This last result
+bounds function values only. It is never differentiated again.
+Both determinant terms contain the same positive coordinate scales.
+At any possible zero of the tested function $f$, the determinant
+$H$ equals $H-kf$ for every constant $k$. The code can try finitely
+many binary64 choices of $k$ to cancel a linear term. It accepts
+only on an outward positive enclosure. This does not assume the
+existence of a zero.
+
+Together with Appendix~\ref{app:tail} this proves
+Lemma~\ref{orientation}.
+
+\section{Reproduction and scope}
+From the review directory run the following additional tests.
+\begin{verbatim}
+sh uniform-edge/replay.sh
+sh uniform-origin/replay.sh
+python3 -B uniform-tail/constants.py
+sh uniform-continuum/replay.sh
+\end{verbatim}
+Use the default wrappers to cover every tile. The code uses a
+C++17 compiler, MPFR, GMP and \file{pkg-config}. The independent
+checks of the earlier bounds are described separately in the
+companion papers. This is a computer-assisted mathematical proof.
+The interval calculations and the new classification have not
+been formally verified in Lean.
+
+At higher orders the two-output reduction can fail even at
+a fixed prior. The present argument does not give a complete
+upper envelope for orders greater than four. For the lower
+envelope at all positive orders see \cite{lower}.
+
+\appendix
+\section{Unbounded separated arguments}\label{app:tail}
+\input{../uniform-tail/body.tex}
+
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{order} \emph{How many outputs maximize a binary likelihood
+moment?} \file{uniform-order/order.tex}.
+\bibitem{lower} \emph{The lower envelope of binary likelihood moments}.
+\file{uniform-moments/sharp.tex}.
+\bibitem{phase} \emph{At which order does a symmetric binary channel
+cease to maximize the likelihood moment?} \file{uniform-third/phase.tex}.
+\bibitem{edge} \emph{A window of local optimality for binary Z-channels}.
+\file{uniform-edge/edge.tex}.
+\bibitem{cubic} \emph{When does the symmetric binary channel cease
+to maximize the third moment?} \file{uniform-cubic/cubic.tex}.
+\bibitem{fourth} \emph{Two transitions in the maximum fourth likelihood
+moment}. \file{uniform-fourth/fourth.tex}.
+\end{thebibliography}
+
+\paragraph{Provenance.}
+Unpublished research draft for Willy Nilsson. Codex and its
+subagents carried out the mathematical work, computation, drafting
+and internal checks. The references above are companion proof
+files, including their own comparisons with the literature.
+\end{document}

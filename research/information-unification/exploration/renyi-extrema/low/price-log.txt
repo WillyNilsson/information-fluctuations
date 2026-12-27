@@ -1,0 +1,14 @@
+through 0.01: 62 leaves, 15 price intervals, margin 0.00418565227
+through 0.0625: 98 leaves, 24 price intervals, margin 0.000558020112
+through 0.125: 134 leaves, 31 price intervals, margin 0.000558020112
+through 0.25: 250 leaves, 50 price intervals, margin 1.34360668e-05
+through 0.375: 1151 leaves, 173 price intervals, margin 2.99093064e-07
+through 0.5: 1616 leaves, 226 price intervals, margin 2.99093064e-07
+through 0.75: 1959 leaves, 273 price intervals, margin 2.99093064e-07
+through 1: 2138 leaves, 304 price intervals, margin 2.99093064e-07
+through 1.5: 2335 leaves, 327 price intervals, margin 2.99093064e-07
+through 2: 2699 leaves, 350 price intervals, margin 2.99093064e-07
+through 4: 3419 leaves, 403 price intervals, margin 2.99093064e-07
+through 8: 4324 leaves, 466 price intervals, margin 2.48198984e-09
+through 16: 5731 leaves, 593 price intervals, margin 2.48198984e-09
+through 32: 6257 leaves, 698 price intervals, margin 2.48198984e-09

@@ -1,0 +1,16 @@
+A bound in millionths 67739
+Face 0 lower margin in millionths 1008572
+Face 1 lower margin in millionths 1375178
+Face 2 lower margin in millionths 9645
+Face 3 lower margin in millionths 65294
+PASS local certificate
+Through sign 1, 3649727 tests and depth 35
+Through sign -1, 4648950 tests and depth 35
+Leaf type 1: 12853
+Leaf type 2: 172253
+Leaf type 3: 8
+Leaf type 4: 56265
+Leaf type 5: 0
+Leaf type 6: 1773713
+Leaf type 7: 309384
+PASS tilted inequality

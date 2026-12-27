@@ -1,0 +1,28 @@
+PASS retained offset at least one, 8 leaves, depth 3, 16 root brackets
+PASS regular rows, 11 leaves, depth 6, 22 root brackets
+PASS h above .58 excluded, 59 leaves, depth 11, 118 root brackets
+BEGIN slab A
+PASS A correction, 49 leaves, depth 7, 98 root brackets
+PASS third row, 50 leaves, depth 8, 202 root brackets
+PASS retained price, 45 leaves, depth 9, 90 root brackets
+PASS secant correction, 44 leaves, depth 8, 135 root brackets
+PASS secant correction, 75 leaves, depth 7, 228 root brackets
+PASS secant correction, 103 leaves, depth 7, 312 root brackets
+PASS secant correction, 20 leaves, depth 7, 63 root brackets
+BEGIN slab B
+PASS mass and correction, 1727 leaves, depth 13, 3454 root brackets
+PASS third row, 13 leaves, depth 6, 54 root brackets
+PASS third row and price, 1850 leaves, depth 22, 1161 root brackets
+PASS secant correction, 682 leaves, depth 11, 801 root brackets
+PASS secant correction, 3176 leaves, depth 14, 3500 root brackets
+PASS secant correction, 493 leaves, depth 12, 647 root brackets
+PASS secant correction, 111 leaves, depth 12, 177 root brackets
+BEGIN slab C
+PASS mass and correction, 238 leaves, depth 8, 476 root brackets
+PASS third row, 9 leaves, depth 5, 38 root brackets
+PASS third row and price, 2219 leaves, depth 21, 1460 root brackets
+PASS secant correction, 229 leaves, depth 11, 311 root brackets
+PASS secant correction, 1048 leaves, depth 15, 1267 root brackets
+PASS secant correction, 197 leaves, depth 10, 286 root brackets
+PASS secant correction, 69 leaves, depth 11, 121 root brackets
+PASS close multiplier domain

@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{When do extra outputs help at small capacity?\\[3pt]
+\large A change in posterior support at 74 inputs}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For three through 73 inputs, maximizing chi-square information at a
+Shannon-optimal prior and small prescribed positive capacity requires
+exactly as many distinct posteriors as inputs. Thus the analytic
+square-channel solution and its curvature apply without any output
+bound. We also obtain uniqueness and analytic dependence at fixed
+nearby priors, a quadratic loss for perturbing the prior, and a
+sharp fourth-power bound on the dispersion of posteriors. The argument
+uses the cone comparison and the analytic square theorem as inputs.
+Its new local step reduces a degenerate contact to a scalar function
+with strictly negative fourth derivative.
+\end{abstract}
+
+\section{Results}
+
+Fix $3\le d\le73$, $k=d-2$. Use natural logarithms and
+$\ph(r)=r\log r-r+1$, continuously at zero. For a finite channel
+$W$, a capacity-achieving prior $p$, its output law $q=pW$ and
+capacity $C$, omit unused entries and put
+\[
+ R_{ij}=W_{ij}/q_j,\qquad
+ \mathcal M=\sum_{i,j}p_iq_j R_{ij}^2.
+\]
+At a fixed positive prior the posterior in column $j$ has coordinates
+$p_i R_{ij}$. Thus identical posterior columns can be merged by
+adding their probabilities. Denote the optimum of $\mathcal M$ with
+at most $d$ inputs and outputs by $A_1(d,C)$.
+
+\begin{theorem}\label{main}
+There is $\varepsilon_d>0$ such that at $0<C<\varepsilon_d$ the
+supremum with at most $d$ inputs and arbitrarily many outputs equals
+$A_1(d,C)$. Every maximizer, after merging identical posteriors,
+is the analytic square optimizer of \cite{analytic} up to relabeling.
+In particular it uses exactly $d$ active inputs and $d$ distinct
+posteriors. The two common columns have equal probabilities after merging
+identical posteriors.
+The same value holds with just an output bound $d$, with uniqueness
+after merging identical input rows. In either case
+\[
+          A_1(d,C)=1+E_k C-\Gamma_k C^2+O_d(C^3)
+\]
+with $\Gamma_k>0$ as in \cite{curvature}. The function is real
+analytic at zero. This last assertion concerns the optimal value.
+Individual labeled likelihood ratios may have a square-root term.
+
+For every capacity there is a uniform quadratic improvement, with
+a constant $c_d>0$ depending only on the alphabet bound,
+\[
+                 \mathcal M\le 1+E_k C-c_d C^2.
+\]
+The sharp second-order loss as $C\downarrow0$ is $\Gamma_k$.
+\end{theorem}
+
+\begin{corollary}[Exact rectangular values near zero]\label{rect}
+Let $A(m,n,C)$ be the optimum under input and output bounds $m,n\ge2$.
+For each fixed pair and all sufficiently small $C>0$,
+\[
+ A(m,n,C)=
+ \begin{cases}
+ A_1(n,C)& n\le m,\\
+ A_1(m,C)& m<n,\quad m\le73,\\
+ 1+B_m C & m<n,\quad m\ge74,
+ \end{cases}
+ \qquad B_m=\frac{m-1-1/(m-1)}{\log(m-1)}\quad(m\ge3).
+\]
+With only the input bound $m$, every maximizer has precisely $m$
+distinct posteriors through 73 and precisely $m+1$ from 74 onward,
+for sufficiently small positive capacity.
+\end{corollary}
+\begin{proof}
+For $n\le m$ optimize the prior at fixed output law as in \cite{cone}.
+For $m<n$, use Theorem~\ref{main} for $3\le m\le73$ and the binary
+symmetric upper extremizer of \cite{binary} for $m=2$. For $m\ge74$,
+the equality theorem of \cite{cone} gives $m$ informative columns
+and a further independent column of strictly positive mass at
+$0<C<(m-2)\log(m-1)/m$.
+\end{proof}
+
+The follow-up results give a local analytic optimization at prescribed
+prior, quantitative stability, and the behavior of sequences matching
+the second coefficient. The radius in capacity is existential. The
+conclusions concern active symbols.
+
+\paragraph{Inputs from the companion arguments.}
+Use the following facts proved in \cite{dimension,cone,analytic,curvature}.
+The unrestricted linear bound is $\mathcal M-1\le U(d)C=E_k C$,
+where $U(d-1)<E_k$. The same sharp coefficient holds in the limiting
+cone of balanced columns. In that cone an ordinary column $r$ satisfies
+$r\ge0,\ \E_p r=1,\ r\ne\one$, with row costs $\ph(r_i)$ and return
+$w_p(r)=\sum p_i(r_i-1)^2$. A quadratic column $v\ne0$ satisfies
+$\E_pv=0$, with costs $v_i^2$ and return $2\E_p v^2$. Nonnegative
+scales must give total cost one on each row.
+
+A maximizing independent basis has $k$ ordinary columns and
+one quadratic column. Indeed, the full $d$-column basis is strictly
+excluded in this range by the proof of \cite{cone}, and every
+smaller basis fits the square profile of \cite{dimension}.
+Up to relabeling the maximizing prior and ordinary columns are
+\[
+ \pi=(\underbrace{p_*,\ldots,p_*}_{k},\rho/2,\rho/2),\qquad
+ M=kp_*,\qquad \rho=1-M,
+\]
+\[
+ r_i^{\,j}=
+ \begin{cases}
+ H & i=j,\\
+ u & i\le k,\ i\ne j,\\
+ \ell & i=+,- ,
+ \end{cases}
+ \qquad 1\le j\le k .
+\]
+Write $r^j$ for these columns. Their scales are
+$a=1/[\ph(H)+(k-1)\ph(u)]$. The quadratic column with scale
+absorbed has coordinates $0$ on the first $k$ rows and
+$\pm\sqrt S$ on the last pair, where $S=1-ka\ph(\ell)>0$.
+Here $H>12,\ 0<\ell,u<1$ and the witness satisfies
+\[
+ 2(H-1)-(2+X)\log H
+  =2(u-1)-(2+X)\log u=2(\ell-1)-2\log\ell,\quad
+ X>4,\qquad E_k=2+MX .
+\]
+For $k=1$ the off-diagonal root $u$ is auxiliary. With
+$A=ka(1-\ell)$ the coefficient from \cite{curvature} is
+\[
+          \Gamma_k=2\rho\left(S^2/3-AS+X\rho A^2/(4M)\right).
+\]
+We use the following three enclosures at these same witnesses,
+verified at the end of this note. With $s=2+X$,
+\begin{equation}\label{signs}
+ \rho-3M/X>.27,\qquad
+ D_2=\frac1{2-s/H}-(k-1)\frac{u}{s-2u}
+                 -\frac{\rho}{p_*}\frac{\ell}{2-2\ell}>\tfrac12,\qquad
+ \rho/2-p_*>.16 .
+\end{equation}
+
+\section{Compactness and a dual at positive capacity}
+
+At a fixed positive $p$ use the compact simplex
+$\mathcal D_p=\{r\ge0:\E_p r=1\}$. A probability law $\nu$ of columns
+on this simplex represents a feasible channel at capacity $C$ precisely
+when
+\begin{equation}\label{mom}
+             \int(r-\one)\,d\nu=0,\qquad
+             \int\ph(r)\,d\nu=C\one
+\end{equation}
+with componentwise $\ph$. Indeed these are row normalization and
+equality of the row divergences to $C$. The latter imply capacity
+achievement by $I(p',W)=C-D(p'W\Vert q)$ for any input law $p'$.
+The return is $\int w_p\,d\nu=\mathcal M-1$. A maximum at fixed
+feasible $(p,C)$ exists by compactness of the convex hull of the
+moment and return vectors. A finite law suffices.
+
+\begin{lemma}\label{compact}
+If $C\downarrow0$ and $(\mathcal M-1)/C\to E_k$ with at most $d$
+inputs and arbitrarily many outputs, the priors converge to the
+permutation orbit of $\pi$, padding unused inputs by zeros.
+\end{lemma}
+\begin{proof}
+At fixed prior and fixed columns optimize the output weights subject
+to \eqref{mom}. The $d$ row sums imply normalization. A vertex
+uses at most $2d$ outputs and its normalized return can be taken
+at least the original, hence still tends to $E_k$ by \cite{cone}.
+Use scales $q_j/C$. As in the compactness proof of \cite{cone},
+pass to subsequences of priors, scales and columns. A scale tending
+to zero has vanishing return by $a_j\ph(\max_i r_i)\le1$ and
+$w_p(r)\le\max_i r_i-1$. It also has vanishing costs on retained
+positive-mass rows. Finite positive limiting scales give ordinary
+columns or zero contributions. For scales tending to infinity,
+$\sqrt{a_j/2}(r-\one)$ has bounded coordinates and its limits
+give the quadratic columns. On the surviving rows the limit has
+unit costs and return $E_k$. Strict increase of $U$ retains all
+$d$ inputs. Reduce the limiting scales to an independent maximizing
+basis at that same prior. The classification above gives the result.
+\end{proof}
+
+Write $V(p,C)$ for the optimal return divided by $C$ under
+\eqref{mom}. Consider $p$ near $\pi$ and $C>0$ small. The moment
+pair $(0,C\one)$ is an interior point relative to
+$\{m:\E_p m=0\}\times\R^d$. In fact it has a neighborhood of
+radius proportional to $C$, uniformly in those priors.
+To see this take columns $b^i$ equal to zero at $i$ and
+$1/(1-p_i)$ elsewhere. Each $p_i<1-1/e$ here since
+$p_*\le1/H$ and $\rho/2<1/2$. Consequently
+$\gamma_i=\ph(1/(1-p_i))<1$, and the matrix of costs is
+\[
+ B=\operatorname{diag}(1-\gamma_i)+\one\gamma^{\mathsf T}.
+\]
+It is invertible and $B^{-1}\one$ is strictly positive by the
+rank-one formula. To realize mean displacement $Cm$, $\E_p m=0$,
+and costs $Cy$, take weights $C\alpha_i$ at these columns and the
+remaining probability $Q=1-C\sum\alpha_i$ at
+\[
+          b^0=\one+C\big[m-\sum\alpha_i(b^i-\one)\big]/Q .
+\]
+The cost equation divided by $C$ is analytic at zero and there
+becomes $B\alpha=y$. The implicit function theorem at $y=\one$,
+$m=0$, $p=\pi$ gives the assertion with positive weights and
+$b^0>0$.
+
+By a supporting hyperplane at the upper boundary of the moment and
+return hull there are real $s_i,t_i,L$, with $\sum p_i t_i=0$, such
+that
+\begin{equation}\label{dual}
+ F(r):=w_p(r)-\sum_i p_i[s_i\ph(r_i)+t_i(r_i-1)]\le L
+ \quad(r\in\mathcal D_p),\qquad
+ L=C(V(p,C)-\E_p s).
+\end{equation}
+Indeed, the upper value as a function of the moments is concave
+and finite near the interior point, so has a supergradient there.
+The gauge on $t$ uses the column mean. Every maximizing law is
+supported on contacts, the points of equality for this same dual.
+In particular $L\ge0$ by testing $\one$.
+
+For all such duals $s_i,t_i$ stay bounded as $(p,C)\to(\pi,0)$.
+Integrating the inequality on our feasible perturbations and using
+nonnegativity of the return gives
+\[
+       0\le V(p,C)+\sum_i p_i[s_i(y_i-1)+t_i m_i].
+\]
+The two signs of small fixed coordinate perturbations of $y$,
+and of $m$ in the centered subspace, give the bounds because
+$V(p,C)\le E_k$ and all $p_i$ are bounded below. Thus $L=O(C)$.
+Any limiting dual satisfies $F\le0$ on $\mathcal D_\pi$.
+To pass to the limit at a boundary point $r$ use
+$r/\E_p r\in\mathcal D_p$. At $\one$ stationarity and the gauge
+force $t=0$ in the limit.
+
+Apply this limiting inequality to the witness. The second variation
+at $\one$ bounds every quadratic column, so
+\[
+ E_k\le \E_\pi s_{\rm lim}
+     \le \liminf V(p,C)\le E_k
+\]
+along any subsequence with convergent duals. This proves
+$V(p,C)\to E_k$ and equality on all witness columns. The
+nonnegative quadratic form $\sum\pi_i(s_i-2)v_i^2$ on the
+centered subspace vanishes on the low-pair contrast. By polarization
+$(s_i-2)v_i$ is constant there across rows, and its high coordinates
+are zero. Hence $s_+=s_-=2$. The common price at each ordinary
+contact is now fixed by its low entry $\ell$, so stationarity
+at the owner $H$ forces $s_i=2+X$ for every $i\le k$.
+All duals therefore converge to this single limit.
+
+\section{Exhaustion and stability of contacts}
+
+\begin{lemma}\label{contacts}
+The limiting dual has exactly the contacts $\one,r^1,\ldots,r^k$.
+Each $r^j$ is a strict nondegenerate maximum on the balanced
+hyperplane. At $\one$ the Hessian on that hyperplane has a
+one-dimensional kernel. Eliminating the transverse variables
+leaves a strictly negative fourth derivative.
+\end{lemma}
+
+\begin{proof}
+Suppose $r\ne\one$ is a contact. Also take the column obtained
+by swapping $+,-$, a contact by symmetry. The sum of their
+costs has identical low coordinates. This entire $(k+1)$-dimensional
+subspace of cost vectors is spanned by the $k$ witness costs
+and the quadratic cost. Indeed, the first $k$ rows of the rare
+cost columns form
+\[
+  [\ph(H)-\ph(u)]I+\ph(u)\one\one^{\mathsf T},
+\]
+which is positive definite since $H>12$ and $0<u<1$. The quadratic
+cost has zero high coordinates and equal positive low coordinates.
+Add both new columns at small equal positive scale, compensating
+by a change of the old positive scales. Every column still attains
+the limiting dual, so the resulting cone family remains optimal.
+
+In the polytope of scales on this finite family, each column with
+positive scale occurs at some vertex. The polytope is bounded since
+every column costs something on at least one row. Every vertex is
+optimal and independent, so must have the classified form. Its
+quadratic direction can be supported only on the last pair because
+the limiting multiplier exceeds two on all other rows. The
+ordinary columns of every vertex must therefore be among the
+specified $r^j$. This rules out any additional $r$.
+The use of the swapped contact is needed because the original
+basis has codimension one in the cost space.
+
+At $r^j$ the diagonal second derivatives before weighting by $\pi_i$
+are $2-s/H>0$ at the owner, $2-s/u<0$ on the other high rows,
+and $2-2/\ell<0$ at the low pair. For a prescribed owner displacement
+$y_j$, the least quadratic loss on the other rows subject to
+balance is
+\[
+ \frac{(p_* y_j)^2}
+ {(k-1)p_*u/(s-2u)+\rho\ell/(2-2\ell)}.
+\]
+It strictly exceeds the owner gain for nonzero $y_j$ precisely
+when $D_2>0$. With $y_j=0$ every nonzero displacement also loses.
+This proves the rare assertion.
+
+Near $\one$ write the high displacements as $y_i$ and the low
+ones as $m+z,m-z$, where
+$m=-\sum_{i\le k}p_*y_i/\rho$. The Hessian in $y$ is
+$-p_* X I$, and the $z$ direction is null. At the limiting dual,
+\[
+ (r-1)^2-2\ph(r)=\tfrac13(r-1)^3-\tfrac16(r-1)^4+O(|r-1|^5).
+\]
+Thus the low cubic gives the mixed term
+$\rho m z^2=-z^2\sum p_* y_i$. By the implicit function theorem
+the transverse stationarity equations have a unique analytic
+solution $y_i(z)=-z^2/X+O(z^4)$, even by symmetry. The reduced
+scalar function at this solution has expansion
+\begin{align*}
+ f_0(z)
+ &= -\tfrac12 X\sum_{i\le k}p_* y_i(z)^2
+    -z^2\sum_{i\le k}p_*y_i(z)-\rho z^4/6+O(z^6)\\
+ &= -(\rho-3M/X)z^4/6+O(z^6).
+\end{align*}
+The transverse maximization recovers $M/(2X)$ in the quartic
+coefficient. The first inequality of \eqref{signs} proves strict
+negativity after that correction.
+\end{proof}
+
+\begin{theorem}\label{local}
+There exist a neighborhood of $\pi$ and $\varepsilon>0$ such that
+for every $p$ there and $0<C<\varepsilon$ the maximizing posterior
+law at fixed $p,C$ is unique and has exactly $d$ distinct interior
+atoms. Denote the corresponding ratio vectors by $\mathcal R(p,C)$.
+For every law satisfying \eqref{mom} there,
+\begin{equation}\label{posteriorloss}
+ C V(p,C)-(\mathcal M-1)\ \ge\
+ c \int\dist(r,\mathcal R(p,C))^4\,d\nu(r)
+\end{equation}
+with a uniform $c>0$ and Euclidean distance.
+\end{theorem}
+
+\begin{proof}
+Every dual contact lies near $\one$ or one of the $r^j$, uniformly
+as $(p,C)\to(\pi,0)$. Otherwise a sequence of such contacts has a
+subsequence converging to another limiting contact, since
+$r_i\le1/p_i$ and \eqref{dual} converges. Choose disjoint small
+neighborhoods contained in the positive orthant. The rare
+neighborhoods admit at most one contact each, by the strictly
+negative restricted Hessian and continuity.
+
+Near $\one$ and for varying priors use
+$z=(r_+-r_-)/2$, $r_\pm-1=m\pm z$ with
+\[
+ m=-\frac{\sum_{i\le k}p_i y_i+(p_+-p_-)z}{p_++p_-}.
+\]
+For all nearby dual parameters the transverse Hessian is uniformly
+negative definite in a fixed small box. There is a unique transverse
+critical graph $y=Y(z)$ there, jointly analytic in $z$ and the
+parameters. By Lemma~\ref{contacts} the reduced function
+$f(z)=F(Y(z),z)$ has $f^{(4)}(z)\le-\eta<0$ throughout a fixed
+interval, after shrinking the neighborhoods. Three different
+contacts on this graph would give three stationary points of
+equal value and, by Rolle's theorem, two additional zeros of $f'$
+between them. This contradicts $f^{(4)}<0$. There are at most
+two common contacts. We have proved the support bound $k+2=d$.
+
+Since $V(p,C)\to E_k>U(d-1)$, a maximizing law with at most
+$d-1$ distinct posteriors is impossible by the output bound of
+\cite{cone}. Thus all $d$ slots occur, including two distinct common
+ones, and every maximizing law uses the same $d$ contacts. If two
+weight vectors were possible, moving along their difference until
+one weight vanished would preserve \eqref{mom} and optimality.
+This proves uniqueness.
+
+For the uniform loss bound take the two distinct common contact
+coordinates $z_1,z_2$. At each, $f=L$ and $f'=0$. The Hermite
+remainder, or repeated Rolle applied after subtracting a multiple
+of $(z-z_1)^2(z-z_2)^2$, gives
+\[
+ L-f(z)\ \ge\ \frac{\eta}{24}(z-z_1)^2(z-z_2)^2.
+\]
+The graph $Y$ has uniformly bounded derivative and the transverse
+loss is at least a constant times $\|y-Y(z)\|^2$. The balanced
+coordinates are uniformly equivalent to Euclidean coordinates.
+Combining these estimates bounds $L-F(r)$ below by a uniform
+constant times the fourth power of the distance to the closer
+common contact. Near each rare contact the Hessian gives a uniform
+quadratic loss. Outside the chosen neighborhoods the limiting
+strict inequality gives a uniform positive gap by compactness, and
+all ratios remain uniformly bounded. Integrating \eqref{dual}
+establishes \eqref{posteriorloss}.
+\end{proof}
+
+\section{The global optimum and the local dependence on the prior}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose that along a sequence $C\downarrow0$ a channel with at most
+$d$ inputs does at least as well as the optimal square channel.
+Its slope tends to $E_k$ by \cite{cone,analytic}. By
+Lemma~\ref{compact}, after relabeling its prior tends to $\pi$.
+The best law at that same prior now has just $d$ posteriors by
+Theorem~\ref{local}, so cannot improve on the square optimum.
+Equality requires that unique law and hence the analytic channel
+of \cite{analytic}. This excludes sequences of strict improvements
+or inequivalent ties and proves the assertion on an interval.
+
+For an output bound alone, vary the prior on the original active
+rows keeping $pW=q$. Row divergences stay equal to $C$ and the
+moment is linear. Every vertex uses at most $d$ inputs.
+At equality every vertex occurring in a convex decomposition
+must be the same square solution up to relabeling. At fixed $q$
+the rare positions are determined by their small masses. The
+high index in each such position and the order of the two common
+positions specify all possible input rows, by the table of
+\cite{analytic}. Hence any additional active rows are copies.
+Their merged masses are the same in all these vertices.
+
+Finally the expansion gives a loss at least $\Gamma_k C^2/2$
+from the tangent near zero. Away from zero the normalized return
+is uniformly separated from $E_k$ by the compactness lemma at the
+end of \cite{cone}. Since $C\le\log d$, the asserted global
+quadratic bound follows.
+\end{proof}
+
+\begin{theorem}\label{prior}
+On a possibly smaller neighborhood in Theorem~\ref{local},
+$V(p,C)$ extends jointly real analytically to $(\pi,0)$ and is
+uniformly strongly concave in the prior. Let $\mathcal P_C$ be the
+permutation orbit of the optimizing square prior at $C$. For every
+channel with at most $d$ inputs at sufficiently small $C>0$,
+\begin{equation}\label{priorloss}
+ A_1(d,C)-\mathcal M\ \ge\
+ c' C\,\dist(p,\mathcal P_C)^2
+\end{equation}
+for some $c'>0$, padding $p$ with zeros if necessary.
+\end{theorem}
+
+\begin{proof}
+Use the analytic chart of \cite[Sections 3--4]{analytic}. Recall
+its free variables. These are the $k$ rare scales, the
+off-diagonal rare entries in high rows, the averages of the two
+low rare entries in each column, their differences, the $k$
+high-row common amplitudes $w_i$, and the scalar skew $v$.
+The common columns have ratios
+\[
+ 1+w_i\zeta-\tau z_i/2,\qquad
+ \tau=2C/Q,\quad Q=1-C\sum a_j,\quad
+ z_i=\sum_{j=1}^k a_j(r_{ij}-1),\qquad \zeta^2=v\zeta+\tau.
+\]
+Use the two roots with mean zero. The chart first solves unit costs
+for rare highs and for $w_+,w_-$, then solves normalization,
+the rare means and $\sum p_iw_i=0$ for the prior. Denote the
+resulting prior map by $\Pi$. The chart and its normalized objective
+are analytic including at $C=0$. At the central witness the
+objective has vanishing gradient and strictly negative definite
+Hessian in all the free variables by \cite{analytic}.
+
+The differential of $\Pi$ in the free variables is surjective there.
+First vary the $k$ low rare averages with differences zero and
+$w_i=v=0$ on the high rows. At $C=0$ the high cost equations
+do not involve the low averages, and the low amplitudes remain
+opposite, so the low masses are equal. The derivatives of the
+$k$ high masses are obtained by solving the rare means, with matrix
+\[
+            (H-u) I+(u-\ell)\one\one^{\mathsf T}
+\]
+and right side $-\rho$ times the variation of the low averages.
+The matrix is invertible by the witness identities. Next vary
+$w_1$ alone. The high cost changes to first order by zero, since
+its common part at $C=v=0$ is $w_1^2$. The rare means and high
+masses are unchanged to first order, but the low split changes by
+$d(p_+-p_-)=-p_*\,dw_1/\sqrt S$. This proves the rank assertion.
+
+Thus one can use the prior itself and complementary variables
+$\xi$ as local coordinates, with $C$ as parameter. The joint
+Hessian in $(p,\xi)$ stays negative definite at the base point
+by congruence since the gradient there is zero. Solving the
+$\xi$-stationarity equations gives a unique analytic local optimum.
+The Hessian in $p$ after this substitution is the Schur complement
+of the $\xi$ block and remains uniformly negative definite near
+the base point.
+
+This solution computes $V(p,C)$. Indeed along any sequence approaching
+$(\pi,0)$ the fixed-prior optimum has $d$ distinct posteriors and
+slope tending to $E_k$. The square compactness argument of
+\cite[Section 2]{curvature} applies to any such sequence. After
+labeling, its $k$ rare scales converge to $a$ and each common mass
+divided by $C$ diverges. Its skew tends to zero, its high common
+amplitudes to zero, and its low amplitudes to $\pm\sqrt S$ after
+ordering the common outputs. The rare columns are labeled by
+their unique high positions. The separation in \eqref{signs}
+fixes the two low rows as a pair. This puts every such optimizer
+inside the analytic chart, where it must be the stationary point
+just found.
+
+Strong concavity and stationarity at the analytic optimizing prior
+give \eqref{priorloss} within fixed small convex neighborhoods of
+the permutations of $\pi$. Outside their union, the normalized
+gap from the square optimum is uniformly positive for all
+sufficiently small $C$, by Lemma~\ref{compact}. The prior simplex
+has bounded diameter, proving the global estimate.
+\end{proof}
+
+\begin{corollary}[Second-order stability under arbitrary output splitting]
+Let a sequence with at most $d$ inputs satisfy
+$\mathcal M=1+E_kC-\Gamma_k C^2+o(C^2)$ as $C\downarrow0$.
+After relabeling, its prior differs from the optimizing prior by
+$o(\sqrt C)$. Partition its columns by the nearest of the $d$
+optimal ratio vectors at that same prior and capacity. The $k$
+rare groups have masses $aC+o(C)$ each and the two common groups
+have masses tending to $1/2$ each.
+\end{corollary}
+
+\begin{proof}
+The prior assertion follows from \eqref{priorloss}. Write $r$ for
+an actual random column and $\hat r$ for its nearest such ratio
+vector, breaking ties arbitrarily. By \eqref{posteriorloss},
+$\E\|r-\hat r\|^4=o(C^2)$. Thus the first two moments of the
+distance are $o(\sqrt C)$ and $o(C)$. Also
+$\E\|r-\one\|^2=O(C)$ since all prior coordinates stay bounded
+below. It follows that
+\[
+ \E(\hat r-\one)=o(\sqrt C),\qquad
+ \E\ph(\hat r_i)=C+o(C).
+\]
+For the cost estimate, all $\hat r_i$ stay bounded away from zero.
+Taylor expansion about $\hat r_i$ has a uniform quadratic remainder
+even for $r_i=0$, by continuity away from the diagonal. The
+linear term is controlled by Cauchy--Schwarz using
+$|\log\hat r_i|=O(|\hat r_i-1|)$.
+
+The analytic chart at fixed prior differs in parameters from the
+global branch by $o(\sqrt C)$, since the optimizing prior differs
+by this amount. In particular $v=o(\sqrt C)$ and the two roots
+of $\zeta^2=v\zeta+\tau$ are
+$\pm\sqrt{2C}+o(\sqrt C)$. The common entries on high rows are
+$1+o(\sqrt C)$ and on row $+$ they are
+$1\pm\sqrt{2CS}+o(\sqrt C)$. Therefore the common groups
+contribute $o(C)$ to each high row's cost. The invertible rare
+cost matrix in Lemma~\ref{contacts} gives total weight
+$aC+o(C)$ in each rare group. The row $+$ mean now makes the
+difference of the two common masses $o(1)$.
+\end{proof}
+
+\begin{corollary}[Sharp powers in the stability estimates]
+No exponent below four can replace the power in
+\eqref{posteriorloss} uniformly as $C\downarrow0$. At an optimizing
+prior the power two in \eqref{priorloss} is also sharp.
+\end{corollary}
+\begin{proof}
+Use the optimizing square channel at capacity $2C$, replacing its
+output by an erasure symbol with independent probability $1/2$.
+Every row cost halves, so the prior $p$ of this channel is
+capacity-achieving at the new capacity $C$. Its moment is
+\[
+ 1+\tfrac12(A_1(d,2C)-1)=1+E_kC-2\Gamma_k C^2+O(C^3).
+\]
+The left side of \eqref{posteriorloss} is therefore $O(C^2)$ even
+when bounded above by the loss from the global optimum.
+But the erasure gives the column $\one$ mass $1/2$. Here
+$p=\pi+O(C)$ by analyticity. Thus the fixed-prior chart at $(p,C)$
+has $v=O(C)$, $w_+=\sqrt S+O(C)$ and the two common entries
+on row $+$ are $1\pm\sqrt{2CS}+O(C)$. All rare contacts remain
+separated from $\one$. Hence $\dist(\one,\mathcal R(p,C))$ is at
+least a positive constant times $\sqrt C$, ruling out every
+smaller positive exponent. For \eqref{priorloss}, at fixed small
+$C$ use the fixed-prior maximizing laws as $p$ varies near the
+global optimizing prior. Stationarity and the bounded Hessian of
+$V$ give the matching upper bound by a constant times
+$C\,\dist(p,\mathcal P_C)^2$.
+\end{proof}
+
+\paragraph{General output spaces.}
+The input-budget conclusions also apply to channels on an arbitrary
+measurable output space. For positive finite $p$, the output mixture
+dominates each row measure, and its likelihood ratios are bounded by
+$1/p_i$ almost everywhere. Their law is a probability on the compact
+simplex used above. The finite moment and return vector belongs to
+the compact convex hull of its possible values and thus has an
+exact finite representation. The dual and loss estimates apply
+directly to the original law. Equality in the sharp small-capacity
+bound requires the $d$ prescribed posteriors with their prescribed
+masses, up to relabeling. A given output space attains the unrestricted
+optimum exactly when it admits $d$ disjoint nonempty measurable events.
+For sufficiency choose a point in each event and use its Dirac mass.
+Necessity follows by separating the distinct posterior values.
+
+\section{Small numerical check and dependencies}
+
+The only extra numerical input is \eqref{signs}. From the folder
+\file{uniform-local} run
+\begin{verbatim}
+sh replay.sh
+\end{verbatim}
+The program \file{quartic.cpp} reuses the witness enclosures from
+\file{uniform-small/centered.cpp} through its root routine.
+It uses directed MPFR operations as in the dimension proof.
+The three integer columns following $d$ are lower bounds in units
+of $10^{-9}$. The minimum over all 71 dimensions is as follows.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Certified lower bound & Dimension of minimum\\
+\midrule
+$\rho-3M/X$ & $.271468888$ & 73\\
+$D_2$ & $.501916556$ & 24\\
+$\rho/2-p_*$ & $.168664450$ & 73\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two quantities facilitate the nondegeneracy and labeling
+steps. The calculation does not reverify the global comparisons
+or the analytic chart, which are inputs from the cited companion
+proofs. This is a written argument with interval checks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dimension} \emph{A change of optimal channel at 425 symbols},
+\file{uniform/classification.tex}.
+\bibitem{cone} \emph{A sharp capacity bound when only one alphabet is small},
+\file{uniform/unrestricted.tex}.
+\bibitem{analytic} \emph{The exact analytic channel below the crossover},
+\file{uniform-finite/analytic.tex}.
+\bibitem{curvature} \emph{The first curvature term for the two common outputs},
+\file{uniform-finite/curvature.tex}.
+\bibitem{binary} \emph{Erasure and symmetric extremizers for arbitrary
+binary-input channels at fixed capacity}, \file{uniform-binary/binary.tex}.
+\end{thebibliography}
+\end{document}

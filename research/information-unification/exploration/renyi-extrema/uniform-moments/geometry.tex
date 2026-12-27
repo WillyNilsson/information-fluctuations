@@ -1,0 +1,140 @@
+\section{Higher orders and the symmetric curve}\label{geometry}
+
+Put $t=\alpha-1$. We first solve the problem subject to a uniform
+maximizing input, for all positive orders. Write $c(v)$ as in
+Section~\ref{statement}, $L=\log 2$ and
+\[
+ b_t(c(v))=\tfrac12\big[(1+v)^{1+t}+(1-v)^{1+t}\big]\qquad (0\le v\le1).
+\]
+In this paragraph $v=|2Z-1|$. For a uniform input we have
+$\E_Q c(v)=C$ and $M_{1+t}=\E_Q b_t(c(v))$. Conversely a finite
+mixture of points on this curve is attainable by mixing the
+corresponding binary symmetric channels and including the random
+choice in the output. The uniform prior maximizes each component
+and thus the mixture. The upper and lower boundaries are the
+least concave majorant and greatest convex minorant of $b_t$.
+
+\begin{lemma}\label{shape-bsc}
+For $-1<t\le3$, $t\ne0$, the function $b_t$ is strictly concave.
+For $t>3$ it is strictly convex, then strictly concave, with a
+single inflection in the interior.
+\end{lemma}
+\begin{proof}
+Set $a=1+v$, $b=1-v$, $F(v)=b_t(c(v))$. Differentiation gives
+\[
+ \frac{d}{dv}\frac{F''(v)}{c''(v)}
+ =\frac{(1+t)t}{2}\big[tab(a^{t-2}-b^{t-2})-(a^t-b^t)\big].
+\]
+This is negative by signs if $-1<t\le2$ and $t\ne0$.
+For $t>2$ it has the sign of
+$t\sinh((t-2)w)-\sinh(tw)$ for $w=\operatorname{atanh}v>0$.
+The ratio of the two hyperbolic sines without the factor $t$
+decreases strictly, since $x\coth x$ increases for $x>0$.
+Its limits are $(t-2)/t$ and zero. Thus $F''/c''$ decreases
+for $t\le3$, or first increases and then decreases for $t>3$.
+Since both first derivatives vanish at zero, $F'/c'$ is a
+weighted average of that quotient on $[0,v]$ with weights $c''$.
+It inherits strict decrease in the first case. In the second,
+$F'/c'$ increases initially and tends to zero at one. Once it
+meets the decreasing integrand it stays strictly above it.
+This proves the claim.
+\end{proof}
+
+For $t>3$, the upper boundary is the line from $(0,1)$ tangent at
+an interior point, followed by $b_t$ itself. Indeed
+$C b_t'(C)-b_t(C)+1$ starts at zero, increases and then decreases
+to $1-2^t<0$. The unique interior zero gives the maximum slope of
+a chord from zero. In particular for every $t>3$ the BSC fails to
+maximize the moment at small positive capacity even with a uniform
+maximizing input. At lower orders the BSC is optimal for the
+uniform input by strict concavity (with the identity at $t=0$).
+This proves the upper part of Theorem~\ref{unif}.
+
+For the lower boundary consider the secants to $(L,2^t)$.
+When $t>3$, the sign of their derivative is opposite to that of
+\[
+ (L-C)b_t'(C)+b_t(C)-2^t.
+\]
+The expression increases to the inflection and then decreases to
+zero. At zero its value is $Lt(1+t)+1-2^t$. It follows that
+through $t_*$ the lower boundary is the chord between the
+endpoints, with strict separation in the interior for $t\ne0$.
+Above $t_*$ there is a unique interior point of tangency $C_t$.
+The lower boundary follows the convex part of the curve up to $C_t$,
+then the line to $(L,2^t)$. Equivalently, writing
+\[
+ p_v=(1+v)/2,\quad q_v=(1-v)/2,\quad
+ F(v)=p_v^{1+t}+q_v^{1+t},\quad H(v)=L-c(v),
+\]
+the contact $u_t$ uniquely maximizes $(1-F(v))/H(v)$.
+Here $C_t=c(u_t)$, and $a_t=(1-F(u_t))/H(u_t)$.
+At $t=t_*$ set $u_t=C_t=0$. The ratio extends continuously
+by zero at $v=1$, uniformly on compact order intervals, since
+$1-F(v)\le(1+t)q_v$ and $H(v)\ge-q_v\log q_v$. This proves
+continuity of the contact by uniqueness.
+
+\begin{lemma}\label{mono}
+For $t\ge t_*$ the contact $u_t$ increases strictly to one.
+\end{lemma}
+\begin{proof}
+Write $z=(1-v)/2$ and $G_t(z)=1-z^{1+t}-(1-z)^{1+t}$.
+For $0<z<1/2$ the logarithmic derivative $G_t'/G_t$ decreases
+strictly with $t$. To see this, $G_t(z)$ is the integral from
+zero to $z$ of $(1+t)[(1-y)^t-y^t]$. The logarithmic derivative
+of the integrand in $t$, apart from the constant $1/(1+t)$, is
+\[
+ \log(1-y)+w/(e^{tw}-1),\qquad w=\log((1-y)/y).
+\]
+This decreases strictly in $y$, since
+\[
+ \frac{e^r(r-1)+1}{(e^r-1)^2}
+ \le\frac1{1+e^{r/2}}<y,\qquad r=tw,\quad t>2.
+\]
+The first inequality reduces to $2\sinh(r/2)\ge r$. Hence
+differentiating $\log(G_t'(z)/G_t(z))$ in $t$ gives the endpoint
+value of a decreasing function minus its weighted average, as
+claimed. At an interior contact the two logarithmic derivatives
+of $G_t$ and the binary entropy agree. When $t$ increases the
+derivative of their ratio becomes negative there, so the new
+maximizer has smaller $z$. Strict increase from the endpoint
+at $t_*$ follows from Lemma~\ref{shape-bsc} and the chord test.
+For any fixed $0<z<1/2$, $G_t'/G_t$ tends to zero as $t$ tends to
+infinity while the logarithmic derivative of the entropy is positive.
+This proves the limit.
+\end{proof}
+
+\paragraph{From a terminal line to the entire lower boundary.}
+For a general maximizing prior it suffices to prove
+\begin{equation}\label{terminal}
+ 2^{-t}M_{1+t}\ge 1-a_t(L-C)\qquad
+       (t>t_*,\ C_t\le C\le L).
+\end{equation}
+Indeed, for $0<C<C_t$ choose $t_*<t_0<t$ with $C_{t_0}=C$.
+The bound at $t_0$ is the BSC value. Apply the stop-loss argument
+of Section~\ref{transfer} with $v^{t_0}$ in place of $v^{5/3}$,
+now using the strictly convex increasing function of $v^{t_0}$
+equal to $v^t$. After subtracting the secant, the remainder has
+the same sign as the stop-loss difference and is strictly negative
+on its negative interval. The integral is therefore strictly positive
+unless the laws of $R$ agree. A two-point law $1\pm x$ for $R$
+forces a uniform prior at positive capacity, since each nonconstant
+output must have weighted mean one using exactly these two values.
+The mean posterior then gives the BSC up to the allowed changes.
+
+For $C_t\le C<L$ we show that equality in \eqref{terminal}
+requires the uniform prior. The posterior deviations then belong
+to $\{u_t,1\}$ in absolute value. They are separately symmetric
+at each magnitude. Indeed the signed mean vanishes, and the
+difference of the two row costs has zero mean. For a signed
+posterior deviation $v$ that difference is
+$-2v Z_0(v)$, where
+\[
+ Z_0(v)=1-\frac{(1+v)\log(1+v)-(1-v)\log(1-v)}{2v}
+       =\sum_{j\ge1}\frac{v^{2j}}{2j(2j+1)}.
+\]
+The two equations force the signed sums to vanish separately
+since $Z_0$ increases strictly on $[0,1]$. This proves the claimed
+equality description once the line is proved. The same argument
+for the two magnitudes $0,v_+$ on the upper boundary in the
+uniform problem requires only the mean equation.
+

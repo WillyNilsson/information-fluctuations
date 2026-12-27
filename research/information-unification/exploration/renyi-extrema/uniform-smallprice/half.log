@@ -1,0 +1,10 @@
+PASS weak balance, degree (5,6), min coefficient 141/2500
+PASS weak contact, degree (8,14), min coefficient 3166553/3125000
+PASS upper bound on x, degree (8,0), min coefficient 17922736872903661969551227/2700000000000000000000000000
+PASS improved lower bound on q, degree (46,0), min coefficient 35153041/46800000000
+PASS strong high, degree (3,0), min coefficient 93215197/34702295040
+PASS improved weak balance, degree (9,10), min coefficient 1/32490
+PASS improved weak contact, degree (9,14), min coefficient 3/10
+PASS scalar endpoints
+PASS sigma in [1.25,1.5], 1403 nodes, max depth 25
+PASS sigma in [1.5,2], 893 nodes, max depth 19

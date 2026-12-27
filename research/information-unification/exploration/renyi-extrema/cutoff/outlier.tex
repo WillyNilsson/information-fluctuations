@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{Removing a single large rare-output scale\\[2pt]
+\large A transfer estimate near the 425-symbol transition}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+We use the order-two limiting model and the transfer inequalities
+of \texttt{higher.pdf}, Section 3. Write $h(r)=(r-1)^2-2\ph(r)$,
+$\ph(r)=r\log r-r+1$, with $0\log0=0$.
+Let $R_s$ maximize $\E\sum_{j=1}^k s_j h(r_j)$ at fixed positive
+scales, nonnegative ratios of mean one and row cost at most one.
+
+\begin{theorem}
+Take $1\le k\le424$, $s_j\le.000365$, $u=\sum_j s_j$ and
+$S\ge1-u$. For any finite law of mean-one nonnegative ratios
+$(r_1,\ldots,r_k,1+y)$ satisfying
+$\sum_j s_j\ph(r_j)+S\ph(1+y)=1$ on every row,
+\[
+ \E\left[\sum_j s_j h(r_j)+S h(1+y)\right]
+ \le R_s-\frac{.001}{S}.
+\]
+\end{theorem}
+
+In particular a saturated optimizer at $d=425$ cannot have one
+scale at least $1-u$ and all 423 others at most $.000365$.
+The bound permits arbitrary variation between the other scales.
+It does not cover every unequal configuration. Strictness for
+each finite $S$ matters since the displayed loss vanishes as
+$S$ tends to infinity.
+
+\section{Existence of a low contact}
+We have $u<.155$. Let $T_j>1$ solve $s_j\ph(T_j)=1$.
+Then $s_j\log T_j\le.000365\log550$. Indeed the function
+$\log T/\ph(T)$ decreases for $T>1$, by differentiation, and
+$.000365\ph(550)>1$. In the relaxed problem
+\[
+ \E\sum_j s_j\ph(r_j)=\sum_j s_j\E r_j\log r_j
+ \le424\cdot.000365\log550<1.
+\]
+Thus every optimizer has a slack row. The compactness and supporting
+plane argument of the cited transfer proof now applies. There are
+positive prices $s_j\lambda_j$ with the priced gain
+$P(r)=\sum_j s_j[h(r_j)-\lambda_j(r_j-1)]\le R_s$.
+The low contact $L$ satisfies $h'(L_j)=\lambda_j$ and has cost
+$m=\sum_j s_j\ph(L_j)\le u$. As in that argument, the relaxed value
+is realizable using one quadratic coordinate, by weight reduction
+and splitting the low row.
+
+\section{The modified estimate}
+Use the scalar tangent-gap, remainder and chord inequalities
+in \texttt{higher/transfer.tex} with their original constants.
+These concern one variable at a time. Their scale hypotheses
+$u\le.25$ and $S\ge1-u$ hold here. Choose the same additional
+price $\beta/S$ on each of the $k$ columns with $\beta=.00018$.
+Write $x_j=r_j-1$ and let $T$ denote the full gain after subtracting
+\[
+ \sum_j(s_j\lambda_j+\beta/S)x_j+\tfrac23(1-m)y .
+\]
+It suffices to estimate a maximizing row of this priced gain on
+the cost surface. As in the transfer proof, all prices are positive,
+so strict convexity in individual high costs excludes two entries
+above one. Put $c=\sum_j s_j\ph(r_j)$.
+
+\paragraph{All the first $k$ entries low.}
+With $v=1-c\ge.845$, the square completion of the transfer proof
+gives
+\[
+ S(R_s-T)\ge
+ \begin{cases}
+ v^2/6-.66\cdot3.15\,uv/9-k\beta,& y\ge0,\\
+ 2v^2/9-2uv/9-k\beta,& y<0 .
+ \end{cases}
+\]
+Both bounds exceed $.012$ by substitution at $v=.845$,
+$u=.155$ and $k=424$.
+
+\paragraph{High at column $i\le k$.}
+Let $c_o,u_o$ be the cost and scale sums on the other retained
+columns. Write $d_0=1-c_o$, $z=s_i\ph(r_i)/d_0$, and choose $H>1$
+with $s_i\ph(H)=d_0$. Here $H>450$ since
+$.000365\ph(450)<.845\le d_0$. Thus $X=H-1>449$ and
+$B_0=(H-3)/\log H+2/X>70$. In the first of the two square
+completions in the one-high case, use only $.99B_0$:
+\[
+ \tfrac23 z |y|\le .99d_0z(1-z)B_0+
+                       \frac{2z}{9\cdot.99 B_0 S}.
+\]
+The remaining one percent of the chord deficit is retained.
+Use the second square completion unchanged, with $y\le0$.
+Since $x_i\ge zX$ and every other $x_j\ge-1$, the result is
+\begin{align*}
+ S(R_s-T)&\ge n z + W(1-z)^2+.01 S d_0 B_0 z(1-z)-(k-1)\beta,\\
+ n&=\beta X-2/(9\cdot.99 B_0),\qquad
+ W=\tfrac29 d_0(d_0-u_o/.6).
+\end{align*}
+Now $.11<W\le2/9$ and $.01 S d_0 B_0>.49$.
+So the two terms containing $1-z$ are at least $W(1-z)$.
+This leaves the smaller of $n$ and $W$, minus $(k-1)\beta$,
+which exceeds $.001$. Averaging cancels the prices and proves
+the theorem.
+
+\paragraph{Scope.}
+The numerical comparisons use the rational enclosures in
+\texttt{outlier.py}. This is a written extension of the earlier
+transfer proof, outside the Lean verification.
+\end{document}

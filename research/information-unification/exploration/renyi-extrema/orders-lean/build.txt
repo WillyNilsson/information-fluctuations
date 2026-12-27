@@ -1,0 +1,28 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Bounds.lean
+'OrderPricing.low_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.credit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branches.lean
+'OrderPricing.low_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.high_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.high_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pricing.lean
+'OrderPricing.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.upper_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.tail_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.tail_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Analytic.lean
+'OrderPricing.scale_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.scale_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.analytic_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.analytic_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.analytic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compact.lean
+'OrderPricing.small_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.small_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.compact_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.compact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: five Lean modules compiled, 21 axiom reports match Lean core.

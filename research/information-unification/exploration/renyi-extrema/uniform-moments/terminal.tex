@@ -1,0 +1,166 @@
+\section{The terminal line through order 33}\label{middle}
+
+We prove \eqref{terminal} for $t_*\le t\le32$ by an inequality for
+each output. The same tilt works at every capacity for this order
+range. Continue to write $F,H,Z_0$ as in Section~\ref{geometry}.
+Put $u=u_t$, $a=a_t$ and
+\[
+ G(v)=\frac{p_v^{1+t}-q_v^{1+t}}{v},\quad
+ W(v)=Z_0(1)-Z_0(v),\quad P(v)=F(v)+aH(v)-1.
+\]
+Use continuous extensions of all quotients at zero. In this section
+$G,W,P$ denote scalar functions. Since $u<1$, $W(u)>0$. Set
+\[
+ K=\frac{t-1-tF(u)+G(u)}{W(u)},\qquad
+ A=(K-a)/2,\qquad B=t-aL-K(1-L).
+\]
+The two constants $A,B$ are chosen to cancel two first variations,
+one at each magnitude in the optimal mixture.
+
+\paragraph{A change of variables.}
+As before let $m=1-2p$, $s=2Z-1$. Use either sign of $m$ and put
+\[
+ v=\frac{s+m}{1+sm},\quad w=mv,\qquad
+ x=\frac{1+s}{1-m}=\frac{1+v}{1-w},\quad
+ y=\frac{1-s}{1+m}=\frac{1-v}{1-w}.
+\]
+Thus $|v|\le1$ and $|w|\le\delta|v|$ for $\delta=17/64$.
+Define the normalized power and the row cost at this output by
+\[
+ \mathcal F=\frac{(1-m)x^{1+t}+(1+m)y^{1+t}}{2^{1+t}},
+ \qquad
+ \mathcal C=\tfrac12[(1-m)\ph(x)+(1+m)\ph(y)] .
+\]
+Our pointwise claim is
+\begin{equation}\label{testM}
+ \mathcal F-a\mathcal C-(1-aL)
+ + A m[\ph(x)-\ph(y)]-B\frac{m(s+m)}{1-m^2}\ge0 .
+\end{equation}
+The last two terms have expectation zero by \eqref{post}.
+The identity $m(s+m)/(1-m^2)=w/(1-w)$ makes the second
+correction linear after multiplication by $1-w$.
+
+By reflection take $0\le v\le1$ and either sign of $w$.
+Define $D(v)=tF(v)-G(v)-(t-1)+K W(v)$, so $D(u)=D(1)=0$.
+Multiplication of the left side in \eqref{testM} by $1-w$ gives
+\begin{align}
+ &P(v)+wD(v)+\bigg[\frac{F(v)-wG(v)}{(1-w)^t}
+       -F(v)-w(tF(v)-G(v))\bigg] \nonumber\\
+ &\hspace{12mm} +a[(1-w)\log(1-w)+w]-(K-a)w\log(1-w). \label{power-rem}
+\end{align}
+Indeed $(1-w)\mathcal C=c(v)-w(1-Z_0(v))-(1-w)\log(1-w)$,
+and $(1-w)[\ph(x)-\ph(y)]=-2v[Z_0(v)+\log(1-w)]$.
+
+\paragraph{The quadratic comparison.}
+Write $b=\delta v$. The second derivative of the first power term
+in brackets, before its linear part is subtracted, is
+\[
+ t\frac{(t+1)F-[2+(t-1)w]G}{(1-w)^{t+2}}.
+\]
+We will check $K>a$ and use the lower bound
+\begin{equation}\label{lowerQ}
+ N(v)=(K-a)(1-b/2)+\frac{a}{2(1+b)}
+ +\frac{t\min(0,(t+1)F-[2+(t-1)b]G)}{2(1-b)^{t+2}} .
+\end{equation}
+By Taylor's formula and $-\log(1-w)/w\ge1-b/2$,
+\eqref{power-rem} is at least $P+wD+w^2N$.
+The last term in \eqref{lowerQ} may be set to zero when
+$(t+1)v\ge2+(t-1)b$, since $vG\le F$.
+
+\begin{lemma}\label{finite-test}
+For $t_*\le t\le32$ one has $K>a>0$. For $0\le v\le1$ one has
+$N>0$, and $4NP>D^2$ except at $u$ and $1$, where $P=D=0$.
+\end{lemma}
+
+The lemma proves \eqref{testM} with equality precisely at
+$w=0,\ v\in\{u,1\}$ in the reflected coordinates.
+At positive capacity at least one output has $v\ne0$, so equality
+in expectation requires $m=0$. This completes the terminal proof
+in this range subject to the lemma.
+
+\subsection*{Proof of Lemma~\ref{finite-test}}
+
+This is a finite interval calculation. We give its reductions,
+including the tests at both zeros, so that each decision in
+\texttt{terminal.cpp} can be checked directly.
+
+\paragraph{Enclosing the contact.}
+We cover $[3.71789,32]$ and claim the comparison only for $t\ge t_*$.
+Use zero as the contact below $t_*$. On an order interval the contact
+is enclosed by bracketing the two endpoint contacts, by
+Lemma~\ref{mono}. At a fixed endpoint $t$ and $0<v<1$ the sign of
+\[
+  \frac{t+1}{2}(p_v^t-q_v^t)H(v)
+       -(1-F(v))\operatorname{atanh}v
+\]
+is negative to the left of the interior contact and positive to its
+right by the chord test. The program bisects $[0,.99]$ using just
+these sign decisions, checking the upper endpoint and retaining
+the current bracket if a sign is undecided. The one left endpoint
+known to be below $t_*$ can use zero directly. The resulting
+enclosures give $a,K$ and verify $K>a>0$.
+
+\paragraph{Away from the zeros.}
+For each closed order interval, test $N>0$ and $4NP>D^2$
+on closed intervals in $v$. Both $F$ and $G$ are increasing
+functions of $v$ here, while $H,W$ decrease. For $G$ use
+$G(v)=\int_{-1}^1 f'(1+vy)\,dy$ with $f(x)=(x/2)^{t+1}$
+and convexity of $f'$. The series for $Z_0$ gives monotonicity of
+$W$. Thus one can take hulls of endpoint bounds computed at
+interval orders.
+
+\paragraph{Near the contact.}
+In this paragraph primes refer to $r=v^2$. Both $P$ and $P'$
+vanish at $u^2$, even at $u=0$ when $t=t_*$, by the defining
+equation of $t_*$. On a $v$ interval with contact in or near it,
+take the hull with the bracket for $u$. If $P''\ge d$,
+$|D'|\le e$ on this hull, and $N\ge n>0$ on the tested interval,
+it suffices that $2nd>e^2$. Indeed $P\ge d(r-u^2)^2/2$ and
+$|D|\le e|r-u^2|$.
+
+Use $P''=F''+aH''$ and $D'=tF'-G'-K Z_0'$. Here $F',G',Z_0'$
+and $-H''$ are increasing. This follows by series for the last two,
+and for the first two by $F''>0$ and the formulas
+\[
+ G'=\tfrac14\int_{-1}^1(1-y^2) f'''(1+vy)\,dy,\qquad
+ F''=\tfrac18\int_{-1}^1(1-y^2) f^{(4)}(1+vy)\,dy .
+\]
+They follow by integration by parts. The first integrand's
+derivative factor $f'''$ is convex. In the second, $f^{(4)}$ is
+concave through $t=4$ and convex thereafter, so $F''$ takes its
+minimum on the hull at the larger $v$ for $t\le4$ and the smaller
+$v$ for $t\ge4$. For an endpoint $v\le.2$ use the elementary
+lower bound $f^{(4)}(1)/6$ when $t\ge4$, multiplied by
+$(1-v)^{t-3}$ when $t\le4$. Other evaluations use direct
+differentiation, with the series limits at zero.
+
+\paragraph{Near one.}
+On $v\ge v_0=1-2^{-17}$ write $z=(1-v)/2$ and $\mu=18L$.
+Then $H\ge\mu z$, $1-F\le(t+1)z$, and $0\le W\le H/v$.
+Also $F'\le(t+1)/4$ and $G'\le(t-1)/4$ in the preceding
+$r$ coordinate by their values at one. Thus
+\[
+ P\ge H[a-(t+1)/\mu],\qquad
+ |D|\le H[t(t+1)/\mu+K/v_0].
+\]
+For the latter estimate integrate $tF'-G'$ from $r$ to one and
+use $1-r\le4z$. With the vanishing last term in \eqref{lowerQ}
+and $b\le\delta$, the program checks positivity of the first
+bracket and the discriminant test after canceling $H>0$ and using
+$H\le H(v_0)$ on the right. At $v=1$ the equalities hold directly.
+
+\paragraph{Arithmetic.}
+The final cover consists of 3,541 order intervals. Within the
+part $[0,v_0]$ there are 253,442 direct tests and 19,245 tests
+using the contact derivatives. For each unresolved interval the
+program subdivides in $v$ or returns to subdivide the interval
+in $t$ and starts the $v$ cover afresh. Splits check strict
+interiority and the program aborts on an unresolved order interval
+at depth 22. In particular these are covers of real intervals,
+including nonintegral orders. Elementary operations, powers and
+logarithms use outward MPFR rounding at 96 bits, then conversion
+in the same direction to binary64. Native subdivision and the
+depth and width heuristics do not certify inequalities.
+The replay instructions appear at the end of the paper.
+\hfill$\square$
+

@@ -1,0 +1,18 @@
+PASS logarithms of 73 and 74
+PASS parameter monotonicity
+PASS maximum lambda and S
+PASS endpoint delta
+PASS conditional Jensen remainder
+PASS trial error and derivative
+PASS increasing for every positive l
+PASS decreasing in d at the upper endpoint
+PASS old row estimate on x >= 1
+PASS tangent q=1/10
+PASS vanishing constant and linear terms
+PASS all coefficients from degree seven
+PASS .324 certificate
+PASS tangent q=6/125
+PASS vanishing constant and linear terms
+PASS all coefficients from degree seven
+PASS 3/8 for w >= 0
+PASS 3/8 for negative w

@@ -1,0 +1,17 @@
+PASS offset below 1, 2 leaves, depth 1, 4 root brackets
+PASS h below .29, 589 leaves, depth 22, 443 root brackets
+PASS coarse offset near zero, 1991 leaves, depth 15, 3982 root brackets
+PASS coarse offset, 2895 leaves, depth 16, 5790 root brackets
+PASS third multiplier, 16 leaves, depth 4, 64 root brackets
+PASS third multiplier, 44 leaves, depth 8, 176 root brackets
+PASS refined offset near zero, 5147 leaves, depth 17, 15473 root brackets
+PASS refined offset, 6612 leaves, depth 18, 19008 root brackets
+PASS nonnegative correction, 1244 leaves, depth 15, 1687 root brackets
+PASS retained price, 28 leaves, depth 7, 56 root brackets
+PASS regular price, 2 leaves, depth 1, 4 root brackets
+PASS binary and retained-deficit inequalities
+PASS signed secants, 35 leaves, depth 7, 108 root brackets
+PASS signed secants, 76 leaves, depth 7, 231 root brackets
+PASS signed secants, 73 leaves, depth 9, 222 root brackets
+PASS curvature and large price
+PASS signed small price domain

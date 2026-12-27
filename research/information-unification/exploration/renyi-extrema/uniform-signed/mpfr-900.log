@@ -1,0 +1,3 @@
+k  center_boxes ordinary_boxes small_boxes signed_boxes  four_diagnostic_margins
+900 21 14153 2038 6354 0.00193166576 1.6922909e-12 0.00248308508 0.000113393363
+PASS signed comparison for 900 <= k <= 900

@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{The full capacity curve from 74 inputs onward\\[3pt]
+\large A sharp chi-square bound at every Shannon capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a finite channel be used at a Shannon-capacity-achieving law.
+For an input budget $d\ge74$ and any finite output alphabet, the
+exact maximum of its chi-square information is a straight line
+followed by a strictly concave arc. On the arc the symmetric channel
+is optimal. On the line we erase the output of one fixed symmetric
+channel independently. The branches meet with the same derivative.
+We prove the upper arc separately using a weighted comparison on
+the posterior simplex. The proof of the straight line is in the
+companion work on the best linear bound. With 73 inputs the proposed
+line already fails at arbitrarily small positive capacities.
+\end{abstract}
+
+\section{Results}
+
+Let $W$ have at most $d$ inputs and any finite output alphabet.
+Use a Shannon-optimal prior $p$ and let $q=pW$. The moment of
+interest is
+\[
+  M=\sum_{i,j:q_j>0} p_i q_j \big(W_{ij}/q_j\big)^2
+    =1+\chi^2(P_{XY}\Vert p\otimes q).
+\]
+Fix the capacity $C$ in nats. Write
+\[
+ n=d-1,\qquad c=d/n,\qquad
+ C_*=(1-2/d)\log n,\quad B_d=\frac{n-1/n}{\log n},
+ \qquad l_*=\frac{1}{dn}.
+\]
+For $C_*\le C\le\log d$ define $l\in[0,l_*]$ by
+\[
+ v=1-nl,\qquad
+ \delta=-v\log v-nl\log l=\log d-C,\qquad M_s=d(v^2+nl^2).
+\]
+The parametrization is unique since $d\delta/dl=n\log(v/l)>0$.
+
+\begin{theorem}\label{main}
+At every integer input budget $d\ge74$ the exact maximum is
+\[
+ \sup M =
+ \begin{cases}
+    1+B_d C& 0\le C\le C_*,\\
+    M_s & C_*\le C\le\log d .
+ \end{cases}
+\]
+The lower branch at $0<C<C_*$ requires $d+1$ distinct posteriors.
+Start with the $d$-ary symmetric channel at $l_*$, then independently
+erase its output with probability $1-C/C_*$. The upper branch requires
+only the symmetric channel with diagonal $v$ and off-diagonal $l$.
+These are the unique optimizers at positive capacity, up to relabeling,
+discarding unused symbols and splitting identical posteriors.
+For $C>0$ the prior on the $d$ inputs is uniform. The same formulas hold
+with any output budget of at least $d+1$.
+
+The upper branch holds also with both budgets $d$, or with just
+an output budget $d$. In the latter case an optimal input row
+may be split into identical copies with arbitrary prior shares.
+With the input budget $d$, there is a quantitative refinement.
+For $C_*\le C<\log d$, with $\lambda=2(v-l)/\log(v/l)$,
+\begin{equation}\label{penalty}
+              M_s-M\ \ge\ \frac{\lambda}{12}\sum_{i=1}^d(dp_i-1)^2 ,
+\end{equation}
+where we pad by zero masses if necessary.
+\end{theorem}
+
+The lower branch with its equality classification is the result
+of \cite{cone}, where the extra output matters. Through 73 inputs,
+starting at three, its proposed coefficient is strictly too small.
+Thus 74 is the least possible starting point for the complete
+formula. On the upper branch put
+\[
+ \lambda=\frac{2(v-l)}{\log(v/l)}\quad (l>0).
+\]
+There $dM_s/dC=d\lambda$, which decreases strictly to zero and
+is $B_d$ at the join. The values agree there by substitution.
+
+The upper branch and its stability estimate have an independent
+analytic proof below. In particular, they use none of the interval
+computations for the lower branch in \cite{cone}. For a uniform
+prior, the entropy versus collision comparison is closely related
+to the Potts channel envelope in \cite{potts}. Here the prior can
+vary and may even lose support. We use the row identities imposed by
+capacity, center the smaller posterior entries at their actual mean,
+and vary an auxiliary entropy parameter until a pointwise test applies.
+
+\section{A loss identity}
+
+Let $u=(u_i)$ be the posterior under the output law.
+Write $x_i=dp_i$, $a_i=x_i-1$, $S=\sum_i a_i^2$ and
+\[
+  D=d-M,\qquad D_*=d-M_s=d\eta(2-c\eta),\qquad \eta=nl .
+\]
+Thus $0\le \eta\le1/d$. For an active row let
+$D_i=\E[1-u_i\mid X=i]$ and for an absent row put $D_i=1$.
+Set $b(t)=t(1-t)$, $h(t)=-t\log t$, with $h(0)=0$.
+Then
+\begin{equation}\label{row}
+ D=\sum_i D_i,\qquad d\E b(u_i)=x_iD_i,\qquad
+ d\E h(u_i)=x_i(\delta-\log x_i).
+\end{equation}
+Use continuous values at zero. The first two identities follow by
+conditioning, the third by equality of active row divergences to
+$C$ and $u_i=p_i W_{iY}/q_Y$. In particular $a_i\le P=e^\delta-1$.
+
+For $l>0$ put
+\[
+ \theta=dl+\lambda\log v,\quad m=-vl,\qquad
+ g(t)=b(t)-\lambda h(t)-\theta t,\qquad \beta_i=1-a_i.
+\]
+Direct substitution gives
+\begin{equation}\label{match}
+ g(l)=g(v)=m,\quad g'(l)=g'(v)=\lambda-v-l,\quad
+ D_*/d=dm+\lambda\delta+\theta .
+\end{equation}
+For $-1<a\le P$ use the continuous function
+\[
+ H(a)=\frac{a-(1-a^2)\log(1+a)}{a^2},\qquad
+              H(0)=1/2,\quad H(-1)=-1 .
+\]
+By \eqref{row}, $\sum_i a_i=0$ and $\beta_i x_i=1-a_i^2$ we have
+the exact identity
+\begin{equation}\label{loss}
+ \begin{split}
+ D-D_*&=d\,\E W_\lambda(u)
+   +\sum_i a_i^2 [D_i+\lambda H(a_i)-\lambda\delta-\theta],\\
+ W_\lambda(u)&=\sum_i\beta_i[g(u_i)-m].
+ \end{split}
+\end{equation}
+In particular the term involving $D_i$ is retained, including on
+absent rows. This term compensates for small prior masses.
+
+The endpoint $l=0$ follows from the capacity bound by the input
+entropy. For the rest of the proof we assume
+\begin{equation}\label{range}
+          d\ge74,\qquad 0<l\le 1/(dn).
+\end{equation}
+We will use two scalar estimates.
+
+\begin{lemma}[Prior cost]\label{prior}
+For every row,
+\[
+              H(a_i)-\delta-\theta/\lambda+D_i/\lambda\ge 3/8 .
+\]
+\end{lemma}
+
+\begin{lemma}[Other coordinates]\label{others}
+Let $0<\epsilon\le1-1/d$, $s=\epsilon/n$ and
+$0\le t\le\min(\epsilon,1-\epsilon)$. For $-1\le a\le P$,
+\begin{equation}\label{partner}
+   (1-a)[g(t)-g(s)]-g'(s)(t-s)
+                  \ \ge -\frac{\lambda}{d} L(\epsilon)a^2.
+\end{equation}
+Here $L(\epsilon)=.12+.68\epsilon$. The estimate is asserted when
+$\epsilon\le4\eta$ or $l=l_*$. For $a=0$ it is strict unless $t=s$.
+\end{lemma}
+
+We prove the two scalar estimates in the appendices. First we
+explain the choice of entropy parameter and prove the estimate for
+the largest coordinate.
+\section{Bounds on the parameters}
+
+Put $Q=1/\lambda$, $T=\log(d/\eta)$.
+For $0<\eta\le1/d$ the following estimates hold:
+\begin{gather}
+ 1<c<1.014,\quad 4<Q\le .507 T,\quad
+ 0\le\theta\le c\eta,\quad
+ \delta\le\eta(1+T)<.13,\qquad P\le1.07\delta<.14,\label{parameters}\\
+ c\eta Q<.06,\qquad c(Q-1)P<.48,\qquad
+ c^2(Q-1)^2\eta<.16,\qquad (cQ-1)^2\eta<.17 .\label{small}
+\end{gather}
+Indeed $Q=\log(n v/\eta)/(2(1-c\eta))$, and $\log(nv/\eta)$
+is at least $2\log n$. Use $-\log v\le\eta/v$ for the estimate
+on $\theta$. For the exponential bound on $P$, the ratio
+$(e^\delta-1)/\delta$ increases. To check \eqref{small}, replace
+$Q$ by $.507 T$ and $P$ by $1.07\eta(1+T)$.
+Each resulting bound increases with $\eta$ at fixed $d$ and then
+decreases with $d$ on $\eta=1/d$. This follows by logarithmic
+differentiation, using $T\ge 2\log 74>8.6$. Substituting
+$\log74<4.305$ gives the displayed inequalities. In particular
+\[
+           Q'(\eta)=\frac{2cQ-1/(\eta v)}{2(1-c\eta)}<0 ,
+\]
+which justifies the monotonicity of the slope stated earlier.
+
+\begin{lemma}[Choice of comparison parameter]\label{prop}
+Given $\epsilon=1-\max_i u_i$, put
+\[
+  \widehat\eta=\min\{1/d,\max\{\eta,\epsilon/4\}\},
+ \qquad \widehat l=\widehat\eta/n .
+\]
+Hold the posterior and the weights $\beta_i$ fixed. Then
+\[
+              W_\lambda(u)/\lambda\ge W_{\widehat\lambda}(u)/\widehat\lambda ,
+                  \qquad \widehat\lambda=\lambda(\widehat l),
+\]
+strictly when $\widehat l>l$. At the new parameter either
+$\epsilon\le4\widehat\eta$ or $\widehat l=l_*$.
+\end{lemma}
+
+\begin{proof}
+Set $\Theta=Q\theta$. Differentiating $Qdm+\Theta=QD_*/d-\delta$
+with respect to $Q$ gives $(Qdm+\Theta)'=D_*/d$, since
+$d(D_*/d)/d\delta=\lambda$. Moreover
+\[
+ -\Theta'=
+     \frac{2(1-c\eta)\eta(vcQ-1)}{1-2c\eta vQ}-c\eta .
+\]
+This is positive since $vc\ge1$ and $Q>4$. It is smaller
+than $2\eta c(Q-1)/.88$, using $2c\eta vQ<.12$,
+$vcQ-1\le c(Q-1)+(c-1)$ and $2(c-1)/.88<c$.
+The bound $a_i\le P$ remains valid throughout the increase in $l$
+since $\delta$ increases. Where $\epsilon\ge4\eta$, we have
+\begin{align*}
+ \frac{d}{dQ}(QW_\lambda)
+  &=\sum_i\beta_i b(u_i)-D_*/d+\Theta'\sum_i a_i u_i\\
+  &\ge .86\epsilon-2\eta-2\eta\, c(Q-1)P/.88>0,
+\end{align*}
+by $\sum b(u_i)\ge\epsilon$ and \eqref{small}. As $Q$ decreases
+strictly when $l$ increases, this proves the comparison.
+\end{proof}
+
+\section{The largest coordinate}
+
+Choose an index $j$ of a largest coordinate, put $y=u_j=1-\epsilon$
+and $s=\epsilon/n$. Set
+\[
+           G=g(y)+n g(s)-dm,\qquad \Delta=g(y)-g(s).
+\]
+The following estimates are for any $a\in[-1,P]$.
+\begin{lemma}\label{high}
+For $0\le\epsilon\le 4\eta$,
+\[
+      G-a\Delta\ge-.12\lambda a^2 .
+\]
+For $\epsilon\ge4/d$ at $l=l_*$,
+\[
+      G-a\Delta\ge-.78(\lambda/d)a^2\,\mathbf1_{\{\epsilon\ge.98\}} .
+\]
+In each range $G$ is positive except at $\epsilon=\eta$ and
+additionally at the uniform posterior mean value $\epsilon=1-1/d$
+when $l=l_*$.
+\end{lemma}
+
+Use $J(r,s)=r\log(r/s)-r+s$ with its continuous value at $r=0$.
+Put $t=\epsilon-\eta$ and $\kappa=v+l-\lambda>0$.
+By \eqref{match},
+\begin{align}
+ G&=\lambda[J(\epsilon,\eta)+J(1-\epsilon,v)]-c t^2,\label{gexact}\\
+ \Delta&= c\kappa t+
+     \lambda[J(1-\epsilon,v)-J(\epsilon,\eta)/n]-(1-1/n^2)t^2.
+                                                       \label{Delta}
+\end{align}
+The convenient function
+\[
+        j(u)=\frac{(1+u)\log(1+u)-u}{u}
+             =\int_0^1\log(1+u x)\,dx
+\]
+is increasing and concave on $u\ge0$, with $j(0)=0$.
+
+\subsection{Small total error}
+
+For $\epsilon\le 4\eta< .1$ the sign of $\Delta$ is the sign of $t$.
+Indeed $\Delta=0$ at $t=0$ and its derivative in $\epsilon$ is
+$-g'(1-\epsilon)-g'(s)/n\ge .8-\lambda-(1+\lambda)/n>0$.
+Use continuity at zero. If $\epsilon<\eta$, \eqref{gexact} and
+\eqref{Delta} give
+\[
+ G\ge(\lambda/(2\eta)-c)t^2,\qquad
+             |\Delta|\le(c-\lambda)|t|.
+\]
+For the latter use $J(\epsilon,\eta)\le|t|$, $|t|\le\eta$ and
+$c\kappa+\lambda/n+(1-1/n^2)\eta=c-\lambda$.
+Completing the square and using \eqref{small} gives
+\[
+  \frac{\Delta^2}{4\lambda G}
+       \le\frac{\eta(cQ-1)^2}{2(1-2c\eta Q)}
+       <.12 .
+\]
+If $\epsilon>\eta$, use $J(1-\epsilon,v)\le t^2/(2\cdot .9)$
+in \eqref{Delta} to get $\Delta\le c(1-\lambda)t$. Thus, writing
+$u=t/\eta>0$,
+\[
+           \frac G{\lambda t}\ge j(u)-c\eta Q u .
+\]
+Here $0<u\le3$ and we need only consider $a\ge0$.
+Put $k=c(Q-1)a\le .48$. Then
+\[
+ \frac{G-a\Delta+.12\lambda a^2}{\lambda t}
+        \ge j(u)-.06u-k+.75k^2/u >0 .
+\]
+Indeed the minimum over $k$ occurs at $2u/3$ or $.48$. In the
+first case $u\le .72$ and $j(u)/u\ge j(.72)/.72>1/3+.06$.
+In the second case multiply by $u$. The resulting function
+\[
+             (1+u)\log(1+u)-1.48u-.06u^2+.1728
+\]
+is strictly convex on $[.72,3]$. Its value at $.8$ exceeds $.008$
+and the slope there lies in $(0,.013)$. Its tangent is therefore
+positive throughout this interval. In particular $G>0$ for $t>0$
+and a loss is possible only when $\epsilon<4\eta\le4/d$.
+At $u=3$ we have $(G-a\Delta)/(\lambda t)\ge j(3)-.18-.48>0$.
+At $t=0$ both $G$ and $\Delta$ vanish.
+
+\subsection{The remaining range at the join}
+
+Take $l=l_*$ and put $p_0=1/d$, $T_0=cQ=d\log n/(d-2)$.
+The binary relative entropy representation in \eqref{gexact}
+shows that
+\[
+      G/\lambda=D(z\Vert p_0)-T_0(z-p_0)^2,\quad
+      z=\min(y,\epsilon),
+\]
+where $D(\cdot\Vert\cdot)$ is binary relative entropy.
+Indeed at the join $\eta=p_0$ and the expression is symmetric under
+$z\mapsto1-z$ since $T_0(1-2p_0)=\log n$. For $z>p_0$ put
+$u=d z-1$. As $J(1-z,1-p_0)\ge (z-p_0)^2/2$,
+\begin{equation}\label{join}
+        \frac{G}{\lambda(z-p_0)}
+                  \ \ge\ j(u)-(T_0-.5)u/d .
+\end{equation}
+The right side is concave. It exceeds $.163$ on
+$[.45,d/2-1]$ and $.56$ on $[3,d/2-1]$.
+For the left endpoints use $j(.45)-.06\cdot .45>.163$ and
+$j(3)-.18>.56$. At the right endpoint use the lower bound
+\[
+             \log(d/2)-1-\tfrac12(1.028\log d-.5),
+\]
+which increases in $d$ and exceeds $.56$ at $74$.
+For $0\le u\le .45$, use $j(u)\ge u\,j(.45)/.45$ and
+$(T_0-.5)/d<.06$, giving
+\begin{equation}\label{uniform}
+             G/\lambda\ge .378d(z-p_0)^2 .
+\end{equation}
+
+At the join $g(p_0)=g(l)=m$ and
+$g'(p_0)=\lambda-2/d>0$ by direct substitution.
+Since $g''(r)=\lambda/r-2>0$ for $l\le r\le p_0$,
+we have $g(s)\le m$ and $\Delta=G+d(m-g(s))\ge0$.
+For $a<0$ the required bound is immediate, so take $a\ge0$.
+If $y\ge1/2$, the tangent at $l$ gives
+\[
+       d(m-g(s))\le c(1-\lambda)(\epsilon-p_0).
+\]
+Since $\epsilon\ge4/d$, \eqref{join} gives $G-a\Delta>0$
+using $.48/.86<.56$. If $y\le1/2$, the tangent at $p_0$ gives
+\[
+       d(m-g(s))\le c(\lambda-2/d)(y-p_0)\le\lambda(y-p_0).
+\]
+Thus $G-a\Delta>0$ for $u\ge .45$ by $.14/.86<.163$.
+For $0\le u\le.45$, necessarily $\epsilon\ge1-1.45/d>.98$.
+Complete the square using \eqref{uniform} to
+obtain
+\[
+         G-a\Delta\ge
+             -\frac{\lambda a^2}{4\cdot .86\cdot .378d}
+             \ge-.78(\lambda/d)a^2.
+\]
+These estimates prove Lemma~\ref{high}.
+\section{Averaging and equality}
+
+\begin{proof}[Proof of the upper branch of Theorem~\ref{main}]
+Apply Lemma~\ref{prop}, then use the estimates at $\widehat l$.
+At this comparison parameter, temporarily dropping hats, since $\beta_j=1-a_j$, $\sum\beta_i=d$, and
+$\sum_{i\ne j}(u_i-s)=0$, we have
+\begin{align*}
+ W_\lambda(u)=G-a_j\Delta
+     +\sum_{i\ne j}\big\{\beta_i[g(u_i)-g(s)]-g'(s)(u_i-s)\big\}.
+\end{align*}
+At $\epsilon=0$ the sum is zero without a derivative convention.
+By Lemmas~\ref{others} and \ref{high}, returning to the
+original parameter gives
+\[
+  W_\lambda(u)/\lambda\ge
+    -.12 a_j^2\mathbf1_{\{\epsilon\le4/d\}}
+      -\frac{S}{d}(.12+.68\epsilon) .
+\]
+Indeed $.12+.68\epsilon>.78$ when $\epsilon\ge.98$.
+Choose a maximizing index measurably, breaking ties in a fixed order.
+The probability that a given $i$ is selected with $\epsilon\le4/d$
+is at most $p_i/(1-4/d)$ by the posterior mean constraint.
+Also $d\E\epsilon\le d\E\sum_i b(u_i)=\sum_i x_i D_i\le1.14D$.
+Consequently by \eqref{loss} and Lemma~\ref{prior},
+\[
+ D-D_*\ge \lambda S
+ \left(\frac38-\frac{.12\cdot1.14}{1-4/d}-.12-.68\cdot1.14\,D/d\right).
+\]
+Since $S=\sum x_i^2-d\le dP$, $\lambda\le1/4$ and $D_*\le2$,
+we obtain
+\[
+ \left(1+.68\cdot1.14\,\lambda S/d\right)(D-D_*)
+ \ \ge\ \lambda S
+ \left(\frac38-\frac{.12\cdot1.14}{1-4/74}-.12-
+                  \frac{.68\cdot2.28}{74}\right).
+\]
+The right coefficient exceeds $.089$ and the left one is below
+$1.028$. This proves \eqref{penalty}.
+
+Equality in the upper bound therefore requires the uniform prior.
+Then all the smaller-coordinate remainders in Lemma~\ref{others}
+are nonnegative. By the strict parts of Lemmas~\ref{prop} and
+\ref{high}, each posterior must have $\epsilon=\eta$, or at
+$l=l_*$ it may be uniform. Lemma~\ref{others} forces the smaller
+entries all to equal their average, which is $l$ in the first case.
+Thus all nonuniform posteriors have entropy $\delta$, whereas a uniform
+posterior has strictly larger entropy. Since the expected entropy
+is $\delta$, only the first case occurs. Mean balance forces mass
+$1/d$ on each symmetric posterior, yielding exactly the asserted channel.
+Conversely that channel has equal row divergences and the stated
+moment.
+
+For the output-only assertion, vary the prior on active rows at fixed
+$q$. All feasible priors are optimal by the row divergence identities,
+and every vertex has at most $d$ positive rows. The moment is linear,
+which proves the bound. Equality forces every vertex used to achieve
+the same bound. With only $d$ outputs no splitting is possible at such
+a vertex. Thus every original active row is one of the symmetric rows,
+with uniform total masses on the $d$ types.
+\end{proof}
+
+
+
+
+\paragraph{General observations.}
+The input-budget inequality extends to an arbitrary measurable output
+space. For positive prior masses the output mixture dominates the
+row measures, and each likelihood ratio is bounded by the reciprocal
+prior mass almost surely. The joint vector of row means, row
+divergences and moment is an integral of a continuous vector on
+the compact posterior simplex, with the usual continuous values at
+zero. Its value belongs to the compact convex hull of that image.
+A finite convex combination therefore suffices to prove the inequality.
+The posterior argument above applies directly to the original law,
+so equality on the upper branch has the stated form almost surely.
+Attainment on a prescribed output space requires enough disjoint
+nonempty measurable sets for the stated posterior types.
+
+\paragraph{Verification.}
+The proof of the upper branch uses analytic inequalities with rational
+bounds on elementary constants. From the review directory run
+\begin{verbatim}
+python3 -B uniform-transition/constants.py
+python3 -B uniform-prior/budget.py
+python3 -B uniform-partner/constants.py
+\end{verbatim}
+All three checks use the Python standard library. The separate
+lower bound on the best linear coefficient and its matching upper
+bound use the proof package in \cite{cone}. The sharp breakpoint
+between budgets 73 and 74 relies on that work.
+
+\appendix
+\input{../uniform-prior/prior.tex}
+\section{The smaller posterior coordinates}\label{app:others}
+The following slightly stronger estimate proves Lemma~\ref{others}.
+Here $u$ denotes a single coordinate.
+\input{../uniform-partner/body.tex}
+
+\begin{thebibliography}{9}
+\bibitem{cone} W. Nilsson, working proof with Codex,
+\emph{A sharp capacity bound when only one alphabet is small},
+\file{uniform/unrestricted.tex} and accompanying proof files.
+\bibitem{potts} Y. Gu and Y. Polyanskiy,
+\href{https://arxiv.org/abs/2005.05444}{Non-linear log-Sobolev
+inequalities for the Potts semigroup and applications to reconstruction
+problems}, arXiv:2005.05444.
+\end{thebibliography}
+
+\paragraph{Provenance.}
+Unpublished research draft for Willy Nilsson. Codex and its
+subagents developed the arguments and verification scripts. The
+checks of the constants supplement the mathematical proof. This
+article has not been fully formalized in Lean.
+\end{document}

@@ -1,0 +1,11 @@
+PASS unweighted remainders
+PASS triangular discrimination
+PASS inflated weight cap
+PASS inflated slope cap
+PASS large positive deviation above .1
+PASS large positive deviation up to .1
+PASS prior and posterior constants
+PASS arc interior
+PASS straight-line reduction
+PASS entropy and capacity constants
+PASS transport bounds

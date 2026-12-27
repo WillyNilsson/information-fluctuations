@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{When does the symmetric binary channel cease to maximize the third moment?\\[3pt]
+\large An exact transition at fixed Shannon capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the maximum third likelihood moment of a binary-input
+channel at every fixed Shannon capacity, optimizing over all finite
+output alphabets and capacity-achieving priors. There is one transition
+at approximately $0.50577015395$ nats. At positive capacities below it, the optimum
+is asymmetric. At and above the transition the binary symmetric
+channel is optimal. At interior capacities the optimizer is unique
+up to relabeling and splitting of identical posteriors. The optimum is continuously differentiable across the
+transition, with distinct one-sided second derivatives. The proof
+uses the two-output reduction and a directed test for the sign of a
+derivative at its zeros.
+\end{abstract}
+
+\section{Statement}
+
+Let $W$ have two inputs and any finite output alphabet. Take a
+Shannon-capacity-achieving input law $P$ and set $Q=PW$ and
+$R(i,j)=W(j\mid i)/Q(j)$ on used outputs. Write
+\[
+        C=\E R\log R,\qquad M_3=\E R^3
+\]
+under the product $P\otimes Q$. Logs are natural. Write $D(a\Vert y)$
+for binary relative entropy. At $0<C<\log2$ take
+\begin{equation}\label{y}
+ 1-e^{-C}\le y\le1/2,\qquad
+ D(u\Vert y)=D(v\Vert y)=C,\qquad 0\le v<y<u\le1.
+\end{equation}
+These equations specify unique $u,v$ for each $y$. Put
+$d=u-y$, $e_0=y-v$, $Y=y(1-y)$, and
+\begin{equation}\label{fun}
+             J_C(y)=1+\frac{d e_0}Y
+                     \left[3+\frac{(d-e_0)(1-2y)}Y\right].
+\end{equation}
+
+\begin{theorem}\label{main}
+There is a unique transition capacity $C_*$ with
+\[
+              .50577015394<C_*<.50577015396 .
+\]
+If $0<C<C_*$ there is precisely one critical point $y_C$ of
+$J_C$ in the open interval in \eqref{y}. It is the strict global
+maximum. If $C_*\le C<\log2$ the function is strictly increasing
+and we set $y_C=1/2$. In all cases the maximum over channels is
+$J_C(y_C)$. The optimizer has rows $(u,1-u),(v,1-v)$ from
+\eqref{y} and prior $((y_C-v)/(u-v),(u-y_C)/(u-v))$. It is
+unique up to the conventions of the abstract.
+
+As $C$ increases to $C_*$ from below, $1/2-y_C$ is asymptotic
+to a positive constant times $\sqrt{C_*-C}$. The excess over
+$J_C(1/2)$ is asymptotic to a positive constant times $(C_*-C)^2$.
+The maximum is analytic on either side and $C^1$, but not $C^2$,
+at the transition.
+\end{theorem}
+
+At $C=0$ the value is one by independence, and at $C=\log2$ it
+is four by noiseless recovery. For the upper branch at interior
+capacities, $J_C(1/2)=1+3x^2$ where $x\in(0,1)$ is specified by
+\[
+ C=\tfrac12\big[(1+x)\log(1+x)+(1-x)\log(1-x)\big].
+\]
+The lower branch tends to the asymmetric optimizing bias of
+\cite[Theorem 2]{order} as capacity vanishes.
+
+\paragraph{Reduction.}
+The two-node theorem \cite[Theorem 1]{order} shows that at every
+fixed prior the optimum is uniquely represented by two outputs.
+Taking the smaller output mass first gives \eqref{y} by equality of
+the two row divergences. Conversely both rows in \eqref{y} have
+divergence $C$ from their mixture at the indicated prior, so the
+channel has capacity $C$ and this prior achieves it. Expanding
+the cubic gives \eqref{fun}. These statements include the endpoint
+$v=0$. In the interior of the interval both rows have full support.
+
+\section{A derivative along a capacity level}
+
+Let $\eta=\log(y/(1-y))$, $m=1-2y$, $X=d/Y$, $Z=e_0/Y$,
+and write $\xi=\log(u/(1-u))-\eta$ and
+$\rho=\eta-\log(v/(1-v))$. Use the function
+\[
+             b(s)=\frac12+\frac1{e^s-1}-\frac1s,\qquad b(0)=0.
+\]
+It increases strictly for $s>0$ since
+$b'(s)=s^{-2}-(2\sinh(s/2))^{-2}>0$.
+Implicit differentiation of \eqref{y} at fixed capacity gives
+$\partial_\eta u=d/\xi$, $\partial_\eta v=e_0/\rho$. Therefore
+\[
+ \partial_\eta\log d=m/2-b(\xi),\qquad
+ \partial_\eta\log e_0=m/2+b(\rho).
+\]
+For example $1/X=y+1/(e^\xi-1)$. Differentiating \eqref{fun}
+and using $\partial_\eta m=-2Y$ now gives
+\begin{equation}\label{D}
+ \begin{split}
+ \partial_\eta J_C&=(d e_0/Y)\,\mathcal D,\\
+ \mathcal D&=[3+m(X-Z)]\,[b(\rho)-b(\xi)]
+        -(X-Z)/2-m[X b(\xi)+Z b(\rho)] .
+ \end{split}
+\end{equation}
+
+We can test the derivative along all capacity levels using
+the coordinates and functions
+\[
+ r=\log(u/v),\quad z=\log((1-v)/(1-u)),\qquad
+ a(s)=\frac{s}{e^s-1},\qquad g(s)=(1-e^{-s})e^{-a(s)}.
+\]
+Both functions extend analytically to zero, with $a(0)=1$,
+$g(0)=0$. Solving for $u,v$ and using equal divergence gives
+\begin{align}
+ u&=\frac{1-e^{-z}}{1-e^{-r-z}},\quad v=u e^{-r},\qquad
+ y=\frac{g(z)}{g(r)+g(z)},\quad
+ \mathcal E:=e^C=\frac{g(r)+g(z)}{g(r+z)}.\label{param}
+\end{align}
+For example the equal-divergence condition says that $\eta$ is
+the secant slope of $t\log t+(1-t)\log(1-t)$ on $[v,u]$.
+Substitution gives $\eta=\log(g(z)/g(r))$. In the first row
+divergence the remaining linear combination
+$u a(z)+(1-u)(a(r)-z)$ equals $a(r+z)$, proving \eqref{param}.
+The other quantities needed in \eqref{D} are
+\begin{align*}
+ \xi&=z+a(z)-a(r), &\rho&=r+a(r)-a(z),\\
+ X&=f(e^{a(z)}-e^{a(r)-z}),&
+ Z&=f(e^{a(r)}-e^{a(z)-r}),\qquad
+ f=\frac{g(r)+g(z)}{1-e^{-r-z}}.
+\end{align*}
+
+For positive $s$ put
+\[
+             T(s)=(\log g)'(s)=\frac{s}{2(\cosh s-1)}>0.
+\]
+We have $r\ge z$ since $y\le1/2$. For fixed $r$ the capacity
+increases strictly in $z$ on $(0,r]$. Indeed $g(s)/s$ decreases
+since $sT(s)<1$, while $sT(s)$ also decreases. Therefore
+\[
+ C_z=\frac{T(z)}{1+g(r)/g(z)}-T(r+z)>0.
+\]
+On a capacity level,
+\[
+ \frac{d\eta}{dr}=-\frac{T(r)T(z)-[T(r)+T(z)]T(r+z)}{C_z}<0
+\]
+since $1/T(s)=2(\cosh s-1)/s$ is strictly superadditive by its
+power series. Finally $C(r,r)$ increases from zero to $\log2$.
+Thus every interior capacity level starts on the diagonal, continues
+with increasing $r$ and strictly decreasing $y$, and ends as
+$r\to\infty$ at $y=1-e^{-C}$. The last assertion follows directly
+from \eqref{param} and $g(s)\to1$.
+\section{How to count critical points}
+
+Use centered variables
+\[
+      w=(r+z)/2,\qquad h=(r-z)/2,\qquad B=h^2 .
+\]
+Under exchanging $r,z$, $\mathcal D$ is odd and $\mathcal E$ is
+even. Thus $\mathcal F=\mathcal D/h$ and $\mathcal E$ are analytic
+functions of $w,B$ near $B=0$ for $w>0$.
+
+\begin{lemma}\label{sign}
+The following signs hold.
+\begin{enumerate}
+\item On the diagonal, $\mathcal F(w,0)$ has just one zero $w_*$
+and its $w$ derivative there is positive. We have
+\[
+        3.02592741925<w_*<3.02592741927,\qquad
+                  C_*=\log\frac{2g(w_*)}{g(2w_*)}.
+\]
+\item At every zero of $\mathcal D$ with $r>z>0$,
+\begin{equation}\label{cross}
+         \mathcal D_r\mathcal E_z-\mathcal D_z\mathcal E_r>0 .
+\end{equation}
+At $w=w_*,B=0$ we have
+$\mathcal F_B\mathcal E_w-\mathcal F_w\mathcal E_B>0$.
+\item For $r\ge14$ and $0\le z<r$, $\mathcal D>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{sign}]
+As $r$ increases at fixed capacity, $\mathcal D$ can only cross
+zero from negative to positive by \eqref{cross}, since
+$\mathcal E_z>0$. It must eventually be positive. Just off the
+diagonal its sign is negative for $C<C_*$ and positive for
+$C>C_*$. At the critical capacity, $\mathcal E_w>0$ on the
+diagonal and the last determinant in part 2 says that
+$\partial_B\mathcal F|_C>0$ at the diagonal zero. This also
+gives positivity just off the diagonal. Thus a single crossing
+occurs below $C_*$ and none occurs at or above $C_*$. Since
+$\eta$ decreases with $r$, \eqref{D} gives exactly the claimed
+maximizers. The endpoint $v=0$ is never optimal.
+
+Off the diagonal, analyticity of the optimizer follows from the
+nonzero determinant and the implicit function theorem. Near the
+transition express $w$ as an analytic function of $C,B$ and write
+$\widehat F(C,B)$ for $\mathcal F$ in these coordinates.
+Both partial derivatives of $\widehat F$ at $(C_*,0)$ are
+strictly positive by parts 1 and 2. Hence the maximizing $B$ below
+the transition equals
+\[
+      \frac{\widehat F_C}{\widehat F_B}(C_*-C)+O((C_*-C)^2)
+\]
+with derivatives evaluated there. Since
+$\eta=-2T(w)h+O(h^3)$, this proves the square-root assertion.
+In the same coordinates
+$\partial_B J_C=-A(C,B)\widehat F(C,B)$, where $A$ is analytic
+and $A(C_*,0)=(d e_0/Y)T(w_*)>0$ by \eqref{D}. Integrating from
+zero to the critical $B$ gives the leading excess
+\[
+   \frac{A(C_*,0)\widehat F_C^2}{2\widehat F_B}(C_*-C)^2 .
+\]
+The remaining terms are analytic from that side. This proves
+the differentiability assertions. The limiting optimal input
+bias at zero follows by \cite[Theorem 2]{order}, since two outputs
+suffice for the sharp slope.
+\end{proof}
+
+It remains to prove the sign lemma. We give estimates at the
+origin and on the long diagonal tail, followed by a finite
+directed interval test. Only order three is used here.
+\section{Two analytic regions}
+
+\subsection{Near zero}
+
+Suppose $0<w\le1/4$, $0<h\le w$. Write $R_0(s)=s b(s)$,
+$G(s)=e\,g(s)=2e^{-R_0(s)}\sinh(s/2)$ and
+$\delta=R_0(r)-R_0(z)$. We have $\xi=w-\delta$, $\rho=w+\delta$.
+For $0\le s\le1/2$,
+\[
+ \frac{s}{7}\le R_0'(s)=
+      \frac{\sinh s-s}{2(\cosh s-1)}\le\frac{s}{6},\qquad
+ 0<b'(s)\le1/12 .
+\]
+For the lower derivative bound use $\sinh s-s\ge s^3/6$ and
+$2(\cosh s-1)\le7s^2/6$. Both upper estimates follow by the
+series of $\sinh$ and $\cosh$ after clearing denominators.
+In particular $\delta\le wh/3$, $R_0(s)\le s^2/12$ and
+$b(s)\ge s/14$. Also
+\[
+ .96\le G'(s)=e^{-R_0(s)}\frac{s}{2\sinh(s/2)}\le1 .
+\]
+It follows that $m\ge .96h/w$, $b(\xi)>.06 w$ and
+$b(\rho)-b(\xi)\le wh/18$.
+
+Put $V=(G(r)+G(z))e^{(R_0(r)+R_0(z))/2}/\sinh w$.
+Then $1.88<V<2.05$ by the bounds just given. The formulas for
+$X,Z$ reduce to
+\[
+ X=V e^{h/2}\sinh((w-\delta)/2),\qquad
+ Z=V e^{-h/2}\sinh((w+\delta)/2).
+\]
+In particular
+\begin{align*}
+ \frac{X-Z}{2V}&=\sinh(w/2)\sinh(h/2)\cosh(\delta/2)
+          -\cosh(w/2)\cosh(h/2)\sinh(\delta/2),\\
+ \frac{X+Z}{2V}&=\sinh(w/2)\cosh(h/2)\cosh(\delta/2)
+          -\cosh(w/2)\sinh(h/2)\sinh(\delta/2).
+\end{align*}
+Using $1\le\sinh t/t\le\cosh t\le1.01$ up to $t=1/8$ gives
+\[
+        .28wh<X-Z<1.1wh,\qquad X+Z>1.8w.
+\]
+For instance the first difference after division by $2V$ is
+at least $(1/4-1.01^3/6)wh$. In \eqref{D} we obtain
+\[
+ \mathcal D/(wh)\le(3+1.1/16)/18-.14-.96\cdot1.8\cdot.06<0 .
+\]
+This bound also gives strict negativity for $\mathcal F$ on the
+corresponding diagonal.
+
+\subsection{Both arguments large}
+
+Suppose $r>z\ge9$ and put $j=\min(1,r-z)$. The function
+$a$ is decreasing and $0<-a'(s)<1.001s e^{-s}$ for $s\ge9$.
+Thus
+\[
+  0<a(z)-a(r)\le1.001ze^{-z}j,\qquad
+  0<g(r)-g(z)\le1.01(z+1)e^{-z}j .
+\]
+Use either the derivative bound on an interval of length at most
+one or the bound to infinity. For $g$ use $g'=gT$ and
+$1-g(s)\le e^{-s}+a(s)$. Consequently $m\le .52(z+1)e^{-z}j$,
+$X+Z\le4.1$ and
+\[
+      0<X-Z\le2.1(z+1)e^{-z}j .
+\]
+For the last inequality split the difference as
+$f[e^{a(z)}-e^{a(r)}+e^{a(z)-r}-e^{a(r)-z}]$.
+The magnitude bound follows from $f<2.01$, $e^{a(z)}<1.002$,
+and $e^{-z}-e^{-r}\le e^{-z}j$. For its sign use
+\[
+   \log\frac{1+e^{-z}}{1+e^{-r}}<a(z)-a(r),
+\]
+since $-a'(s)>e^{-s}$ for $s\ge9$.
+
+We have $\rho-\xi\ge .997(r-z)$, $z\le\xi\le1.001z$ and $\rho\le r$.
+For $s\ge9$, $b'(s)\ge .98/s^2$ since
+$s^2e^{-s}/(1-e^{-s})^2<.02$. Therefore
+$b(\rho)-b(\xi)\ge .97(r-z)/(rz)$. Using $b<1/2$ in \eqref{D}
+and $(r-z)/r\ge j/(1+z)$ gives
+\[
+ \mathcal D\ge j\left[\frac{2.91}{z(1+z)}-2.2(z+1)e^{-z}\right]>0.
+\]
+Indeed $z(1+z)^2e^{-z}$ decreases from a value below $.12$ at
+nine. This also proves positivity of the diagonal limit of $\mathcal F$
+for $w\ge9$.
+\section{Directed sign certificate}\label{certificate}
+
+Run \file{sh uniform-cubic/replay.sh} at the supplement root with
+C++17, pkg-config, MPFR and GMP. The proof uses
+\file{uniform-cubic/cubic.cpp} with the interval header
+\file{uniform-binary/directed.hpp}. The default run rounds
+each operation outwards with MPFR, including when representing
+the result by its binary64 endpoints. All interval endpoints for
+initial subdivisions are dyadic. An optional \file{--quick} mode
+uses adjacent binary64 numbers for basic operations.
+
+\paragraph{The strip to infinity.}
+For $r\ge14$, $0\le z\le9$, bound $e^{-r},a(r)$ by their values at
+14 and zero, and $g(r)$ by its value there and one. Use
+$b(13)\le b(\rho)\le1/2$. Subdivide $z$ and use \eqref{D}
+directly with these enclosures. The test \file{tail} gives strict
+positivity in 94 intervals. Together with the long diagonal
+estimate this proves part 3 of Lemma~\ref{sign}.
+
+\paragraph{Separated arguments.}
+Use coordinates $(r,z)$ in the remaining region
+$r\le14,\ z\le9,\ r+z\ge1/2$ when $r-z\ge1/4$.
+The test \file{direct} evaluates $\mathcal D,\mathcal E$ and both
+partial derivatives of each by first-order interval differentiation.
+To avoid a singularity at zero the code for $0\le z\le5/8$ obtains
+$a(z)$ by reciprocating $\sum_{i\ge0}z^i/(i+1)!$. It retains terms
+through $i=20$ and adds $[0,2^{-62}]$ to value and derivative.
+For instance the tail derivative is bounded by
+$2\cdot21(5/8)^{20}/22!<2^{-62}$.
+
+\paragraph{The diagonal.}
+For $r-z\le1/4$ the remaining range is contained in
+$1/4\le w\le9+1/8$, $0\le B\le1/64$. Use coordinates $(w,B)$
+and evaluate $\mathcal F,\mathcal E$ and their first derivatives.
+The code \file{central} works with pairs $(e,o)$ denoting
+$e\pm h o$, so multiplication uses $h^2=B$ and division uses
+the conjugate. For exponentials the pair is
+\[
+ e^e\left(\sum_{k\ge0}\frac{(Bo^2)^k}{(2k)!},
+        \ o\sum_{k\ge0}\frac{(Bo^2)^k}{(2k+1)!}\right).
+\]
+Here the base of the exponential is Euler's number.
+For $|Bo^2|\le1/2$ use terms through $k=12$ with $2^{-76}$
+as absolute error for each series and its derivative in the
+argument. The larger derivative tail is bounded by
+$2\cdot13(1/2)^{12}/26!$. A larger argument causes subdivision.
+In particular, writing $(G_e,G_o)$ for $g(r),g(z)$ in this
+notation, $(U_e,U_o)$ for $X,Z$ and $(b_e,b_o)$ for
+$b(\rho),b(\xi)$, the evaluated expression is
+\[
+ \mathcal F=6b_o-U_o-2(G_o/G_e)U_e b_e
+                         +6B(G_o/G_e)U_o b_o .
+\]
+This removes the vanishing factor $h$ exactly.
+
+\paragraph{Box acceptance.}
+For each of the last two domains discard a box only if it is
+outside the required region, if the tested function omits zero,
+or if the required determinant is strictly positive.
+The nonzero test can use the midpoint enclosure plus the two
+interval derivatives on the whole box times the coordinate
+displacements. In the diagonal region the determinant is
+$\mathcal F_B\mathcal E_w-\mathcal F_w\mathcal E_B$.
+At an off-diagonal zero the determinant in \eqref{cross} equals
+$h^2$ times this one, by the change of variables. For a box meeting
+$B=0$ the determinant test additionally requires $\mathcal F_w>0$.
+Every remaining box is split and both parts checked. Unresolved
+boxes at the recursion limit cause failure.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Domain & Direct sign & Midpoint sign & Determinant\\\midrule
+Diagonal &20&65,885&22\\
+Separated &61&21,394&3,960\\
+\bottomrule
+\end{tabular}
+\end{center}
+It follows that each zero of $\mathcal F(w,0)$ crosses with
+positive derivative. The routine \file{critical} verifies opposite
+signs at the endpoints of the bracket in Lemma~\ref{sign} and
+bounds the corresponding capacities directly using \eqref{param}.
+The analytic regions on both sides and this single-crossing
+property prove part 1. Part 2 is precisely the determinant test.
+This finishes the proof of the lemma and the theorem.
+
+\paragraph{The zero-capacity expansion.}
+The independent calculation in \file{uniform-cubic/review.md}
+gives
+\[
+   \max M_3 = 1+K C-\Gamma C^2+O(C^3),\quad
+   K\simeq6.3988479657,\qquad \Gamma\simeq3.3756285329.
+\]
+It uses the smooth limit at $z=0$, where the determinant certifies
+a simple root in $r$. The limiting optimizing prior on the first
+row is approximately $.37471579$.
+
+\paragraph{Scope.}
+The proof combines analysis and finite interval calculations. It
+does not give a closed elementary expression for the asymmetric
+branch. The two real equations $\mathcal E=e^C$ and
+$\mathcal D=0$ on $r>z>0$ specify it uniquely for $0<C<C_*$.
+No interpolation of a finite list of capacities is used.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{order} \emph{How many outputs maximize a binary likelihood
+moment?} Companion manuscript, \file{uniform-order/order.tex}.
+\end{thebibliography}
+\end{document}

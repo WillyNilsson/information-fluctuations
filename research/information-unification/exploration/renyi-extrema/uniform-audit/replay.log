@@ -1,0 +1,22 @@
+PASS: signed low-row bounds for L >= 15
+428 435 U 0.0047398  c-cap-U 0.0012609
+435 450 U 0.0042720  c-cap-U 0.0009679
+450 470 U 0.0036520  c-cap-U 0.0006193
+470 500 U 0.0018960  c-cap-U 0.0010099
+500 550 U 0.0002405  c-cap-U 0.0005969
+550 600 U -0.0013637  c-cap-U 0.0033461
+All scalar checks passed.
+T 30 weak 2.117014 vs 2.5690235, gap 0.45200952
+H0 68.5, coefficient cap 3.84729422
+L 10 to 10.6: 693 cells, lower 0.153022074
+T 37 weak 2.4717058 vs 3.9610691, gap 1.4893633
+H0 88, coefficient cap 3.74587097
+L 10.6 to 11.8: 715 cells, lower 0.764353281
+T 50 weak 3.091124 vs 9.6364562, gap 6.5453322
+H0 126, coefficient cap 3.66368572
+L 11.8 to 13.8: 755 cells, lower 1.42342637
+T 62 weak 3.6299301 vs 44.835029, gap 41.205099
+H0 164, coefficient cap 3.52177234
+L 13.8 to 15: 767 cells, lower 3.08755806
+cap 154/1000: 4361 leaves, margin 5.41744773e-08
+cap 151/1000: 2348 leaves, margin 3.49974008e-07

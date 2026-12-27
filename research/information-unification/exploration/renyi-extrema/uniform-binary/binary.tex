@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\logit}{\operatorname{logit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Erasure and symmetric extremizers for arbitrary\\binary-input channels at fixed capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any binary-input channel with finite output and a
+Shannon-capacity-achieving input law, we bound a class of information
+functionals sharply at each capacity. The binary erasure channel
+minimizes and the binary symmetric channel maximizes the expectation
+of $f$ of the likelihood ratio under the product of the marginals
+whenever $r f''(r)$ is increasing and concave. This gives both extremes
+of the information variance and of the likelihood moments of every
+order between zero and two. No symmetry of the given channel is
+assumed. We also obtain both extremes of the chi-squared information
+with the additional constraint of two outputs, and give a failure
+of the symmetric upper bound at order three.
+\end{abstract}
+
+\section{The bounds}
+
+Take a discrete channel $W$ from $\{0,1\}$ to any finite alphabet.
+Use a Shannon-capacity-achieving law $P$ and write $Q=PW$,
+$R(i,j)=W(j\mid i)/Q(j)$ on the used outputs. Expectations without
+a subscript below are under the \emph{product} $P\otimes Q$.
+Thus $\E R=1$ and $\E R\log R=C$, the capacity in nats. Write
+$L=\log 2$ and let $x\in[0,1]$ be the unique solution of
+\[
+  \frac{(1+x)\log(1+x)+(1-x)\log(1-x)}2=C.
+\]
+Use continuous values at zero.
+
+\begin{theorem}\label{main}
+Let $f$ be continuous on $[0,e]$ and twice continuously
+differentiable on $(0,e)$. Suppose $k(r)=r f''(r)$ is nondecreasing
+and concave there. Then
+\begin{equation}\label{eq:bounds}
+ (1-C/L)f(1)+\frac C{2L}\bigl[f(0)+f(2)\bigr]
+ \ \le\ \E f(R)\ \le\
+ \frac{f(1-x)+f(1+x)}2 .
+\end{equation}
+For $0<C<L$ and strictly increasing $k$, each equality determines
+the channel up to relabeling and splitting outputs independently
+of the input conditional on the old output. The lower equality
+gives the binary erasure channel (BEC) of erasure probability $1-C/L$.
+The upper equality gives the binary symmetric channel (BSC) of
+crossover probability $(1-x)/2$. Both have uniform input.
+\end{theorem}
+
+\begin{corollary}\label{applications}
+For $0<\alpha\le2$,
+\begin{equation}\label{power}
+ 1+(2^{\alpha-1}-1)C/L
+ \ \le\ \E R^\alpha\ \le\
+ \frac{(1-x)^\alpha+(1+x)^\alpha}2.
+\end{equation}
+For the variance $V$ of $\log R$ under the \emph{joint} law,
+\begin{equation}\label{variance}
+ C(L-C)\ \le\ V\ \le\
+ \frac{1-x^2}{4}\log^2\!\frac{1+x}{1-x}.
+\end{equation}
+The equality conditions of Theorem~\ref{main} apply in the
+interior, except that $\alpha=1$ gives an identity.
+\end{corollary}
+Indeed, use $f(r)=r^\alpha$ and $f(r)=r\log^2 r$. Their $k$ are
+$\alpha(\alpha-1)r^{\alpha-1}$ and $2(1+\log r)$, respectively.
+In the variance formula subtract $C^2$ on all sides and interpret
+the right endpoint by continuity. Since the conditional means of
+$\log R$ given each input are $C$, the variance is also the mean of
+the conditional variances. It is the usual channel dispersion here
+\cite{ppv}. For R\'enyi divergence from the joint law to the product
+of its marginals, take logarithms in \eqref{power} and divide by
+$\alpha-1$, reversing the inequalities below order one. Throughout,
+the input maximizes Shannon information and the output law is its
+induced marginal.
+
+For $C>0$ at order two, $\chi^2=\E (R-1)^2=\E R^2-1$ is also the square of
+maximal correlation. In fact there is only one centered
+unit-variance function of the input up to sign. The squared norm
+of its conditional expectation given the output equals $\chi^2$.
+All intermediate values between either pair of extremes can be
+attained when the output size is free, by randomizing between the
+two channels and including the random choice in the output.
+Both constituent channels have the same capacity and maximizing
+prior.
+
+\paragraph{Context.}
+Guill\'en i F\`abregas, Land and Martinez \cite{extremes} established
+BEC and BSC dispersion extremes, among other results, in the
+binary-input memoryless \emph{symmetric} class. The issue here is
+the asymmetric case, where both the optimal prior and the two
+conditional output laws can vary. The proof uses the equal-divergence
+condition at capacity twice. It permits a reduction to two outputs
+for the upper chi-squared bound, and it allows a tilted combination
+of the two row costs for the lower bound. Optimizing a different notion
+of R\'enyi information or its input law is a separate question.
+
+\section{The two row costs}
+The cases $C=0$ and $C=L$ follow from independence and perfect
+recovery with uniform input, respectively. For the rest of the
+proof assume $0<C<L$. The optimizing probability $p=P(1)$ is
+interior and unique since the rows are distinct and output entropy
+is strictly concave on their segment. Put $q=1-p$ and let $Z$ be the
+posterior probability of input $1$ under $Q$. For $\ph(r)=r\log r-r+1$
+we have
+\begin{equation}\label{rows}
+ \E_Q Z=p,\qquad
+ \E_Q\ph(Z/p)=\E_Q\ph((1-Z)/q)=C.
+\end{equation}
+Indeed, differentiation in the input probability makes the two
+row divergences equal, with weighted average $C$. Conversely, any
+finite law satisfying \eqref{rows} yields a channel at its capacity,
+by using the ratios $Z/p$ and $(1-Z)/q$ against that law.
+For any prior $P'$ the resulting mutual information is
+$C-D(P'W\Vert Q)$. Merging identical posterior values preserves
+these constraints and the distribution of $R$ under the product.
+
+We record the binary case of the classical input bound
+\cite{majani,liang}, including a short proof.
+\begin{equation}\label{prior}
+ 1/e<p<1-1/e.
+\end{equation}
+Write $G(z)=\ph(z/p)-\ph((1-z)/q)$. Then $G(p)=G'(p)=0$ and
+$G''(z)=1/(pz)-1/[q(1-z)]$ has the sign of $q-z$.
+If $p\le 1/e$, strict convexity up to $q$ gives $G>0$ there
+away from $p$. On $[q,1]$ concavity and
+$G(1)=(-\log p-1)/p\ge0$ give the same conclusion except possibly
+at $1$. Thus \eqref{rows} forces $Z=p$ almost surely by its mean,
+a contradiction. Interchange the inputs for the other bound.
+In particular $R<e$.
+
+\section{The symmetric upper bound}
+
+\begin{lemma}\label{two}
+For fixed feasible $(p,C)$, every maximizer of $\chi^2$
+has exactly two posterior values.
+\end{lemma}
+\begin{proof}
+Maximizing $\chi^2$ amounts to maximizing $\E_Q Z^2$ by
+$\chi^2=\Var_Q(Z)/(pq)$. Take the compact convex hull of
+\[
+  \bigl(z,\ph(z/p),\ph((1-z)/q),z^2\bigr),\quad 0\le z\le1.
+\]
+At its highest point above $(p,C,C)$ there is a supporting plane
+with nonnegative outward last coordinate. To see this, separate
+a point vertically above the maximum, normalize the normal to
+unit length and take a subsequential limit as the height difference
+decreases to zero. Consequently a function
+\[
+ D(z)=a+bz+c\ph(z/p)+d\ph((1-z)/q)-g z^2,\quad g\ge0,
+\]
+is nonnegative everywhere and zero on the support of every
+maximizing law, with $(b,c,d,g)$ a unit vector. But
+\[
+ z(1-z)D''(z)= c(1-z)/p+d z/q-2g z(1-z)
+\]
+is convex. The function $D$ cannot vanish on an interval, since
+the polynomial would then vanish identically, forcing $c=d=g=0$
+and then $b=0$. Three zeros would give a point of negative second
+derivative between each consecutive pair, by failure of convexity
+there. Convexity of the displayed polynomial would give negative
+second derivative at the middle zero, an interior minimum. This
+is impossible. Positive capacity excludes a single posterior value.
+\end{proof}
+
+\begin{lemma}\label{monotone}
+Among two-output binary-input channels at fixed capacity, $\chi^2$
+is strictly increasing in the smaller marginal output probability
+$y$. Its minimum occurs at the Z-channel, and its maximum is $x^2$,
+attained only at the BSC, up to permutations.
+\end{lemma}
+\begin{proof}
+Let $a<y<b$ be the two probabilities of the less frequent output
+given the two inputs. The row costs give
+\[
+  D_{\rm bin}(a\Vert y)=D_{\rm bin}(b\Vert y)=C,\qquad
+  D_{\rm bin}(z\Vert y)=z\log\frac zy+(1-z)\log\frac{1-z}{1-y}.
+\]
+The two roots exist uniquely for $1-e^{-C}\le y\le1/2$ by convexity
+and the endpoint values. The mixture weights follow from the
+mean $y$. At the left endpoint $a=0$, and at the right the two
+roots are $(1\pm x)/2$. Direct substitution gives
+\[
+  \chi^2=\frac{(y-a)(b-y)}{y(1-y)} .
+\]
+In the interior put $\ell=\logit(y)$,
+$u=\ell-\logit(a)$, $v=\logit(b)-\ell$, where
+$\logit(z)=\log(z/(1-z))$. For the logistic function $\sigma$
+inverse to $\logit$ we have
+\[
+ D_{\rm bin}(\sigma(\ell\pm h)\Vert y)
+   =\int_0^h t\,\sigma'(\ell\pm t)\,dt .
+\]
+Since $\ell<0$ and $\sigma'$ is even and strictly decreasing
+with absolute argument, the plus sign gives larger divergence
+at each $h>0$. Hence $u>v$.
+
+Implicit differentiation gives
+$y(1-y)a'=(y-a)/u$ and $y(1-y)b'=(b-y)/v$. Substitution yields
+\[
+ y(1-y)\frac{d}{dy}\log\chi^2
+  =g(u)-g(v),\qquad g(t)=\frac1{e^t-1}-\frac1t .
+\]
+For example, $y(1-y)/(y-a)=1-y+1/(e^u-1)$ and
+$y(1-y)/(b-y)=y+1/(e^v-1)$. Now
+$g'(t)=1/t^2-1/(4\sinh^2(t/2))>0$ for $t>0$.
+This proves the claim, with the endpoints included by continuity.
+\end{proof}
+
+Together these lemmas give $\chi^2\le x^2$, with equality only at
+a BSC up to splitting outputs. The next comparison passes to all
+the other functions at once.
+
+\begin{lemma}\label{chord}
+If a nonnegative finite-valued variable $X<e$ has $\E X=1$,
+$\E X\log X=C$ and $\E(X-1)^2\le x^2$, then the upper bound
+in \eqref{eq:bounds} holds for $X$ in place of $R$. For strictly
+increasing $k$, strict inequality in the variance hypothesis
+implies a strict conclusion.
+\end{lemma}
+\begin{proof}
+Let $X_*$ be equally likely to be $1-x$ or $1+x$ and define
+\[
+ H(t)=\E(X-t)_+-\E(X_*-t)_+ .
+\]
+By equal means this also equals the difference of the expected
+negative parts. It is nonnegative outside $[1-x,1+x]$ and convex
+inside this interval. Taylor's integral formula from $1$ in the
+two directions gives
+\[
+ \E f(X)-\E f(X_*)=\int_0^e k(t)\frac{H(t)}t\,dt,\qquad
+ \int_0^e\frac{H(t)}t\,dt=0,\qquad
+ \int_0^e H(t)\,dt=\frac{\Var(X)-x^2}{2}.
+\]
+The last two formulas use $\ph$ and $t^2/2$. Integrability at
+zero follows from continuity of $f$ there and the constant sign
+of $f''$ sufficiently near zero, since $k$ is nondecreasing.
+
+Unless $H$ vanishes identically, its negative set is a nonempty
+interval inside $[1-x,1+x]$. Draw the line $A+Bt$ through the
+values of $k$ at that interval's endpoints. By concavity it lies
+below $k$ inside and above $k$ outside. Thus
+\[
+ \int_0^e k(t)H(t)\,\frac{dt}t
+ \le \int_0^e (A+Bt)H(t)\,\frac{dt}t
+ =\frac B2(\Var(X)-x^2)\le0 .
+\]
+Here $B>0$ when $k$ is strictly increasing.
+\end{proof}
+
+\section{The erasure lower bound}
+
+We first prove the lower bound for the functions whose $k$ has
+one change of slope. For $0<s\le e$ set
+\[
+ f_s(r)=\begin{cases}
+ r^2/2,&0\le r\le s,\\
+ s^2/2+s r\log(r/s),&s\le r\le e .
+ \end{cases}
+\]
+Then $r f_s''(r)=\min(r,s)$.
+
+\begin{lemma}\label{cap}
+For every $s$ as above, the lower bound of \eqref{eq:bounds}
+holds for $f_s$, with equality only at a BEC up to splitting outputs.
+\end{lemma}
+\begin{proof}
+Abbreviate $f=f_s$ and set
+\[
+ b=\frac{f(2)/2-f(1)}{L},\qquad
+ A=\frac{f(1)-f(2)+f'(2)}{1-L},\qquad
+ c=A/b,\qquad w=\tfrac12+c(p-\tfrac12).
+\]
+We will use
+\begin{equation}\label{constants}
+ 0<b<\min(1,s),\qquad c\ge1,\qquad
+ A=s\ \ (s\le1),\qquad A\ge1\ \ (s\ge1).
+\end{equation}
+For $s\le1$ substitution gives $b=s-s^2/(4L)$ and $A=s$.
+For $s\ge1$, $b$ is nondecreasing up to $1/(2L)<1$, since the
+curvatures increase and $b$ is a midpoint convexity gap divided by
+$L$. On $[1,2]$,
+$(1-L)A=1/2-s^2/2-s\log(2/s)+s$ has derivative
+$2-s-\log(2/s)\ge0$. Beyond $2$, $A$ is constant.
+
+Consider the following difference at a single posterior $z$.
+\begin{align*}
+ D(z)={}&p f(z/p)+q f((1-z)/q)-f(1)\\
+ &-b\bigl[w\ph(z/p)+(1-w)\ph((1-z)/q)\bigr].
+\end{align*}
+We have $D(p)=D'(p)=0$. Write the endpoint quantity as
+\[
+ J(p)=p D(1)=p^2 f(1/p)-p f(1)-b[p-w(1+\log p)].
+\]
+Our choices give $J(1/2)=J'(1/2)=0$. Direct differentiation gives
+\[
+ p J''(p)=
+ \begin{cases}
+ p s^2-s,&ps\le1,\\
+ 0,&ps\ge1
+ \end{cases}
+ + A+\frac{A-b}{2p}.
+\]
+This is strictly positive on the range \eqref{prior}. Indeed,
+for $s\le1$ cancel $-s+A$, and for $s\ge1$ use
+$ps^2-s\ge-1/(4p)>-1$ and $A\ge1$.
+Hence $D(1)\ge0$, with equality precisely at $p=1/2$.
+The same reasoning applies to $D(0)$ since $w(q)=1-w(p)$.
+
+Finally,
+\begin{align*}
+ z(1-z)D''(z)
+  ={}&(1-z)\min(z/p,s)+z\min((1-z)/q,s)\\
+     &-b\bigl[w(1-z)/p+(1-w)z/q\bigr]
+\end{align*}
+is concave. Each of the first two terms is a minimum of two
+concave functions. At $z=p$ it is strictly positive by
+\eqref{constants}, since
+$w q/p+(1-w)p/q=1-2(c-1)(p-1/2)^2/(pq)\le1$.
+Thus $D$ is strictly convex on an interval about $p$ and concave
+on the remaining tails. It is positive away from $p$ inside
+that interval. Joining its boundary values to the nonnegative
+endpoint values on each tail proves positivity throughout
+$(0,1)\setminus\{p\}$.
+
+Taking expectations and using \eqref{rows} proves the bound.
+Equality with $C>0$ requires $p=1/2$ and $Z$ supported on
+$\{0,1/2,1\}$. The mean and the cost specify the BEC probabilities.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+The upper bound follows from Lemmas~\ref{two}--\ref{chord}. For the
+lower bound use the right derivative of $k$, which is nonnegative,
+nonincreasing and right continuous. Its decreases define a positive
+measure $\nu$ on $(0,e)$, with $\nu((a,b])=k'_+(a)-k'_+(b)$.
+Give it also mass $k'_-(e)$ at $e$, meaning the limiting slope
+from the left. Integrating $\nu((r,e])=k'_+(r)$ gives
+\[
+ k(r)-k(1)=\int_{(0,e]} [\min(r,s)-\min(1,s)]\,\nu(ds)
+ \qquad(0<r<e).
+\]
+Subtract the affine tangent at $1$ from every $f$, writing
+$\widehat f$ for the result. Taylor integration from $1$ gives
+\[
+ \widehat f(r)=k(1)\ph(r)+\int_{(0,e]}
+ \left[\widehat f_s(r)-\min(1,s)\ph(r)\right]\nu(ds).
+\]
+For each side of $1$ the integrands in the Taylor remainder have
+one sign, so Tonelli's theorem applies separately. This also
+justifies the formula at zero by monotone convergence and
+continuity. The integrals are finite for every argument used here.
+Affine terms and $\ph$ have the same expectation for our channel
+and the BEC. Thus Lemma~\ref{cap} gives the lower bound and strictness
+whenever the channel is different and $\nu$ is nonzero.
+\end{proof}
+
+\section{Consequences and a limit to the range}
+
+\paragraph{Channels with more inputs.}
+If the active rows lie on an affine line, strict convexity of
+$D(\cdot\Vert Q)$ on that line gives at most two distinct active
+rows. All must have the same divergence from $Q$. Merging duplicate
+rows therefore gives the same bounds with the same capacity and
+distribution of $R$. In particular this covers every two-output
+channel, irrespective of the number of inputs. Lemma~\ref{monotone}
+gives the stronger sharp lower bound for $\chi^2$ in that class.
+The two-output BSC already attains the upper bounds with a binary
+input. Consequently the order-two maximum with at most two inputs
+and two outputs is $1+x^2$ for the raw moment at every capacity.
+
+\paragraph{The zero-order limit.}
+Letting $\alpha$ decrease to zero in \eqref{power} gives the sharp
+support constraint
+\[
+ (P\otimes Q)\{R=0\}\le\frac{C}{2\log 2}.
+\]
+It is attained by erasure. The strict comparison for positive
+orders alone would not give equality conditions at this limit.
+
+\paragraph{A counterexample at order three.}
+Consider two-output channels with probabilities $0,h$ of the
+rare output in the two rows. At the optimizing prior $p$ on the
+second row, $y=ph$ and $C=-\log(1-y)$. Equating divergences gives
+\[
+ \log\frac{h(1-y)}{y}
+ =-\frac{1-h}{h}\log(1-h),
+ \qquad p\longrightarrow e^{-1}\quad(h\downarrow0).
+\]
+For any fixed $\alpha>0$ the rare output contributes $y p^{1-\alpha}$
+to the product moment. On the common output both ratios are
+$1+O(h)$ with weighted mean $1$, so its contribution is
+$1-y+O(h^2)$. Thus
+\[
+ \E R^\alpha=1+(e^{\alpha-1}-1)C+o(C).
+\]
+For the BSC, $x^2=2C+O(C^2)$ and the corresponding coefficient is
+$\alpha(\alpha-1)$. At order three the former is $e^2-1>6$.
+Hence even two outputs disprove the proposed BSC upper bound at
+that order for all sufficiently small positive capacities.
+
+\paragraph{Further results.}
+The accompanying proof \emph{The critical order is eight thirds}
+locates the exact upper threshold and extends the erasure lower
+bound through order three. The interval certificate in that work
+is needed for the sharp upper threshold. All results of the present
+note follow from the analytic arguments above.
+
+\begin{thebibliography}{9}
+\bibitem{extremes} A. Guill\'en i F\`abregas, I. Land and A. Martinez,
+\href{https://arxiv.org/abs/1212.1098}{Extremes of error exponents},
+IEEE Transactions on Information Theory 59 (2013), 2201--2207.
+\bibitem{ppv} Y. Polyanskiy, H. V. Poor and S. Verd\'u,
+\href{https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf}
+{Channel coding rate in the finite blocklength regime},
+IEEE Transactions on Information Theory 56 (2010), 2307--2359.
+See in particular Eqs.~(281)--(283) in the linked version.
+\bibitem{majani} E. E. Majani,
+\href{https://thesis.library.caltech.edu/4461/4/Majani_ee_1988.pdf\#page=83}
+{A model for the study of very noisy channels, and applications},
+Ph.D. thesis, Caltech, 1988, Theorem 2.3 and Conjecture 1.
+\bibitem{liang} X.-B. Liang,
+\href{https://repository.lsu.edu/eecs_pubs/841/}
+{On a conjecture of Majani and Rumsey}, IEEE International
+Symposium on Information Theory, 2004, p.~60.
+\end{thebibliography}
+\end{document}
+

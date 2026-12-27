@@ -1,0 +1,13 @@
+1657 scale boxes, 848384 cost boxes, exact upper bound < 2.3223
+Maximum scaled integer: 25533364136722475648 denominator: 10995116277760000000
+H in [14.12927905079, 14.12927905080]
+L in [0.00446444379, 0.00446444380]
+Slope in [2.32282914639, 2.32282914640]
+C=1e-4  slope=2.299574883134
+C=1e-8  slope=2.317893628489
+C=1e-12  slope=2.321923413216
+C=1e-16  slope=2.322698535882
+C=1e-24  slope=2.322827479235
+C=1e-32  slope=2.322829129201
+PASS: excess <= 322/1000 for 1/10 <= s <= 4
+227820 rectangles evaluated, deepest split at depth 24

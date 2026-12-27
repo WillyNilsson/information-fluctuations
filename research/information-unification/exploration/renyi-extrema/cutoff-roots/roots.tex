@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The order-two slope with six, seven and eight symbols\\[3pt]
+\large A two-variable test for symmetry at the unrestricted optimum}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify three more exact small-capacity coefficients of the
+classical order-two likelihood moment at a Shannon-optimal prior.
+The proof permits unequal scales. Scalar bounds first force a slack row
+in a relaxation. The stationary equations then yield two functions,
+common to every column of a given optimizer. A directed interval test
+on their derivatives excludes two distinct simultaneous zeros. A final
+two-dimensional interval Newton calculation identifies the optimum.
+The exclusion of the extra saturated column is a separate companion
+certificate.
+\end{abstract}
+
+\section{Result and proof dependencies}
+Use natural logarithms. For a finite channel $W$ and input law $p$ let
+$q=pW$. Let $A_1(d,C)$ be the supremum of $\sum_{ij}p_iW_{ij}^2/q_j$
+over channels with at most $d$ inputs and at most $d$ outputs and priors
+with $I(p,W)=\max_v I(v,W)=C$. Omit unused outputs. This specializes
+the classical quantity in
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{Nilsson, ChatGPT and
+Codex, v4, Eq.~(1)}. Write
+\[
+ K_1(d)=\lim_{C\downarrow0}\frac{A_1(d,C)-1}{C},\qquad
+ \ph(r)=r\log r-r+1,\qquad h(r)=(r-1)^2-2\ph(r)
+\]
+with $0\log0=0$. Let $R(k)$ be the maximum of
+$\E\sum_{j=1}^k a_j h(r_j)$ over positive scales $a_j$ and arbitrary
+finite laws with
+\begin{equation}\label{rel}
+ r_j\ge0,\qquad \E r_j=1,\qquad \sum_{j=1}^k a_j\ph(r_j)\le1
+ \quad\text{on every row}.
+\end{equation}
+
+\begin{theorem}\label{main}
+For $d=k+2$ with $k=4,5,6$ we have $K_1(d)=2+R(k)$ and
+\[
+ \begin{aligned}
+ 3.20079741653 &< K_1(6)<3.20079741654,\\
+ 3.47277911473 &< K_1(7)<3.47277911474,\\
+ 3.73732834095 &< K_1(8)<3.73732834096 .
+ \end{aligned}
+\]
+The values are specified exactly by the isolated roots in
+Section~\ref{isolate}. Up to merging identical rows and relabeling,
+the relaxed optimizer is unique. Its scales agree, it has one
+all-low row and its other rows are the permutations of $(H,B,\ldots,B)$
+with $H>1>B>0$.
+\end{theorem}
+
+Theorem~1 of \texttt{optimum.pdf} proves the limiting profile formula.
+Theorem~4 of \texttt{orders.pdf} proves attainment of $R(k)$,
+strict growth, and the support and price facts used below. In the
+limiting formula with $d=k+2$, the best gain above two with at most
+$k$ rare outputs is $R(k)$. Indeed dropping the quadratic coordinates
+and padding by unit ratios gives the upper bound. One may realize
+a reduced maximizer by splitting its slack row into two copies whose
+quadratic coordinates are opposite square roots of the slack.
+The alternative uses $k+1$ rare outputs with cost one on every row.
+The separate proof and computations in \texttt{cutoff-bands/README.md},
+\texttt{bands.cpp} and \texttt{transfer.py} show that every such profile
+has gain strictly less than $R(k)$ in the three dimensions here.
+They use lower witnesses for $R(k)$ but do not require its value or
+symmetry. Thus the remaining question is the optimization in \eqref{rel}.
+
+\section{Forcing a slack row}
+Work inductively from $k=4$ to $6$. Put $V=R(k)$ and use the exact
+decimal bounds in the table
+\[
+ \begin{array}{c|cc|cc}
+ k&T_k<V&R(k-1)<A_k& H_{\rm w}&B_{\rm w}\\\hline
+ 4&1.20069&.91992&19&.16\\
+ 5&1.47268&1.20080&21&.14\\
+ 6&1.73724&1.47278&22&.13
+ \end{array}
+\]
+The upper input at $k=4$ is from \texttt{higher.pdf}, Theorem~1.
+For $k=5,6$ use the preceding case of the present proof, completed
+through Section~\ref{isolate}. The lower witnesses use $P=H_{\rm w}
++(k-1)B_{\rm w}$, $C_*=\ph(H_{\rm w})+(k-1)\ph(B_{\rm w})$.
+Give each permutation of the witness row probability $1/P$ and
+the zero row probability $1-k/P$, using common scale $1/C_*$.
+Both $P$ and $C_*$ exceed $k$. The means are one and the gain is
+\[
+ \frac{k[h(H_{\rm w})+(k-1)h(B_{\rm w})-(P-k)]}{C_*P}>T_k
+\]
+as checked in \texttt{witness} in \texttt{roots.cpp}.
+
+Fix a maximizing law reduced to an extreme point of its weight
+polytope. There are at most $k+1$ positive masses. Each column has
+expected gain
+\begin{equation}\label{del}
+ v_i=a_i\E h(r_i)\ge V-R(k-1)>\delta=.264,\qquad
+ T_k<V<A_k+.32283<2.
+\end{equation}
+These inequalities use deletion and $R(1)<.32283$ from the ternary
+result in \texttt{optimum.pdf}. By the price argument in
+\texttt{orders.pdf}, every entry is positive and different from one.
+A row contains at most one high entry (above one). Every high row
+is saturated. Each column needs a high by balance. Let $H_i$ be
+its largest high and let $p_i^+$ be the total probability of its
+highs. At most one column can have two highs.
+
+\paragraph{Scalar envelopes.}
+For a column write $H=H_i$, $a=a_i$, $v=v_i$. We claim
+\begin{equation}\label{env}
+ 5<H<80,\qquad a+3v<1.032,\qquad 1/H+1.7v<.646 .
+\end{equation}
+For $H\le11/8$ the identity
+$\ph(1+x)/x^2=\int_0^1(1-t)/(1+tx)\,dt$
+and Jensen's inequality give $h(1+x)/\ph(1+x)\le 2x/3$
+for $x>0$. Since $h\le0$ below one, $v\le1/4$ would contradict
+\eqref{del}. At $H\ge128$ use $v\le a\E r_i^2\le aH\le H/\ph(H)$,
+decreasing and below $\delta$ on that ray.
+
+For any interval of remaining $H$ values with right endpoint $Y$,
+choose $l\in(0,1)$, $\gamma=h'(l)$, $b=\gamma-(1-l)^2$.
+If $b+\gamma(Y-1)>h(Y)$, the tangent $b+\gamma(r-1)$ dominates $h$
+on $[0,Y]$ by concavity below one and convexity above one. Thus
+$v\le ab\le b/\ph(H)$. The function \texttt{certify} encloses this
+last bound and uses $a\le1/\ph(H)$ to verify \eqref{env}.
+It also checks an additional inequality for the possible repeated
+column, as follows.
+
+We have $S=\sum_i a_i<1.032k-3T_k<1$. Every high entry $r$ in
+column $i$ therefore has $a_i\ph(r)\ge1-S+a_i>a_i$, giving $r>e$.
+Put $x=2.7<e$. The chord of $h$ on $[x,H]$ dominates every high
+contribution. The lows contribute nonpositively. Summing that chord
+on the highs and using $\sum_{\rm high}p_\alpha r_{\alpha i}\le1$,
+we obtain
+\begin{equation}\label{chord}
+ p_i^+\le
+ \frac{h(H)-h(x)-v\ph(H)(H-x)}{x h(H)-H h(x)} .
+\end{equation}
+Indeed $v/a\ge v\ph(H)$ and the denominator is positive.
+The program verifies that the right side plus $1.7v$ is below
+$.718$, checking both endpoints $\delta,b/\ph(H)$ by affinity in $v$.
+For every singleton high we use $p_i^+\le1/H$ instead. Hence
+\[
+ \sum_i p_i^+<.646(k-1)+.718-1.7T_k<1.
+\]
+There must be an all-low row, which has slack because $S<1$.
+There are exactly $k+1$ rows, one high per column and this low row.
+
+\section{Stationarity and common functions}
+Call the low row $0$ and the row high in column $i$ row $i$.
+The supporting majorant has positive prices $a_j\lambda_j$ and
+$\sum_j a_j[h(r_j)-\lambda_j(r_j-1)]\le V$ with equality on the rows.
+The multiplier $m_i\ge0$ for the active row budget has $m_0=0$.
+The stationarity argument of \texttt{rigidity.pdf}, Sections 3--4,
+applies in every dimension with slack. In particular
+\begin{equation}\label{kkt}
+ 2(r_{ij}-1)-(2+m_i)\log r_{ij}=\lambda_j,\quad
+ \E[h(r_j)-m\ph(r_j)]=0,\qquad \E m=V .
+\end{equation}
+For the scale derivatives, fix all lows and solve the high costs for
+the $H_i$ using $a_i\log H_i>0$. Solve the means and normalization
+for the probabilities by the full rank of the extreme support.
+These variations preserve positivity and the slack of row zero.
+Differentiating the expected priced gain with the original prices
+held fixed cancels weight derivatives by equal contact values.
+The high derivative contributes $-p_i m_i\sum_j\ph(r_{ij})\,da_j$,
+which yields the second equation. Sum it with weights $a_j$ to
+obtain the last one.
+
+For $\lambda>0$, $m\ge0$ let $U=U(\lambda,m)$ be the unique root
+in $(0,1)$ of the first equation in \eqref{kkt}. Its derivatives are
+\[
+ U_\lambda=-U/(2+m-2U),\qquad U_m=-U\log U/(2+m-2U).
+\]
+Set $L=U(\lambda,0)$ and define
+\begin{align*}
+ W(\lambda,m)&=h(U)-\lambda(U-1)-m\ph(U)
+              =\lambda+m(U-1)-(U-1)^2,\\
+ b(\lambda)&=W(\lambda,0)=\lambda-(1-L)^2,\\
+ D(\lambda,r)&=b(\lambda)-h(r)+\lambda(r-1).
+\end{align*}
+The low maximum $W$ has $W_\lambda=1-U$, $W_m=-\ph(U)$.
+Write $L_i=U(\lambda_i,0)$ and $B_{ij}=U(\lambda_j,m_i)$, so
+$B_{ii}$ is an auxiliary low root in place of the high.
+Using the fixed optimizer, form
+\begin{align*}
+ P(\lambda)&=\E W(\lambda,m),&
+ Q(m)&=m-V+\sum_j a_jW(\lambda_j,m),\\
+ \Lambda(\lambda)&=\lambda-P/P',&
+ \Theta(m)&=m-Q/Q'.
+\end{align*}
+Here $P'>0$, $Q'\ge1-S>0$, and $Q(0)=0$ by the low contact.
+
+For each column let $H=H_i$, $Z=\log H$, $m=m_i$, $\lambda=\lambda_i$,
+$u=B_{ii}$, $\epsilon=mZ-H+2$. Then
+\begin{align}
+ \lambda&=H-2Z-\epsilon,\qquad m=(H-2+\epsilon)/Z,\label{vars}\\
+ \epsilon&=\frac{L_i(2-L_i)}H+
+ \frac{\sum_{j\ne i}a_jD(\lambda_j,B_{ij})}{a_i H}\ \ge0,\label{eps}\\
+ m&=2Z-2+\epsilon+u+\Lambda(\lambda),\label{m}\\
+ \epsilon&=2b_*-u+\Theta(m)(Z-1+b_*),\qquad b_*=\frac{2u}{2+m}.
+ \label{theta}
+\end{align}
+Equation \eqref{eps} compares the original priced values of rows
+$i$ and $0$. For the last two equations, replacing the high by $u$
+in \eqref{kkt} and in the row contact gives
+\[
+ \frac{P}{P'}=H+u-2-m,\qquad
+ \frac{Q}{Q'}=\frac{H+u-2-m}{Z-1+b_*}.
+\]
+Indeed the high and low values of $h(r)-\lambda(r-1)-m\ph(r)$
+differ by $(H-u)(H+u-2-m)$ in the low-minus-high direction, and
+$\ph(H)-\ph(u)=(H-u)(Z-1+b_*)$ by the root equations.
+This is the paired calculation of \texttt{rigidity.pdf}, Section 4.
+
+\section{Bounding each column}
+First put $f_m(\lambda)=\lambda-W/W_\lambda$ at a fixed multiplier.
+For fixed $\lambda$ this is increasing in $m$. In fact, with
+$y=1-U$, $z=-\log U$, its $m$ derivative times $y^2(2+m-2U)$ equals
+\[
+ (2+m)(y^2-Uz^2)+Uy[(1+U)z-2y]\ge0
+\]
+by $2\sinh(z/2)\ge z$ and $z\ge2(1-U)/(1+U)$.
+Hence $\Lambda$, a weighted average of $f_m$ with weights proportional
+to $p_\alpha(1-U)$, is at least
+$f_0=1-L-\lambda L/(1-L)$. Moreover $0\le f_0'\le1/3$
+as a derivative in $\lambda$. Indeed
+\[
+ f_0'=\frac{b(\lambda)L}{2(1-L)^3},\qquad
+ b(\lambda)=2\sum_{n\ge3}(1-L)^n/n\le\frac{2(1-L)^3}{3L}.
+\]
+
+Put $F(H)=(H-2)/Z-2Z+2$. Equation \eqref{m} implies
+\begin{equation}\label{F}
+ F(H)=(1-1/Z)\epsilon+u+\Lambda(\lambda)
+ \ \ge U(H-2Z,(H-2)/Z)+f_0(H-2Z).
+\end{equation}
+Here $1-1/Z>1/3$, and increasing $\epsilon$ increases the low root
+by \eqref{vars}. The test \texttt{smallHigh} rules out \eqref{F}
+throughout $5\le H\le12$ by interval subdivision. This is the first
+point where a common bound for the individual columns materially
+reduces the search.
+
+The rescaled single column with scale $1/\ph(H)$ is feasible for $R(1)$,
+since $H>5$ gives $\ph(H)>1$. Thus
+$a_i\ph(H_i)\ge v_i/R(1)>.81$. Also $a_i\le1/\ph(12)<1/16$.
+At the low row, replacing $L_i$ by $Y=4.2$ gives a feasible row
+since $(\ph(Y)+5)/\ph(12)<1$. Contact gives
+$\lambda_iY\ge h(Y)+(1-L_i)^2>Y$.
+In \eqref{eps}, $0\le D(\lambda,U)\le b(\lambda)$ because $L\le U\le1$
+and $D$ increases there. Its weighted sum is at most $V$.
+Consequently
+\[
+ 0\le\epsilon\le1/H+V(Z-1+1/H)/.81<10 .
+\]
+Equations \eqref{vars} now give the following initial ranges
+\[
+ H\in[12,80],\quad \epsilon\in[0,10],\quad
+ \lambda\in[1,80],\quad m\in[4,70],\quad a_i\in[0,1/16] .
+\]
+In fact $m$ increases with both $H$ and $\epsilon$ there because
+$Z>2$ and $1+(\epsilon-2)/H<2$, and the entry equation implies
+$m<2H/Z$. Also $F$ increases on $H\ge12$ since
+$Z^2 F'=Z-1+2/H-2Z^2/H$, where $2Z^2/H$ decreases and is below
+$\log12-1$ at 12.
+
+\paragraph{A sharper bound from two-point mixtures.}
+For a high multiplier $v\ge4$, define $\Lambda_{v,V}$ by using
+weights $1-V/v,V/v$ at $0,v$ in $P$. They are nonnegative by
+\eqref{del}. With $L=U(\lambda,0)$ and $B=U(\lambda,v)$ its value is
+\begin{equation}\label{mix}
+ V+1-\frac{(1-V/v)L(\lambda+1-V-L)
+        +(V/v)B(\lambda+1+v-V-B)}{1-(1-V/v)L-(V/v)B}.
+\end{equation}
+This follows by expanding $W$. The function increases with $V$
+because the relative weight of $f_v$ increases and $f_v\ge f_0$.
+By $\E m=V$ the actual multiplier law is a mixture of these laws
+with weights $p_i m_i/V$ on the high indices. Taking the quotient
+shows that $\Lambda$ lies between the smallest and largest such
+values at the given price, since the denominators are positive.
+
+For any such multiplier law, $0\le\Lambda'=PP''/(P')^2\le1/2$.
+Indeed $P(0+)=0$ and $P''$ is nonnegative and decreasing by
+$W_{\lambda\lambda}=U/(2+m-2U)$. Integrate
+$P''(\lambda)P'(t)\le P''(t)P'(t)$ from zero to $\lambda$,
+using a limit at zero. Thus in \eqref{F} the combination
+\[
+ (1-1/Z)\epsilon+\Lambda(\max(1,H-2Z-\epsilon))
+\]
+increases in both $H$ and $\epsilon$ on the initial rectangle.
+The clipping leaves all actual prices unchanged.
+
+\paragraph{Narrowing the ranges.}
+Here is the complete update performed by \texttt{iterate}. Maintain
+one common box for all columns. Divide its $H$ interval into twelve
+closed slices. In each, \texttt{prelim} intersects with the scale
+and $\epsilon$ bounds above and with \eqref{vars} using monotonicity.
+Discard only empty intersections. For a surviving slice $i$ and
+an arbitrary other column $j$, let $j$ range over every surviving
+slice, including $i$. Enclose the two quantities
+\[
+ a_j\ph(B_{ij}),\qquad a_jD(\lambda_j,B_{ij})
+\]
+by separate interval hulls over these possibilities. Multiplication
+by $k-1$ bounds their respective sums $C_o,E_o$.
+Intersect $1-C_o$ with $[.81,1]$ and update by
+\[
+ a_i=(1-C_o)/\ph(H),\qquad
+ \epsilon=L_i(2-L_i)/H+(Z-1+1/H)E_o/(1-C_o).
+\]
+For the second hull, $D(\lambda,U(\lambda,m))$ increases with $m$.
+At fixed $m$ it equals
+$L(2-L)+U^2-2U-m U\log U$. The last three terms together are concave
+in $U$ since $m>2$. At the lower $m$ endpoint use the smaller value
+at either endpoint of the low-root interval. At the upper $m$ endpoint
+use a tangent upper bound on that interval.
+
+Reapply \texttt{prelim}. To bound the right side of \eqref{F}
+use the two matching corners of $(H,\epsilon)$ for the increasing
+combination above, and bound $u$ separately. For $\Lambda$ evaluate
+\eqref{mix} over twelve subintervals of the common high multiplier
+range, taking the lower or upper $V$ endpoint from \eqref{del} as
+appropriate. Invert $F$ on the increasing branch, intersect the
+$H$ range and apply \texttt{prelim} again. Take the coordinatewise
+hull of all remaining slices. After thirty such rounds the resulting
+ranges are contained in
+\[
+ \begin{array}{c|cc}
+ k&H&\epsilon\\\hline
+ 4&[18.78,19.49]&[.204,.241]\\
+ 5&[19.91,21.71]&[.231,.347]\\
+ 6&[19.78,25.42]&[.177,.593].
+ \end{array}
+\]
+The following verification uses the actual computed endpoints before
+this display's outward rounding. This update encloses the optimizer
+at every step since each true column can occur in its own slice
+and in every required sum over the other columns.
+
+\section{Why two distinct column parameters cannot occur}
+Keep $P,Q$ fixed for the given optimizer. On the final $(H,\epsilon)$
+rectangle compute $\lambda,m$ by \eqref{vars}, $u=U(\lambda,m)$ and
+$b_*=2u/(2+m)$. Define the common residuals
+\begin{align*}
+ G&=m-2Z+2-\epsilon-u-\Lambda(\lambda),\\
+ J&=\epsilon-2b_*+u-\Theta(m)(Z-1+b_*).
+\end{align*}
+They vanish at each column by \eqref{m} and \eqref{theta}.
+With $\sigma=.072$ the test \texttt{slopes} proves throughout the
+rectangle
+\begin{equation}\label{slopes}
+ G_\epsilon<0,\quad J_\epsilon>0,\quad
+ G_H+\sigma G_\epsilon>0,\quad J_H+\sigma J_\epsilon>0 .
+\end{equation}
+Indeed, for two simultaneous zeros with $\Delta H>0$, take the
+line segment joining them. If $\Delta\epsilon\le\sigma\Delta H$
+then $G$ strictly increases along the segment. Otherwise $J$ strictly
+increases. Equal $H$ and distinct $\epsilon$ contradict the vertical
+derivative test. Thus all columns have the very same $H,\epsilon$.
+
+\paragraph{Bounds for the derivatives.}
+The program divides the rectangle into $48$ by $5$ closed cells.
+To bound $\Lambda'$ at a test price, put
+$B_v=U(\lambda,v)$, $c_v=B_v/(2+v-2B_v)$.
+With extrema over the common high multiplier range,
+\begin{align*}
+ P'&\ge 1-L-V\max_v(B_v/v),&
+ P''&\le c_0+V\max_v(c_v/v),\\
+ P&\le b(\lambda)-V\min_v\ph(B_v).
+\end{align*}
+The first two use $\sum p_i m_i=V$ and the remaining weight at zero
+is at most one. For the third integrate $-W_m=\ph(U)$ from $0$ to $v$
+and use monotonicity. The function \texttt{lambdaPrime} encloses the
+three extrema using twelve intervals and checks the lower bound
+for $P'$ is positive. Use these bounds in $\Lambda'=PP''/(P')^2$.
+
+For $\Theta'$ at a test multiplier let $U_j=U(\lambda_j,m)$, ranging
+over the common column price interval. Then
+\begin{align*}
+ Q'&=1-\sum_j a_j\ph(U_j),&
+ Q''&=\sum_j\frac{a_j U_j\log^2 U_j}{2+m-2U_j},\\
+ \Theta&=\frac{\sum_j a_jD(\lambda_j,U_j)}{Q'}\ge0,&
+ 0&\le\Theta'=\frac{Q Q''}{(Q')^2}\le\frac{mQ''}{Q'} .
+\end{align*}
+Here $Q\ge0$ since $Q(0)=0$ and $Q'>0$. For interval bounds use
+$k$ times the upper scale endpoint for $\sum a_j$, the preceding
+concave tangent bound for $D$, and $U\log^2 U\le4/e^2<.542$ on
+the low branch. The denominator lower bounds are checked positive.
+
+In directions $(dH,d\epsilon)=(0,1),(1,\sigma)$ set $dZ=dH/H$ and evaluate
+\[
+ d\lambda=dH-2dZ-d\epsilon,\quad
+ dm=(dH+d\epsilon-m\,dZ)/Z,\quad
+ du=-u(d\lambda+\log u\,dm)/(2+m-2u).
+\]
+Then $db_*=(2du-b_*\,dm)/(2+m)$, and
+\begin{align*}
+ dG&=dm-2dZ-d\epsilon-du-\Lambda' d\lambda,\\
+ dJ&=d\epsilon-2db_*+du-\Theta(dZ+db_*)
+                   -\Theta' (Z-1+b_*)\,dm.
+\end{align*}
+The test verifies \eqref{slopes} with margin greater than $.018$
+in every case. The common functions are evaluated along the segment
+even though intermediate points need not represent a stationary row.
+
+\section{Isolation and the optimizer}\label{isolate}
+By symmetry all prices and multipliers on the high rows agree.
+Write $B=u$, $L=U(\lambda,0)$. Subtracting the costs of two high rows
+gives equal scales since $\ph(H)>\ph(B)$. The column means likewise
+give equal high-row probabilities. They have values
+\[
+ a=\frac1{\ph(H)+(k-1)\ph(B)},\qquad
+ p=\frac{1-L}{H+(k-1)B-kL}.
+\]
+It remains to solve the two equations
+\begin{equation}\label{two}
+ H\epsilon-L(2-L)-(k-1)D(\lambda,B)=0,\qquad
+ ka b(\lambda)-kp m=0.
+\end{equation}
+The first is \eqref{eps}. The second equates the low contact with
+$\E m=V$. These two equations on the final rectangle determine the
+answer by $V=ka b(\lambda)$.
+
+\paragraph{Interval Newton.}
+The routine \texttt{Func} computes the two residuals and their
+Jacobian by interval differentiation. In addition to the formulas
+above use $db=(1-L)d\lambda$ and
+$dD=(B-L)d\lambda-m\log B\,dB$. Intersect $\epsilon$ with the
+rearrangement of the first equation in \eqref{two}. On a current
+box $X$ with midpoint $c$ and residual pair $f$, let $\mathcal J$
+be the interval enclosure of $Df(X)$. If its determinant interval
+excludes zero, intersect with the interval image of
+$c-A^{-1}f(c)$ for $A\in\mathcal J$ by the two-by-two inverse formula.
+For a true zero $x$ take $A$ to be the integral average of the
+Jacobian on $[c,x]$. Thus each intersection is necessary.
+Otherwise the Newton intersection is skipped. A residual excluding
+zero or an empty intersection is the only reason for discarding a box.
+
+After at most eight rounds per node, retain a sufficiently small box
+(both widths below $10^{-9}$) or bisect $H$ into two closed children.
+The three searches respectively visit $3,7,31$ nodes on the recorded
+run and each leaves one surviving box. The determinant interval on
+the hull of all surviving boxes excludes zero. Applying the same
+integral argument between any two roots proves uniqueness.
+Existence follows from attainment of the original optimization and
+the necessary reductions. Three further Newton steps and direct
+evaluation of $V$ give the strict enclosures of Theorem~\ref{main}.
+In particular each supplies the upper bound required in the next
+case. The script also checks $1-kp>0$, $0<L<B<1$ and $ka\ph(L)<1$.
+
+For any unreduced optimizer decompose its weights into extreme points
+at fixed rows and scales. Every component of positive weight is optimal
+and therefore has the law just identified. This law is invariant
+under column relabeling, so merging duplicates recovers it in the
+original optimizer as well. In the exact model the all-low row splits
+equally between the quadratic values $\pm\sqrt{1-ka\ph(L)}$ and the
+high rows have quadratic value zero. These use the full $k+2$ row
+allowance. This concludes the proof.
+
+\paragraph{Numerical record and scope.}
+Run \texttt{./replay.sh} in both \texttt{cutoff-roots} and
+\texttt{cutoff-bands}. The first uses C++17 with the single-threaded
+MPFR/GMP routines of \texttt{stationary.cpp}. MPFR imports
+dyadics exactly and rounds arithmetic, logs and exports outwards.
+Native functions propose splits, tangents and inverse endpoints.
+Check the low root by its decreasing residual sign and the inverse of
+$F$ by its increasing residual sign or the cutoff $12$. Closed
+partitions share endpoints. Decimal bounds for $V$ use exact integer
+ratios rounded against acceptance. Optimized and sanitizer runs matched.
+This unpublished proof by Codex for Willy Nilsson is outside the
+companion Lean formalizations.
+\end{document}

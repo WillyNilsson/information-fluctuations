@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The order-two slope with four and five symbols\\[3pt]
+\large Identifying the optimum without assuming symmetry}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a Shannon-optimal prior and small positive capacity, the extremal
+classical order-two likelihood moment has a leading coefficient near
+$2.6281698242$ with four symbols and $2.91991795665$ with five.
+We characterize each coefficient by a unique root of a finite system.
+The proof first excludes the extra rare column by a transfer inequality
+and a finite interval certificate. For the remaining optimization we derive
+stationarity before imposing any permutation symmetry. An interval Newton
+argument then forces the parameters to agree across columns.
+\end{abstract}
+
+\section{Result and proof dependencies}
+Use nats and the classical setting of
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{Nilsson, ChatGPT and Codex,
+v4, Eq.~(33)}. Let $A_1(d,C)$ maximize
+$\sum_{ij} p_i W_{ij}^2/q_j$ over classical channels with at most $d$
+inputs and $d$ outputs at Shannon capacity $C$, and input priors $p$
+achieving capacity, where $q=pW$ and unused outputs are omitted. Write
+\[
+ K_1(d)=\lim_{C\downarrow0}\frac{A_1(d,C)-1}{C},\qquad
+ \ph(r)=r\log r-r+1,\quad \ph(0)=1,\qquad h(r)=(r-1)^2-2\ph(r).
+\]
+Throughout the proof $k=d-2\in\{2,3\}$. Define $R(k)$ as the largest
+$\E\sum_{j=1}^k a_j h(r_j)$ over positive scales $a_j$ and finite laws
+of rows $r\in[0,\infty)^k$ with
+\begin{equation}\label{rel}
+ \E r_j=1,\qquad \sum_j a_j\ph(r_j)\le1\quad\text{on each row}.
+\end{equation}
+
+\begin{theorem}\label{main}
+We have $K_1(k+2)=2+R(k)$. The value $R(k)$ is the $V$ coordinate
+of the unique root specified in Section~\ref{stationary}. In particular
+\[
+ \begin{aligned}
+ 2.62816982421 &< K_1(4)< 2.62816982422,\\
+ 2.91991795664 &< K_1(5)< 2.91991795666 .
+ \end{aligned}
+\]
+Up to relabeling, the unique maximizing profile has $k$ equally scaled rare columns. For each
+column it has one row with a high ratio $H$ there and the same lower
+ratio $B$ elsewhere. A final row, with all ratios $L<B$, splits into
+two rows with opposite quadratic coordinates.
+\end{theorem}
+
+\paragraph{What is exact.}
+The equation system and isolating box define the real values. The decimals
+are enclosures. There is no assertion of a closed form in elementary
+constants, of uniqueness among all possible channel representations,
+or of an optimum at any given positive capacity.
+
+\paragraph{Reduction from the companion notes.}
+Theorem~1 of \texttt{optimum.pdf} proves that $K_1(d)-2$ maximizes
+$\E\sum a_j h(r_j)$ over at most $d$ rows with $m\le d-1$ rare columns,
+$\E r_j=1$, and additional vectors $w\in\R^{d-1-m}$ of mean zero satisfying
+$\sum a_j\ph(r_j)+\|w\|^2=1$ on every row. The theorem includes recovery
+through every sufficiently small prescribed capacity. Theorem~4 of
+\texttt{orders.pdf} proves attainment of $R(k)$ and the following two facts.
+
+First, the maximum allowing $m\le k$ is $R(k)$. Indeed one can discard
+the vectors and pad with constant columns for the upper bound. In the
+opposite direction a maximizing law in \eqref{rel} on at most $k+1$
+rows has at most one distinct slack row. Split that row equally with
+opposite square roots of its slack. Second, at fixed optimal scales there
+are positive supporting prices, with at most one coordinate above one
+per maximizing row, and every such high row has cost one. No supported
+entry is zero or one. We use these facts in Section~\ref{stationary}.
+The remaining possibility $m=k+1$ has no slack on any row. We call it
+the saturated case. Sections~\ref{sec:transfer} and \ref{bands} show that each such
+profile has gain strictly below $R(k)$.
+
+\paragraph{Starting inequalities.}
+Section~7 of \texttt{orders.pdf} gives explicit witnesses in \eqref{rel}
+with gains strictly above $T_2=.62816$ and $T_3=.91991$, respectively.
+It also explains the tangent bound for a single column. Its unrestricted
+gain is at most $R(1)<.32283$ by the ternary formula. If its scale is
+at least $1/5$, the gain is below $.274$. Indeed the high endpoint
+$H$ satisfying $a\ph(H)=1$ is below $5.6$. For $H\le11/8$ use the
+small-ratio estimate of \texttt{orders.pdf}, Section~2. On $[11/8,5.6]$
+apply that note's Section~5 upper interpolation test with target $.274$.
+The program \texttt{inputs.py} checks this additional interval, the
+witness bounds and the scalar endpoint inequalities below. Thus every
+scale in a maximizer for $R(k)$ is less than $1/5$, since
+$.274+(k-1)\cdot .32283<T_k$.
+
+\section{The stationary system}\label{stationary}
+Take a maximizing law for $R(k)$ reduced to at most $k+1$ rows.
+Use prices $a_j\lambda_j$ with $\lambda_j>0$, so that
+\[
+ P(r)=\sum_j a_j\{h(r_j)-\lambda_j(r_j-1)\}\le V=R(k)
+\]
+on the cost sublevel set, with equality at the supported rows.
+At least one supported row has $\sum_j r_j\le k$ by balance, so its cost is at most
+$k\cdot .2\max(1,\ph(3))<1$. It is entirely low. Its ratios are
+$L_j\in(0,1)$ satisfying $h'(L_j)=\lambda_j$. Each column must have a
+high row by balance. Thus there are exactly $k+1$ rows with positive masses,
+one low and one high per column. Denote the latter masses by $p_i$ and put
+$p_0=1-\sum_i p_i$. Write
+\[
+ r_{0j}=L_j,\qquad r_{ii}=H_i>1,\qquad r_{ij}=B_{ij}\in(0,1)
+ \quad(i\ne j,\ i\ge1).
+\]
+The bound $a_i\ph(H_i)\ge1-\sum_{j\ne i}a_j\ge.6$ implies $\ph(H_i)\ge3$,
+so $H_i>4$. Also $\lambda_i>1$. Replace $L_i$ in the low row by $Y=4.2$.
+Its cost remains below one since $\ph(Y)<3$. Comparing priced gains yields
+$\lambda_i Y\ge h(Y)+(1-L_i)^2>Y$, using
+$b_i=h(L_i)+\lambda_i(1-L_i)=\lambda_i-(1-L_i)^2$.
+
+\paragraph{Differentiation on each high row.}
+At row $i$ there is a nonnegative multiplier $m_i$ for the active cost
+constraint, since the gradient has nonzero $i$th component. Thus
+\begin{equation}\label{multipliers}
+ 2(r_{ij}-1)-(2+m_i)\log r_{ij}=\lambda_j .
+\end{equation}
+Set $m_0=0$ so this includes the low row. For $\lambda>0,m\ge0$ define
+$U(\lambda,m)$ as the unique root in $(0,1)$ of
+$2(r-1)-(2+m)\log r=\lambda$. The left side decreases from infinity to zero.
+Thus $L_j=U(\lambda_j,0)$ and $B_{ij}=U(\lambda_j,m_i)$.
+In particular $B_{ij}\ge L_j$.
+
+\paragraph{Differentiation in the scales.}
+This step uses optimality over the scales. Vary them independently near
+the optimum, holding all low entries fixed. Adjust each $H_i$ to keep its
+row cost one, possible smoothly since $a_i\log H_i>0$. The low row keeps
+strict slack. Adjust the probabilities to preserve the means and total
+mass. The matrix of differences between the high rows and the low row
+has diagonal entries $H_i-L_i>3$ and off-diagonal entries of absolute
+value below one. It is strictly diagonally dominant, hence invertible.
+The probabilities therefore vary smoothly and stay positive locally.
+
+Along this feasible variation differentiate the expectation of the
+priced gain, keeping the original coefficients $a_j\lambda_j$ of the
+linear correction fixed as the scales move. This expectation is always
+the true gain. Terms from varying the probabilities cancel at the base
+point because all supported priced gains are equal. The terms from
+changing $H_i$ are $p_i m_i a_i\log H_i\,dH_i$ by \eqref{multipliers},
+and $a_i\log H_i\,dH_i=-\sum_j\ph(r_{ij})\,da_j$. Since each scale
+can move both ways,
+\begin{equation}\label{scaleeq}
+ \E\{h(r_j)-m\ph(r_j)\}=0\quad\text{for every }j,\qquad
+ \E m=V .
+\end{equation}
+Here $m$ takes value $m_i$ at row $i$. The last identity follows by
+multiplying by $a_j$, summing over $j$, and using saturation on high rows.
+
+\paragraph{Equations used in the certificate.}
+The unknowns are $H_i,a_i,p_i,\lambda_i,m_i,\epsilon_i$ for each $i$
+and $V$. Put $Z_i=\log H_i$ and
+\[
+ D_j(r)=b_j-h(r)+\lambda_j(r-1),\qquad
+ E_i=\sum_{j\ne i}a_j D_j(B_{ij}),\qquad
+ M_i=\sum_{\substack{0\le j\le k\\ j\ne i}}
+ p_j r_{ji}(H_i-r_{ji}+m_j-m_i).
+\]
+The following are $6k+1$ scalar equations, using the low roots defined above:
+\begin{align}
+ &a_i\ph(H_i)+\sum_{j\ne i}a_j\ph(B_{ij})=1,\qquad
+ p_iH_i+p_0L_i+\sum_{j\ne i}p_j B_{ji}=1, \label{eq1}\\
+ &\lambda_i=H_i-2Z_i-\epsilon_i,\qquad
+ m_i Z_i=H_i-2+\epsilon_i,\label{eq2}\\
+ &a_i(H_i\epsilon_i-L_i(2-L_i))=E_i,\qquad
+ m_i=2Z_i-1+V-M_i+\epsilon_i,\label{eq3}\\
+ &V=\sum_j a_j b_j.\label{eq4}
+\end{align}
+Unqualified sums are over indices $1,\ldots,k$. The first two equations
+are cost and balance. Define $\epsilon_i$ by the first part of \eqref{eq2}.
+The second part follows from \eqref{multipliers}. Equality of the priced
+gain at the low row and at high row $i$ gives
+$a_i(h(H_i)-\lambda_i(H_i-1)-b_i)=E_i$, which gives the first identity
+in \eqref{eq3} using $h(H_i)=H_i^2-1-2H_i Z_i$.
+
+To check the second identity, subtract $\lambda_i(r_i-1)$ inside
+\eqref{scaleeq} and use \eqref{multipliers} to rewrite its integrand
+as $\lambda_i+m(r_i-1)-(r_i-1)^2$. Thus
+$\E r_i^2=1+\lambda_i+\E(mr_i)-V$.
+Subtract this identity from $H_i\E r_i=H_i$ and combine the terms in
+$m_i-m$ to obtain $M_i=H_i-1-\lambda_i+V-m_i$. This is precisely
+\eqref{eq3}. Finally \eqref{eq4} is the low contact.
+
+\paragraph{A bounded initial domain.}
+Since $D_j$ increases from zero to $b_j$ on $[L_j,1]$, $0\le E_i\le V<1$.
+It follows that
+\[
+ 0\le\epsilon_i\le(1+V/a_i)/H_i
+ \le (1+\ph(H_i)/.6)/H_i<2Z_i.
+\]
+Also $m_i<2(H_i-1)/Z_i-2<H_i-1$. The last inequality follows from
+$\log H>2(H-1)/(H+1)$ for $H>1$, by differentiation. Hence $M_i\ge0$.
+Equations \eqref{eq2}--\eqref{eq3} give $H_i-2<4Z_i^2$.
+This fails at $H_i=100$ and thereafter since $(H-2)/\log^2 H$
+increases there. We have proved that every reduced optimizer lies in
+\[
+ \begin{gathered}
+ 4\le H_i\le100,\quad 0<a_i\le1/5,\quad 0\le p_i\le1/4,\quad
+ 1\le\lambda_i\le100,\qquad 0\le m_i,\epsilon_i\le100,\\
+ T_k\le V\le .32283 k .
+ \end{gathered}
+\]
+The mass bound follows from balance. No symmetry was imposed.
+
+\paragraph{Isolation.}
+The program \texttt{stationary.cpp} encloses every solution of
+\eqref{eq1}--\eqref{eq4} in this domain. It orders the $H_i$ by relabeling,
+intersects intervals using the equations and bisects a remaining interval
+in a high ratio. The low roots are monotone in both arguments with opposite
+directions. All inverse endpoints are checked by directed residual signs.
+The scan retains all permutations of every surviving box in one hull
+before testing the Jacobian. In particular ordering is never used to
+deduce symmetry. See \texttt{README-stationary.md} for the exact operations.
+
+On the enlarged hull, interval Gaussian elimination has no pivot
+containing zero. Thus every matrix in the enclosure of the Jacobian
+is nonsingular. Two distinct zeros would contradict this by integrating
+the Jacobian along their joining segment. Existence for the optimum
+already follows from attainment. As a separate check, with $F$ denoting
+the system and $c$ the box center, put
+$A(x)=\int_0^1 F'(c+t(x-c))\,dt$. The interval enclosure of
+$c-A(x)^{-1}F(c)$ is strictly interior to the box. Brouwer's theorem
+gives a fixed point, which is a zero. Two further interval steps give
+the enclosures of Theorem~\ref{main}. Permutation invariance and uniqueness
+force equality across the column indices.
+
+\paragraph{The attaining law.}
+Write $a,H,p,L,B$ for the common parameters, so
+\[
+ a=\frac1{\ph(H)+(k-1)\ph(B)},\qquad
+ p=\frac{1-L}{H+(k-1)B-kL}.
+\]
+Each high row has mass $p$ and zero quadratic coordinate. Give the
+two copies of the low row masses $(1-kp)/2$ and scalar coordinates
+$\pm\sqrt{1-ka\ph(L)}$. This is the limiting construction from
+Theorem~\ref{main}. Its gain equals $V$ by the contacts and balance.
+
+\input{transfer.tex}
+
+\section{Excluding all other saturated profiles}\label{bands}
+Let $n=k+1$. The row costs sum to one. Write the scales as $s_i$ in
+nonincreasing order and set $v_i=1/\sqrt{s_i}$, $S=s_1$,
+$u=\sum_{i=2}^{n}s_i$. By balance there is a row with sum of ratios at
+most $n$. On the simplex of such rows the convex cost is at most its
+maximum at the vertices $0,n e_1,\ldots,n e_n$. Thus
+$1\le(n-1+\ph(n))S=n\log(n)S$, whence $v_1<2.5$.
+
+For a fixed column with parameter $v$, put
+\[
+ z=(r-1)/v,\qquad c=e_v(z)=\ph(1+vz)/v^2,\qquad
+ e_0(z)=z^2/2 .
+\]
+Its gain after subtracting a linear price of mean zero is
+$G=z^2-2c-Pz$ with $P\ge0$. Both signs of $z$ are possible.
+At a maximum of the sum of these gains subject to $\sum c_i=1$,
+at most one $z$ is positive. Indeed on a positive branch
+\[
+ \frac{d^2G}{dc^2}=
+ \frac{v^2(2\ph(r)+Pv)}{r(\log r)^3}>0 .
+\]
+Two positive entries would permit a strict increase by varying their
+costs in opposite directions. All actual $v$ are positive. Zero is used
+only for enclosures.
+
+\paragraph{Finite covering.}
+The integer checker \texttt{bands.cpp} partitions $v$ using the listed
+cut points divided by 100:
+\[
+ \begin{gathered}
+ 0,25,50,75,100,125,150,175,200,225,250,280,320,360,400,450,\\
+ 500,560,630,700,800,1000,1400,2000,3000,5000,\infty .
+ \end{gathered}
+\]
+It enumerates the nondecreasing tuples of band indices starting below
+$2.5$. Only when the first band ends at or below $1$ and the remaining
+bands imply $u\le1/4$ does it invoke Theorem~\ref{thm:transfer}.
+Indeed $S\ge1$ throughout that band. If any remaining band starts at
+zero the transfer test fails. The other cases are checked directly:
+\[
+ \begin{array}{c|rrr}
+ n&\text{direct bound}&\text{transfer}&\text{unresolved}\\ \hline
+ 3&1888&572&0\\
+ 4&16759&3116&0
+ \end{array}
+\]
+
+\paragraph{Envelopes for one coordinate.}
+For each band and each of 241 price levels the program bounds
+$G$ at 21 specified costs on the high branch. On the low branch it bounds
+$G-\mu c$ for each of 45 specified real numbers $\mu$, allowing $0\le c\le1$.
+Denote these upper bounds by $g(c)$ and $D(\mu)$.
+The arrays \texttt{cg} and \texttt{mu} in the source specify both lists in
+thousandths. All finite bands are split into ten equal subintervals.
+One level selects a possibly different price per subinterval, fixed across
+all rows of the law. Each bound takes the maximum over these subintervals.
+Only nonnegativity and consistency of the prices matter for validity.
+For reproducibility, for level $f=0,\ldots,240$ and upper endpoint
+$Z$ of the high deviation at cost one on the subinterval, the code uses
+$P=\max(0,Z-(1.2+.01f)/Z)$ with the quotient rounded down.
+
+For $v\in[a,b]$ the high root $z$ at given $c$ is bracketed by the
+roots at $a,b$. This follows from
+\[
+ e_v(z)=z^2\int_0^1\frac{1-t}{1+tvz}\,dt .
+\]
+Maximize $z^2-Pz$ at the two outward endpoints by convexity. For the
+low branch put $w=-z\ge0$. The cost $e_v(-w)$ increases with $v$.
+Let $W$ bound $w$ from above using parameter $a$ and cost at most one,
+including the domain limit $1/a$ if applicable. When $\mu\ge-2$,
+\[
+ G-\mu c\le w^2+Pw-(2+\mu)e_a(-w).
+\]
+On each of 112 subintervals of $[0,W]$ use an affine tangent lower bound
+for $e_a(-w)$ at the midpoint. The resulting quadratic is convex so check
+both endpoints of that subinterval, taking the smaller of the two tangent
+bounds at any shared endpoint. This argument remains valid if a rounded
+outer endpoint goes just outside the original domain, since only the
+affine bound is evaluated there. When $\mu<-2$ use
+$W^2+PW+(-2-\mu)\min(1,1/a^2)$, with cap one at $a=0$.
+
+For $v\ge50$ let $P$ be the true positive root at cost one, giving
+$G\le-2c$ on the high branch. Also $P/v\le1/5$: writing $H=1+vP$,
+$(H-1)/\ph(H)$ decreases and $P\le10$ at $v=50$ since
+$\ph(501)>2500$. Thus $D(\mu)$ can use
+$1/2500+1/5+(-2-\mu)_+/2500$ by $w\le1/v$.
+
+\paragraph{Combining the bounds.}
+The program accepts a tuple only after finding a level for each column
+that simultaneously satisfies all of the following tests.
+If all coordinates are low, it requires some $\mu$ with
+$\mu+\sum_i D_i(\mu)\le T_k$. If coordinate $i$ is high, for each
+pair of consecutive costs $c_0,c_1$ it requires one $\mu$ such that
+\[
+ g_i(c_j)+\mu(1-c_j)+\sum_{\ell\ne i}D_\ell(\mu)\le T_k
+ \qquad(j=0,1).
+\]
+Convexity of the actual high gain in its cost extends that inequality to
+the entire interval. The tilt can vary by interval and high index because
+it only uses $\sum c_i=1$. The prices, in contrast, are common to all rows.
+The level search terminates successfully only on a full pass with no
+level changes and a successful all-low test. Averaging proves the bound
+$T_k<R(k)$ in each directly certified case. Together with the transfer
+bound this finishes the proof of Theorem~\ref{main}.
+
+\paragraph{Rounding.}
+The fixed grid unit is $1/D$ for $D=10^7$. All scaled parameters are
+integers. For signed grid coordinates $w,w_0$ and scaled parameter $v$
+the tangent to cost at $w_0/D$, evaluated at $w/D$, in grid units is
+\[
+ \frac{D}{v^2}\left[(D^2+vw)\log\!\left(1+\frac{vw_0}{D^2}\right)-vw_0\right].
+\]
+The implementation uses directed MPFR operations with 128-bit precision.
+It reverses the logarithm rounding direction if $D^2+vw$ is negative.
+At zero parameter it uses the tangent to the quadratic extension.
+The same routine with $w_0=w$ bounds costs for bisection. High
+root enclosures start at zero and 20 and low magnitudes at zero and
+the smaller of 2 and the rounded-up domain cap. The high cost upper
+endpoint is checked by a lower bound on cost. All integer products fit
+in signed 64 bits. In particular $v\le50D$, $|w|\le20D$ in the finite
+bands, and the low bound arrays are checked before multiplication.
+A sanitizer build is available through the replay script.
+
+\section{Uniqueness and a boundary case}
+\paragraph{Unreduced laws.}
+Fix the rows and scales of any finite optimizer of $R(k)$.
+Its weight vector lies in the polytope cut out by nonnegativity, the
+means and normalization. Decompose that vector into extreme points.
+Each extreme point used with positive coefficient is optimal by
+linearity, and has at most $k+1$ positive weights by the rank bound
+on the constraints. The preceding proof identifies each of those laws.
+Their common symmetric form is invariant under reindexing columns and
+matching high rows. Hence the original law, after merging duplicates,
+is the same law. In the exact model fewer than $k$ rare coordinates
+are excluded by the strict increase of $R$ in Theorem~4 of
+\texttt{orders.pdf}. With $k$ rare coordinates the quadratic part is a
+scalar. It vanishes on the high rows, so balance forces equal total
+weights at the two signs on the low row. These use all $k+2$ available
+rows. This proves uniqueness in the limiting profile model.
+
+\paragraph{Why no uniform gap can hold.}
+Although no saturated profile attains the optimum, their supremum is
+exactly $R(k)$. Take the optimal $k$ columns and add a column of scale
+$S$ with ratio one on every high row. On the low row use the two
+solutions of $S\ph(1+y)=1-ka\ph(L)$, one on each side of zero for
+sufficiently large $S$. Split that row with probabilities making the
+mean of $y$ zero. All row costs now equal one. Both solutions tend
+to zero and $h(1+y)/\ph(1+y)\to0$. Thus the added gain vanishes as
+$S\to\infty$. This explains the need for an estimate that remains
+valid arbitrarily near the boundary.
+
+\section{Scope and comparison}
+With either marginal uniform on $d$ active letters there is a useful
+comparison to the Curie--Weiss--Potts model. For any law $q$ on $d>2$
+letters, the uniform minimizer of the zero-field free energy at the
+critical inverse temperature in
+\href{https://arxiv.org/abs/0811.2735}{Gandolfo, Ruiz and Wouts,
+Eq.~(2.3) and Theorem~2.3(v)} gives
+\[
+ d\sum_j q_j^2-1\le
+ \frac{d(d-2)}{(d-1)\log(d-1)}\,D(q\Vert U_d).
+\]
+Indeed subtract the free energy at $U_d$ and insert
+$\beta_c=2(d-1)\log(d-1)/(d-2)$. Conditioning on the other marginal
+and averaging bounds the slope by about $2.4273$ for four letters
+and $2.7051$ for five. These bounds are below the values proved here.
+Symmetry between the rare columns is compatible with highly nonuniform
+marginals. The comparison does not imply publication priority.
+
+This is an unpublished, computer-assisted proof by Codex and independent
+AI reviewers working with Willy Nilsson's research materials. The new
+stationarity and saturation arguments are outside the Lean modules.
+The programs, their dependencies and the two earlier written reductions
+are part of the proof record. No assertion about general orders for
+four or five symbols, or about quantum channels, is intended.
+\end{document}

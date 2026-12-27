@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{The first curvature term for the two common outputs\\[3pt]
+\large Order-two moments at a capacity-achieving prior}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A limiting quadratic coordinate determines neither of the two common
+output probabilities separately. At the next order their ratio matters.
+We compute the second coefficient of the optimum on the relaxed branch
+and show that a law attaining this expansion must balance the two
+common outputs asymptotically. The argument allows either of their
+probabilities to tend initially to zero. A directed root calculation
+checks the sign of the curvature and the strict penalty for unequal
+splitting throughout the proposed range.
+\end{abstract}
+
+\section{Statement and exact constants}
+Use natural logarithms and
+$\ph(r)=r\log r-r+1,\ h(r)=(r-1)^2-2\ph(r)$ with $\ph(0)=1$.
+For classical channels with at most $d$ inputs and outputs, capacity
+$C$ in nats, capacity-achieving prior $p$ and $q=pW$, let
+$A_1(d,C)$ maximize $\sum p_iW_{ij}^2/q_j$, omitting unused outputs.
+We allow a supremum. Put $k=d-2$ with $1\le k\le422$.
+
+Use the equal-scale relaxed optimizer from
+\texttt{uniform-small/relaxation.md}, Section 4. It has $k$ rare
+outputs of scale $a$. The permutations of $(H,u,\ldots,u)$ have
+total mass $M$ uniformly distributed, with cost one on each. A row
+$(\ell,\ldots,\ell)$ has the remaining mass $\rho=1-M$ and strict
+slack. Denote the common price by $\lambda$ and the high-row
+cost multiplier in the gain problem by $X$. Thus
+\[
+ a=\frac1{\ph(H)+(k-1)\ph(u)},\quad
+ M=\frac{k(1-\ell)}{H+(k-1)u-k\ell},\quad
+ X=\frac{h'(H)-\lambda}{\log H},\quad
+ E_k=2+MX.
+\]
+We have $X>0,\ 0<\ell,u<1<H$. Write
+\[
+ S=1-ka\ph(\ell),\qquad A=ka(1-\ell),\qquad D=2(1/\ell-1).
+\]
+Here $S>0$ is the unused fraction of cost on the low row, $-A$ its
+total rare displacement and $-D=h''(\ell)$.
+
+\paragraph{Profile hypothesis.}
+The maximum of the finite profile in \texttt{optimum/optimum.pdf},
+Theorem 1, occurs only with $k$ rare outputs. It then equals $E_k$ by
+the relaxed theorem and the slack split. The high rows have no quadratic
+cost. The low row must split into two equal parts with opposite
+coordinates $\pm\sqrt S$, since there is just one quadratic direction,
+its mean is zero, and there is room for only $k+2$ inputs. This exhausts
+the available input symbols with strictly positive masses. All uses of
+the hypothesis are pointwise in $d$.
+
+\begin{theorem}\label{bend}
+Under this hypothesis
+\[
+ A_1(d,C)=1+E_k C-\Gamma_k C^2+o(C^2),\qquad
+ \Gamma_k=2\rho\left(\frac{S^2}{3}-AS+\frac{X\rho A^2}{4M}\right)>0.
+\]
+For any sequence attaining this expansion up to $o(C^2)$, the two
+largest output probabilities tend to $1/2$ each.
+\end{theorem}
+
+\section{Two small parameters}
+
+Consider any sequence whose normalized value
+$V=(\sum p_iW_{ij}^2/q_j-1)/C$ tends to $E_k$ as $C\downarrow0$.
+Such sequences will be constructed in Section~\ref{lower}. Pass to
+subsequences as in the profile theorem. Its compactness proof and
+the hypothesis force $k$ rare outputs with
+$a_j=q_j/C\to a$ and precisely two further outputs with
+$q_j/C\to\infty$ for each. Indeed, the nonzero quadratic coordinate
+requires two columns in that class. All input masses have positive
+limits. Label the high rows by $i\in\mathcal H$ and the remaining two
+by $+,-$. Write $r_{ij}=W_{ij}/q_j$ in the rare columns,
+$z_i=\sum_j a_j(r_{ij}-1)$. Then $z_\pm\to-A$, and
+$z_i\to\rho A/M$ on $\mathcal H$ by balance.
+
+Write the two common probabilities as $Q\theta,Q(1-\theta)$ with
+$Q=1-C\sum a_j$ and $0<\theta\le1/2$. Let $Z$ take the two values
+$\sqrt{(1-\theta)/\theta},-\sqrt{\theta/(1-\theta)}$
+with probabilities $\theta,1-\theta$, respectively. Its first four
+moments are $0,1,\beta,1+\beta^2$, where
+$\beta=(1-2\theta)/\sqrt{\theta(1-\theta)}$. Put
+\[
+ t=\sqrt{2C/Q},\qquad v=t\beta,\qquad
+ R_i=1+t\,Y_i,\qquad Y_i=w_iZ-t z_i/2.
+\]
+This represents the two common likelihood ratios exactly, by row
+normalization. Column balance is equivalent, given the rare means, to
+$\sum_i p_i w_i=0$. We have $t,v\to0$, even if $\theta\to0$, since
+$Q\theta/C\to\infty$. The $w_i$ are bounded by the quadratic estimates
+in the profile theorem. In particular $w_i\to0$ on $\mathcal H$ and,
+after labeling, $w_\pm\to\pm\sqrt S$.
+
+Write $\mathbb E_Z$ for the expectation in this two-point law. The
+common cost and common excess over twice cost are
+\[
+ e_i=\frac2{t^2}\E_Z\ph(R_i),\qquad
+ j_i=2\E_ZY_i^2-2e_i .
+\]
+Then each rare cost is $1-e_i$, and
+$V=2+\sum_i p_i[\sum_j a_j h(r_{ij})+j_i]$.
+Taylor expansion gives uniformly
+\begin{align}
+ e_i&=w_i^2+\frac{t^2}4 z_i^2-\frac v3 w_i^3+
+ \frac{t^2}2 z_i w_i^2+\frac{t^2+v^2}{6}w_i^4+O((t+v)^3),\label{cost}\\
+ j_i&=\frac{2v}3 w_i^3-t^2 z_i w_i^2-
+                 \frac{t^2+v^2}{3}w_i^4+O((t+v)^3).\label{gain}
+\end{align}
+Indeed $t\max|Z|\le t+v$, and $\E_Z Y_i^2=O(1)$ controls the
+integrated fifth-order remainder after division by $t^2$.
+The shift $-tz_i/2$ accounts for the two terms containing $z_i$ in
+\eqref{cost}.
+
+\section{A one-sided estimate for the rare outputs}
+
+Set $\Delta_j=r_{+j}-r_{-j}$ and
+\[
+  \omega^2=t^2+v^2+\sum_{i\in\mathcal H}w_i^2+\sum_j\Delta_j^2 .
+\]
+All these quantities tend to zero. No rate of convergence to the
+optimum is assumed for the other parameters.
+
+\begin{lemma}
+For the rare gain alone one has
+\[
+ \sum_{i,j}p_i a_jh(r_{ij})\le E_k-2
+       -X\sum_{i\in\mathcal H}p_i e_i
+       -\frac{\rho a D}{8}\sum_j\Delta_j^2+o(\omega^2).
+\]
+\end{lemma}
+\begin{proof}
+Merge the two low rows at their conditional mean, preserving the
+rare column means. The merged row has strict slack for small $C$.
+The gain increases by
+$(\rho a D/8)\sum_j\Delta_j^2+o(\omega^2)$
+by Taylor's theorem about that mean and convergence of both masses
+to $\rho/2$.
+
+Now raise the high entry of every high row to restore its rare cost
+to one, holding the other entries and all scales fixed. Its change is
+$e_i/(a_j\log H)+o(e_i)$ by the nonzero high derivative. Solve again
+for all $k+1$ masses by normalization and the rare means. This works
+with a uniformly bounded inverse: at the limit the high rows minus
+the low row form the matrix
+$(H-u)I+(u-\ell)\mathbf1\mathbf1^\top$, whose eigenvalues are
+$H-u$ and $H+(k-1)u-k\ell>0$. Thus the masses stay positive and
+change by $O(\sum_{\mathcal H}e_i)$.
+
+Subtract the fixed prices $a_j\lambda(r_{ij}-1)$ in the gain before
+and after these changes. Their expectations vanish. The priced row
+values at the limit all equal $E_k-2$, by the two witness equations
+in Section 4 of the relaxed proof. The change from reweighting is
+therefore $o(\sum_{\mathcal H} e_i)$. The gain from the restored
+highs is $X\sum_{\mathcal H}p_i e_i+o(\omega^2)$ by the defining
+identity for $X$ and \eqref{cost}. The resulting law is feasible for
+the $k$-column relaxation and has gain at most $E_k-2$.
+\end{proof}
+
+\section{The cost of unequal splitting}
+
+In \eqref{cost} on the high rows we have
+$e_i=w_i^2+t^2(\rho A/M)^2/4+o(\omega^2)$.
+On the low pair the cubic term of \eqref{gain} needs special care.
+We claim
+\begin{align}
+ \sum_i p_i w_i^3={}&-S\sum_{i\in\mathcal H} p_i w_i
+      -\frac{\rho\sqrt S}2 a\log\ell\sum_j\Delta_j+
+      \frac{v\rho S^2}{3}+o(\omega). \label{cubic}
+\end{align}
+To see this write $w_i^3=S w_i+w_i(w_i^2-S)$ on the two low rows.
+The first term gives the high-row sum by balance. For the second,
+\[
+ w_i^2-S=1-S-\sum_j a_j\ph(r_{ij})+
+          \frac v3 w_i^3+O(\omega^2).
+\]
+The conditional mean of $1-S-\sum a_j\ph(r_{ij})$ is $o(1)$ and
+multiplies $\sum_{\pm}p_iw_i=O(\omega)$. Its difference between
+the two rows is $-a\log\ell\sum_j\Delta_j+o(\omega)$.
+In the weighted product the coefficient of this difference is
+$p_+p_-(w_+-w_-)/(p_++p_-)\to\rho\sqrt S/2$.
+Finally $\sum_\pm p_iw_i^4\to\rho S^2$, proving \eqref{cubic}.
+
+Combining the lemma with \eqref{cost}--\eqref{cubic} and completing
+two squares gives
+\begin{align*}
+ V\le{}&E_k-\frac{\Gamma_k}2 t^2-G_k v^2\\
+ &-X\sum_{i\in\mathcal H}p_i\left(w_i+\frac{vS}{3X}\right)^2
+ -\frac{\rho aD}{8}\sum_j\left(\Delta_j+
+       \frac{4v\sqrt S\log\ell}{3D}\right)^2 +o(\omega^2),\\
+ G_k={}&\frac{S^2(\rho-M/X)-2\rho S ka(\log\ell)^2/D}{9}.
+\end{align*}
+For example, the common fourth moment costs $\rho S^2v^2/3$,
+while the cubic correction recovers $2\rho S^2v^2/9$.
+The two completed squares recover respectively
+$MS^2v^2/(9X)$ and $2\rho S ka(\log\ell)^2v^2/(9D)$.
+The rare high deficits contribute the term
+$-X\rho^2 A^2 t^2/(4M)$ in the constant coefficient.
+
+Both $\Gamma_k$ and $G_k$ are strictly positive in this range by
+the check below. Since all high masses stay bounded away from zero,
+the displayed nonnegative costs together dominate a fixed
+positive multiple of $\omega^2$ for the given $k$. Consequently
+any sequence with $V\ge E_k-O(C)$ has $\omega^2=O(C)$.
+Using $t^2=2C+O(C^2)$ gives
+\[
+ V\le E_k-\Gamma_k C-G_k v^2+o(C).
+\]
+In particular a sequence attaining $E_k-\Gamma_k C+o(C)$ must
+have $v=o(t)$, hence $\beta\to0$ and $\theta\to1/2$.
+The argument applies to every convergent profile subsequence of
+such a sequence.
+
+\section{Matching construction}\label{lower}
+Keep the scales, the rare lows $u,\ell$ and the group symmetries
+of the limiting witness. Set $\theta=1/2$ and $w_i=0$ on the high
+rows. Change the common high entry $H$ to $H_C$ so the full cost
+of a high row is one. This has a local solution $H_C=H+O(C)$ by
+the implicit function theorem, since the rare high derivative is
+$a\log H>0$ and the common term is smooth at $C=0$.
+Replace $H$ by $H_C$ also in the formula for $M$. Give the two
+low rows equal shares of the new remaining mass. On those rows
+choose opposite $w_\pm$ with $w_+=\sqrt S+O(C)$ so each common
+cost equals $S$. This is possible by symmetry at $\theta=1/2$ and
+the implicit function theorem at $w=\sqrt S>0$. In particular the
+Taylor series for the cost there is even in $t$, and the derivative
+at zero capacity in $w$ is $2\sqrt S$.
+
+All means are exactly balanced and probabilities are nonnegative for
+small $C$. Every active divergence is $C$, so the prior achieves
+capacity. The rare-gain lemma is an equality to the displayed order:
+merging the low pair and restoring the highs recovers exactly the
+limiting relaxed optimizer with its unique masses. Also $v=0$ and
+both completed squares vanish. Therefore
+$V=E_k-\Gamma_k C+o(C)$. Applying the upper bound to laws within
+$o(C^2)$ of the supremum proves Theorem~\ref{bend}.
+
+\section{Numerical inputs and scope}
+The file \texttt{curvature.cpp} uses the directed root test of
+\texttt{uniform-small/centered.cpp}. It evaluates the two coefficients
+with $1/D=\ell/[2(1-\ell)]$ and
+$\log\ell=(2\ell-2-\lambda)/2$ to avoid loss of accuracy for small
+$\ell$. The script \texttt{sh replay.sh} in this folder uses MPFR and
+GMP. The log gives bounds in units of $10^{-9}$, including
+\[
+ .545119049\le\Gamma_1\le.545119050,\qquad
+ .054498411\le\Gamma_{422}\le.054498412 .
+\]
+This sign test concerns the coefficients. To identify the unrestricted
+second-order expansion in a given dimension, the profile hypothesis
+is essential. In particular a separate argument is needed to rule out
+the competing saturated shape in each dimension where the theorem is
+applied. This is a written proof with interval inputs, prepared by
+Codex. The asymptotic argument is outside Lean.
+\end{document}

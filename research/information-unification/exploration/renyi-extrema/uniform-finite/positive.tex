@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{From a limiting slope to an exact line at positive capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a transfer principle for the classical order-two moment at a
+Shannon-optimal input. In the permutation regime, the optimal value
+is affine in capacity on a nonempty interval starting at zero.
+There is no higher-order correction on this interval. The key is to
+control inputs whose probabilities tend to zero. A contact argument
+first locates them, then a change of scale pays for moving all available
+cost out of the common output.
+\end{abstract}
+
+\section{Statement}
+
+Use natural logarithms and $\ph(r)=r\log r-r+1$, including $\ph(0)=1$.
+Fix an integer $k\ge423$, write $d=k+2,\ n=k+1$, and put
+\[
+ L=\log k,\qquad T=(k-1)L,\qquad B=(k-1/k)/L.
+\]
+Let $A_1(d,C)$ be the supremum of $\sum_{i,j}p_iW_{ij}^2/q_j$ over
+classical channels with at most $d$ inputs and outputs, capacity $C$
+and a Shannon-capacity-achieving prior $p$, where $q=pW$ and unused
+outputs are omitted. We use the finite profile and compactness theorem
+in \texttt{optimum/optimum.pdf}, Theorem 1.
+
+\paragraph{Profile hypothesis.}
+The limiting coefficient $K_1(d)$ equals $B$ and every maximizing
+profile, up to permutations and merging identical rows, has $n$ rare
+columns of scales $a_j=1/T$. Its $n$ rows are the permutations of
+$(k,1/k,\ldots,1/k)$ with masses $1/n$. This is precisely the hypothesis
+to be supplied by the unrestricted optimization at the given $d$.
+It is stronger than knowing just the value of the limit.
+
+\begin{theorem}\label{main}
+Assume the profile hypothesis. There is $C_0(d)>0$ such that
+\[
+                 A_1(d,C)=1+BC\qquad (0<C<C_0(d)).
+\]
+Up to unused letters, permutations and splitting identical input rows,
+all optimizers on that interval have output probabilities $q_j=C/T$
+for $1\le j\le n$, $q_0=1-nC/T$. The common output $0$ has conditional
+probability $q_0$ on every active input. The other likelihood ratios
+$W_{ij}/q_j$ and the prior are the profile in the hypothesis.
+\end{theorem}
+
+This is an existence result at each fixed alphabet. It does not provide
+a numerical lower bound for $C_0(d)$.
+
+\paragraph{Witness.}
+For every $0<C<T/n$, the stated ratios give probability rows, since
+$k+k/k=n$. Their uniform mixture has law $q$. Each row has divergence
+$C$ from $q$ because
+$\ph(k)+k\ph(1/k)=T$. Thus $p$ achieves capacity, by the identity
+$I(v,W)=C-D(vW\Vert q)$ for every prior $v$. The normalized moment
+above one is $[(k-1)^2+k(1-1/k)^2]/T=B$.
+
+\section{Controlling all the rows}
+
+Suppose there are capacities $C\downarrow0$ with a law that beats the
+witness or achieves its value with a different active structure. Delete
+unused letters. Each active row has divergence $C$. By compactness in
+the profile theorem and the profile hypothesis, after a subsequence
+there must be exactly $d$ outputs. The $n$ rare probabilities are
+$C a_j$, with $a_j\to 1/T$, and $q_0=1-C\sum_j a_j\to1$.
+For a row of rare ratios $r$ define
+\[
+ z_a(r)=\sum_j a_j(r_j-1),\quad r_0=1-Cz_a(r)/q_0,\quad
+ F_a(r)=\sum_j a_j\ph(r_j),\quad G_a(r)=\sum_j a_j(r_j-1)^2 .
+\]
+The row surface and its reward are
+\[
+ F_a(r)+\frac{q_0}C\ph(r_0)=1,\qquad
+ J_a(r)=G_a(r)+\frac{C}{q_0} z_a(r)^2 .
+\]
+All rare ratios are bounded uniformly in this sequence by $F_a\le1$,
+so the common ratio is positive. Laws on this surface with
+$\E r=\mathbf1$ have normalized moment $(M_1-1)/C=\E J_a(r)$.
+
+At fixed $a,C$ maximize this last quantity over finite laws with that
+mean. The compact graph has a compact convex hull. An optimizer needs
+at most $n+1=d$ points by weight reduction. Thus the enlarged problem
+has value tending to $B$ by the profile theorem and the witness lower
+bound along the sequence. We can replace a strict improvement by
+such a maximizing law. In an equality case keep the given law if it
+is optimal here, and otherwise use the strict improvement.
+
+The possible means contain a fixed neighborhood of $\mathbf1$.
+Indeed, in the limiting surface $\sum_j\ph(r_j)=T$, take the $n$
+rows with all but one ratio equal to one, and that ratio above one.
+Also take the average of the $n$ axis rows with one nonzero entry
+$H>1$ given by $\ph(H)=T-k$. Since
+$\ph(k)=T-k+L+1$, this average is strictly below one in every coordinate.
+Together these means surround $\mathbf1$. All the rows just used
+continue to the nearby surfaces by solving in their positive high
+coordinate, whose limiting cost derivative is nonzero. The common
+term extends smoothly at $C=0$ on bounded sets.
+
+An affine supporting plane now gives bounded prices $a_j\lambda_j$
+for these problems. More explicitly, $J_a(r)\le V+
+\sum_j a_j\lambda_j(r_j-1)$ everywhere on the surface, with $V$ the
+optimal value and equality on all supported rows. Boundedness follows
+by evaluating the support over the fixed neighborhood and using
+$J_a\ge0$. Pass to limiting prices. The inequality extends to every
+point on $\sum\ph(r_j)=T$ by the same continuation, since $T>n$ and
+there is always a high. The uniform permutation witness saturates the
+average inequality, so each of its rows is a contact.
+
+\begin{lemma}
+The only contacts on the limiting surface are the permutation rows.
+\end{lemma}
+\begin{proof}
+At a permutation row stationarity gives
+$2(r_j-1)-s\log r_j=\lambda_j$ with a row multiplier $s$.
+Any two columns are lows together on some such row. Thus all prices
+are identical, and subtracting the low equation from the high one
+gives $s=B$, $\lambda_j=\lambda_*=k+1/k-2$.
+
+At any contact there is at most one high. Indeed on a high branch
+the priced reward $(x-1)^2-\lambda_*(x-1)$ as a function of cost
+$\ph(x)$ has second derivative $(2\ph(x)+\lambda_*)/(x\log^3 x)>0$.
+With two highs, redistributing their costs in either direction would
+contradict maximality. There must be a high $H$, and $\ph(H)\ge T-k$
+forces $H>k-2$, since $2\log(k-2)>L+1$. Its multiplier
+\[
+ s(H)=\frac{2H-k-1/k}{\log H}
+\]
+is increasing on this ray, with $0<s'(H)\le2/\log H$.
+In particular $s(H)>(k-5)/L>2$. A zero entry is impossible:
+increasing it to $\epsilon$ saves
+$\epsilon(1-\log\epsilon)$ in cost, which can be spent on the high at
+a strictly positive marginal priced reward $s(H)$, whereas the direct
+loss is only $O(\epsilon)$. A unit entry fails the price equation.
+
+All remaining entries thus equal the unique low $u(H)\in(0,1)$ solving
+$2(u-1)-s(H)\log u=\lambda_*$. The total cost
+$\ph(H)+k\ph(u(H))$ is strictly increasing, since its derivative is
+\[
+ \log H-\frac{k u(\log u)^2}{s(H)-2u}\,s'(H)>0.
+\]
+Indeed $u\log^2 u\le4/e^2$, $s-2>.95k/L$ and
+$\log H>.99L$ for $k\ge423$. At $H=k$ this cost equals $T$,
+which proves uniqueness.
+\end{proof}
+
+All supported rows in our sequence are therefore uniformly close
+to the permutation rows. Otherwise a convergent subsequence of bad
+rows would yield an additional contact, by equality in the support
+inequality even if their probabilities vanished. Group the rows by
+high position. Each group's total mass tends to $1/n$ by balance.
+
+\section{Moving cost out of the common output}
+
+Set $\delta_i=1-F_a(r_i)=(q_0/C)\ph(r_{i0})=O(C)$ and
+$\bar\delta=\sum_i p_i\delta_i$. A Taylor expansion uniform in these
+rows gives
+\[
+ \E J_a(r)\le \E G_a(r)+(2+o(1))\bar\delta.
+\]
+We construct a balanced saturated profile on the rare outputs alone
+with value at least $\E G_a(r)+(B-o(1))\bar\delta$.
+
+For $0\le v\le1$ let the scales be $b_j=\tau a_j$, and keep each
+row's lows fixed. Choose its high in position $g(i)$ to solve
+\[
+        F_b(r_i(v,\tau))=1-(1-v)\delta_i .
+\]
+This solution is smooth near $\tau=1$ uniformly in $v$, since the
+high derivatives are bounded away from zero. Keep the proportions
+within each group fixed and vary the group masses $m_g$, with $m_n$
+determined by their sum. Solve $\sum_i p_i(v)r_i(v,\tau)=\mathbf1$
+for $\tau$ and the first $n-1$ group masses, starting with the
+original solution at $v=0$.
+
+Here are the uniform estimates that justify the construction. At the
+limit the mass derivative columns are $(k-1/k)(e_g-e_n)$, whereas the
+scale derivative column is $-T\mathbf1/(nL)$ from differentiation of
+the high equations. The matrix is invertible. This remains true with
+uniformly bounded inverse in a fixed neighborhood of the limiting
+parameters, uniformly for $v\in[0,1]$ and all within-group proportions.
+The partial derivative of a high with respect to $v$ at fixed $\tau$
+is $\delta_i/(b_{g(i)}\log H_i)$. While the group masses stay between
+$1/(2n)$ and $2/n$, $\sum p_i(v)\delta_i=O(\bar\delta)$. Implicit
+differentiation now gives
+\[
+ |\tau'|+\sum_g|m_g'|=O(\bar\delta),\qquad
+ \sum_i p_i(v)\|r_i'(v)\|=O(\bar\delta).
+\]
+Here primes in the second expression include the induced scale change.
+These estimates prevent exit from the neighborhood and give continuation
+on the full closed interval. In particular
+$p_i(v)/p_i(0)=1+O(\bar\delta)$ even on a vanishing-mass row.
+
+Write
+\[
+ R(x)=(x-1)^2-B\ph(x)-\lambda_*(x-1),\qquad
+ \mathcal L(v)=\sum_i p_i(v)\sum_j b_j R(r_{ij}(v)).
+\]
+At either limiting ratio $R'=0$, and the weighted sum on every
+permutation row is zero. Thus $\mathcal L'(v)=o(1)\bar\delta$
+uniformly. Indeed the mass derivatives multiply row sums tending to
+zero, the common scale derivative contributes
+$(\tau'/\tau)\mathcal L(v)$, and the entry derivatives multiply $R'$
+tending to zero. By balance,
+\[
+ \sum_i p_i(v)G_b(r_i(v))
+ =\mathcal L(v)+B\left[1-(1-v)\sum_i p_i(v)\delta_i\right].
+\]
+Subtract the value at zero from the value at one. This proves the
+claimed gain, with the original $\bar\delta$ in the leading term.
+
+The profile at one is feasible with at most $d$ rows, so its value is
+at most $B$. As $B>2$, we have a strict contradiction if
+$\bar\delta>0$. If $\bar\delta=0$, all common ratios are one, and
+the original rare profile already attains $B$. The profile hypothesis
+forces exactly the stated structure. This rules out the sequence in
+both cases and proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The proof transfers a classification of limiting maximizers to an
+exact local result in capacity. It uses no numerical tests beyond the
+input profile theorem. Its compactness step is nonquantitative.
+It is a written argument prepared by Codex and is separate from the
+Lean verification of selected profile lemmas.
+\end{document}

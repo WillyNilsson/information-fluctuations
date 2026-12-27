@@ -1,0 +1,20 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Slope.lean
+'TernarySlope.priced_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.priced_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.weighted_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.compact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Replay.lean
+'TernarySlope.replay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Attainment.lean
+'TernarySlope.upper_one_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.one_rare_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Equalize.lean
+'TernarySlope.equalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tail.lean
+'TernarySlope.tail_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.tail_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.tail_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.tail_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: five modules compiled, thirteen axiom reports match Lean core.

@@ -1,0 +1,13 @@
+PASS k=4: witness > 120069/100000, U=47/200, transfer residual >= 3/16000
+  witness lower bound, billionths: 1200697184
+  403 high intervals, minimum at j = 157 lower bound in billionths: 850772
+PASS k=5: witness > 36817/25000, U=11/50, transfer residual >= 3/16000
+  witness lower bound, billionths: 1472689307
+  403 high intervals, minimum at j = 159 lower bound in billionths: 925237
+PASS k=6: witness > 43431/25000, U=1/5, transfer residual >= 3/16000
+  witness lower bound, billionths: 1737246223
+  403 high intervals, minimum at j = 162 lower bound in billionths: 2412125
+MPFR 4.2.2, GMP 6.3.0
+PASS d=6 k=4 direct=1536 transfer=206 excluded=0 visits=3065 bands=69
+PASS d=7 k=5 direct=10618 transfer=1862 excluded=0 visits=22045 bands=91
+PASS d=8 k=6 direct=115498 transfer=17366 excluded=0 visits=238048 bands=123

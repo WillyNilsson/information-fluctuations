@@ -1,0 +1,804 @@
+
+Fix \(0<C<\log2\) and define
+\[
+  x=\tanh r,\qquad C=c(x)=r\tanh r-\log\cosh r,\qquad
+  c(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)] .
+\]
+Thus \(r\) increases strictly from zero to infinity. Write \(t=\alpha-1\) and \(b_t(C)\) for the
+binary symmetric channel (BSC) moment. We use the notation and fixed-prior theorems of
+\cite{order}.
+
+Section~\ref{sec3} settles local equality at the transition. Section~\ref{sec4} shows that the
+exact local threshold with any output alphabet is the smaller of the two analytic curves below.
+They intersect only once, at order \(12.094421300\ldots\) and capacity \(.690962035575\ldots\)
+nats.
+
+There are three useful thresholds in \(t\).
+\begin{enumerate}
+
+\item \(t_A(C)\) is where the BSC second derivative vanishes among two-output channels at
+capacity \(C\). It is analytic and strictly increasing from \(5/3\) to infinity. At and below
+this threshold the BSC is a strict local maximum in this family, and above it a strict local
+minimum, except for the identity at order one.
+\item \(t_U(C)\) is the upper threshold for a \textbf{uniform prior} with any output alphabet.
+It is analytic and strictly increasing from 3 to infinity.
+\item \(t_G(C)\) is the upper threshold allowing any optimal prior and any finite output
+alphabet. It is finite and continuous, with
+\[
+         5/3<t_G(C)\le\min(t_A(C),t_U(C)).
+\]
+The BSC maximizes exactly for \(-1<t\le t_G(C)\). It is the unique maximizer for
+\(-1<t<t_G(C)\), \(t\ne0\), up to the usual identifications. Above \(t_G\), strict improvement
+is possible at every order.
+
+\end{enumerate}
+
+The thresholds \(t_G,t_A\) agree for all sufficiently small \(C>0\), and also on an open
+interval around the cubic transition \(C_*\simeq0.50577015395\). For \(C\) sufficiently close to
+\(\log2\), \(t_G=t_U<t_A\). The proofs of these global statements are in Section~2. Identifying
+the entire intermediate global curve and proving monotonicity of \(t_G\) on it are separate
+problems.
+
+\subsection{The quadratic coefficient on the two-output family}
+
+Put \(m=1-2y\) for the output bias, where the two rows put masses \(u>y>v\) on the first output.
+At prescribed capacity both row divergences equal \(C\), so \(D(u\Vert y)=D(v\Vert y)=C\) in
+terms of binary relative entropy. Conversely, for each \(1-e^{-C}\le y\le1/2\) there is a unique
+such pair, and the prior making the average equal to \(y\) achieves capacity \cite{cubic}. Let
+\(x(m)=2u-1\). By reflection \(2v-1=-x(-m)\) and the equal-divergence condition is
+\[
+ c(x(m))+x(m)\operatorname{atanh}m-\tfrac12\log(1-m^2)=C .
+\]
+This determines \(x(m)\) analytically near zero. Write \(g=x/r,\ d=1-g,\ U=1-x^2\). Then
+\[
+ x(m)=x-gm+h m^2+O(m^3),\quad
+ h=-[g^2/(2U)-g+1/2]/r,\quad
+ p(m)=\frac{y-v}{u-v}=\tfrac12(1-dm/x)+O(m^3).
+\]
+
+Let \(A_f\) denote the quadratic coefficient of \(\mathbb E f(R)\) in \(m\) under the product
+law, with \(H=1+x,\ L=1-x\). Expanding the four atoms gives
+\[
+ \begin{split}
+ 2A_f={}&(d/x)[f(H)-f(L)]+[h-d-d^2/x]f'(H)
+                 +[-h-d+d^2/x]f'(L)\\
+       &+\tfrac12(x+d)^2 f''(H)+\tfrac12(x-d)^2f''(L).
+ \end{split}
+\]
+For example, the high-ratio atom of the first row is
+\(H+(x+d)m+(x+d+h)m^2+O(m^3)\) of product mass
+\([1-(1+d/x)m+(d/x)m^2]/4+O(m^3)\). Its high-ratio partner in the second row has \(m\) replaced by \(-m\). Define
+\[
+ B(s)=\coth s-1/s,\quad B(0)=0,\quad S=\sinh(r)/r,
+\]\[
+ a=d/x=B(r),\qquad \gamma=-h-dg/x=(S^2-1)/(2r).
+\]
+Integration by parts combines the first three terms into
+\(-\int_L^H(\gamma+a z)f''(z)\,dz\). With \(f(z)=z^{1+t}\), write \(A=A_f\). Using \(H=e^r/\cosh
+r,\ L=e^{-r}/\cosh r\) gives
+\[
+ \boxed{
+ A=\frac{t(1+t)}{2}\frac{\sinh(tr)}{\cosh^t r}(S^2-1)\,D(t,r),\quad
+ D(t,r)=B(tr)-x+\frac{2d}{S^2-1}\frac{tB(tr)-B(r)}{t+1}.}
+\]
+For the two endpoint terms after division by \(t(1+t)\), the weights on \(H^t,L^t\) are
+\((x+d)^2/(2H),(x-d)^2/(2L)\), with sum \(S^2-1+2d\) and difference \(-x(S^2-1)\).
+
+For fixed \(r>0\), \(D\) increases strictly in \(t>0\) since \(B'(z)=z^{-2}-(\sinh z)^{-2}>0\) and
+\[
+ \frac{\partial}{\partial t}\left[\frac{tB(tr)-B(r)}{t+1}\right]
+ =\frac{B(tr)+B(r)}{(t+1)^2}+\frac{tr B'(tr)}{t+1}>0.
+\]
+At \(t=1\), \(D=B(r)-x<0\) by \(\sinh r\cosh r>r\), and its limit at infinity is positive. For
+\(-1<t<0\), \(B(tr)<0\) and \(tB(tr)<B(r)\), so \(D<0\) as well. This already proves a unique
+simple positive transition at each \(r\).
+
+\subsection{Strict increase with capacity}
+
+For \(t>1\) set
+\[
+ \begin{split}
+ P_t(r)&=t\sinh r\cosh(tr)-\cosh r\sinh(tr),\\
+ Q_t(r)&=\cosh r\sinh(tr)-tr\cosh((t-1)r),\\
+ W(r)&=\frac{\sinh^3 r-r^2\sinh r}{r^2(r\cosh r-\sinh r)}.
+ \end{split}
+\]
+Here \(P_t>0\) since \(t\coth(tr)-\coth r=tB(tr)-B(r)>0\).
+The sign of \(D\) is the sign of
+\[
+  1-\frac{t+1}{2t}\,W(r)\frac{Q_t(r)}{P_t(r)} .
+\]
+Indeed \(x-B(tr)=Q_t(r)/(tr\cosh r\sinh(tr))\) and \(d=(r\cosh r-\sinh r)/(r\cosh r)\).
+
+Both \(W\) and \(Q_t/P_t\) have strictly positive derivatives on the positive ray. For a ratio
+of power series with positive denominator coefficients, strict increase of the coefficient
+ratios suffices. Expand the derivative numerator by pairing exponents in increasing order. In
+\(W\) the odd-power coefficient ratios, starting at \(n=5\), are
+\[
+ \frac{(3^n-3)/4-n(n-1)}{n(n-1)(n-3)}.
+\]
+These increase strictly. Indeed \(3^n/[n(n-1)(n-3)]\) increases at odd \(n\ge5\) by the ratio of
+successive terms, and both subtracted fractions decrease. Thus \(W\) increases from 1 to
+infinity.
+
+For the other ratio put \(h_0=(t-1)/(t+1)\). The identities
+\[
+ \begin{split}
+ 2P_t&=(t-1)\sinh((t+1)r)-(t+1)\sinh((t-1)r),\\
+ 2Q_t&=\sinh((t+1)r)+\sinh((t-1)r)-2tr\cosh((t-1)r)
+ \end{split}
+\]
+give positive denominator coefficients from \(r^3\) on and ratios at \(n=2k+1,\ k\ge1\)
+\[
+ \frac1{t-1}\left[1-\frac{4t}{t+1}\frac{k}{h_0^{-2k}-1}\right].
+\]
+These increase strictly because \((e^y-1)/y\) increases for \(y>0\). The ratio \(Q_t/P_t\)
+therefore increases from \(t(3-t)/(t^2-1)\) to \(1/(t-1)\).
+
+Consequently \((t+1)WQ_t/(2tP_t)\) starts at \((3-t)/(2(t-1))\), increases strictly wherever
+positive, and tends to \(+\infty\). For \(1<t\le5/3\) the quadratic coefficient is negative for
+every \(C>0\). For \(t>5/3\) it changes sign once from positive to negative as \(C\) increases.
+At the zero, \(D_r<0<D_t\). The implicit function theorem now proves all the claims for \(t_A\),
+including the strictly positive derivative. The simple zero, its uniqueness and its monotonicity
+use no interval computation. Strictness of local optimality at the zero itself follows from
+Section~3.
+
+\subsection{Endpoint scales}
+
+As \(C\downarrow0\),
+\[
+ t_A(C)=5/3+\frac{32}{135}C+O(C^2).
+\]
+Indeed \(W=1+r^2/5+O(r^4)\). Expanding the formula for \(D\) at \(t=5/3\) gives
+\(D(5/3,r)=-16r^3/135+O(r^5)\) and \(\partial_tD(5/3,r)=r+O(r^3)\). Use \(C=r^2/2+O(r^4)\).
+
+As \(C\uparrow\log2\), put \(\delta=\log2-C\). Then
+\[
+       t_A(C)\sim \frac{e^{2r}}{8r^3}
+             \sim\frac1{\delta\log^2(1/\delta)} .
+\]
+Indeed \(t_A\to\infty\), \(B(t_A r)=1-1/(t_A r)+O(e^{-2t_A r})\), \(1-x\sim 2e^{-2r}\) and
+\(2d/(S^2-1)\sim 8r^2e^{-2r}\). Insert these in \(D=0\) and use \(\delta\sim 2r e^{-2r}\).
+
+\section{The global comparison}\label{sec2}
+
+Write \(C=c(x)\), \(x=\tanh r\), \(t=\alpha-1\). The binary symmetric channel (BSC) moment is
+\(b_t(C)=[(1+x)^{1+t}+(1-x)^{1+t}]/2\). We use the fixed-prior theorem \cite{order} and the
+symmetric-channel curve geometry in the moment bounds \cite{moments}.
+
+\subsection{One critical order at each capacity}
+
+For any competing product-law likelihood \(R\) let
+\[
+ V(s)=\mathbb E(R-s)_+-\mathbb E(R_{\rm sym}-s)_+ .
+\]
+This is nonnegative outside \([1-x,1+x]\) by equal means, convex inside, and \(O(s)\) near zero.
+Taylor integration gives
+\[
+  \int V(s)\frac{ds}{s}=0,\qquad
+  M_{1+t}-b_t(C)=t(1+t)\int s^t V(s)\frac{ds}{s}.
+\]
+Unless the likelihood laws are equal, the negative set of \(V\) is a single nonempty interval.
+If the integral on the right is nonnegative at some \(t>0\), it is strictly positive at every
+larger exponent. Indeed subtract from \(s^{t'}\) its affine secant in \(s^t\) through the two
+ends of the interval. For \(t'>t\) the secant has positive slope, and the remainder has the sign
+of \(V\) wherever \(V\) is nonzero. Its integral against \(V(s)ds/s\) is strictly positive. If
+the likelihood laws agree, every output must have one ratio of each kind with mean one, forcing
+a uniform prior and the BSC.
+
+All integrals in this section are over the positive real axis. The first identity uses the
+common capacity, and the second uses the common mean. They follow by integrating the second
+derivative of the corresponding functions away from zero and taking the limit, since the finite
+laws give \(V(s)=O(s)\).
+
+The upper bound through \(t=5/3\) and its strictness except at order one are in \cite{moments}.
+The local threshold \(t_A\) is finite, and every \(t>t_A\) admits an improving two-output
+channel. Therefore for each \(C\) there is one finite global threshold
+\(t_G(C)\in[5/3,t_A(C)]\). Continuity in the exponent includes the threshold itself in the
+optimal set, and the secant proof gives uniqueness strictly below it for \(t\ne0\).
+
+\subsection{The uniform-prior threshold}
+
+With the prior fixed at \(1/2\) the upper curve is the least concave majorant of \(b_t\). Each
+output has a posterior of the form \((1\pm x')/2\), giving the curve value at \(c(x')\), and
+mixtures of BSCs attain the majorant. Through \(t=3\) the curve is strictly concave for \(t>0\).
+For \(t>3\) it is first strictly convex and then strictly concave with one change. This follows
+by the hyperbolic derivative test for \(b_t'\) in the symmetric geometry \cite{moments}. Thus
+the majorant consists of a chord from zero to one interior tangency, then the curve.
+Equivalently for \(t>0\), the BSC is optimal under a uniform prior exactly when
+\[
+ J(t,C):=C b_t'(C)-b_t(C)+1\le0,
+\]
+where the prime is in \(C\).
+
+For each fixed \(C\) the function
+\[
+  2J=2+[C(t+1)/r-(1+x)](1+x)^t
+        -[C(t+1)/r+(1-x)](1-x)^t
+\]
+has at most four real zeros counting multiplicity. For an exponential polynomial with real
+distinct rates and a total of five coefficients this follows by dividing by one rate
+exponential, differentiating, and using induction with Rolle's theorem. Zeros at \(-1\) and
+\(0\) already use three, since \(\partial_t b_t(C)|_{t=0}=C\). The sign at \(t=3\) is negative
+and that for sufficiently large \(t\) positive. There is exactly one further root \(t_U(C)>3\),
+simple. At it, \(J_t>0\) and \(J_C=C b_t''(C)<0\) by strict curvature at tangency. Thus \(t_U\)
+is analytic and strictly increasing. As \(C\) tends to zero it tends to 3, since for each
+\(t>3\) the curve starts strictly convex. It tends to infinity at the opposite end since each
+chord ends strictly below \(\log2\) in capacity. The unrestricted threshold necessarily
+satisfies \(t_G\le t_U\).
+
+\subsection{Continuity of the global threshold}
+
+The set where strict improvement is possible is open in \((C,t)\). To decrease the capacity
+slightly, mix the improving channel with a constant channel, revealing the independent choice.
+To increase it, mix with noiseless transmission in the same manner and reoptimize the prior. At
+the old prior the new mutual information already increases, because its input entropy is
+strictly larger than its capacity at any interior capacity. Equality of those two quantities
+would give disjoint rows and noiseless capacity. The maximizing input is unique for distinct
+binary rows by strict concavity and varies continuously. Thus all nearby capacities can be
+obtained with strict improvement persisting. This proves upper semicontinuity of \(t_G\).
+
+Here is the local fact needed in the opposite direction. At any \(t<t_U(C)\), \(t>0\), the BSC
+is on the strictly concave part of the uniform-prior curve. Its tangent line strictly dominates
+that curve at every other capacity, and \(b_t''(C)<0\). In the posterior variable \(z\), this
+means that the Hermite majorant through the two symmetric nodes has a strictly positive gap away
+from the nodes and positive second derivative of the gap at the nodes. Indeed the tangent,
+evaluated at \(\log2-H(z)\) with \(H\) the binary entropy, belongs to the interpolation space
+generated by \(1,z,z\log z,(1-z)\log(1-z)\). The second derivative of the gap at a node is
+\(-b_t''(C)H'(z)^2\).
+
+These properties persist for nearby triples of prior, capacity and order. The two-node
+parameters vary analytically near the symmetric pair. In the notation of Section~1 the
+derivative of the first row's prior in \(m\) at zero is \(-d/(2x)\ne0\), so this is a valid
+local coordinate. The interpolation matrix stays invertible by the double-zero count in
+\cite{order}. Use uniform positivity on the compact complement of small node neighborhoods and
+strict convexity inside those neighborhoods. Thus at every nearby fixed prior the two-output
+channel is still uniquely optimal, even at orders above four.
+
+If the BSC is the unique maximizer at \((C,t)\) with \(t<\min(t_A,t_U)\) and \(t>0\), this
+maximization persists in a neighborhood. Any sequence of competing maximizers tending to those
+parameters may be taken to have at most three points by the fixed-prior theorem. Passing to
+limits gives the symmetric maximizer since \(1/e\le p\le1/2\) throughout. The local fact forces
+the maximizing laws in that sequence to have two points, where strict negativity of the
+quadratic coefficient excludes any nearby asymmetric competitor. This argument at \(5/3\) proves
+\(t_G(C)>5/3\). Applied at any \(0<t<t_G(C)\), it proves lower semicontinuity of \(t_G\).
+
+The same argument gives a local interpretation of \(\min(t_A,t_U)\). For \(0<t<\min(t_A,t_U)\)
+the symmetric law is a strict local maximum even allowing arbitrary outputs, by the local
+Hermite majorant. Above it, either a nearby two-output channel improves, or \(J>0\) and a
+revealed mixture of a constant and a BSC of capacity slightly larger than \(C\) improves. The
+latter follows since \((b_t(C)-1)/C\) has strictly positive derivative. Thus both separate
+thresholds matter for local optimality in the full class. Section~4 also handles equality and
+shows that the two local thresholds intersect only once.
+
+\subsection{Exact agreement near zero capacity}
+
+Set \(Y=y(1-y)\), \(\lambda=(1-2y)\sqrt{2C/Y}\), \(v=\lambda^2\), using the output probability
+\(y\le1/2\) in the two-row parametrization. The two row probabilities of that output can be
+written \(y+\sqrt{2CY}\,s_\pm\). Taylor integration of the binary relative entropy gives their
+defining equations
+\[
+   \int_0^{s_\pm}\frac{s_\pm-w}{1+\lambda w-2Cw^2}\,dw=\tfrac12.
+\]
+Near \((C,\lambda)=(0,0)\), these give analytic roots near \(\pm1\), and the row weights making
+the mean \(y\) are analytic too. Under the product law, conditional on the row, the ratio is
+\(1+s_\pm D\), where \(D\) takes the two values \(\sqrt{2C(1-y)/y},-\sqrt{2Cy/(1-y)}\) with
+probabilities \(y,1-y\). It has mean zero and satisfies \(D^2=\lambda D+2C\). Hence for any
+order near \(1+5/3\),
+\[
+ \Phi(t,C,v)=\frac{M_{1+t}-1}{C}
+\]
+is analytic at \(C=v=0\). Indeed the binomial series has moments \(\mathbb E D^j=\lambda\mathbb
+E D^{j-1}+2C\mathbb E D^{j-2}\), starting at 1 and 0, each divisible by \(C\) from degree two.
+Absolute local convergence after division follows from this recurrence, bounding moments by the
+positive recurrence in \(|\lambda|,2|C|\), whose growth rate tends to zero. Reflection of
+outputs and rows makes the expression even in \(\lambda\).
+
+Write \(\varphi(s)=s\log s-s+1\). If a pair \(H>1>B\ge0\) satisfies \(\varphi(H)=\varphi(B)\),
+put \(w=\log(H/B)\), \(p(w)=(1-B)/(H-B)\) and
+\[
+  k_t(w)=\frac{p(w)H^{1+t}+(1-p(w))B^{1+t}-1}{\varphi(H)} .
+\]
+For \(t\) near \(5/3\) or near \(2\) this is the sharp slope for that prior from \cite{order},
+interpreted at the endpoints by limits.
+For fixed small \(\lambda>0\) as \(C\to0\), the likelihood pair on the rare output tends to
+\(H=1+\lambda s_+(0,\lambda),\ B=1+\lambda s_-(0,\lambda)\), with
+\(\varphi(H)=\varphi(B)=\lambda^2/2\) by the displayed integral. The other output contributes
+\(O(C^2)\) to the moment after subtracting the constant and linear terms in the likelihood
+ratio. Thus
+\(\Phi(t,0,v)=k_t(\log(H/B))\) as in \cite{order}, where \(z=\log^2(H/B)/4=v+O(v^2)\). At
+\(t=5/3\) the coefficient of \(z\) in \(k_t\) vanishes and that of \(z^2\) is negative.
+Consequently \(\Phi_{vv}<0\) throughout a neighborhood of \((5/3,0,0)\).
+
+Any maximizer as \(C\downarrow0,\ t\to5/3\) must have \(\lambda\to0\). To see this take two
+outputs by the fixed-prior theorem. The bound \(y\ge1-e^{-C}\) gives
+\(\limsup\lambda\le\sqrt2\). If along a subsequence \(\lambda\to\lambda_0>0\), then
+\(y/C\to2/\lambda_0^2\), and the rare-output likelihood ratios lie in \([0,e]\). Their limiting
+costs both equal \(\lambda_0^2/2\), since the common-output ratios differ from one by \(O(C)\).
+The limiting slope is therefore the equal-cost coefficient at a nonzero parameter, allowing
+\(w=\infty\) if the low ratio vanishes. At \(t=5/3\) this is strictly less than the symmetric
+slope by \cite{order}, a contradiction.
+
+Thus throughout some neighborhood of \(C=0,\ t=5/3\) with \(C>0\), strict concavity in \(v\)
+governs all maximizing channels. Its derivative at \(v=0\) has the sign of the local coefficient
+since \(v=8C m^2/(1-m^2)\). It follows that \(t_G(C)=t_A(C)\) for small positive \(C\). Nearby,
+the maximizer is unique up to relabeling, symmetric below and at the critical order, and
+asymmetric above. Since \(t_G\) is continuous and strictly above \(5/3\) at each positive
+capacity, and exceeds or equals 2 above the cubic transition by \cite{cubic}, this also gives
+the entire capacity transition for all orders sufficiently close to \(8/3\) from above.
+
+One can also resolve the two-parameter crossover near zero. As \(C\downarrow0,\ t\to5/3\), let
+\(\Delta=t-t_A(C)>0\). Denote the maximizing channel by a star. Then
+\[
+  v_*\sim\frac{405}{28}\Delta,\qquad
+  (1-2p_*)^2\sim\frac{45}{112}\Delta,\qquad
+  M_{1+t}^*-b_t(C)\sim\frac{125}{28}C\Delta^2 .
+\]
+In particular the output bias satisfies
+\[
+ (1-2y_*)^2=\frac{v_*}{8C+v_*}
+    \sim \frac{405\Delta}{224C+405\Delta}.
+\]
+Thus although the input approaches the uniform law along every such path, the limiting output
+bias can range from zero to one.
+
+To prove this, the series for \(k_t\) in \cite{order} and \(z=v+O(v^2)\) give
+\(\Phi_{vt}=50/81,\ \Phi_{vv}=-280/6561\) at \((5/3,0,0)\). Since \(\Phi_v(t_A(C),C,0)=0\), the
+derivative at \(v=0\) is asymptotic to \(50\Delta/81\), even if \(\Delta\) is much smaller than
+\(C\). The interval of feasible \(v\) starts at zero and ends at a value tending to 2, by
+\(y\in[1-e^{-C},1/2]\). Taylor expansion at \(v=0\) now gives the first and third asymptotics.
+Finally \(1-2p_*=(s_++s_-)/(s_+-s_-)\) is odd analytic in \(\lambda\), with linear coefficient
+\(1/6\) at \(C=0\) by the integral defining the roots. This proves the input formula.
+
+\subsection{Exact agreement near the cubic point}
+
+At \(C=C_*,t=2\), the symmetric law is uniquely optimal and the fixed-capacity quartic
+coefficient in \(m\) is strictly negative by the diagonal determinant in \cite{cubic}. An
+alternative proof of the quartic sign is in Section~\ref{sec3}. By compactness, all nearby
+optimizers are near the symmetric point. The two-output objective is analytic and even in \(m\),
+and is strictly concave as a function of \(m^2\) in a neighborhood. The sign of its derivative
+at zero therefore gives the exact optimizer type throughout that neighborhood, with uniqueness
+and \(t_G=t_A\). The local derivative vanishes transversely in both \(C,t\) by Section~1, giving
+the same square-root bifurcation and quadratic gain as in the cubic theorem.
+
+For each order sufficiently close to three, the same statement about which side maximizes
+extends across the full capacity interval. Indeed \(t_G(C)\le t_A(C)<2\) below \(C_*\). Above
+\(C_*\) one has \(t_G(C)>2\) by the persistence argument in Section~2.3 and the strict
+uniqueness for the cubic. Compactness away from the endpoints and Sections~2.4 and 2.6 for the
+two ends give a uniform separation outside any chosen neighborhood of \(C_*\). This identifies
+the unique transition in capacity near order three.
+
+Uniqueness of the asymmetric optimizer also persists for all such orders. At a fixed
+\(0<C<C_*\), the unique cubic maximizer is interior with strictly negative second derivative by
+the off-diagonal determinant in \cite{cubic}. The implicit function theorem and compactness thus
+give uniqueness on a neighborhood in \((C,t)\). At the lower end the same argument applies in
+the coordinates \((C,t,w)\) of the equal-cost slope, since \(k_2\) has a unique nondegenerate
+interior maximum. For completeness, write the lower posterior as \(p(w)-\epsilon\) and solve
+\[
+  G(b)+(b-p)G(p-\epsilon)/\epsilon=0
+\]
+for the higher posterior \(b\), using \(q=1-p\) and \(G(z)=\varphi(z/p)-\varphi((1-z)/q)\) from
+\cite{order}. At \(\epsilon=0\) the unique root in \((q,1)\), denoted by \(b_p\), has
+\(G'(b_p)<0\). The quotient has a removable singularity, so this gives an analytic chart, and
+\(C=\epsilon\varphi(b_p/p)/(b_p-p)+O(\epsilon^2)\) makes \(C\) itself a coordinate. The
+normalized value \((M_{1+t}-1)/C\) extends analytically with boundary value \(k_t(w)\). Every
+maximizing sequence as \(C\to0,\ t\to2\) must have \(w\to w_2\) by the fixed-prior slope upper
+bound, continuity of \(k_t\) on the extended parameter interval, and comparison to the fixed
+prior \(p(w_2)\). Its lower node must approach the prior since \(b>q\) stays separated. This
+gives uniqueness by the implicit function theorem near \(C=0\). A finite subcover of the
+remaining compact capacity interval finishes the argument.
+
+\subsection{Exact agreement near full capacity}
+
+Put \(L=\log2,\ \delta=L-C,\ z=(1-x)/2,\ \ell=\log((1-z)/z)=2r\). Thus \(\delta=H(z)\), where
+\(H\) is the binary entropy. Work at \(t=t_U(C)\), \(T=1+t\), and set
+\[
+ f(w)=w-w^T,\quad F(w)=f(w)+f(1-w),\quad G(w)=f(1-w)-f(w),
+ \]\[ J(w)=-w\log w+(1-w)\log(1-w).
+\]
+Here \(J(w)\) is an entropy difference, distinct from the tangency test in Section~2.2. At the
+uniform-prior chord contact,
+\[
+ a=\frac{F'(z)}{\ell}=\frac{1-2^{-t}-F(z)}{C},\qquad
+ Q(w)=F(w)-F(z)-a[H(w)-\delta].
+\]
+The tangent comparison gives \(Q\ge0\), with zeros exactly \(z,1/2\) on \([0,1/2]\), and both are stationary. Also
+\[
+ \frac{CT}{\ell}
+    =\frac{(1-z)+ze^{-t\ell}-(2(1-z))^{-t}}{1-e^{-t\ell}} .
+\]
+Since \(t_U\to\infty\), we have \(T\sim\ell/L\), \(a\to1/L\) as \(\delta\to0\). In particular
+\(t_U(C)\sim\log(1/\delta)/L\), much smaller than \(t_A(C)\).
+
+\textbf{Uniform estimate.} For either \(Y=J\) or \(Y=G\), set \(b_Y=Y(z)/(1-2z)\) and
+\(R_Y(w)=Y(w)-b_Y(1-2w)\). For all sufficiently large \(\ell\), with an absolute constant \(K\),
+\[
+         |R_Y(w)|^2\le K\ell^2 (w+z)Q(w)\qquad(0\le w\le1/2).           \tag{2.1}
+\]
+In both cases \(b_Y=O(\ell z)\).
+
+\begin{itemize}
+\item On \(0<w\le\ell^{-3}\) one has \(Q''(w)\ge1/(2w)\), since the negative power contribution
+to the second derivative has magnitude at most \(2T(T-1)\) whereas the positive entropy
+contribution is \(a/[w(1-w)]\). Integrating from \(z\) gives \(Q\ge(w-z)^2/[4\max(w,z)]\). Here
+\(|R_Y|\le K_1\ell |w-z|\). For \(G\) this follows by differentiation, and for \(J\) use the
+decreasing derivative \(J'(w)=-2-\log(w(1-w))\). Below \(z\) the secant to \(z\) is bounded by
+the secant from zero to \(z\), namely \(J(z)/z=O(\ell)\).
+\item On \(\ell^{-3}\le w\le1/4\) one has \(Q(w)\ge c_0 w\) for an absolute \(c_0>0\). Indeed
+\(Q(0)\ge0\), so use \(F(w)-aH(w)\). Up to \(1/T\), \(F(w)\ge(1-e^{-1})Tw-w^T\) and
+\(H(w)\le(1+3\log\ell)w\). From \(1/T\) to \(3/T\), \(F\ge1-e^{-1}-w^T\) and \(H=o(1)\). Above
+\(3/T\), \(F\ge1-e^{-3}-(1/4)^T\), whereas \(aH(w)\le H(1/4)/L+o(1)<.82\). Throughout,
+\(|R_Y|\le K_2\ell w\), by the entropy bound and \(F\le Tw\).
+\item On \([1/4,1/2]\), \(Q''\) is bounded below by a positive constant since
+\(T^2(3/4)^{T-2}\to0\). Both \(R_Y\) vanish at \(1/2\) and have derivatives \(O(\ell)\). This
+proves (2.1).
+
+\end{itemize}
+\textbf{Nonuniform priors.} Relabel inputs so \(p=(1-m)/2\le1/2\). The other prior mass is at
+most \(e^{-C}\) by its equal row divergence, so \(m\le e^\delta-1=O(\delta)\). Under the output
+law let \(X\) be the posterior probability of the first input, \(w=\min(X,1-X)\), and
+\(\epsilon=1\) if \(X\ge1/2\), \(-1\) otherwise. Then
+\[
+ \mathbb E[\epsilon(1-2w)]=-m,\quad
+ \mathbb EH(w)=\delta-I_m,\quad
+ \mathbb E[\epsilon J(w)]=m\delta-J_m,
+\]
+where \(I_m,J_m\) are the half sum and half difference, respectively, of \((1+m)\log(1+m)\) and
+\((1-m)\log(1-m)\). These follow by substituting the two row entropies as in \cite{moments}. In
+particular \(0\le I_m=O(m^2),\ J_m=m+O(m^3)\).
+
+Thus \(|\mathbb E[\epsilon R_J]|\ge m/2\) for large \(\ell\). By (2.1), Cauchy--Schwarz and
+\(\mathbb E(w+z)\le K_3\delta\),
+\[
+ m^2\le K_4\ell^2\delta\,\mathbb E Q,\qquad
+ |\mathbb E[\epsilon G]|\le K_5(m+\ell\sqrt{\delta\,\mathbb E Q}).
+\]
+Write \(S,D\) for the half sum and half difference of \((1-m)^{-t}\) and \((1+m)^{-t}\),
+respectively. Uniformly \(1\le S=1+O(\ell^2m^2),\ 0\le D=O(\ell m)\), since \(\ell m=o(1)\). The
+normalized moment satisfies
+\[
+ 2^{-t}M_{1+t}= S(1-\mathbb E F)-mD-D\mathbb E[\epsilon G],
+ \qquad \mathbb EF=F(z)-aI_m+\mathbb E Q .
+\]
+Subtract the BSC value \(1-F(z)\) and use the preceding two estimates. The excess is at most
+\[
+ -\mathbb E Q+K_6\big[\ell^2m^2+\ell^2m\sqrt{\delta\,\mathbb E Q}\big]
+ \ \le\ (-1+K_7\ell^4\delta)\,\mathbb E Q .
+\]
+As \(\ell^4\delta\to0\), equality requires \(Q=0\) almost surely and \(m=0\). The entropy
+constraint then forces \(w=z\) almost surely and the mean gives the BSC. This proves \(t_G=t_U\)
+near full capacity, with uniqueness even at that threshold. All estimates in this section are
+asymptotic, giving existence of a neighborhood rather than an explicit numerical cutoff.
+
+This also gives the entire capacity transition for all sufficiently large orders. Let \(C_U(t)\)
+denote the inverse of the strictly increasing uniform-prior threshold. For large \(t\), it lies
+in the preceding neighborhood. Below \(C_U(t)\) the uniform-prior chord already improves on the
+BSC. At and above \(C_U(t)\) the BSC is uniquely optimal among all channels. In fact, writing
+\(T=1+t\),
+\[
+  \log2-C_U(t)=(T\log2+1)2^{-T}+O(T^3 4^{-T}).
+\]
+To see this use the displayed equation for \(CT/\ell\) and \(T\sim\ell/L\). The term
+\((2(1-z))^{-t}\) is \(O(e^{-\ell/2})\), giving \(\ell=LT+o(1)\). Hence the term is
+\(O(e^{-\ell})\), improving this to \(\ell=LT+O(\ell^2e^{-\ell})\). Substitute in
+\(\delta=\log(1+e^{-\ell})+\ell/(e^\ell+1)\). Equivalently, for \(u=\log(1/\delta)\),
+\[
+  1+t_G(C)=\frac{u+\log u}{\log2}+o(1).
+\]
+
+\section{The quartic coefficient}\label{sec3}
+
+Write \(T=1+t\) and expand the two-output objective at fixed \(r\) as
+\[
+ M_T(m)=b_t(C)+A m^2+K m^4+O(m^6).
+\]
+\textbf{Claim.} For every \(r>0\), at the unique order \(t=t_A(C)\) with \(A=0\) one has \(K<0\).
+
+Thus the BSC remains a strict local maximum in the two-output family at the critical order. On
+the asymmetric side of this transition a unique nearby local maximum up to relabeling emerges
+with \(m^2\sim-A/(2K_*)\) and gain \(\sim-A^2/(4K_*)\), where \(K_*\) is the quartic coefficient
+at the transition. Indeed the objective is analytic and strictly concave in \(m^2\) near each
+such point, and the quadratic coefficient crosses transversally. These are local assertions.
+
+\subsection{Exact coefficients}
+
+Write \(x=x(0)\), \(U=1-x^2,\ g=x/r,\ d=1-g\) as before. The next terms in the implicit expansion
+\(x(m)=x-gm+h m^2+j m^3+k m^4+O(m^5)\)
+are
+\[
+ \begin{split}
+ h&=-[g^2/(2U)-g+1/2]/r,\\
+ j&=[gh/U+xg^3/(3U^2)-h-x/3]/r,\\
+ k&=-[(h^2-2gj)/(2U)+xg^2h/U^2+(1+3x^2)g^4/(12U^3)+j-g/3+1/4]/r.
+ \end{split}
+\]
+They follow by matching powers in the fixed-divergence equation. The prior has expansion
+\(2p(m)=1+p_1m+p_3m^3+O(m^5)\), where \(p_1=-d/x,\ p_3=(-j-p_1h)/x\). For \(\sigma=\pm1\), let
+\(P_i^\sigma\) be the coefficient of \(m^i\) in
+\[
+ (1+\sigma p_1m+\sigma p_3m^3)(1-m)^{-t}
+ \left(1+\frac{-gm+\sigma h m^2+j m^3+\sigma k m^4}{1+\sigma x}\right)^T .
+\]
+Then
+\[
+ 2K/(1+x)^T=P_4^++e^{-2rT}P_4^-,
+ \quad 2A/(1+x)^T=P_2^++e^{-2rT}P_2^-.
+\]
+Indeed pair the two high likelihoods and the two low ones in the product law, changing \(m\) to
+\(-m\) where necessary. Also \(P_i^-(r)=P_i^+(-r)\), by the parities of the displayed formulas.
+
+\subsection{A short series test}
+
+Here \(13/8<t_A<7/4\) by Section~1 and a single directed check at \(r=3/4\). Test the sign of
+\(K-A\) for the \emph{whole} order box. After multiplication by \(\cosh^T r\) this difference is
+the even part of
+\[
+ E(r)=e^{Tr}\left(P_4^+(r)-P_2^+(r)\right).
+\]
+Its even part vanishes to order at least six. Indeed the analytic coordinates from Section~2.4
+give \(M=1+C\Phi(t,C,v)\), \(v=8C m^2/(1-m^2)\). The construction of \(\Phi\) is analytic near
+\(C=v=0\) for every fixed positive \(t\), and gives \(K-A=32C^3\Phi_{vv}(t,C,0)\), with
+\(C=O(r^2)\).
+
+To bound the tail, the apparent singularities of \(g,h,j,k,p_1,p_3\) at zero are removable. This
+follows by series substitution, starting with \(g=1-r^2/3+O(r^4)\), \(h=-r/2+O(r^3)\),
+\(j=O(r^2)\) and \(k=O(r)\). There are no other singularities for \(|r|\le1\). On the boundary,
+\[
+ |\cosh r|\le\cosh 1<1.544,\quad |\cosh r|\ge2-\cosh 1,\quad
+ 2-\sinh 1\le|\sinh r|\le\sinh 1<1.176 .
+\]
+Hence \(|x|,|g|<2.6,\ |1/x|<2,\ |1/U|<2.4,\ |1/(1+x)|<4.22\). Substitution gives
+\[
+ |h|<12,\quad |j|<200,\quad |k|<4000,\quad |p_1|<7.2,\quad |p_3|<600 .
+\]
+On \(|m|\le1/32\) the perturbation added to 1 inside the last power defining \(P_i^+\) has
+modulus below .44. Thus the product there has modulus below \(1.25\cdot1.1\cdot3\), and Cauchy's
+bound in \(m\) gives \(|E(r)|<16\cdot1.25\cdot1.1\cdot3(32^4+32^2)<10^8\). Cauchy's bound in
+\(r\) now controls the even tail after degree 144, divided by \(r^6\), by
+\[
+ 10^8(3/4)^{140}/[1-(3/4)^2]<2^{-28}.
+\]
+
+The verifier (\file{local4.cpp}) computes coefficient enclosures by convolution and power-series
+division through degree 152. Eight extra positions cover the divisions by \(r\), which consume
+at most five terms along any dependency path. The expression \(P_4^+-P_2^+\) is polynomial in
+\(t\) of degree at most four, so interpolating at \(t=7/4+i\), \(i=-2,-1,0,1,2\), gives its
+exact polynomial basis before interval evaluation. The program multiplies by the exponential
+series, removes powers below six, and uses Horner evaluation for the remaining even series in
+\(r^2\). The upper endpoint must be less than \(-2^{-28}\). This succeeded on 32 closed slabs in
+\(t\).
+
+\subsection{The bounded range from three quarters to eight}
+
+For every interval in \(r\), the program brackets the critical orders at its two endpoints by
+strict directed signs of \(D(t,r)\) from Section~1, starting at \(13/8,4096\). Bisection stops
+after 28 steps or on an undecided test. Monotonicity then supplies an interval covering all
+intermediate critical orders. Using \(s=e^{-2r}\) gives \(x=(1-s)/(1+s)\), \(1/U=(1+s)^2/(4s)\).
+Direct interval evaluation of \(P_4^++e^{-2rT}P_4^-\) proves strict negativity. The accepted
+cover consisted of 4,329 closed intervals. Unresolved boxes trigger failure in both tests.
+
+For replay, run \file{sh local4.sh} in this directory with C++17, pkg-config, MPFR and GMP. The
+interval operations (\file{directed.hpp}) use the full MPFR path with outward rounding. All
+initial endpoints and stencil positions are dyadic. Recorded output (\file{local4.log}).
+
+\subsection{The unbounded range from eight onward}
+
+Put \(q=r^3U\), \(\theta=Tq\). Here \(x>.99,\ U\le4e^{-2r},\ q<.0003\). We have \(t>1000,\
+\theta<1\). To see this, write the critical equation as
+\[
+ \frac1{tr}=1-x+\frac{2}{e^{2tr}-1}
+ +\frac{2d}{S^2-1}\frac{t B(tr)-B(r)}{t+1},\qquad S^2=g^2/U.
+\]
+The first two terms are each at most \(U\), since \(t>5/3\), and \(2d/(S^2-1)\) lies between
+\(1.75r^2U\) and \(2.1r^2U\). Thus \(1/(tr)\le2.2r^2U\), implying \(t>1000\). The final fraction
+then exceeds .98, yielding \(tq<.59\) and hence \(\theta<1\).
+
+The exact coefficient recurrences give
+\[
+ |h|q<.51,\qquad |j|q^2/r^2<.41,\qquad .19<-k q^3/r^4<.5 .
+\]
+For \(h\) use \(1/2+r^2U/2\), and for \(j\) use \(.51/r+1/3+.51U+qU/3\). For the third estimate
+the main term is \((1+3x^2)x^4/12>.315\), at most \(1/3\), and the combined remainder has
+magnitude below \(.51^2/(2r^2)+.41/r+.51/r+.001\).
+
+Rescale \(m=qz\) in the high branch. The power with exponent \(T\) becomes \((1+q\sum_{i=1}^4 a_i z^i)^T\), where
+\[
+ |a_1|\le.07,\quad |a_2|\le.26,\quad |a_3|\le.21r^2,\quad
+ -.26r^4<a_4<-.095r^4 .
+\]
+Write its coefficients as \(Y_i\). Expansion using \(\theta\le1\) gives
+\[
+ |Y_1|/\theta\le.07,\quad |Y_2|/\theta\le.27,\quad
+ |Y_3|/\theta\le.22r^2,\quad |Y_4/\theta-a_4|\le.02r^2 .
+\]
+For the last bound sum \(.07(.21r^2)+.26^2/2+.07^2(.26)/2+.07^4/24\). The coefficients of
+\((1-qz)^{-t}\) of degrees one to four are bounded by \(\theta\), by the consecutive coefficient
+ratio. After multiplying by this factor, the degree-four coefficient divided by \(\theta\)
+differs from \(a_4\) by at most \(.24r^2+1.34\), and the degree-three and degree-one
+coefficients divided by \(\theta\) have magnitudes at most \(.25r^2,1.07\). Since \(|p_1
+q|\le2q,\ |p_3 q^3|\le .5r^2q\), it follows that
+\[
+       P_4^+q^4/\theta<-.09r^4 .
+\]
+The sum of absolute contributions is at most \(.27r^4\) after the same scaling. On the other
+branch, changing \(1+x\) to \(1-x\) in the power coefficients costs at most \(e^{8r}\), since
+each monomial uses at most four factors of the reciprocal. The weight \(e^{-2rT}\) absorbs this
+with room to spare. Hence \(K<0\) also on the unbounded range.
+
+\section{Where the two local thresholds meet}\label{sec4}
+
+The two increasing analytic thresholds \(t_A(C)\) and \(t_U(C)\) meet just once. At the intersection
+\[
+ \begin{gathered} 4.1812861047<r<4.1812861048,\\
+ .6909620355750<C<.6909620355756,\\
+ 11.0944213004<t<11.0944213010 .\end{gathered}
+\]
+Recall that the moment order is \(1+t\). The lower threshold is \(t_A\) to the left and \(t_U\) to the right.
+
+Among \textbf{all} finite binary-input channels at fixed capacity, the BSC is a strict local
+maximum for \(0<t\le\min(t_A,t_U)\) and admits arbitrarily close strict improvements above this
+minimum. Here locality uses the prior and the posterior law with weak convergence, identifying
+repeated posteriors. This statement includes equality at the local threshold. It does not by
+itself identify the global threshold there.
+
+\subsection{One intersection}
+
+View both thresholds as functions of \(r\). Up to \(r=2\), \(t_A<3<t_U\) by evaluating
+\(D(3,2)>0\) in Section~1 and using monotonicity. On each of the intervals
+\[
+ [2,3],\quad[3,3.5],\quad[3.5,3.75],\quad[3.75,4],
+\]
+the upper endpoint \(t_A\) lies below the respective separator \(4.5,6,8,9.5\), and the lower
+endpoint \(t_U\) lies above it. At \(r=4\), \(t_A>8\). The directed check (\file{local4.cpp}),
+routine \file{meeting}, verifies these endpoint signs. At the left bound on the intersection it
+separates \(t_A<t_U\) by \(11.0944213004\), and at the right bound it separates \(t_U<t_A\) by
+\(11.0944213010\). The tested uniform-prior sign is that of
+\(C(t+1)(1-e^{-2rt})/(2r)-(1-z)-ze^{-2rt}+(2(1-z))^{-t}\), with \(z=1/(1+e^{2r})\). Reproduce
+with \file{sh local4.sh}.
+
+It remains to show that \(t_A/t_U\) increases strictly for \(r\ge4\). Both orders exceed eight there. Put
+\[
+ P(r,t)=1-x+\frac{2}{e^{2tr}-1}+\frac{2d}{S^2-1}\Gamma,\qquad
+ \Gamma=\frac{t\coth(tr)-\coth r}{t+1}.
+\]
+The asymmetric transition solves \(trP=1\). Logarithmic differentiation gives
+\[
+ (1+tP_t/P)t_A'/t_A=-1/r-P_r/P .
+\]
+On that curve \(1+tP_t/P>0\) since \(D_t>0\) and \(D=P-1/(tr)\). Also \(tP_t/P\le
+t\Gamma_t/\Gamma\le2.01/(8-1.01)<.29\), using \(\Gamma_t>0\), \(\coth r<1.01\), and the negative
+derivative of \(\coth(tr)\). Each summand of \(P\) has logarithmic \(r\)-derivative below
+\(-1.4\). This is immediate for the first two. For the last, \(d'/d\le1/(r^2d)\le1/12\),
+\((\log(S^2-1))'>2B(r)>1.5\), and \(\Gamma_r/\Gamma\le1/[\sinh^2 r(t-\coth r)]<.001\).
+Consequently \(t_A'/t_A>.89\).
+
+For \(t_U\), write \(E=e^{-2rt},\, z=1/(1+e^{2r})\) and \(H=2(1-z)\). Its equation is \(C(t+1)/(2r)=V\), where
+\[
+   V=\frac{1-z+zE-H^{-t}}{1-E}.
+\]
+Here \(z<.00034,\ H>1.999\), and the numerator exceeds .99. Therefore
+\[
+ (t+1)V_t/V\le(t+1)(\log2)1.999^{-t}/.99<.03,
+ \quad
+ V_r/V\le 2z(1+tH^{-t})/.99<.001 .
+\]
+Use that \((t+1)1.999^{-t}\) decreases for \(t\ge8\). Differentiating gives
+\[
+ [1-(t+1)V_t/V]t_U'/(t_U+1)=1/r-C'/C+V_r/V<.251,
+\]
+hence \(t_U'/t_U<.30\). This proves the claimed single intersection.
+
+\subsection{Equality at the local threshold}
+
+The strict comparisons on either side of the minimum follow from Section~2.3. If \(t=t_A<t_U\),
+the strict negative quartic term and the persistence of the fixed-prior Hermite majorant settle
+equality. At \(t=t_U\le t_A\), an extra contact at the center needs attention.
+
+In this section let \(m\) denote the \textbf{input} bias, \(p=(1-m)/2\), and write \(s=2Z-1\)
+for the centered posterior. The objective at one posterior is
+\[
+ F(s,m)=\tfrac12[(1+s)^T(1-m)^{-t}+(1-s)^T(1+m)^{-t}],\qquad T=1+t.
+\]
+Use the Hermite interpolant \(I\) to \(F\) at the analytic two-node law with prior \(p\) and
+capacity \(C\). In this coordinate the interpolation space is \(1,s,c(s),J(s)\), where
+\[
+ J(s)=\tfrac12[(1+s)\log(1+s)-(1-s)\log(1-s)] .
+\]
+The constraints are \(\mathbb E s=-m,\ \mathbb E c=C+c(m),\ \mathbb E J=-mC-J(m)\). Let \(R=I-F\). At \(m=0\),
+\[
+ I(s,0)=1+a c(s),\quad a=b_t'(C),
+ \qquad R_{ss}(0,0)=a-Tt>0,\quad R_{ss}(x,0)=a/U-F_{ss}(x,0)>0.
+\]
+The strict inequalities follow from the chord contact strictly above the initial slope and
+strict concavity at the contact capacity. The gap vanishes only at \(0,\pm x\).
+
+For small \(m\) the gap stays nonnegative outside a fixed small neighborhood of zero by the same
+compactness and double-contact argument as in Section~2. Near zero it has a unique analytic
+local minimum \(R_{\min}(m)\), even by reflection, so \(R_{\min}=O(m^2)\). The expectation of
+\(I\) at every feasible law equals the two-output value, by interpolation and the constraints.
+If \(t_U<t_A\), that value falls by a strictly positive multiple of \(m^2\) near zero by the
+quadratic test. In a sufficiently small weak neighborhood of the BSC the mass near the central
+contact can be made arbitrarily small. Therefore the possible gain from a negative \(R_{\min}\)
+is dominated. At \(m=0\) equality forces the two outer contacts by the fixed capacity. This
+establishes strict local optimality in this case.
+
+\subsection{At the intersection the center gap opens upward}
+
+Here \(t=t_A=t_U\). We show \(R_{\min}(m)>0\) for all sufficiently small \(m\ne0\). Expand the
+coefficients of the interpolant at the fixed pair \(C,t\),
+\[
+ I(s,m)=1+a c(s)+m[Ls+D_0J(s)]+m^2[P+Q c(s)]+O(m^3).
+\]
+Write \(\mathcal A(C,t)\) for the quadratic coefficient of the two-output value in the input
+bias. Then \(\mathcal A=A/B(r)^2\) in the notation of Section~1, since the derivative of the
+input bias with respect to the output bias is \(d/x=B(r)\). Thus \(\mathcal A=0\). Taking
+expectations gives
+\[
+ P+QC=L+D_0(C+1)-a/2 .
+\]
+Also \(\mathcal A_C=Q-D_0\). Indeed at fixed prior the capacity derivative of the two-output
+objective is the coefficient of \(c\) in \(I\) minus \(m\) times the coefficient of \(J\).
+Differentiate the two-node sum with the interpolant frozen at the given capacity. Its values and
+first derivatives agree with the objective at both nodes, and only the two displayed constraints
+depend on capacity. Therefore
+\[
+ R_{\min}(m)=
+ \left[-C\mathcal A_C-\frac{(L+D_0-a)^2}{2(a-Tt)}\right]m^2+O(m^4).       \tag{4.1}
+\]
+To see this directly, before minimizing, the quadratic part at the origin in \((s,m)\) is
+\((a-Tt)s^2/2+(L+D_0-Tt)sm+(P-Tt/2)m^2\).
+
+The coefficient in (4.1) is positive with room to spare. From Section~4.1,
+\(D_r=P_r+1/(tr^2)<-1.15/(tr)\) at the transition, where \(P_r\) here means the derivative of
+the function used in Section~4.1. Since \(C'(r)=rU\) and \(a=T\sinh(tr)/(r\cosh^t r)\), the
+exact quadratic formula yields
+\[
+   -C\mathcal A_C/a=-\frac{Ct(S^2-1)}{2U B(r)^2}D_r>4500 .
+\]
+Indeed \(4.18<r<4.19,\ 11<t<11.1,\ C>.68,\ .0009<U<.001,\ S^2-1>50\), and \(0<B(r)<1\).
+
+For the remaining term put \(Z(s)=[(1+s)^T-(1-s)^T]/2\), \(b_0=R_{ss}(x,0)\), and let \(v\) be
+the velocity in input bias of the upper node at zero. Reflection gives the same velocity for the
+lower node. Differentiating the constraints on \(s,J\) gives
+\[
+ v=\frac{x(C+1)-J(x)}{J(x)-xJ'(x)}
+   =\frac{x-rU}{r-x},\qquad 0<v<.315.
+\]
+Differentiating the double contact at \(x\) gives
+\[
+ Lx+D_0J(x)=tZ(x),\qquad L+D_0J'(x)=tZ'(x)-v b_0 ,
+ \quad D_0=\frac{t[Z(x)-xZ'(x)]+xv b_0}{r-x}.
+\]
+The above box gives \(x>.999,\ .68<J(x)<x,\ a>2500,\ b_0/a<1/U\). Also \(0<tZ(x)/a<8.5\) and
+\(0<t Z'(x)/a=tr\coth(tr)<47\). These follow by writing the differences of powers with ratio
+\(e^{-2r}\). Thus \(-15<D_0/a<113\) and \(|L+D_0-a|<46a\) by the first contact equation. Since
+\(a-Tt>.9a\), the term subtracted in (4.1) is below \(1200a\). This proves positivity.
+
+Consequently the Hermite interpolant is a strict majorant away from its two nodes at nearby
+nonuniform priors. The strictly negative quartic coefficient then proves strict local optimality
+also at the meeting of the thresholds.
+
+\subsection{A test for a global gap}
+
+Let \(t_L(C)=\min(t_A(C),t_U(C))\). If at any \(C_0\) the BSC is uniquely globally optimal at
+\(t=t_L(C_0)\), that same conclusion holds along the local threshold for all capacities in an
+open neighborhood of \(C_0\).
+
+Indeed the strict local tests above hold uniformly along the threshold in a neighborhood. If
+\(t_A<t_U\), the strict negative quartic and the strictly positive center gap persist. If
+\(t_U<t_A\), the negative quadratic and the uniform \(O(m^2)\) estimate for any possible central
+loss persist. At the intersection the center minimum at \(m=0\) is nonnegative along both curves
+wherever they are the active threshold, by the uniform-prior tangent test. Its coefficient of
+\(m^2\) remains strictly positive by (4.1). Thus the majorant persists there, and the two-output
+objective has nonpositive quadratic and strictly negative quartic. In all three cases
+compactness of the maximizing laws with at most three points proves the assertion, since along
+any counterexample sequence all maximizers converge to the BSC by the assumed uniqueness at
+\(C_0\).
+
+Consequently a failure of \(t_G=t_L\) anywhere would force a distinct tied global maximizer at
+the local threshold at some intermediate capacity. More precisely, every connected component of
+the open set \(t_G<t_L\) is bounded away from zero and full capacity by Section~2. At each
+endpoint, continuity gives \(t_G=t_L\), and the preceding neighborhood test rules out
+uniqueness. A tied competitor must use a nonuniform prior, since the uniform-prior chord test
+gives uniqueness even at its contact capacity. This narrows the remaining global question to
+ruling out, or finding, a separated nonuniform optimizer.

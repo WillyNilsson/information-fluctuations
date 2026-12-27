@@ -1,0 +1,10 @@
+PASS minimum .3504445356 < z < .3504445358, 2.473362321195 < t < 2.473362321197
+PASS minimum .1206813425 < C < .1206813428
+PASS t 2.48, 0.05304451630 < C < 0.05304451660, direction -1
+PASS t 2.48, 0.18434039900 < C < 0.18434039940, direction +1
+PASS t t_c, 0.22922846350 < C < 0.22922846380, direction +1
+PASS t 3, 0.51404562607 < C < 0.51404562609, direction +1
+PASS symmetric test c(tanh(7/4)) > .56, D(9/4,7/4) > .02
+PASS 2.493753530376 < t_c < 2.493753530377 and F_z(0,t_c) < 0
+PASS bracket 2 < t < 6 on 13 z slabs
+PASS 940 boxes, 1879 total nodes

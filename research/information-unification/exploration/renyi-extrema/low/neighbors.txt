@@ -1,0 +1,24 @@
+425 ends 0 Hessian bounds 6.13182052 6.41719661 7.27973396 46.5542568 clip ceiling .27 on 23 slabs, inactive in central band margin 0.10923244 central endpoint spare after clipping 0.0015869074 
+425 local 0 from 700: 3004 leaves, 6090 peaks, left 1570, minimum 0.000432729 corner 6.7696629e-06 
+425 tail 0 3208 tail boxes, minimum lower margin 2.0787594e-05 
+425 extend 0 from 300: 11044 leaves, 25331 regular, 18237 quadratic, 5294 extra, margin 3.117993e-11 
+425 smallprice 0 from 300: 2917 leaves, 2071 cached, 123554 visits, margin 0.0008961983 
+425 signed 0 from 96: 11801 leaves, 11961 cached, 1121101 visits, margin 3.466577e-05 
+426 ends 0 Hessian bounds 6.14164409 6.30167093 7.40756128 46.508634 clip ceiling .27 on 23 slabs, inactive in central band margin 0.10957945 central endpoint spare after clipping 0.0015765586 
+426 local 0 from 700: 2951 leaves, 5985 peaks, left 1580, minimum 0.0010915468 corner 1.2157636e-05 
+426 tail 0 3201 tail boxes, minimum lower margin 2.995554e-06 
+426 extend 0 from 300: 11037 leaves, 25307 regular, 18223 quadratic, 5295 extra, margin 2.665214e-11 
+426 smallprice 0 from 300: 2901 leaves, 2053 cached, 123554 visits, margin 7.082632e-05 
+426 signed 0 from 96: 11679 leaves, 11858 cached, 1105619 visits, margin 2.294322e-05 
+427 ends 0 Hessian bounds 6.15146157 6.18558748 7.53578248 46.4313692 clip ceiling .27 on 23 slabs, inactive in central band margin 0.10992524 central endpoint spare after clipping 0.0015662607 
+427 local 0 from 700: 2913 leaves, 5912 peaks, left 1616, minimum 0.00034379483 corner 1.7282058e-05 
+427 tail 0 3196 tail boxes, minimum lower margin 1.3431834e-05 
+427 extend 0 from 300: 11032 leaves, 25285 regular, 18207 quadratic, 5295 extra, margin 1.366903e-10 
+427 smallprice 0 from 300: 2884 leaves, 2030 cached, 121982 visits, margin 0.0004718152 
+427 signed 0 from 96: 11577 leaves, 11758 cached, 1101220 visits, margin 7.571253e-05 
+428 ends 0 Hessian bounds 6.161273 6.06894652 7.66439736 46.3221088 clip ceiling .27 on 22 slabs, inactive in central band margin 0.1102698 central endpoint spare after clipping 0.0015560134
+428 local 0 from 700: 2888 leaves, 5856 peaks, left 1601, minimum 0.0023471834 corner 2.2800796e-05
+428 tail 0 3184 tail boxes, minimum lower margin 3.2463588e-05
+428 extend 0 from 300: 11040 leaves, 25293 regular, 18218 quadratic, 5295 extra, margin 2.021801e-11
+428 smallprice 0 from 300: 2861 leaves, 2007 cached, 121982 visits, margin 0.0006354582
+428 signed 0 from 96: 11463 leaves, 11641 cached, 1096693 visits, margin 7.004054e-05

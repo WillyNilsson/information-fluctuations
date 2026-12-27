@@ -1,0 +1,6 @@
+PASS E_(d-2) > B_(d-1) for d = 3..424, reversed at d = 425
+PASS 0.00003918 < B_424 - E_423 < 0.00003919
+PASS E_(d-2) > B_d for d = 3..73, reversed for d = 74..424
+PASS 0.000719879 < E_71 - B_73 < 0.000719881
+PASS 0.000730482 < B_74 - E_72 < 0.000730484
+This second comparison orders witnesses. It supplies no new upper bound.

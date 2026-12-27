@@ -1,0 +1,55 @@
+Arithmetic FULL_MPFR
+PASS 5.06309771975 < w_s < 5.06309771978, 0.65501369286 < C_s < 0.65501369288
+PASS 2.18115105242 < z_0 < 2.18115105244, 0.51404562607 < C_0 < 0.51404562609
+PASS 4 derivative boxes meeting t=0
+PASS infinite strip direct 21 centered 34 determinant 104
+PASS diagonal direct 0 centered 15606 determinant 0
+PASS diagonal direct 0 centered 392 determinant 0
+PASS diagonal direct 0 centered 65 determinant 0
+PASS diagonal direct 0 centered 19 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 3 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 1 centered 1 determinant 0
+PASS diagonal direct 2 centered 0 determinant 0
+PASS diagonal direct 2 centered 0 determinant 0
+PASS diagonal direct 2 centered 0 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 1 centered 1 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 3 determinant 0
+PASS diagonal direct 0 centered 2 determinant 4
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS separated direct 0 centered 2645 determinant 0
+PASS separated direct 0 centered 915 determinant 0
+PASS separated direct 0 centered 300 determinant 0
+PASS separated direct 0 centered 202 determinant 0
+PASS separated direct 3 centered 211 determinant 0
+PASS separated direct 12 centered 835 determinant 562
+PASS separated direct 16 centered 212 determinant 93
+PASS separated direct 12 centered 149 determinant 50
+PASS separated direct 6 centered 114 determinant 46
+PASS separated direct 7 centered 70 determinant 66
+PASS separated direct 8 centered 13 determinant 107
+PASS separated direct 6 centered 0 determinant 98
+PASS separated direct 5 centered 0 determinant 68
+PASS separated direct 5 centered 0 determinant 47

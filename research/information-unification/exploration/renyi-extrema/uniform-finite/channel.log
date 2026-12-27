@@ -1,0 +1,57 @@
+d 3 E 2.3228291463996 Gamma 0.54511904916585 penalty 0.093072241814
+  split 0.5 C 1.0e-5 curvature 0.545119989831373 error 9.407e-7
+  split 0.5 C 1.0e-10 curvature 0.545119049175252 error 9.407e-12
+  split 0.5 C 1.0e-16 curvature 0.545119049165846 error 9.407e-18
+  split 0.2 C 1.0e-5 curvature 0.973452453217161 error 5.054e-6
+  split 0.2 C 1.0e-10 curvature 0.973447399568241 error 5.054e-11
+  split 0.2 C 1.0e-16 curvature 0.973447399517705 error 5.054e-17
+d 4 E 2.62816982421582 Gamma 0.46743950669021 penalty 0.0816124049884
+  split 0.5 C 1.0e-5 curvature 0.467440432294286 error 9.256e-7
+  split 0.5 C 1.0e-10 curvature 0.467439506699468 error 9.256e-12
+  split 0.5 C 1.0e-16 curvature 0.467439506690212 error 9.256e-18
+  split 0.2 C 1.0e-5 curvature 0.847909789387021 error 4.556e-6
+  split 0.2 C 1.0e-10 curvature 0.847905233451356 error 4.556e-11
+  split 0.2 C 1.0e-16 curvature 0.847905233405797 error 4.556e-17
+d 8 E 3.73732834095493 Gamma 0.32618903997157 penalty 0.0604068148307
+  split 0.5 C 1.0e-5 curvature 0.326189830614417 error 7.906e-7
+  split 0.5 C 1.0e-10 curvature 0.326189039979481 error 7.906e-12
+  split 0.5 C 1.0e-16 curvature 0.326189039971574 error 7.906e-18
+  split 0.2 C 1.0e-5 curvature 0.613744209857953 error 3.497e-6
+  split 0.2 C 1.0e-10 curvature 0.6137407133247 error 3.497e-11
+  split 0.2 C 1.0e-16 curvature 0.613740713289735 error 3.497e-17
+d 9 E 3.99555965394193 Gamma 0.30861038822479 penalty 0.0576457960956
+  split 0.5 C 1.0e-5 curvature 0.308611151256581 error 7.63e-7
+  split 0.5 C 1.0e-10 curvature 0.308610388232418 error 7.63e-12
+  split 0.5 C 1.0e-16 curvature 0.308610388224787 error 7.63e-18
+  split 0.2 C 1.0e-5 curvature 0.583788308166164 error 3.349e-6
+  split 0.2 C 1.0e-10 curvature 0.583784959644219 error 3.349e-11
+  split 0.2 C 1.0e-16 curvature 0.583784959610734 error 3.349e-17
+d 25 E 7.65972974574244 Gamma 0.20271734932171 penalty 0.0397351779673
+  split 0.5 C 1.0e-5 curvature 0.202717892271777 error 5.43e-7
+  split 0.5 C 1.0e-10 curvature 0.202717349327135 error 5.429e-12
+  split 0.5 C 1.0e-16 curvature 0.202717349321706 error 5.429e-18
+  split 0.2 C 1.0e-5 curvature 0.395635810103786 error 2.348e-6
+  split 0.2 C 1.0e-10 curvature 0.395633461728032 error 2.348e-11
+  split 0.2 C 1.0e-16 curvature 0.395633461704548 error 2.348e-17
+d 100 E 21.5107835040758 Gamma 0.11365482737497 penalty 0.0227569590122
+  split 0.5 C 1.0e-5 curvature 0.113655136015554 error 3.086e-7
+  split 0.5 C 1.0e-10 curvature 0.113654827378053 error 3.086e-12
+  split 0.5 C 1.0e-16 curvature 0.113654827374967 error 3.086e-18
+  split 0.2 C 1.0e-5 curvature 0.224866219299457 error 1.354e-6
+  split 0.2 C 1.0e-10 curvature 0.224864865438639 error 1.354e-11
+  split 0.2 C 1.0e-16 curvature 0.224864865425101 error 1.354e-17
+d 222 E 40.839549021484 Gamma 0.077107139710801 penalty 0.0154168009395
+  split 0.5 C 1.0e-5 curvature 0.0771073469838397 error 2.073e-7
+  split 0.5 C 1.0e-10 curvature 0.0771071397128742 error 2.073e-12
+  split 0.5 C 1.0e-16 curvature 0.0771071397108015 error 2.073e-18
+  split 0.2 C 1.0e-5 curvature 0.152361593652348 error 9.171e-7
+  split 0.2 C 1.0e-10 curvature 0.152360676530431 error 9.171e-12
+  split 0.2 C 1.0e-16 curvature 0.15236067652126 error 9.171e-18
+d 424 E 69.8094243594197 Gamma 0.054498411088615 penalty 0.0108283246988
+  split 0.5 C 1.0e-5 curvature 0.0544985553848029 error 1.443e-7
+  split 0.5 C 1.0e-10 curvature 0.0544984110900577 error 1.443e-12
+  split 0.5 C 1.0e-16 curvature 0.0544984110886148 error 1.443e-18
+  split 0.2 C 1.0e-5 curvature 0.107209231996174 error 6.43e-7
+  split 0.2 C 1.0e-10 curvature 0.107208588955051 error 6.43e-12
+  split 0.2 C 1.0e-16 curvature 0.107208588948621 error 6.43e-18
+PASS direct finite-channel diagnostics

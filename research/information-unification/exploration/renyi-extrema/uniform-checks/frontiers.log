@@ -1,0 +1,359 @@
+BEGIN local
+d  quartic_gap_1e9  rare_gap_1e9  prior_separation_1e9
+3 883355412 622202490 394278022
+4 800040862 599188357 374846174
+5 737938956 579718426 359198760
+6 690007437 563627897 346250062
+7 651900517 550563021 335282610
+8 620815501 540083295 325805847
+9 594883455 531740638 317475961
+10 572824228 525126617 310047152
+11 553740479 519892883 303340508
+12 536989827 515754311 297223515
+13 522103214 512483225 291596295
+14 508731624 509900298 286382251
+15 496610682 507865156 281521635
+16 485536713 506268046 276967082
+17 475350311 505022972 272680460
+18 465924875 504062276 268630637
+19 457158484 503332438 264791859
+20 448968058 502790872 261142565
+21 441285095 502403476 257664513
+22 434052518 502142781 254342115
+23 427222310 501986523 251161931
+24 420753717 501916556 248112283
+25 414611872 501918011 245182947
+26 408766718 501978646 242364916
+27 403192172 502088330 239650207
+28 397865451 502238650 237031701
+29 392766543 502422587 234503027
+30 387877775 502634270 232058447
+31 383183459 502868765 229692779
+32 378669607 503121922 227401322
+33 374323692 503390236 225179796
+34 370134453 503670742 223024293
+35 366091725 503960927 220931230
+36 362186305 504258656 218897317
+37 358409829 504562117 216919522
+38 354754677 504869767 214995047
+39 351213884 505180292 213121299
+40 347781065 505492572 211295874
+41 344450358 505805657 209516536
+42 341216360 506118734 207781205
+43 338074086 506431114 206087937
+44 335018925 506742214 204434916
+45 332046602 507051536 202820443
+46 329153148 507358664 201242922
+47 326334868 507663244 199700856
+48 323588322 507964982 198192838
+49 320910296 508263633 196717541
+50 318297784 508558993 195273716
+51 315747974 508850897 193860181
+52 313258227 509139211 192475822
+53 310826066 509423829 191119583
+54 308449160 509704669 189790465
+55 306125318 509981669 188487519
+56 303852470 510254786 187209846
+57 301628667 510523992 185956593
+58 299452065 510789271 184726945
+59 297320921 511050622 183520131
+60 295233586 511308051 182335414
+61 293188495 511561573 181172091
+62 291184166 511811211 180029494
+63 289219190 512056994 178906984
+64 287292230 512298957 177803949
+65 285402012 512537137 176719806
+66 283547326 512771579 175653996
+67 281727017 513002327 174605985
+68 279939987 513229431 173575262
+69 278185185 513452940 172561334
+70 276461611 513672906 171563732
+71 274768307 513889385 170582003
+72 273104358 514102429 169615715
+73 271468888 514312096 168664450
+PASS all local support signs, 3 <= d <= 73
+PASS independent integer bounds for 71 quartic signs, rare Hessians, prior separations
+PASS local
+BEGIN arc
+PASS capacity interval
+PASS d l L^2 bound at L=8
+PASS d l versus lambda squared
+PASS exp(delta)-1
+PASS prior bounds
+PASS log enclosures
+PASS far bracket at one half
+PASS far bracket at lambda/12, L=8
+PASS far support margin
+PASS near quadratic margin
+PASS near tilt and output mass
+PASS weighted remainder at L=8
+PASS final prior coefficient
+PASS capacity at d=5
+PASS lambda and prior exponent
+PASS P, P/lambda, dP/L
+PASS R d l / lambda
+PASS contender error
+PASS log bounds at row floor
+PASS row floor
+PASS low and high derivative bounds
+PASS far log bounds
+PASS far margin at both ends
+PASS far loss
+PASS near quadratic allowance
+PASS high tilt
+PASS low tilt on both ranges
+PASS near averaging
+PASS near loss at L=8
+PASS near loss at L=10
+PASS prior curvature
+PASS final penalty
+PASS logarithm endpoints
+PASS parameter envelopes
+PASS exponential bound on the positive prior deviation
+PASS four parameter estimates
+PASS envelopes decrease after multiplication by exp(-T/2)
+PASS strict comparison transfer
+PASS dominant coordinate near a vertex
+PASS quadratic loss before the constrained minimum
+PASS tangent at 0.8 is strictly positive
+PASS dominant coordinate at the join
+PASS tangent comparisons and completed square
+PASS stability coefficient exceeds 1/12
+PASS logarithms of 73 and 74
+PASS parameter monotonicity
+PASS maximum lambda and S
+PASS endpoint delta
+PASS conditional Jensen remainder
+PASS trial error and derivative
+PASS increasing for every positive l
+PASS decreasing in d at the upper endpoint
+PASS old row estimate on x >= 1
+PASS tangent q=1/10
+PASS vanishing constant and linear terms
+PASS all coefficients from degree seven
+PASS .324 certificate
+PASS tangent q=6/125
+PASS vanishing constant and linear terms
+PASS all coefficients from degree seven
+PASS 3/8 for w >= 0
+PASS 3/8 for negative w
+PASS uniform k/n
+PASS uniform P and A
+PASS slope signs
+PASS positive slope exclusion
+PASS positive slope completion of the square
+PASS all l for epsilon <= 4 eta
+PASS negative slope and negative deviation
+PASS moderate positive deviation at 0, alpha <= .009
+PASS moderate positive deviation at 5, alpha <= .009
+PASS moderate positive deviation at 0, alpha <= .024
+PASS moderate positive deviation at 3, alpha <= .024
+PASS large positive deviation at epsilon > .1
+PASS large positive deviation at epsilon <= .1
+PASS arc
+BEGIN stability
+PASS d=3 kappa negative
+PASS d=4 kappa negative
+PASS d=5 kappa negative
+PASS d=6 kappa negative
+PASS d=7 kappa negative
+PASS d=8 kappa negative
+PASS d=9 kappa negative
+PASS d=10 kappa negative
+PASS d=11 kappa positive
+PASS d=12 kappa positive
+PASS d=13 kappa positive
+PASS d=14 kappa positive
+PASS d=15 kappa positive
+PASS d=16 kappa positive
+PASS d=17 kappa positive
+PASS d=18 kappa positive
+PASS d=19 kappa positive
+PASS d=20 kappa positive
+PASS d=21 kappa positive
+PASS tail from d=22
+PASS 1.15634 < kappa_74 < 1.15635
+PASS unweighted remainders
+PASS triangular discrimination
+PASS inflated weight cap
+PASS inflated slope cap
+PASS large positive deviation above .1
+PASS large positive deviation up to .1
+PASS prior and posterior constants
+PASS arc interior
+PASS straight-line reduction
+PASS entropy and capacity constants
+PASS transport bounds
+PASS stability
+BEGIN lower
+through 4.000, bands 17 direct 978 local 35 depth(t,v) 5 16 visited 2936
+through 5.000, bands 85 direct 4122 local 305 depth(t,v) 7 16 visited 14530
+through 6.000, bands 213 direct 10182 local 866 depth(t,v) 7 16 visited 39539
+through 8.000, bands 469 direct 24082 local 2144 depth(t,v) 8 17 visited 96086
+through 12.000, bands 981 direct 56888 local 4678 depth(t,v) 9 17 visited 235402
+through 16.000, bands 1493 direct 94172 local 7451 depth(t,v) 9 17 visited 393165
+through 20.000, bands 2005 direct 131334 local 10313 depth(t,v) 9 17 visited 550341
+through 24.000, bands 2517 direct 172372 local 13281 depth(t,v) 9 17 visited 720440
+through 28.000, bands 3029 direct 213049 local 15996 depth(t,v) 9 17 visited 887324
+through 30.000, bands 3285 direct 233067 local 17556 depth(t,v) 9 17 visited 970852
+through 32.000, bands 3541 direct 253442 local 19245 depth(t,v) 9 17 visited 1055776
+PASS terminal supporting line
+PASS 52 exact scalar checks for all real t >= 32
+contact: w_* < .46, .34 w_* < a/t < .166, a > 5, 1 < B/a < 1.56, t h_* < 2.23
+squared bound: D^2 <= 4(.155t) H Q
+PASS lower
+BEGIN cardinality
+r=[0,1/2], y=[0,1] minimum 0
+r=[0,1/2], y=[1,40/27] minimum 0
+r=[1/2,1], y=[0,1] minimum 11/15
+r=[1/2,1], y=[1,40/27] minimum 134093/1476225
+PASS 120 rational Bernstein coefficients
+PASS 2.493753530376 < t_c < 2.493753530377
+PASS 5.2911495662 < w(2) < 5.2911495663
+H in [2.646449878972247, 2.6464498789807105]
+B in [0.013327436247993452, 0.013327436249368845]
+p in [0.37471579283135753, 0.37471579283328021]
+K3 in [6.3988479656455173, 6.3988479657598143]
+PASS series 753 order slabs, 8111 boxes
+PASS direct 52271 boxes
+PASS cardinality
+BEGIN cubic
+Arithmetic FULL_MPFR
+PASS 3.02592741925 < w_0 < 3.02592741927, 0.50577015394 < C_0 < 0.50577015396
+PASS 5.2911495662 < limiting r < 5.2911495663
+PASS infinite strip direct 94 centered 0 determinant 0
+PASS diagonal direct 0 centered 64135 determinant 0
+PASS diagonal direct 0 centered 1370 determinant 0
+PASS diagonal direct 0 centered 210 determinant 0
+PASS diagonal direct 0 centered 55 determinant 0
+PASS diagonal direct 0 centered 28 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 6 determinant 0
+PASS diagonal direct 0 centered 12 determinant 0
+PASS diagonal direct 0 centered 31 determinant 22
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 1 centered 1 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS separated direct 0 centered 12018 determinant 0
+PASS separated direct 0 centered 3268 determinant 0
+PASS separated direct 0 centered 1008 determinant 0
+PASS separated direct 0 centered 3215 determinant 1802
+PASS separated direct 0 centered 1081 determinant 515
+PASS separated direct 0 centered 496 determinant 987
+PASS separated direct 2 centered 227 determinant 144
+PASS separated direct 9 centered 62 determinant 159
+PASS separated direct 8 centered 16 determinant 113
+PASS separated direct 10 centered 2 determinant 86
+PASS separated direct 10 centered 1 determinant 55
+PASS separated direct 8 centered 0 determinant 39
+PASS separated direct 7 centered 0 determinant 32
+PASS separated direct 7 centered 0 determinant 28
+PASS cubic
+BEGIN fourth
+Arithmetic FULL_MPFR
+PASS 5.06309771975 < w_s < 5.06309771978, 0.65501369286 < C_s < 0.65501369288
+PASS 2.18115105242 < z_0 < 2.18115105244, 0.51404562607 < C_0 < 0.51404562609
+PASS 4 derivative boxes meeting t=0
+PASS infinite strip direct 21 centered 34 determinant 104
+PASS diagonal direct 0 centered 15606 determinant 0
+PASS diagonal direct 0 centered 392 determinant 0
+PASS diagonal direct 0 centered 65 determinant 0
+PASS diagonal direct 0 centered 19 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 3 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 1 centered 1 determinant 0
+PASS diagonal direct 2 centered 0 determinant 0
+PASS diagonal direct 2 centered 0 determinant 0
+PASS diagonal direct 2 centered 0 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 1 centered 1 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 3 determinant 0
+PASS diagonal direct 0 centered 2 determinant 4
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS separated direct 0 centered 2645 determinant 0
+PASS separated direct 0 centered 915 determinant 0
+PASS separated direct 0 centered 300 determinant 0
+PASS separated direct 0 centered 202 determinant 0
+PASS separated direct 3 centered 211 determinant 0
+PASS separated direct 12 centered 835 determinant 562
+PASS separated direct 16 centered 212 determinant 93
+PASS separated direct 12 centered 149 determinant 50
+PASS separated direct 6 centered 114 determinant 46
+PASS separated direct 7 centered 70 determinant 66
+PASS separated direct 8 centered 13 determinant 107
+PASS separated direct 6 centered 0 determinant 98
+PASS separated direct 5 centered 0 determinant 68
+PASS separated direct 5 centered 0 determinant 47
+PASS z0 and C0
+A_z [0.93598331118799972, 0.93598331118799973]
+C_z [0.12578799526016954, 0.12578799526016955]
+A_C [7.44095896633131673, 7.44095896633131674]
+A_CC [13.89184018194249399, 13.89184018194249400]
+B [6.55244696009572439, 6.55244696009572440]
+B_C [4.76072047502783885, 4.76072047502783886]
+a(z0) [0.27762394557128965, 0.27762394557128966]
+X [2.01828547710194200, 2.01828547710194201]
+p [0.88059173417621150, 0.88059173417621151]
+q [-0.18220760918916643, -0.18220760918916642]
+v-prefactor [0.80635849631747217, 0.80635849631747218]
+gain-prefactor [12.10987530078815929, 12.10987530078815930]
+y-prefactor [0.42467392101480377, 0.42467392101480378]
+u-prefactor [0.34859359151765387, 0.34859359151765388]
+t-linear [1.13560003028587844, 1.13560003028587845]
+t-quadratic [-0.12304770789913444, -0.12304770789913443]
+PASS ws and Cs, diagonal sign sequence
+PASS 12 independent interior derivative comparisons
+PASS Taylor tails and sign-region constants
+PASS recorded FULL_MPFR counts
+PASS fourth
+BEGIN transitions
+PASS meeting 4.1812861047 < r < 4.1812861048, 11.0944213004 < t < 11.0944213010
+PASS meeting .6909620355750 < C < .6909620355756
+PASS series 32 order slabs, 32 total boxes
+PASS direct 4329 boxes
+PASS transitions

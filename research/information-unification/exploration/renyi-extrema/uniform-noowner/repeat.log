@@ -1,0 +1,51 @@
+h [0,250] / 1000
+PASS repeat, 191712 leaves, depth 36, 46437 root brackets
+h [250,450] / 1000
+PASS repeat, 325708 leaves, depth 35, 93636 root brackets
+PASS weak price, 347 leaves, depth 18, 201 root brackets
+PASS regular price, 7 leaves, depth 4, 14 root brackets
+PASS secant, 418 leaves, depth 13, 540 root brackets
+PASS secant, 639 leaves, depth 12, 765 root brackets
+PASS secant, 552 leaves, depth 11, 665 root brackets
+PASS secant, 892 leaves, depth 12, 1030 root brackets
+PASS secant, 957 leaves, depth 12, 1092 root brackets
+PASS secant, 899 leaves, depth 12, 1163 root brackets
+PASS secant, 772 leaves, depth 14, 1048 root brackets
+PASS secant, 32 leaves, depth 9, 82 root brackets
+h [450,560] / 1000
+PASS repeat, 86434 leaves, depth 28, 28814 root brackets
+PASS weak price, 514 leaves, depth 20, 265 root brackets
+PASS regular price, 9 leaves, depth 5, 18 root brackets
+PASS secant, 222 leaves, depth 11, 311 root brackets
+PASS secant, 213 leaves, depth 11, 290 root brackets
+PASS secant, 232 leaves, depth 10, 314 root brackets
+PASS secant, 297 leaves, depth 11, 401 root brackets
+PASS secant, 294 leaves, depth 10, 375 root brackets
+PASS secant, 422 leaves, depth 11, 650 root brackets
+PASS secant, 382 leaves, depth 12, 640 root brackets
+PASS secant, 17 leaves, depth 8, 59 root brackets
+h [560,645] / 1000
+PASS repeat, 65295 leaves, depth 36, 37571 root brackets
+PASS weak price, 384 leaves, depth 20, 256 root brackets
+PASS regular price, 9 leaves, depth 5, 18 root brackets
+PASS secant, 128 leaves, depth 9, 182 root brackets
+PASS secant, 182 leaves, depth 11, 260 root brackets
+PASS secant, 174 leaves, depth 10, 237 root brackets
+PASS secant, 145 leaves, depth 10, 217 root brackets
+PASS secant, 158 leaves, depth 10, 229 root brackets
+PASS secant, 363 leaves, depth 11, 576 root brackets
+PASS secant, 285 leaves, depth 12, 521 root brackets
+PASS secant, 13 leaves, depth 8, 49 root brackets
+h [645,750] / 1000
+PASS repeat, 22578 leaves, depth 27, 12422 root brackets
+PASS weak price, 344 leaves, depth 18, 238 root brackets
+PASS regular price, 13 leaves, depth 7, 26 root brackets
+PASS secant, 194 leaves, depth 10, 277 root brackets
+PASS secant, 144 leaves, depth 9, 198 root brackets
+PASS secant, 278 leaves, depth 11, 370 root brackets
+PASS secant, 182 leaves, depth 10, 251 root brackets
+PASS secant, 201 leaves, depth 10, 273 root brackets
+PASS secant, 216 leaves, depth 11, 377 root brackets
+PASS secant, 241 leaves, depth 12, 458 root brackets
+PASS secant, 12 leaves, depth 8, 45 root brackets
+PASS repeated-owner domain and pressure bounds

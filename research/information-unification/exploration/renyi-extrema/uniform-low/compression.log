@@ -1,0 +1,13 @@
+price curves 80044
+r≤0.125 leaves 12128 slabs 14141 R 0.003565 R/λ 0.72 MX 5.6 x 0.08405 d 0.6691
+r≤0.25 leaves 18442 slabs 24684 R 0.01382 R/λ 0.72 MX 5.6 x 0.1694 d 0.6691
+r≤0.5 leaves 22052 slabs 43162 R 0.05157 R/λ 0.72 MX 5.6 x 0.3431 d 0.6691
+r≤0.75 leaves 23689 slabs 71817 R 0.1074 R/λ 0.72 MX 5.6 x 0.5063 d 0.6691
+r≤1 leaves 25047 slabs 136421 R 0.132 R/λ 0.72 MX 5.6 x 0.6653 d 0.6691
+r≤1.5 leaves 30100 slabs 448266 R 0.1391 R/λ 0.72 MX 5.6 x 0.8739 d 0.6691
+r≤2 leaves 32708 slabs 726723 R 0.144 R/λ 0.72 MX 5.6 x 1.056 d 0.6691
+r≤2.5 leaves 34844 slabs 791598 R 0.15 R/λ 0.72 MX 5.6 x 1.264 d 0.6691
+r≤3 leaves 39497 slabs 872519 R 0.15 R/λ 0.72 MX 5.6 x 1.419 d 0.6691
+r≤4 leaves 42790 slabs 889317 R 0.15 R/λ 0.72 MX 5.6 x 1.5 d 0.6691
+r≤8 leaves 42946 slabs 889317 R 0.15 R/λ 0.72 MX 5.6 x 1.5 d 0.6691
+r≤17 leaves 43014 slabs 889317 R 0.15 R/λ 0.72 MX 5.6 x 1.5 d 0.6691

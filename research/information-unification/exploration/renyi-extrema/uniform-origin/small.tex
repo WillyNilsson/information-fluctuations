@@ -1,0 +1,97 @@
+\subsection{The small chart, including the origin}
+Put $W=w^2,\ B=h^2$ and take $0\le B\le W\le1$. With the
+normalization of the small chart, the following strict bounds hold:
+\[
+\begin{array}{ll}
+ 5/3\le t\le3: &D_t<-2^{-8},\quad
+      \mathcal E_W>2^{-4},\quad\mathcal E_B<-2^{-4},\\
+ 5/3\le t\le9/5: &D_W>2^{-13},\quad D_B>2^{-13}.
+\end{array}
+\]
+Also $D(1,1,9/5)<-2^{-7}$, with arguments $(W,B,t)$.
+Consequently $D<0$ throughout the chart for $9/5\le t\le3$,
+by increasing $W$ and then $B$ at $t=9/5$.
+Direct substitution at the origin gives
+$D(0,0,t)=t^2(5-3t)/72$, so at $t=5/3$ the sign is positive
+away from the origin. Every zero in the chart has
+\[
+           D_B\mathcal E_W-D_W\mathcal E_B>0,\qquad D_W>0 .
+\]
+
+\paragraph{Evaluation without singular quotients.}
+For clarity, the following gives the precise normalization used by the
+certificate. Define three entire functions
+\[
+ c(q)=\sum_{j\ge0}\frac{q^j}{(2j)!},\qquad
+ s(q)=\sum_{j\ge0}\frac{q^j}{(2j+1)!},\qquad
+ l(q)=\sum_{j\ge0}\frac{q^j}{4(2j+3)(2j+1)!}.
+\]
+Thus $C_a(x)=c(a^2x/4)$, $V_a(x)=s(a^2x/4)$, and
+$L(x)=l(x/4)/V_1(x)$.
+Use $R(x)=xL(x)$, $A(x)=V_1(x)e^{-R(x)}$,
+$U(x)=V_{1+t}(x)/V_1(x)$. By the addition formula for $\sinh$,
+\[
+ P(x)=\frac{U(x)-V_t(x)}{x}
+       =\frac{t}{1+t}\left[t\,l(t^2 x/4)+V_t(x)L(x)\right].
+\]
+The right side holds also at zero. Write $J_\pm=J_e\pm kJ_o$
+for each pair of values. First evaluate $R,U,A$ at
+$W+B\pm2k$, $k^2=WB$. Then $d=2R_o$ and
+$\mathcal E=(A_e+B A_o)/A(4W)$.
+With the second choice $k^2=B$, set
+\[
+ F_\pm=(1\pm k d)^2P(W(1\pm k d)^2),\qquad
+ G_\pm=(1\pm k d)L(W(1\pm k d)^2).
+\]
+The tested function is
+\[
+ D=t[C_t(B)F_o-(t/2)V_t(B)F_e]
+       +2G_e[C_t(WBd^2)U_o-(td/2)V_t(WBd^2)U_e].
+\]
+Pair arithmetic uses the stated value of $k^2$ in multiplication.
+For exponentiation of $J$ the pair is
+$e^{J_e}(c(k^2J_o^2),J_o s(k^2J_o^2))$.
+
+\paragraph{Enclosures.}
+The check in \texttt{uniform-origin/small.cpp} is independent of the
+other charts' Taylor arithmetic. For each box use three shared
+coordinates $\xi_i\in[-1,1]$. Enclose every scalar as
+$u=u_0+\sum u_i\xi_i$ with interval coefficients. The coefficients
+may vary pointwise. Products use the exact identity
+\[
+ uv-u_0v_0=(u-u_0)(v+v_0)/2+(v-v_0)(u+u_0)/2 .
+\]
+For a reciprocal use slope $-1/(u u_0)$, and for an exponential use
+the exponential of the entire input interval as slope enclosure.
+Carry the value and each of its three first partials separately in
+this representation, by the chain rule.
+
+For a pair $q$ take the norm $|q_e|+|q_o|$. It is submultiplicative
+since $|k^2|\le1$. Each partial derivative of $k^2$ has magnitude at
+most one. Before applying any series, bound $\|q\|\le M$ and all
+$\|\partial q\|\le64$. With degree $N$ use the first applicable
+choice
+\[
+ (M,N)=(1,10),(2,12),(4,13),(8,15),(17,18).
+\]
+Differentiating $q^j$ incurs $j$ derivatives of a factor and at most
+$j-1$ derivatives of the multiplication rule. Hence the term and
+each partial are bounded in norm, for $j\ge1$, by
+\[
+           j(1+64/M)\frac{M^j}{(2j)!}.
+\]
+The ratio from $j=N+1$ onward is less than $1/2$. Twice the first
+omitted bound is below $2^{-58}$, checked in the program. Add a
+symmetric interval of this radius to each component, separately
+for values and partials. The same argument applies to scalar inputs.
+
+\paragraph{Replay.}
+Run \texttt{sh uniform-origin/replay.sh} in the review directory.
+The default uses MPFR-directed endpoints. The two order ranges
+are covered by closed boxes with outward-rounded rational endpoints.
+Intersect each with $B\le W$ by removing only infeasible coordinate
+ranges. An inconclusive enclosure causes bisection. The run has
+22 accepted boxes for $5/3\le t\le9/5$ and 16 for
+$9/5\le t\le3$. The derivatives of $\mathcal E$ need testing only
+in the first range since it is independent of $t$. The corner value
+is checked separately.

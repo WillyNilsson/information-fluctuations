@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{How many outputs maximize a binary likelihood moment?\\[3pt]
+\large Sharp cardinality at fixed prior and the capacity slope at every order}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix the Shannon capacity of a binary-input channel and a feasible
+capacity-achieving prior. The same two-output channel maximizes the
+product-law likelihood moment for all positive orders through four.
+At higher orders three outputs suffice and are sometimes necessary.
+Optimizing also over the prior, we determine the best linear bound
+in capacity at every order. Except at order one, where every channel
+has moment one, the maximizing limiting input is uniform
+through order $8/3$. It then becomes asymmetric and approaches the
+extreme prior $1/e$ at a second transition, at order
+$3.493753530376\ldots$. The latter transition and the intervening
+optimal biases follow from a one-variable derivative test with
+directed interval certification.
+\end{abstract}
+
+\section{Results}
+
+Let $W$ have two inputs and any finite output alphabet. Take a
+Shannon-optimal input distribution $P=(p,q)$, $p\le q=1-p$,
+and let $Q=PW$ and $R(i,j)=W(j\mid i)/Q(j)$ on used outputs.
+All logarithms are natural. Under the product $P\otimes Q$ write
+\[
+           M_\alpha=\E R^\alpha,\qquad
+           C=\E R\log R,\qquad \alpha=1+t>0 .
+\]
+Thus $C$ is capacity in nats. The question concerns the induced
+output law and a Shannon-optimal prior throughout. In the interior
+$0<C<\log2$ both input masses are positive. We identify outputs
+having the same posterior. At capacity zero the moment is one,
+and at capacity $\log2$ it is $2^t$.
+
+\begin{theorem}[Size of an optimizer]\label{size}
+Fix an interior capacity and a feasible Shannon-optimal prior.
+For every $0<\alpha\le4$ a single two-output channel maximizes
+$M_\alpha$ simultaneously. This channel also maximizes the
+variance of $\log R$ under the joint law. For every $\alpha>4$
+at most three outputs suffice, and some such data require three.
+For each fixed order other than one the maximizing posterior law
+is unique. The same uniqueness holds for the variance. At order
+one the moment is always one.
+\end{theorem}
+
+\begin{theorem}[Best linear bound]\label{slope}
+Let $K_\alpha$ be the least real number such that
+$M_\alpha\le 1+K_\alpha C$ for all the channels and priors above.
+Let $t_c$ be the unique positive root of
+\[
+               t=e(1-e^{-t}),\qquad
+     2.493753530376<t_c<2.493753530377 .
+\]
+For $w>0$ define
+\[
+ a=\frac{w}{e^w-1},\quad H=e^{1-a},\quad B=He^{-w},\quad
+ p(w)=\frac{1-B}{H-B},
+\]
+\[
+ k_t(w)=\frac{p(w)H^{1+t}+(1-p(w))B^{1+t}-1}{1-aH}.
+\]
+Then
+\[
+ K_{1+t}=
+ \begin{cases}
+  t(1+t) & -1<t\le5/3,\\
+  k_t(w_t) & 5/3<t<t_c,\\
+  e^t-1 & t\ge t_c ,
+ \end{cases}
+\]
+where $w_t$ is the unique positive solution of $k_t'(w)=0$.
+This parameter increases continuously from zero to infinity.
+Except at order one, the smaller optimizing limiting input mass moves from $1/2$
+through $p(w_t)$ to $1/e$. At every order except one the bound
+is strict at positive capacity. Two outputs suffice to approach
+the sharp bound.
+\end{theorem}
+
+For example, at order three,
+\[
+ \begin{gathered}
+  5.2911495662<w_2<5.2911495663,\qquad
+  .374715792<p(w_2)<.374715794,\\
+  6.398847965<K_3<6.398847967 .
+ \end{gathered}
+\]
+The two endpoint slopes are $6$ and $e^2-1=6.38905\ldots$.
+The interior improvement over the latter is small but strict.
+This is a slope statement. It does not assert that a channel
+with this bias maximizes the moment at each fixed capacity.
+
+\paragraph{Related results.}
+The prior bound $1/e<p\le1/2$ is classical \cite{majani}.
+We give the short binary proof below. At a fixed prior the
+posterior constraints form a Chebyshev moment problem.
+The two-node representation belongs to the classical theory of
+principal representations \cite[Lemma 2.1]{dette}. We include a
+direct derivation. The sign of the Hermite interpolation error
+at the higher orders requires the location restrictions that
+come from capacity achievement. In the symmetric channel class
+the dispersion and related moment extremes were studied in
+\cite{extremes}. The companion \cite{lower} deals with the
+lower envelope and the symmetric upper cutoff without imposing
+channel symmetry. The objectives studied here originate in
+\cite{v4}. No priority claim is needed for the proofs.
+
+\input{nodes}
+\input{four}
+\input{higher}
+\input{slopes}
+\input{shape}
+\input{propagate}
+\input{refs}
+\end{document}

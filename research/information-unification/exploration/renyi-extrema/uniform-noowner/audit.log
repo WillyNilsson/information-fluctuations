@@ -1,0 +1,6 @@
+PASS exact side conditions
+PASS repeat.log with 703,510 scalar boxes
+PASS repeat-mpfr.log with 703,572 scalar boxes
+PASS pairs.log with four slabs and 422 retained sizes, totals 4012772 79501 895827 64042
+PASS pairs-sample-mpfr.log with four slabs and 10 retained sizes, totals 88076 1774 32254 7487
+PASS 422 ordinary row counts with slab and box totals 3833 9897634

@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Counting large entries in a small-capacity optimizer\\[3pt]
+\large Unrestricted exclusion of the smaller column count at 425 symbols}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At 425 symbols the order-two small-capacity problem has two possible
+counts of rare outputs. We exclude the smaller count, allowing every
+scale to vary independently. At the larger count we obtain the
+conjectured sharp bound whenever all rows have a high entry and all
+shifted multipliers are at least six. A separate argument shows that
+any improvement would require a ratio of largest to smallest scale
+exceeding $125/33$, about $3.79$. The proof uses a sum over pairs of rows and directed
+interval estimates. The full value at 425 and the subsequent uniform
+transition remain open.
+\end{abstract}
+
+\section{Result and scope}
+Use the classical channel model of the companion \texttt{optimum.pdf}.
+For capacity $C$ in nats, a Shannon-optimal prior $p$ and $q=pW$,
+let $A_1(d,C)$ maximize $\sum_{ij}p_iW_{ij}^2/q_j$ over channels
+with at most $d$ inputs and outputs, omitting unused outputs. Write
+$K_1(d)=\lim_{C\downarrow0}(A_1(d,C)-1)/C$. In the finite limiting
+problem $K_1(d)=2+V$, where $V$ is the greatest gain
+\[
+ \E\sum_{j=1}^k a_j h(r_j),\qquad h(r)=(r-1)^2-2\ph(r),\qquad
+ \ph(r)=r\log r-r+1 .
+\]
+There are at most $d$ rows, $k\le d-1$ positive rare scales, nonnegative
+ratios of mean one and a centered vector $u$ in dimension $d-1-k$
+completing $\sum a_j\ph(r_j)+\|u\|^2=1$ on every row. Each $a_j$
+is the limiting mass of a rare output divided by capacity.
+The relaxation $R(k)$ maximizes gain with $k$ freely chosen scales
+and costs at most one, with arbitrary finite support.
+
+Put
+\[
+ B=B_{424}=\frac{423-1/423}{\log423}=69.9473462869\ldots,\qquad
+ a_*=\frac{1}{422\log423}.
+\]
+The 424 permutations of $(423,1/423,\ldots,1/423)$ with equal
+probabilities and all scales $a_*$ give $K_1(425)\ge B$.
+
+\begin{theorem}\label{main}
+At $d=425$ every maximizing profile has exactly $424$ rare outputs.
+In particular $2+R(423)<K_1(425)$. For any such maximizer reduce
+the weights at fixed scales as below.
+\begin{enumerate}
+\item If every reduced row has a high entry and shifted multiplier
+$s\ge6$, then $K_1(425)=B$ and the reduced profile is the permutation
+profile, up to relabeling.
+\item The same conclusion holds if $\max_j a_j\le .0015$.
+Consequently any strict improvement requires, at \emph{every} global
+maximizer, $\max_j a_j>.0015>3.82a_*$.
+\item Every maximizing profile has $\min_j a_j<.000396$.
+Consequently any strict improvement requires
+\[
+  \frac{\max_j a_j}{\min_j a_j}>\frac{.0015}{.000396}
+     =\frac{125}{33}=3.7878\ldots .
+\]
+\end{enumerate}
+\end{theorem}
+The second test places no lower bound on the smallest scale.
+These are statements about unconstrained global optimizers. Adding
+a scale constraint would change the stationarity conditions.
+
+\paragraph{Dependencies.}
+The profile theorem, strict growth and weight reduction are from
+\texttt{optimum.pdf}, Theorem 1 and \texttt{orders.pdf}, Theorem 4.
+As in \texttt{pressure.pdf}, Section 1, the only possibilities are
+$k=423$ and $424$. In the first case dropping the vector yields a
+maximizer of $R(423)$, which after extreme weight reduction must
+have a slack row. Otherwise the profile would already fit at $d=424$,
+contradicting strict growth. Conversely the relaxed optimum can be
+realized at $425$ by splitting a slack row. In the second case all
+costs are one. Use the compatible prices of \texttt{exact-large.pdf},
+Sections 2--3, after reducing to at most $425$ distinct rows.
+The reductions preserve the scales. Only intermediate results of
+the earlier notes are used. Their asymptotic thresholds play no role.
+
+\section{A count that tolerates repetition}
+Use the multiplier $m$ on each row cost and prices $a_j\lambda_j$
+on the means, with $s=m+2$. Then $\bar s=\E s=2+V$.
+Every column has a high entry $H>1$, each row has at most one high,
+and there are no unit entries. The entry equation for a high is
+\[
+ \lambda=2(H-1)-s\log H>0 .
+\]
+For a given price the low entry $U=U(\lambda,s)$ is the unique
+root below one of the same equation when $s>0$, and zero when
+$s\le0$. Define
+\begin{align*}
+ W(\lambda,s)&=\lambda+(s-2)(U-1)-(U-1)^2,\\
+ P(\lambda)&=\E W(\lambda,s),\qquad P'=1-\E U.
+\end{align*}
+Here $W$ now denotes the low maximum of
+$(r-1)^2-s\ph(r)-\lambda(r-1)$ over $0\le r\le1$.
+It is convex in both arguments jointly. For $s\ge2$,
+$W\le\lambda$, and on the positive-price region $W_\lambda=1-U$
+and $W_s=-\ph(U)$. In particular $P>0$.
+
+On a row $i$ high at price $\lambda_i$ put
+$u_i=U(\lambda_i,s_i)$ in place of its high, and put
+\[
+ A_i=H_i+u_i-s_i,\qquad \Delta_i=(H_i-u_i)A_i,\qquad
+ P_i=P(\lambda_i).
+\]
+Replacing a high by this low in the priced expression increases
+the value by $\Delta_i$, by substitution of the entry equation.
+The priced expression has mean zero in each column by balance and
+scale stationarity. Thus for each column of price $\lambda$,
+\[
+ P(\lambda)=\sum_{i\text{ high there}}p_i\Delta_i,\qquad
+ P'(\lambda)=\sum_{i\text{ high there}}p_i(H_i-u_i).
+\]
+The second equation is balance. In particular
+\begin{equation}\label{count}
+ \boxed{\quad \sum_{i\text{ high}}p_i\Delta_i/P_i=k .\quad}
+\end{equation}
+One column contributes one even if its high occurs twice.
+All applications of the square inequality below have $s_i\ge6$
+on high rows, so $H_i>s_i$ and $\Delta_i>0$.
+
+\section{The two pair comparisons}
+The following numerical lemma is proved in Sections 6--8. All decimal
+constants in inequalities are exact. For $s\ge6$ and $\lambda>0$,
+let $H$ be the high root, $u$ its low mate at the same price and
+multiplier, and $\Delta=(H-u)(H+u-s)$. Define $c=B/424$,
+$b=B-2$, $c_0=b/423$, $x=s-2$, $y=t-2$, and
+\[
+ f(s)=s+(14-s)_+/10,\qquad
+ \beta(s)=-10^{-5}
+ \begin{cases}
+ 95&6\le s<14,\\42&14\le s<96,\\24&96\le s<300,\\0&s\ge300.
+ \end{cases}
+\]
+Put $r=423$, $l=1/r$, $\lambda_*=r+l-2$,
+$d_*=B\ph(l)/W(\lambda_*,B)=.19528\ldots$.
+Let $g$ interpolate linearly at the following knots and remain
+constant after the last:
+\[
+\begin{array}{c|rrrrrrr}
+ s&6&110&150&200&300&500&700\\ \hline
+ 1000g(s)&0&0&20&55&98&134&140
+\end{array}
+\]
+
+\begin{lemma}\label{pairs}
+For $s,t\ge6$ define
+\[
+ M(s,t)=\sup_{\lambda>0} \frac{f(s)^2 W(\lambda,t)}{c\Delta}.
+\]
+Then
+\begin{align}
+ M(s,t)+M(t,s)&\le 2f(s)+2f(t)-s-t-d_*(s+t-2B)\notag\\
+ &\qquad+(\beta(s)+\beta(t))(s-B)(t-B).\label{sat}
+\end{align}
+Equality requires $s=t=B$, with unique maximizing price $\lambda_*$.
+For the second comparison define
+\[
+ N(s,t)=\sup_{\lambda}
+ \frac{x^2[(t-B)W(\lambda,2)+b W(\lambda,t)]}{c_0\Delta}.
+\]
+Here take $\lambda\ge3$, with $\lambda\ge100$ required if $s\ge50$.
+Then
+\begin{equation}\label{slack}
+ N(s,t)+N(t,s)<2xy+xg(s)(B-t)+yg(t)(B-s).
+\end{equation}
+\end{lemma}
+
+\paragraph{All rows high.}
+Take $k=424$ with $s_i\ge6$ throughout. For $T_i=c\Delta_i/P_i$
+we have $\E T=B$ by \eqref{count}. Apply
+$T\ge 2f-f^2/T$ and average \eqref{sat} over two independent rows.
+Since $P_i=\E_j W(\lambda_i,s_j)$, we get
+\[
+ B\ge\E[2f_i-f_i^2/T_i]\ge
+ \bar s+\{d_*-\E[\beta(s)(s-B)]\}(\bar s-B).
+\]
+The expression in braces is positive since
+$\beta(s)(s-B)\le .00095B$. Hence $\bar s\le B$.
+Equality forces all $s_i=B$ and every price $\lambda_*$.
+Each high is then $423$ and each low $1/423$. The cost equations
+force common scale $a_*$, and balance forces equal row probabilities
+after merging identical rows.
+
+\paragraph{The smaller count.}
+Suppose instead $k=423$ at a global maximizer. In the reduced
+relaxation there is one slack row with $s=2$ and a single high
+in each column. The separate proof \texttt{small.md} with
+\texttt{small.cpp} gives $H>12$, $s>6$ and $\lambda>3$ on highs.
+For $s\ge50$ we have $H>2s$ from the high equation.
+Since $A=P/P'\le\lambda$ (the increasing derivative integrates
+from zero), $H\ge2+u+s(\log H-1)>3.6s$. Thus
+$\lambda\ge H+u-s>100$.
+
+Set $v=\bar s-2\ge b$ and give the high rows weights
+$\pi_i=p_i x_i/v$. They sum to one. For each price,
+\[
+ P(\lambda)=W(\lambda,2)+v\,\E_\pi
+      \frac{W(\lambda,t)-W(\lambda,2)}{t-2}
+ \le \E_\pi\frac{(t-B)W(\lambda,2)+b W(\lambda,t)}{t-2}
+\]
+by monotonicity in $t$. Now use \eqref{count} on the high rows with
+$T_i=c_0\Delta_i/P_i$ and the same square bound with $f_i=x_i$:
+\[
+ b\ge 2v-v\,\E_\pi \frac{x_i P_i}{c_0\Delta_i}
+ \ge 2v-v\,\E_{\pi\otimes\pi}\frac{N(s,t)}{xy}.
+\]
+The last expectation is strictly below one by \eqref{slack}, since
+$g\ge0$ and $\E_\pi[(B-t)/y]=b\sum_{\rm high}p_i/v-1\le0$.
+This contradicts $v\ge b$. In particular any maximizing law of
+$R(423)$ \emph{having slack} has slope below $B$. Exclusion
+of $423$ columns at the full optimum uses strict growth as well.
+We have not presumed that every maximizer of the relaxation has slack.
+
+\section{From one scale bound to a small total}
+We now prove part 2 of Theorem~\ref{main}. Suppose
+$k=424$ and $a_j\le a=.0015$ for all $j$. Write $S=\sum a_j$.
+For any high $H$ in column $j$,
+\begin{equation}\label{cap}
+ a_j h(H)\le 38+.19H(1-a_j/a).
+\end{equation}
+For $H\le163$ this follows from $a_j\ph(H)\le1$ and
+$(H-1)^2/\ph(H)\le162^2/\ph(163)<40$ by monotonicity.
+For $H\ge163$, insert $a_j\le1/\ph(H)$ on the left after moving
+the scale term there. It suffices that
+\[
+ (38+.19H)(\log H-1+1/H)-H+1/H+2\log H-.19/a>0 .
+\]
+This holds at $163$. Its derivative
+$.19\log H-1+40/H-39/H^2$ is positive through $200$
+by substitution of the worst endpoints and positive thereafter.
+
+Only high entries contribute positive gain. Summing \eqref{cap} with
+the row probabilities, using the single high per row and
+$\sum_{\rm high}p_i H_i\le1$ separately in each column, gives
+\[
+ 67.94<B-2\le V\le38+.19(424-S/a),\qquad S<.400 .
+\]
+Consequently there is no low row. On every high,
+$a_j\ph(H)\ge1-S>.600$, so $\ph(H)>400$ and $H>108$.
+One column at most can repeat.
+
+\section{Controlling a possible repeat}
+By the concavity argument in \texttt{small.md},
+$\bar s\le424^2/\ph(425)<83.7$. Define
+\[
+ F(\lambda)=2+\lambda-P/P'
+ =\frac{\E[s\ph(U)+1-U^2]}{1-\E U}.
+\]
+One useful bound, also valid for signed multipliers, is
+\[
+ F=\bar s+1-\frac{\operatorname{Cov}(s,U)+
+       \E[U(\lambda+1-U)]}{1-\E U}\le84.7 .
+\]
+Indeed $U$ is nondecreasing in $s$. For singleton highs
+\[
+ s(\log H-1)=H-u-F(\lambda).
+\]
+Since $108-6(\log108-1)>85.9$ and the left difference increases
+on this ray, all singleton highs have $s>6$.
+
+Suppose two distinct rows are high in one column, with highs
+$X<Y$ and $Z=\log X$, $Z'=\log Y$. Equal highs already give identical
+rows. The cost equations yield
+$Y/X\le\ph(Y)/\ph(X)\le1/(1-S)<5/3$.
+The common price $\lambda$ is below $2(Y-1)$ by the column
+price bound in \texttt{exact-large.pdf}, Section 3. Thus
+$s_X>-2(Y-X)/Z>-.29X$, $s_Y>0$, and
+$\E(-s)_+<.29$ by balance.
+
+\paragraph{Lower bounds on the other prices.}
+For each singleton column with price $\mu$, $P'(\mu)\ge
+\mu/(\mu+84)$ by $U\le\exp(-\mu/s)$ for positive $s$,
+$\E s_+<84$ and Jensen applied to $\mu/(\mu+s_+)$.
+Hence $F(\mu)\ge1-.29(1+84/\mu)$.
+If $s_X\ge0$ we have the stronger $F\ge1$. Otherwise the smaller
+high row has all other entries zero. Changing any such zero to
+$e$ preserves its cost. The supporting inequality then gives
+$\mu\ge e-2>.718$, using $h(e)-h(0)=e(e-2)$.
+For a singleton high $H$ we have
+\[
+ \mu=(1-D)H-2+(1+D)(u+F),\qquad D=1/(\log H-1)<.272 .
+\]
+In the signed case first insert $\mu>.718$ to get $\mu>33$.
+Substitution again gives $\mu>.70H$. The same final bound follows
+directly in the nonnegative case.
+
+\paragraph{If $s_X\le6$.}
+The column identity gives
+$\lambda+2-F\le Y+1-s_Y$, since
+$H+U(\lambda,s(H))-s(H)$ increases on $[X,Y]$.
+Indeed $s(H)=(2H-2-\lambda)/\log H$ has derivative
+$(2-s/H)/\log H$ between zero and one there, and $U$ increases.
+Substitution and $s_Y Z'=2(Y-X)+s_X Z$ yield
+\[
+ X\le 85.7+(1-2/Z')(Y-X)+6Z(1-1/Z').
+\]
+First $X<400$ by $Y-X<2X/3$ and $X/3>85.7+6\log X$
+from $400$ onwards. Now $Z'<6.51$, $Z<6$, so $X<230$.
+At this point $Y/X<1.55$. Otherwise
+\[
+ \ph(Y)/\ph(X)
+ \ge \frac{1.55(Z-1+\log1.55)}{Z-1+1/X}>5/3
+\]
+using $Z<5.44$ and $1/X<1/108$.
+Thus $Z'<5.88$, and the displayed bound gives $X<180$.
+
+Along this same interval the high cost has derivative in $s$ at least
+\[
+ \frac{a_j\log^2 H}{2-s/H}
+ \ge\frac{.600\,Z^2}{2.30\,X(Z-1+1/X)}>.0084 .
+\]
+Use $Z>4.68$, $X<180$, and monotonicity of $Z^2/(Z-.99)$
+on this range. Each other cost before scaling has derivative in
+absolute value at most $1.35/\mu$, by putting $v=-\log U$
+and using $s-2U\ge\mu/v$, $v^3 e^{-v}<1.35$.
+This extends across $s=0$. All other costs together vary at rate
+at most $.400\cdot1.35/(.70\cdot108)<.0072$.
+The total cost cannot be one at both ends. This proves that even
+with a repeat all highs have $s>6$, as required.
+
+\subsection*{An independent bound on the smallest scale}
+Here is a direct price test establishing part 3. In fact it applies
+to \emph{every} feasible law on $424$ columns at scales $a_j\ge a=.000396$,
+even allowing slack. Subtract $p\sum_j(r_j-1)$ from the row slope
+$2+\sum_j a_j h(r_j)$, where $p=.135$ is a common price here.
+This does not change the expected slope. Maximize the priced slope
+over the compact row set at fixed scales. As a function of $a_j\ph(r)$,
+a high contribution has strictly positive second derivative
+$(2\ph(r)+p/a_j)/(a_jr\log^3 r)$. Shifting cost between two highs
+would contradict maximality. Thus at most one high occurs.
+An all-low row has priced slope at most $2+424p$. Otherwise
+the high satisfies $1<H<500$ by the cost constraint.
+
+Set $G=(H-1)^2/\ph(H)\ge2$. Allowing $G$ per unit of slack
+instead of two bounds the priced slope by $G-p(H-1)$
+plus the sum over low entries of
+\[
+ a_j[(r-1)^2-G\ph(r)]+p(1-r)
+ \le a[1-G\ph(r)]+p(1-r).
+\]
+To replace the scale by $a$ first use the nonpositivity of the bracket,
+then $(r-1)^2\le1$. Maximizing the last expression gives
+$r=\exp(-p/(aG))$, so the whole row has priced slope at most
+\[
+ G-p(H-1)+423\{p+a[1-G+G\exp(-p/(aG))]\}<69.946<B.
+\]
+For the strict numerical comparison, the expression increases with
+$G$ at fixed $H$ since $423a<1$, and $G$ increases with $H$.
+On each closed subinterval of $[1,500]$, use $G$ at the right
+endpoint and use the left endpoint in $-p(H-1)$. The rational
+program \texttt{scale.py} uses the logarithm bounds of
+\texttt{crossover.py} and the reciprocal degree-16 Taylor sum for
+$\exp(-x)$ as an upper bound for $x\ge0$. It proves the inequality
+on 2,698 subintervals and also checks the numerical constants of
+Sections 4--5. This contradicts the permutation lower bound.
+This upper bound is uniform over all such laws and all such scales.
+
+\section{Certifying the pair comparisons}
+We give details of the finite certificate for Lemma~\ref{pairs}.
+The files \texttt{pair.cpp}, \texttt{slack.cpp} and \texttt{tail.cpp}
+use binary64 intervals with MPFR-directed operations, including logarithms
+and exponentials. Floating-point proposals do not certify a root.
+For $s\ge6$ the map $u\mapsto\exp((2u-2-\lambda)/s)$ contracts on
+$[0,1]$ with constant at most $1/3$. Thus a residual times $3/2$
+bounds the error. This gives verified low intervals even for underflow
+of an exponential proposal.
+
+\paragraph{Interpolation.}
+For each fixed price,
+\begin{align*}
+ \Delta_\lambda&=H-u,\quad
+ \Delta_{\lambda\lambda}=(2-s/H)^{-1}+u/(s-2u)>1/2,\\
+ \Delta_s&=\ph(H)-\ph(u),\qquad
+ \Delta_{ss}=\frac{\log^2 H}{2-s/H}+
+             \frac{u\log^2 u}{s-2u}.
+\end{align*}
+In the first comparison the kernel is convex in $t$. In the second,
+replace $(t-B)W(\lambda,2)+bW(\lambda,t)$ by the nonnegative part of
+\[
+ K=(t-B)(\lambda-1)+bW(\lambda,t)+e_0(t-B)_+ .
+\]
+This is convex in $t$ as well. Use $e_0=.20$ on $s\le50$, and
+$e_0=2^{-40}$ on $s\ge50$, allowing the first bound at the shared
+endpoint when checking the left interval. Indeed $U(\lambda,2)<.1$
+for $\lambda\ge3$ by the entry equation, and $U\le e^{-50}$ for
+$\lambda\ge100$. Both surrogate checks allow every $\lambda\ge3$,
+so there is a fixed price domain on each slab.
+
+For the resulting nonnegative function $J$ at fixed $\lambda,t$ the
+dependence on $s$ is a squared affine function divided by $\Delta$,
+up to a nonnegative factor. Hence
+$J''\ge-J\Delta_{ss}/\Delta$ by completing a square.
+For lower endpoints $s_0\ge6,10,20,50$ respectively take
+$z_0=1.1,1.4,1.8,2.3$. Then $H>z_0s$ by testing the entry equation
+at $z_0s$ (the price divided by $s$ decreases with $s$ there).
+Using $\Delta\ge H(H-s)$, $\log H\le2H/s$, and
+$u\log^2u\le4/e^2$, we obtain
+\[
+ \frac{\Delta_{ss}}{\Delta}\le
+ C=\frac{4/(2-1/z_0)+1/((s_0-2)z_0^2)}{s_0^2(1-1/z_0)}.
+\]
+For interval width $h$ put $\epsilon=Ch^2/8$.
+Linear interpolation errs upwards by at most $\epsilon\sup J$.
+Convexity in $t$ handles the other coordinate. Thus if $D_0$
+is the largest corner upper bound, the supremum is at most
+$D_0/(1-\epsilon)$ and the error above bilinear interpolation
+is at most $D_0\epsilon/(1-\epsilon)$. The same corner estimates
+work for every fixed price, hence for its supremum.
+
+The right side of \eqref{sat} is bilinear on each slab. At a jump
+use the coefficient of the entire slab including its endpoints.
+Both adjacent slabs are checked. In \eqref{slack} the term
+$xg(s)(B-t)$ can fall below its interpolant by at most
+$h[g(s_1)-g(s_0)](B-t)_+/4$ on $[s_0,s_1]$ of width $h$.
+Apply the symmetric correction too. Starting with the knots listed
+in the programs, split a rectangle if its smallest corner margin
+does not exceed the sum of these errors. The sole central exception
+in the saturated test is proved separately below.
+
+\paragraph{The saturated corner maximum.}
+For $t\ge6$, write $z=1-U(\lambda,t)$. The elasticity
+$\lambda z'/z$ decreases because the inverse
+$\lambda=(t-2)z+t\sum_{n\ge2}z^n/n$ has increasing elasticity
+(the derivative in $\log z$ is the variance of the powers).
+Thus
+\[
+ \frac{W(\lambda,t)}{\lambda W_\lambda(\lambda,t)}
+   =\int_0^1\frac{z(v\lambda)}{z(\lambda)}\,dv
+\]
+increases. In contrast $A/\lambda=(H+u-s)/\lambda$ decreases.
+Indeed
+$\lambda H_\lambda-H+s=[s(3-\log H-s/H)-2]/(2-s/H)<0$
+since $H>s$ and $s(2-\log s)<2$.
+The derivative of $W/\Delta$ has sign
+$\operatorname{sgn}((1-U(\lambda,t))A-W)$.
+It changes from positive to negative exactly once (the two ratios
+tend respectively to $1$ and $1/2$ at infinity).
+The code brackets this root by strict directed signs, then uses
+$W/\Delta=(1-U(\lambda,t))/(H-u)$ there.
+
+\paragraph{The central square.}
+For $|s-B|,|t-B|\le.01$ put $p=s-B$, $q=t-B$ and
+\[
+ D=s-d_*q-.00115p^2+.00080q^2-.000135pq .
+\]
+We prove $M(s,t)\le D$, strictly off the center.
+The peak lies in $|\lambda-\lambda_*|\le.25$.
+Indeed the score $(1-U(\lambda,t))A-W(\lambda,t)$ vanishes at the
+center. The code verifies by derivative bounds that the change in
+price to either face dominates all variation in $s,t$.
+The high lies in $[423-.25,423+.25]$ on this box by the entry equation.
+For $c\Delta D-s^2 W(\lambda,t)$, value and gradient vanish at the
+center by $H=r$, $u=l$, $s=t=B$, $\Delta_s/\Delta=1/B$,
+$W(\lambda_*,B)=c\Delta/B$ and the definition of $d_*$.
+The function \texttt{center} verifies positive definiteness of its
+Hessian on the box. In order $(s,t,\lambda)$ the last diagonal
+entry exceeds $6.12$, and the first diagonal entry and determinant
+of the remaining Schur complement exceed $6.53$ and $46.56$.
+Adding the two bounds $D$ proves \eqref{sat}, using
+$2|pq|\le p^2+q^2$ and $|\beta(B)+.000135|<.00035$.
+The unique peak specifies the price in the equality case.
+
+\section{Certifying the slack corners}
+Fix $s,t$ at a corner. We need an upper bound $\xi$ for $K/\Delta$
+on $\lambda\ge3$. At a trial high with price $\lambda_0$ and gap
+$\Delta_0$, use the global lower bound
+\[
+ \Delta(\lambda)\ge D_0(\lambda)=
+ \Delta_0+(H_0-u_0)(\lambda-\lambda_0)
+                   +(\lambda-\lambda_0)^2/4 .
+\]
+For $v=U(\lambda,t)$ the derivatives are
+$K'=y-bv$, $K''=bv/(t-2v)$, with $K''$ decreasing.
+Thus the second divided difference of
+$F=\xi D_0-K$ about $\lambda_0$ is increasing in the other point,
+by the integral Taylor formula. Write $p=F(\lambda_0)$,
+$q=F'(\lambda_0)$. At a left point $z<\lambda_0$ form
+\[
+ \gamma=\frac{F(z)-p+q(\lambda_0-z)}{(\lambda_0-z)^2}.
+\]
+On $[z,\infty)$ the quadratic with coefficients $p,q,\gamma$
+in $\lambda-\lambda_0$ is a lower bound. The code requires
+$p,\gamma>0$ and $4p\gamma>q^2$. The upper endpoint for $(t-B)_+$
+in $K$ is a constant in this calculation.
+
+If $z>3$, the residual interval is covered by subdividing in $H$.
+On each price segment use the chord of $K$ above it and the
+left tangent of $\xi\Delta$ below it. A segment straddling $3$
+uses direct intervals on the permitted part. A fallback uses this
+same method through $H=s+2y/\xi$, after which
+$K\le y\lambda\le2yH$ and $\Delta\ge H(H-s)$ suffice.
+Indeed $W(\lambda,t)\le\lambda-1$ since
+$(t-2)(1-v)\ge(t-2)\lambda/(t+\lambda)\ge1$.
+All proposals are checked to have $\xi>0$, $H_0>s$ and
+$\lambda_0>3$. The code returns a bound for the nonnegative part
+because $\xi$ is positive.
+
+\section{Infinite tails and replay}
+It remains to consider $\max(s,t)\ge16384$. Put $z=H/s>1.09$.
+Both $M(s,t)/s$ and $N(s,t)/(xy)$ are bounded, respectively, by
+\[
+ \frac{(f(s)/s)^2}{c}D_s(z),\qquad
+ \frac{1-2/s}{c_0}D_s(z),\qquad
+ D_s(z)=\frac{(2z-\log(sz)-2/s)_+}{z(z-1)} .
+\]
+Use $W\le\lambda$, $K\le y\lambda$ and $\Delta\ge H(H-s)$.
+The program \texttt{tail.cpp} verifies that both bounds are below $.585$
+for $s\ge16384$, by replacing $\log(sz)$ by $\log(16384z)$ and dropping
+$2/s$. For $6\le s\le16384$ it checks
+\[
+ M(s,t)<.69s+1700,\qquad
+ N(s,t)/(xy)<2+.14(b/x-1)-g(s)-.585 .
+\]
+These are bounds on the displayed scalar majorants. The program
+bisects closed intervals for $z$ through $40$ and uses $2/(z-1)$
+thereafter. All inequalities are uniform in $t$.
+
+Take $t\ge16384$. In \eqref{sat} the right side is at least
+$.69(s+t)$. Indeed $d_*<.196$, $\beta(t)=0$, and the loss from
+$\beta(s)(s-B)(t-B)$ is at most $.056t$ by the slab constants.
+Since $.105\cdot16384>1700$ the two bounds suffice.
+In \eqref{slack} divide through by $xy$ and use $g(t)=.14$,
+$b/y-1\ge-1$. When both arguments exceed the cutoff,
+$2-.28>2\cdot.585$ suffices. This proves Lemma~\ref{pairs} and
+completes the proof of Theorem~\ref{main}.
+
+\paragraph{Verification record.}
+Run \texttt{sh replay.sh} in the source directory with a C++17
+compiler, pkg-config, MPFR, GMP and Python 3. The four C++ programs report the
+following counts. Margins are lower bounds in the program's own
+unnormalized inequalities, not margins in $K_1$.
+\[
+\begin{array}{lrrr}
+ &\text{leaves}&\text{corner tests cached}&\text{lower margin}\\\hline
+ \text{small high exclusion}&548&-&2\cdot10^{-6}\\
+ \text{saturated grid outside center}&5673&11322&2.2\cdot10^{-10}\\
+ \text{slack grid}&2424&4238&.0002769\\
+ \text{tail}&3217&-&.0000048
+\end{array}
+\]
+
+\paragraph{Quantitative comparison for the smaller family.}
+In fact if a maximizing law of $R(423)$ has slack, its slope is
+strictly below $69.94731$. In the second pair inequality and the
+smaller-count argument alone replace $B$ throughout by $69.94731$,
+also adjusting $b$ and $c_0$. The small-entry exclusion is independent
+of the comparison value. With \texttt{TIGHT\_SLACK} the same code
+verifies $2{,}672$ rectangles using $4{,}520$ cached corner checks
+and repeats the $3{,}217$ tail checks. The respective lower margins
+exceed $.0000021$ and $.0000039$. This leaves a gap greater than
+$.00003628$ to the larger permutation witness under the stated
+slack hypothesis. The saturated comparison still uses exactly $B_{424}$.
+
+\paragraph{Open cases.}
+At 425 a strict improvement requires a saturated optimizer with
+a low row or a high at $s<6$. Both scale tests apply regardless of
+which obstruction occurs. At larger alphabet sizes the maximizing
+price and the pair inequalities would need new uniform estimates.
+The earlier proofs of failure below 425 and eventual equality do
+not imply monotonicity of the transition. These are working research
+results developed by Codex with independent AI checks for Willy
+Nilsson. Lean checks the abstract count and square argument and
+separate sign and contraction lemmas. The analytic estimates and
+the interval certificates remain outside that formalization.
+\end{document}

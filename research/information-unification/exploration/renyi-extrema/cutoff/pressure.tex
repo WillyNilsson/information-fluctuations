@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{How unequal would an optimizer have to be?\\[3pt]
+\large A finite restriction at the 425-symbol transition}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test the transition in the small-capacity order-two coefficient
+against changes in all the rare-output scales simultaneously.
+For any alphabet size from 422 onward, if an unrestricted optimum
+uses scales within a factor of $1.30$ of one another, then those
+scales coincide. If the unrestricted optimum at 425 exceeds $B_{424}$, every
+maximizing profile therefore has scale ratio above $1.30$. The argument combines a bound
+on repeated high entries with a comparison of the stationary equations.
+It does not settle the case of arbitrary disparities.
+\end{abstract}
+
+\section{Setting and claim}
+For a classical channel $W$ with at most $d$ inputs and outputs, a
+Shannon-capacity-achieving prior $p$ and output $q=pW$, let
+$A_1(d,C)$ maximize $\sum_{ij}p_iW_{ij}^2/q_j$ at capacity $C$ nats,
+omitting unused outputs. We consider
+$K_1(d)=\lim_{C\downarrow0}(A_1(d,C)-1)/C$.
+Use the finite profile model of \texttt{optimum.pdf}, Theorem 1.
+Here $K_1(d)=2+V$, where $V$ is the greatest gain
+\[
+  \E\sum_{j=1}^k a_j h(r_j),\qquad h(r)=(r-1)^2-2\ph(r),
+  \qquad \ph(r)=r\log r-r+1
+\]
+on at most $d$ rows with $0\le k\le d-1$, positive scales $a_j$,
+nonnegative ratios of mean one, and centered vectors in dimension
+$d-1-k$ whose squared lengths complete the costs $\sum a_j\ph(r_j)$
+to one. The scale of a rare output is its mass divided by capacity in
+the limit. All finite decimals in inequalities below are exact.
+
+\begin{theorem}
+For $d\ge422$, every maximizing profile with
+$\max a_j\le1.30\min a_j$ has equal scales. In particular, if
+$K_1(d)$ exceeds
+\[
+ \begin{cases}
+ E_{d-2},&422\le d\le424,\\
+ B_{d-1},&d\ge425,
+ \end{cases}
+ \quad B_n=\dfrac{n(n-2)}{(n-1)\log(n-1)},
+\]
+then every maximizing profile has $\max a_j/\min a_j>1.30$.
+Here $E_j$ is two plus the best gain with $j$ equal rare scales
+and costs at most one.
+\end{theorem}
+
+This is a necessary condition on global optimizers. It does not impose
+a scale constraint during differentiation and gives no conclusion
+about a constrained maximum on the boundary of that constraint.
+
+\paragraph{Reductions.}
+We use the growth and support theorem in \texttt{orders.pdf}, Theorem 4.
+A maximizer has $k=d-1$ (saturated) or $k=d-2$ (relaxed).
+Indeed a smaller count gives at most $R(k)<R(d-2)$ after dropping
+the vectors, where $R$ denotes the free-scale maximum with costs at
+most one. In the relaxed case the law after dropping the vectors
+attains $R(k)$. Reduce the weights at fixed scales to a maximizing law
+on at most $k+1$ distinct rows. This law must have slack. Otherwise it
+realizes the same optimum at $d-1$, contrary to strict growth.
+In the saturated case any finite law on the same cost surface can be
+reduced to at most $k+1=d$ rows. Thus we may use the compatible prices
+in Sections 2--3 of \texttt{exact-large.pdf}. Their proof requires only
+positive gain and nonconstant columns, not a dimension cutoff.
+A constant column in the saturated case can be deleted and the
+weights reduced to at most $k$ rows, contradicting strict growth.
+In the relaxation use strict growth of $R$ directly. In the relaxed case use Section 3 of
+\texttt{rigidity.pdf}, whose differentiation applies whenever there is
+slack. In both cases $k\ge420$ and $2+V\ge B_k$, by the permutation
+construction. The equal-scale answer in the theorem is from
+\texttt{crossover.pdf}.
+
+\section{Large entries and no repetitions}
+Write $S=\sum_j a_j$. Put $T>1$ such that $\min a_j\ph(T)=1$.
+Every ratio is at most $T$. Since $g(t)=(t-1)^2/\ph(t)$ is increasing,
+$B_k\le 2+V\le g(T)$. Here $B_k>.99k/\log k$ follows directly
+from its formula. For $k\ge420$,
+\[
+ g(.78k)<\frac{.78k}{\log k-1.25}<.99 k/\log k.
+\]
+We have used $\log(1/.78)<.25$ and $\log420>6.04$.
+Consequently $T>.78k$ and
+$S\le1.30k/\ph(T)<.35$, using
+$1.30/(.78(6.04-1.25))<.35$.
+
+Recall the row properties proved in the cited sections.
+Every column has a high (an entry above one), at most one per row.
+A high row has cost one and no supported entry equals one.
+There is just one low row in the relaxed case, and none when
+saturated, since $S<1$. At most one column can be high twice.
+Write $x,y$ for the least and greatest of \emph{all} high values
+and $w=\log x$, $r=y/x$. At each high $H$ in column $i$ we have
+$a_i\ph(H)\ge1-S$. Therefore
+\[
+ x\ge T(1-S)/1.30>.39k,\quad w>5.09,\quad 1\le r\le2
+\]
+by monotonicity of $\ph(H)/H$ above one.
+
+\paragraph{Multiplier convention.}
+Write $s=m+2$ on a row with multiplier $m$. Let
+$\lambda_i>0$ denote the price divided by $a_i$. A high satisfies
+\[
+ \lambda_i=2(H-1)-s\log H,\qquad \lambda_i<2(y-1).
+\]
+The latter inequality uses Section 3 of \texttt{exact-large.pdf}
+or nonnegativity of the relaxed multipliers. Each low ratio is
+$U=U(\lambda,s)$, the root in $(0,1)$ of
+$2(U-1)-s\log U=\lambda$ for $s>0$, and zero for $s\le0$.
+Put
+\[
+ W(\lambda,s)=h(U)-\lambda(U-1)-(s-2)\ph(U)
+             =\lambda+(s-2)(U-1)-(U-1)^2 .
+\]
+Thus $W$ denotes a scalar function from now on. The low row if
+present has $s=2$. In the saturated case a row with $s\le0$ must
+be a pure axis and high in a repeated column. There is at most one
+such row as the axis ratio is unique. By the cost constraint the
+highs of that column satisfy $H_{\rm small}\ge(1-S)H_{\rm large}$.
+Thus $(-s)_+\le2Sy/w<.276x$ there. Its mass is at most $1/x$.
+
+\paragraph{Preliminary lower bound for prices.}
+Balance and scale stationarity imply
+\[
+ \sum_{\rm low}p_\alpha W(\lambda_i,s_\alpha)
+ =\sum_{\rm high}p_\alpha(H-1)
+   \left[H-1-m_\alpha-\frac{\lambda_i}{H-1}\right].
+\]
+The weights $p_\alpha(H-1)$ sum to
+$\sum_{\rm low}p_\alpha(1-U)>0$ in this column.
+The bracket is bounded below by
+$(1-2/w)x-1-2y/(x-1)>.57x$.
+On a low entry $W\le(\lambda_i+2+(-s)_+)(1-U)$ since
+$h(U)\le0$ and $\ph(U)\le1-U$. Thus $\lambda_i>.28x$.
+For any singleton high column, every low root including the
+hypothetical low in the high row satisfies
+$1-U\ge1-\exp(-.28w/4)>.29$ since $s\le 2y/w$.
+The sum of low weights in the actual column is at least
+$.29(1-1/x)>.28$, using the high mass bound $1/x$.
+Consequently the weighted average of $(-s)_+$ on the low entries
+is at most $.276/.28$. On a repeated column it is zero.
+The preceding bracket estimate now gives $\lambda_i>.54x$
+for every column.
+
+\paragraph{Removing a repetition.}
+Between two highs in one column let
+$s(H)=(2H-2-\lambda_i)/\log H$. This is increasing with
+$s'(H)=(2-s/H)/\log H$. For any other column and $s>0$, put
+$v=-\log U$. Then $s-2U\ge\lambda_j/v$ since
+$1-U\ge vU$. Consequently
+\[
+ |\partial_s\ph(U)|=\frac{Uv^2}{s-2U}
+ \le\frac{v^3 e^{-v}}{\lambda_j}<\frac{1.35}{.54x}.
+\]
+The bound extends through $s=0$ by continuity, with derivative zero
+on the negative side. The total change in the other costs per unit
+$s$ is at most $.875/x$. The high cost has derivative at least
+\[
+ \frac{a_i\log^2 H}{2-s/H}
+ \ge \frac{.65}{2x(2+.276)}
+       \frac{5.09^2}{5.09-.99}>.89/x
+\]
+by $a_i\ph(H)\ge.65$ throughout. This contradicts equal total costs
+at both ends. Two identical highs in this column give identical rows,
+already merged. Thus all highs are singletons and have $s>0$.
+
+\section{Two scalar equations}
+From now on $i$ indexes a high column and its corresponding row.
+Write $H_i,Z_i=\log H_i,s_i,\lambda_i$ for the parameters, and
+$u_i=U(\lambda_i,s_i)$ for the hypothetical low. Define
+\[
+ P(\lambda)=\sum_\alpha p_\alpha W(\lambda,s_\alpha),\quad
+ Q(s)=s-2-V+\sum_j a_jW(\lambda_j,s),
+\]
+\[
+ F=2+\lambda-P/P',\quad J=sQ'-Q,\quad R_*=J/Q'.
+\]
+Here $P'=1-\E U>0$ and $Q'=1-\sum a_j\ph(U)\ge1-S$.
+The paired identities in \texttt{rigidity.pdf}, Section 4, with
+the actual contact $V$ in $Q$ as in \texttt{noslack.pdf}, give
+\begin{align}
+ A_i:=H_i+u_i-s_i&=P(\lambda_i)/P'(\lambda_i),&
+ P'(\lambda_i)&=p_i(H_i-u_i),\label{price}\\
+ Q(s_i)/Q'(s_i)&=A_i/L_i,&
+ L_i&=Z_i-1+2u_i/s_i .\label{cost}
+\end{align}
+Indeed replacing the high by its low root changes the priced value
+after subtracting the cost multiplier by $(H_i-u_i)A_i$ on either
+side, and $\ph(H_i)-\ph(u_i)=(H_i-u_i)L_i$.
+Substitution yields
+\begin{align}
+ s_i(Z_i-1)&=H_i-u_i-F(\lambda_i), \label{one}\\
+ s_i&=F(\lambda_i)+R_*(s_i)L_i. \label{two}
+\end{align}
+The second follows from $s_iL_i-A_i=s_i-F(\lambda_i)$.
+We also have
+\[
+ F(\lambda)=\frac{\E[s_\alpha\ph(U)+1-U^2]}{1-\E U}\ge1,
+ \qquad \bar s=\E s_\alpha=2+V .
+\]
+In particular $s_i/H_i\le1/(w-1)$ and
+$\lambda_i\ge(1-1/(w-1))H_i-2$.
+
+\section{Enclosing an arbitrary optimizer}
+The following estimates are written for a box
+$w\in[b,B]$, $r\in[c,C]$ with $b\ge5.09$, $1\le c\le C\le2$.
+Put $a=e^{-b}$, $z=b+\log c$, $Z=B+\log C$.
+Start with $S_0=.35$ and $f=0$ as bounds for $S$ from above and
+$F(\lambda_i)/x$ from below. Define
+\[
+ \sigma=\frac{C-f}{z-1},\qquad
+ l=1-\frac1{b-1}-2a+\left(1+\frac1{Z-1}\right)f,\qquad t=l/\sigma .
+\]
+By \eqref{one}, $s_i/x\le\sigma$, using that $(H-fx)/(\log H-1)$
+increases. The bound also includes the low row $s=2$ (if necessary,
+use $\sigma\ge2/x$ from the existence of a high with $s_i\ge\bar s$
+in the relaxed case). The entry equation gives $\lambda_i/x\ge l$.
+Throughout the rectangle of prices and multipliers every low root
+is thus at most $u=e^{-t}$. Write $\delta=(1+t)u$.
+
+We may tighten $S_0$ to $1/((1-u)(b-1))$ if smaller.
+In fact \eqref{price} gives $p_i\ge(1-u)/H_i$ and
+$a_i\le1/(H_i(w-1))$. Two necessary tests are
+\[
+ 420 e^{-B}(1-u)\le C,\qquad
+ c\left(1+\frac{\log c}{B-1}\right)
+   \le1.30\left(1+\frac{S_0\delta}{1-S_0}\right).
+\]
+For the first, $y\ge k(1-u)$ by summing the mass bounds.
+For the second, each $a_i(\ph(H_i)-1)$ lies between $1-S$ and
+$1-S+S\delta$ by the row costs. Take the quotient at $y,x$.
+
+\paragraph{Updating $f$.}
+Since $\ph(U)\ge1-\delta$, we have
+$F(\lambda_i)\ge(1-\delta)\bar s$.
+In the saturated case $x\le k$ by balance. Thus
+$f$ may be raised to $.99(1-\delta)/B$, using
+$\bar s\ge B_k>.99 k/\log k$ and monotonicity of $k/\log k$.
+For the relaxed case we have a row with slack and
+$V=\sum a_j W(\lambda_j,2)$. In that case
+\[
+ 2\le R_*(s)\le 2+\frac{S_0}{1-S_0}s t u
+ \qquad (\min s_i\le s\le\max s_i).
+\]
+Indeed $R_*-2$ is the sum of the low price losses
+$a_j[W(\lambda_j,2)-h(U)+\lambda_j(U-1)]$ divided by $Q'$.
+Each loss before scaling is between zero and
+$(s-2)(1-\ph(U))$ by the low maximum. More sharply it is at most
+$sU(-\log U)$: expanding at the two low roots $L=U(\lambda_j,2)$
+and $U\ge L$ gives
+$(s-2)U(-\log U)+L(2-L)-U(2-U)$.
+Here $t\ge1$, so $U(-\log U)\le t u$.
+
+On the row with high $y$, $L_i\le Z-1+u$. Put
+$e_0=1-S_0tu(Z-1+u)/(1-S_0)$. When $e_0>0$,
+\eqref{one} and \eqref{two} give
+\[
+ \frac{F(\lambda_i)}x\ge
+ f_y=\frac{e_0(c-a)-2a(Z-1+u)(Z-1)}{Z-1+e_0}.
+\]
+Use $F\le(\bar s+1)/(1-u)$ to raise $f$ if possible to
+$(1-\delta)((1-u)f_y-a)$. Repeating these tests keeps every candidate.
+
+\section{Proving equality}
+On surviving boxes we have $t\ge3$, $l>.7$, so $u<.05$.
+All $s_i>2$. Indeed $\bar s\le 2x/(w-1)$ and
+$F\le(\bar s+1)/(1-u)<.54x$. Equation \eqref{one}
+now gives the claim, using $H_i\ge x>163$.
+On a segment containing all the multipliers and prices set
+\[
+ g_0=1-2uta/l,\quad
+ A=\frac1{2-1/(b-1)},\quad
+ f'_*=\frac{tu}{(1-u)g_0},
+\]
+\[
+ D_\lambda=\frac{AZ-1+t^2u a/(g_0 l)}{1-A-f'_*},\qquad
+ D_H=A(D_\lambda+Z).
+\]
+The denominators are positive as checked below. For $v=-\log U\ge t$,
+$1/s\le v/\lambda$, so $1-2U/s\ge g_0$.
+Here and below $v^j e^{-v}\le t^j u$ for $0\le j\le3$.
+We have $0\le F'=P P''/(P')^2\le f'_*$ since
+$P/P'\le\lambda$ for $s_\alpha\ge2$ and
+$P''=\E[U/(s_\alpha-2U)]$.
+
+For any pair of columns the entry equations yield
+$\Delta H=A_1(\Delta\lambda+Z_1\Delta s)$ for some
+$1/2\le A_1\le A$, $w\le Z_1\le Z$: integrate the differential
+of $\lambda=2H-2-s\log H$ on the straight segment in $(H,s)$,
+where $s/H\le1/(w-1)$. Likewise
+$\Delta u_i=-a_1\Delta\lambda+a_2\Delta s$ with $a_1,a_2\ge0$,
+$a_2\le t^2 u a/(g_0 l)$ by differentiating $U$ on the
+$(\lambda,s)$ segment. Taking differences in
+$H+u_i-s=\lambda+2-F$ gives
+\[
+ |\Delta\lambda|\le D_\lambda|\Delta s|,\qquad
+ |\Delta H|\le D_H|\Delta s|.
+\]
+It remains to show that the span of $s_i$ vanishes.
+
+\paragraph{The saturated case.}
+At the largest high-row $s_i$ we have $J(s_i)\ge0$, and at the
+smallest we have $J(s_i)\le0$. To see this, at fixed $\lambda$
+the function $W/(1-U)$ decreases with $s\ge2$. For $v=-\log U$,
+$z_0=1-U$, the negative derivative times $z_0^2(s-2U)$ equals
+\[
+ s(z_0^2-Uv^2)+U z_0((1+U)v-2z_0)\ge0
+\]
+by $2\sinh(v/2)\ge v$ and the elementary logarithm inequality.
+Since $P/P'$ is an average of these quotients, at the largest $s_i$
+we have $A_i(1-u_i)\ge W(\lambda_i,s_i)$. Equivalently
+$(H_i-1)(1+u_i)\le s_i Z_i$ by expansion. By
+$s_i=2(H_i-u_i)/\log(H_i/u_i)$ this says
+\[
+ \frac{H_i+1}{H_i-1}\log H_i
+ \ge \frac{1+u_i}{1-u_i}\log(1/u_i).
+\]
+Monotonicity of $v\coth(v/2)$ gives $H_i u_i\ge1$.
+Thus $s_iL_i-A_i=s_i\log(H_i u_i)/2\ge0$.
+Equation \eqref{cost} gives the sign of $J$. Reverse all inequalities
+at the other extreme.
+
+We have $J'=sQ''\le S_0 t^2u/g_0$ by the low derivative formula.
+Subtract \eqref{two} at the two extreme multipliers. Since $J$
+has the indicated signs, the span of $s_i$ is at most itself times
+\begin{equation}\label{factor}
+ f'_*D_\lambda+(Z-1+u)\frac{S_0}{1-S_0}\frac{t^2u}{g_0}.
+\end{equation}
+
+\paragraph{The relaxed case.}
+Here $Q(2)=0$ and $0\le Q/Q'\le s$ because $R_*\ge2$ and $Q'>0$.
+Thus $0\le R_*'=Q Q''/(Q')^2\le S_0 t^2 u/((1-S_0)g_0)$.
+The differences of $L_i$ are at most
+\[
+ \left(D_H+\frac{2t^2u a}{g_0 l^2}(D_\lambda+t)\right)
+ |\Delta s|/x .
+\]
+Indeed $\partial_\lambda(2U/s)=-2U/[s(s-2U)]$ and
+$0\le\partial_s(2U/s)\le2Uv/[s(s-2U)]$ when $v\ge3$.
+Apply the product rule for finite differences in \eqref{two}.
+It suffices to add to \eqref{factor} the quantity
+\begin{equation}\label{extra}
+ \left(2a+\frac{S_0}{1-S_0}tu\sigma\right)
+ \left(D_H+\frac{2t^2u a}{g_0l^2}(D_\lambda+t)\right).
+\end{equation}
+
+\paragraph{Finite check.}
+For $5.09\le w\le12$ and $1\le r\le2$, the companion
+\texttt{pressure.py} covers the rectangle by closed boxes with widths
+$.05$ and $.02$, starting from the left endpoints. It performs eight
+iterations of the bounds in Section 4, skipping boxes contradicted by
+either necessary test. Each iteration computes $t,u$ before tightening
+$S_0$ and $f$. Previously computed valid bounds can still be used with
+the tightened ones. For both branches, all remaining factors are
+strictly less than one:
+\[
+\begin{array}{lrrrr}
+ &\text{mass exclusion}&\text{ratio exclusion}&\text{contraction}
+ &\text{largest upper bound}\\ \hline
+ \text{saturated}&448&4794&1708&.705659\\
+ \text{relaxed}&447&4804&1699&.832120
+\end{array}
+\]
+The implementation uses rational arithmetic with outward rounding.
+For logarithms it imports the series enclosures in
+\texttt{crossover.py}. For $0\le q\le16$, it sums the Taylor series
+of $\exp(q/16)$ through degree ten. The remaining tail is below
+$1/30000000$ by geometric summation. Taking the reciprocal sixteenth
+power with directed endpoints encloses $\exp(-q)$.
+
+\paragraph{Infinite range.}
+For $w\ge12$ use the same estimates with the actual $w$,
+$Z=w+\log 2$, $\sigma=2/(w-1)$,
+$l=.90$, $t=.45(w-1)$, $u=e^{-t}$, $a=e^{-w}$.
+These bounds already hold with $f=0$. We have
+$u<.0071$, $g_0>.999$, $A\le.524$, $f'_*\le1.02tu$,
+$D_\lambda\le1.30w$, $D_H\le1.25w$, and
+$S_0/(1-S_0)\le1.21/w$ by the mass bound.
+Consequently \eqref{factor} plus \eqref{extra} is at most
+\[
+ 1.33wtu+1.3t^2u+1.30w(2a+2.7tu/w^2)<.85.
+\]
+For these estimates use $Z\le1.06w$ and
+$2t^2u a(D_\lambda+t)/(g_0l^2)<.05w$.
+Every term in the upper bound decreases from $w=12$.
+
+In both branches all the high-row multipliers are therefore identical.
+The difference inequalities give identical prices and highs.
+All low entries on the high rows agree. The cost equations force
+equal scales since the high cost is larger than the low cost.
+The preliminary weight reduction did not change those scales.
+This completes the proof.
+
+\paragraph{Status.}
+This is a computer-assisted written argument, developed by Codex
+for Willy Nilsson, using the earlier profile and price results.
+The scale-ratio exclusion has not been formalized in Lean.
+It places a restriction on optimizers and does not settle the
+unrestricted transition.
+\end{document}

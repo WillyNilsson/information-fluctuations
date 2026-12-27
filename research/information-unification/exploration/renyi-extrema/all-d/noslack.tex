@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{Removing the slack hypothesis\\[2pt]
+\large A sharp comparison against all designs with fewer rare outputs}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the rigidity argument to exclude fully binding maximizers
+of the relaxation. This gives an explicit construction outperforming
+all designs with fewer rare outputs for sufficiently large alphabets.
+It also bounds the remaining uncertainty in the unrestricted order-two
+slope by $(2+o(1))\log^2 d/d$.
+\end{abstract}
+
+\section{Statement}
+The notation follows \texttt{rigidity.pdf}. We use its first four sections
+and both theorems in \texttt{crossover.pdf}. In particular,
+$K_1(d)$ is the small-capacity slope of the order-two likelihood
+moment in the classical model at a Shannon-optimal prior. In the
+limiting profile problem, $R(k)$ maximizes the gain above two on $k$
+rare columns with positive freely chosen scales, means one and
+row costs at most one. The corresponding slope with equal scales is $E_k$.
+Write $B_n=n(n-2)/((n-1)\log(n-1))$.
+
+\begin{theorem}
+For all sufficiently large $k$, every optimizer of $R(k)$ has a row
+of cost strictly below one, and has equal scales. Thus
+\[
+ 2+R(k)=E_k=B_k+(2+o(1))\frac{\log^2 k}{k}.
+\]
+In particular, for $n=d-1$ sufficiently large,
+\[
+ \boxed{\quad 2+R(n-1)=E_{n-1}<B_n\le K_1(n+1)\le E_n.\quad}
+\]
+The lower bound $B_n$ exceeds the optimum with at most $n-1$ rare
+outputs by $(1+o(1))/\log n$.
+\end{theorem}
+
+The interval in the display has width asymptotic to $2\log^2 n/n$
+between $B_n$ and $E_n$. Neither an explicit threshold for the
+unrestricted comparison nor equality at $B_n$ follows from this argument.
+
+\section{The equations without a slack contact}
+Suppose to the contrary that there are arbitrarily large $k$ with
+an optimizer all of whose rows have cost one. Reduce the law to at
+most $k+1$ distinct positive-mass rows by the weight argument in
+\texttt{rigidity.pdf}. Write $V=R(k)\sim k/\ell$ and $\ell=\log k$.
+We use compatible prices and multipliers as proved in the accompanying
+\texttt{price-extension.md}. Briefly, applying the multiplier rule
+to the entries, weights and scales with additional zero-mass test
+rows forces both scale stationarity and the supporting inequalities.
+Compactness gives one choice valid on all rows, even when the
+original rows do not span the ambient affine space.
+
+The shape argument in \texttt{orders.pdf}, Theorem 4, applies. All
+prices $\lambda_j$ are positive. No entry equals zero or one, at
+most one entry per row is high (above one), and each column has at
+least one high entry. At most one column can be high twice. A row
+with no high entry is called low. The multipliers $m_\alpha$ are
+nonnegative, $\sum_\alpha p_\alpha m_\alpha=V$, and all the entry
+and scale equations of Section 3 of \texttt{rigidity.pdf} hold.
+Greek indices label rows. Roman indices label columns.
+
+Define $L_j,u,b_j,D_j,U,W$ as in that proof, now with $L_j=U(\lambda_j,0)$
+a hypothetical low value. Write
+\[
+ \Omega=V-\sum_j a_j b_j .
+\]
+We do not assume its sign. For a row high at $i$ write
+$H=r_{\alpha i}$, $Z=\log H$, $m=m_\alpha$,
+$u=U(\lambda_i,m)$, and $\epsilon=mZ-H+2$.
+The contact formula becomes
+\begin{equation}\label{omega}
+ a_i H\epsilon=\Omega+a_iL_i(2-L_i)+
+ \sum_{j\ne i}a_jD_j(U(\lambda_j,m)).
+\end{equation}
+Replacing the high entry by one is feasible for the relaxation.
+The supporting inequality gives $h(H)-\lambda_i(H-1)\ge0$.
+Since this expression equals $H\epsilon-1+\lambda_i$ and
+$\lambda_i\le h(H)/(H-1)< H-1$, we have
+\begin{equation}\label{lower}
+ \epsilon\ge-1,\qquad (H-3)/Z\le m<2H/Z,\qquad m<H-1.
+\end{equation}
+At a low row the quantities $\lambda_j$ are the same but its multiplier
+need not vanish.
+
+Use $P(\lambda)=\sum_\alpha p_\alpha W(\lambda,m_\alpha)$ and
+$Q(m)=m-V+\sum_j a_j W(\lambda_j,m)$. For every column with a
+unique high entry, the paired identities of \texttt{rigidity.pdf},
+Section 4, hold unchanged with these definitions. Indeed the column
+sum replaces one high entry, and the row sum subtracts the actual
+contact value $V$. In particular
+\begin{align}
+ \lambda_i&=H-2Z-\epsilon,\nonumber\\
+ m&=2Z-2+\epsilon+u+\Lambda(\lambda_i),
+ \qquad \Lambda=\lambda-P/P', \label{pair}\\
+ \epsilon&=\frac{2-m}{2+m}u+\Theta(m)
+          \left(Z-1+\frac{2u}{2+m}\right),
+ \qquad \Theta=m-Q/Q'. \nonumber
+\end{align}
+The last equation is used only when $Q'>0$. The formula for $\Lambda$
+is unchanged, while
+$\Theta=(\Omega+\sum_j a_jD_j(U(\lambda_j,m)))/Q'$.
+
+\section{Large entries and repetitions}
+Let $H_i$ be the largest high entry in column $i$, and $p_i^+$ the total
+mass of rows high there. The deletion bound in Section 2 of
+\texttt{rigidity.pdf} gives
+\[
+ (1-o(1))/\ell\le v_i\le p_i^+ h(H_i)/\ph(H_i),\qquad
+ a_i\le1/\ph(H_i),\qquad a_i b_i=O(1).
+\]
+Here $h/\ph$ increases on the high branch, and the final bound follows
+from $\lambda_i\le h'(H_i)$. A sharper form, summing over high entries,
+is
+\[
+ v_i\le a_i\sum_{\alpha:\,r_{\alpha i}>1}p_\alpha r_{\alpha i} H_i
+ \le a_i H_i\le H_i/\ph(H_i).
+\]
+Thus $\log H_i\le(1+o(1))\ell$ for $H_i\ge k^{.90}$. Also
+$1/H_i\le(1+o(1))p_i^+/\beta$ if $H_i\ge k^\beta$,
+$\beta=.90,.99$, by the first bound. As in that proof,
+\begin{equation}\label{sizes}
+ \sum_{H_j< k^\beta}a_j b_j=O(\ell k^\beta),\qquad
+ \sum_{H_j\ge k^{.90}}a_j\le1.26/\ell .
+\end{equation}
+There are $O(\ell k^\beta)$ columns below each cutoff.
+
+\paragraph{No two large highs in one column.}
+On any row high at $H\ge k^{.98}$, we have
+$m\gg k^{.98}/\ell$ by \eqref{lower}. Put
+$C_i(m)=\sum_{j\ne i}a_j\ph(U(\lambda_j,m))$.
+Since $m\ph(U)\le b_j$, \eqref{sizes} gives $C_i(m)=O(1/\ell)$.
+Thus $a_i\ph(H)=1-O(1/\ell)$. Two such high entries in the same column
+would have ratio tending to one. Between them use
+\[
+ m(H)=\frac{2(H-1)-\lambda_i}{\log H}-2,\qquad
+ m'(H)=\frac{2\ph(H)+\lambda_i}{H\log^2 H}=O(1/\ell)>0 .
+\]
+Here the order bound uses $\lambda_i< H$ at the smaller endpoint.
+Throughout the interval $m(H)\gg H/\ell$, and
+$C_i(m)=O(1/\ell)$ by monotonicity. Since
+$U\log^2 U\le2\ph(U)$ on $[0,1]$ (differentiate the difference),
+\[
+ 0\le-C_i'(m)\le2C_i(m)/m=O(1/H).
+\]
+Consequently $a_i\ph(H)+C_i(m(H))$ has strictly positive derivative.
+Its first term has derivative asymptotic to $1/H$ and the second
+has derivative $O(1/(H\ell))$. Both endpoints cannot have cost one.
+Coincident highs give the same multiplier and all the same low entries,
+contrary to distinct rows.
+
+\paragraph{Controlling the missing contact.}
+Call a column regular if $H_i\ge k^{.99}$. Testing the low row
+$L_j$ on regular columns and one elsewhere is feasible by \eqref{sizes}.
+Hence $\Omega\ge-O(\ell k^{.99})$. If there is a low row then
+$\Omega\le0$. If any row has its high $H<k^{.99}$, all other
+contributions are bounded by $a_j b_j$, and
+$\Omega\le a_i h(H)\le h(H)/\ph(H)=O(k^{.99})$. In either case
+\begin{equation}\label{small}
+ |\Omega|=O(\ell k^{.99}).
+\end{equation}
+
+On the largest high in any regular column satisfying \eqref{small},
+the argument in Section 5 of \texttt{rigidity.pdf} now gives
+$\epsilon\le .47 m+o(V)$, since $1/(a_iH_i)\sim Z$ and the
+new term is $O(\ell^2 k^{.99})=o(V/\ell^A)$ for every fixed $A>0$.
+If the same column also has a high $H'<k^{.98}$ in that same column,
+its contact gives the stronger upper bound $\Omega\le O(k^{.98})$.
+Thus $\epsilon\le(.47+o(1))m$ on the largest high, since
+$m\gg k^{.99}/\ell$. Equation $\lambda_i=H_i-2Z-\epsilon$
+holds for every high by the entry equation. It gives
+$\lambda_i\sim H_i$, contradicting $\lambda_i<H'$.
+Together with the exclusion of two large highs, this shows that every
+regular column has just one high.
+
+\section{Exclusion of small or low rows}
+Suppose there is a low row or a row with high below $k^{.99}$.
+For a low row we still need control of its multiplier. All its
+entries are low roots, so saturation and $m\ph(U)\le b_j$ give
+\[
+ m\le O(\ell k^{.90})+1.26m/\ell,\quad
+ m=O(\ell k^{.90})=o(V)
+\]
+by \eqref{sizes}. All rows with small highs have $m=o(V)$ by
+\eqref{lower}. On regular rows \eqref{pair} holds and
+$P'(\lambda_i)=p_i^+(H_i-u_i)\ge .98$ eventually. Thus
+\[
+ \epsilon\le .47 m+o(V),\quad
+ \Lambda(\lambda_i)\le(V+1)/.98,\quad m\le2.1V
+\]
+eventually. At least $.3$ of the mass then has multiplier at least
+$V/2$, forcing $\lambda_i>V$ on every regular column as in Section 5
+of \texttt{rigidity.pdf}. In particular $U(\lambda_i,m_\alpha)
+\le e^{-.45}$, hence $\Lambda(\lambda_i)\gg V$.
+By \eqref{lower} and \eqref{pair}, $m\gg V$. Now $H_i\asymp k$,
+$\lambda_i\sim H_i$, and all low roots in regular columns are
+$O(k^{-\delta})$ for some $\delta>0$.
+
+For any fixed $A>0$, \eqref{small} and \eqref{omega} therefore
+give $|\epsilon|=o(V/\ell^A)$ on regular rows. Indeed the maximum
+contribution before dividing by $a_iH_i$ is $O(\ell k^{.99})$
+from small columns and $O((1+k^{1-\delta})/\ell)$ from regular ones,
+as in Section 5 of the companion proof. Thus
+$m=V+o(V/\ell^A)$ on regular rows by \eqref{pair} and
+$\Lambda=V+1+o(V/\ell^A)$. All other rows combined have mass
+$\rho=o(\ell^{-A})$ by $\E m=V$.
+
+For any irregular column $j$, sum balance over all its high entries.
+The mean excess above one on these entries is at most
+$\rho+O(k^{.99}/V)$ since $\lambda_j\le2k^{.99}$ and on regular
+rows $1-U(\lambda_j,m)\le(\lambda_j+2)/(2+m)$. Their total mass is
+at most $\rho$. The bound $h(H)/\ph(H)=O(H)$ for each high then gives
+$v_j=o(\ell^{-2})$, contradicting deletion. If there are no irregular
+columns, the sum of all scales is at most $1.26/\ell<1$. This excludes
+a binding low row. Regular columns cannot have a second high, so
+the case under consideration is impossible.
+
+\section{All rows regular}
+There are now exactly $k$ high rows with distinct high columns.
+In particular $\Omega\ge0$. At the smallest high $H_i\le k$
+by balance and total mass. From \eqref{pair}, $\Lambda\ge0$ and
+\eqref{omega},
+\[
+ 0\le\Omega\le a_iH_i\epsilon_i\le a_i H_i m_i=O(V/\ell),
+\]
+where $m_i<2H_i/Z_i$ and $a_i H_i=O(1/\ell)$.
+The previous bound on $\epsilon$ now reads
+$\epsilon\le .47m+O(V)$ on every row. It follows that
+$m=O(V)$ everywhere by \eqref{pair}.
+
+In fact the preceding argument gives $m\asymp V$ uniformly, with
+the following modification for a possibly larger upper constant.
+Choose the smallest high, giving $\Omega\le (2+o(1))k/\ell^2$
+since $H/\log^2 H$ is eventually increasing.
+Therefore $\epsilon\le .47m+(2+o(1))V$, which gives $m\le6V$
+eventually. At least $1/11$ of the mass has $m\ge V/2$.
+Here $P'(\lambda_i)\ge .98$ and $(1/11)e^{-1.5}>.02$,
+so $\lambda_i>V/2$ by the lower bound for $U$.
+Thus $\Lambda(\lambda_i)\ge V\ph(e^{-.08})$ for large $k$.
+It follows as before that $m\asymp V$, $H_i\asymp k$ and
+$\lambda_i\sim H_i$ on every row.
+
+Repeat the contraction of Section 6 of \texttt{rigidity.pdf} on the
+same rectangle. There is no low row now. The derivative estimates for
+$P,Q$ are unchanged and $Q(0)=-\Omega$, so $|Q|=O(V)$ there. The
+only change of order is $\Theta=O(V/\ell)$, which gives
+$\Theta/H=O(\ell^{-2})$. The bounds for every other partial derivative
+of the right side for $\epsilon$ in \eqref{pair} are still
+$o(\ell^{-2})$. Consequently the differences of $m$ and $\epsilon$
+are $O(\ell^{-2})N$ instead of $o(\ell^{-2})N$. This is sufficient
+since $|\Delta H|\le O(\ell)|\Delta m|+O(V/k)N+|\Delta\epsilon|=o(N)$
+for $N=\max(|\Delta H|,|\Delta\lambda|,|\Delta m|)$. Again $N=0$,
+and all scales are equal.
+
+The profile is now saturated with $k$ equal scales, of value at most
+$B_k$ by \texttt{crossover.pdf}, Section 4. Yet the relaxation attains
+at least $E_k>B_k$ for large $k$ by Section 5 of that same note.
+This contradiction proves that every optimizer has slack.
+Applying \texttt{rigidity.pdf} gives equal scales.
+The final bounds of the theorem follow from the permutation construction
+and $K_1(n+1)\le 2+R(n)$.
+
+\paragraph{Status.}
+Unpublished research proof. The supporting-price extension and the
+asymptotic estimates are written arguments outside the Lean packages.
+\end{document}

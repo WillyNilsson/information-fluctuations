@@ -1,0 +1,13 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Columns.low_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.signed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.signed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.low_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.multiplier_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.some_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.priced_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Columns.lean compiled and 11 axiom reports match Lean core.

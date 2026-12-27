@@ -1,0 +1,36 @@
+\section{From fixed prior to sharp slopes}\label{equalcost}
+
+
+Fix \(0<\alpha\le4,\ \alpha\ne1\). For each fixed prior the upper value is strictly concave as a function of feasible capacity, including zero and the noiseless endpoint when feasible. Mixing two channel laws with a revealed independent choice preserves the same prior and mixes the two capacities and moments. The resulting posterior law has at least three points if the capacities differ, so the upper inequality is strict. The zero-capacity law is the single point \(p\). Hence the largest slope from \((0,1)\) occurs in the limit as capacity tends to zero.
+
+For every \(1/e<p<1/2\), \(G\) as above has a unique zero \(b_p>q\) beyond \(p\), by its curvature and \(G(1)=(-1-\log p)/p<0\). For \(a<p\) tending to \(p\), the equation
+\[
+ G(b)+(b-p)G(a)/(p-a)=0
+\]
+has a unique root \(b>q\) tending to \(b_p\). This follows by concavity above \(q\), negativity at one for \(a\) close enough to \(p\), and \(G(a)/(p-a)\to0\). Its two-node law has positive capacity tending to zero. The mass at \(b\) is \((p-a)/(b-a)\), and contributions from \(a\) to the row costs and to \(T_t-1\) are \(O((p-a)^2)\), since \(T_t(p)=1\) and \(T_t'(p)=0\). Thus the sharp slope for that prior is
+\[
+ \frac{pH_0^\alpha+qB_0^\alpha-1}{\varphi(H_0)},\qquad
+ H_0=b_p/p,\quad B_0=(1-b_p)/q,\quad
+ \varphi(H_0)=\varphi(B_0).
+\]
+For the uniform prior the slope is \(\alpha(\alpha-1)\) by the symmetric channel formula.
+
+Equivalently the sharp universal coefficient in \(M_\alpha\le1+K_\alpha C\) is
+\[
+ K_\alpha=\max_{0\le w\le\infty}
+ \frac{(1-B_0)H_0^\alpha+(H_0-1)B_0^\alpha-(H_0-B_0)}
+ {(H_0-B_0)\varphi(H_0)},\quad
+ H_0=\exp\left(1-\frac w{e^w-1}\right),\quad B_0=H_0 e^{-w}.
+\]
+The finite positive parameters are exactly the equal-cost pairs by taking \(w=\log(H_0/B_0)\). They correspond to \(p=(1-B_0)/(H_0-B_0)<1/2\) since \(\varphi(1-x)>\varphi(1+x)\) for \(0<x\le1\). Also \(p>1/e\) by the same curvature argument for \(G\) at the root \(b_p<1\). The endpoint limits are \(\alpha(\alpha-1)\) by Taylor expansion and \(e^{\alpha-1}-1\), respectively. The map from finite positive \(w\) to \(p\) is continuous and injective by uniqueness of the root of \(G\) above \(q\). Its endpoint limits are \(1/2\) and \(1/e\), so it is strictly decreasing. At order three the maximand simplifies to
+\[
+ K_3(w)=\frac{(H_0-1)(1-B_0)(1+H_0+B_0)}{1-H_0 w/(e^w-1)} .
+\]
+
+At order one the unnormalized slope is zero. For the normalized objective \(\mathbb E N_t\), the slope at fixed prior is obtained by subtracting \(t\) from the above fixed-prior coefficient and dividing by \(t^2\). At \(t=0\) the same two-node argument, applied directly to \(N_0\), gives
+\[
+ \lim_{C\downarrow0}\max_{\text{prior fixed}}
+ \frac{V+C^2}{2C}=
+ \frac{pH_0\log^2 H_0+qB_0\log^2 B_0}{2\varphi(H_0)} .
+\]
+This is also the limit of the normalized coefficient by differentiation at \(t=0\), using \(pH_0\log H_0+qB_0\log B_0=\varphi(H_0)\). The value for the uniform prior is one. No interchange of limits and maximization over priors is needed.

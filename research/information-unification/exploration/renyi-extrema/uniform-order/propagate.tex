@@ -1,0 +1,89 @@
+\section{Propagation to arbitrarily high orders}
+
+The following comparison is useful beyond the cardinality argument,
+since it applies separately at each output.
+
+\begin{lemma}\label{monotone}
+If a two-point random variable $R$ has mean one and
+$0\le R\le e$, the higher atom has probability at least $1/e$,
+and the law is nonconstant, then
+\[
+           \frac{\E R^{1+t}-1}{e^t-1}
+\]
+is strictly decreasing for $t\ge5/3$, except for the law on
+$\{0,e\}$, where it is constant.
+\end{lemma}
+
+\begin{proof}
+Write $\pi$ for the mass of the high atom, $A=1+(1-\pi)x/\pi$,
+$B=1-x$ for $0<x\le1$. First check the derivative at $t_0=5/3$.
+Set $d=1-e^{-t_0}$ and
+$f(r)=r^{1+t_0}(1-d\log r)$, with $f(0)=0$.
+The derivative is negative precisely when
+\[
+ F(x)=\pi f(A)+(1-\pi)f(B)-1>0 .
+\]
+We have $F(0)=F'(0)=0$ and $F''(0)>0$, because
+$f''(1)=t_0(t_0+1)-(2t_0+1)d>0$.
+Also $F(1)\ge0$, with strict inequality unless $\pi=1/e$.
+Indeed $\log(f(A)/A)=t_0\log A+\log(1-d\log A)$ is strictly
+concave in $\log A\in[0,1]$ and vanishes at both endpoints.
+Finally $f^{(4)}(r)<0$ for $0<r<e$. With
+$P(t)=(1+t)t(t-1)(t-2)$ the derivative is
+\[
+ r^{t_0-3}\big[P(t_0)(1-d\log r)-dP'(t_0)\big],
+\]
+where $P(t_0)<0<P'(t_0)$. Thus $F''$ is strictly concave
+and, starting positive, can change sign at most once.
+Consequently $F$ increases from zero and can then only decrease
+toward its nonnegative endpoint. This proves the required strict
+derivative at $t_0$ except for the stated law.
+
+Let $N(t)=\E R^{1+t}-1$ and $D(t)=e^t-1$. Then
+\[
+ \frac{N'}{D'}=
+          \pi A\log A\,(A/e)^t
+           +(1-\pi)B\log B\,(B/e)^t ,
+\]
+where the second term is zero if $B=0$. Unless the law is
+$\{0,e\}$, $A<e$. Thus this function is either decreasing or
+first increasing and then decreasing. Its derivative is a negative
+exponential plus a positive one decaying faster. The function
+$D N'/D'-N$ starts at zero and has derivative $D(N'/D')'$.
+Once negative at $t_0$ it stays strictly negative. This is the
+sign of the derivative of $N/D$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{slope}]
+A used output gives a pair of ratios with mean one under $P$,
+and both atom probabilities exceed $1/e$. Consequently
+$(M_{1+t}-1)/(e^t-1)$ decreases strictly for $t\ge5/3$ at every
+positive capacity, by averaging Lemma~\ref{monotone} over outputs.
+The bound at $t_c$ implies it for every $t>t_c$. Sharpness at
+all those orders follows by the equal-cost construction of
+Section~\ref{equalcost}, first taking $C\downarrow0$ at fixed
+$w$ and then taking $w\to\infty$. That construction and its
+limiting formula use no upper-order restriction.
+
+Through order four the fixed-prior upper curve is strictly concave
+except at order one. It therefore falls strictly below its slope
+bound at every positive capacity, including the noiseless endpoint.
+For $\alpha\ne1$, the prior of any sequence approaching
+the sharp coefficient must converge to a maximizing limiting bias by compactness of the
+extended parameter interval and the uniqueness in
+Section~\ref{shape}. Beyond order four the same deduction follows
+by comparison at $t_c$. Capacities of such sequences must tend
+to zero. Otherwise the three-output bound, compactness of the
+channel and prior simplices, and continuity for priors bounded
+away from zero give equality at positive capacity. At order one
+the identity imposes no restriction on the prior.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \file{python3 -B uniform-third/quartic.py} for the 120 rational
+coefficients in the cardinality proof. Run
+\file{sh uniform-order/replay.sh} for the two derivative tests
+and scalar enclosures. The latter requires a C++17 compiler,
+pkg-config, GMP and MPFR, and the interval operations in
+\file{uniform-binary/directed.hpp}. The interval checks are
+external to Lean. The high-order propagation itself is analytic.

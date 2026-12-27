@@ -1,0 +1,16 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Rigidity.lean
+'Rigidity.cost_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction.lean
+'Rigidity.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Secants.lean
+'Rigidity.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.from_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Symmetry.lean
+'Rigidity.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: four modules compiled and ten axiom reports match Lean core.

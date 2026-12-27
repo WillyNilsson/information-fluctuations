@@ -1,0 +1,246 @@
+\section{The terminal line for all orders at least 33}\label{high}
+
+Here $t\ge32$, $T=t+1$. We switch to the smaller posterior mass
+$0\le z\le1/2$. In this section abbreviate
+\[
+ e(z)=-z\log z,\quad g(z)=-(1-z)\log(1-z),\quad H=e+g,\quad J=e-g,
+\]
+\[
+ f(z)=z-z^T,\quad k(z)=(1-z)-(1-z)^T,\quad F=f+k,\quad G=k-f .
+\]
+Thus $H$ here is binary entropy in the crossover variable and $F$
+is the loss from the normalized noiseless value. The unique maximizer
+of $F/H$ is $z_*=(1-u_t)/2$. Set $h_*=H(z_*)$ and $a=F(z_*)/h_*$.
+We need the bound \eqref{terminal} for $L-C\le h_*$.
+
+\subsection*{A scalar inequality sufficient for arbitrary priors}
+
+
+Put
+\[
+ B=\frac{G(z_*)}{J(z_*)},\qquad Q=aH-F,\qquad D=G-BJ .
+\]
+The main estimate will be
+\[
+ \boxed{\quad D^2\le4(.155t) H Q\qquad(0\le z\le1/2).\quad}       \tag{H2}
+\]
+Here \(D\) is the negative of \(f-k+B(e-g)\), which leaves the squared test unchanged.
+
+To see the application, label the inputs so that \(p=(1-m)/2\le1/2\), \(q=(1+m)/2\). For positive capacity the prior is interior and \(0\le m<1-2/e<.265\), by \eqref{post}. Under the output law let \(X\) be the posterior probability of the input of mass \(p\). Write \(z=\min(X,1-X)\), \(\epsilon=1\) if \(X\ge1/2\) and \(-1\) otherwise, and \(h=L-C\). The two equal row divergences give
+\[
+ \mathbb{E}[-X\log X]=p(h-\log(1-m)),\qquad
+ \mathbb{E}[-(1-X)\log(1-X)]=q(h-\log(1+m)).
+\]
+Consequently
+\[
+ \mathbb{E}H(z)=h-I_m,\qquad \mathbb{E}[\epsilon J(z)]=mh-J_m,
+\]
+where
+\[
+ I_m=\tfrac12\{(1+m)\log(1+m)+(1-m)\log(1-m)\},\qquad
+ J_m=\tfrac12\{(1+m)\log(1+m)-(1-m)\log(1-m)\}.
+\]
+Define
+\[
+ S=\tfrac12[(1-m)^{-t}+(1+m)^{-t}],\qquad d=\tanh(t\operatorname{atanh}m).
+\]
+Since \(S(1\pm d)=(1\mp m)^{-t}\) and \(\mathbb{E}X=p\), the normalized moment is
+\[
+  2^{-t} M_T=S[1-md-\mathbb{E} F-d\mathbb{E}(\epsilon G)].
+\]
+Subtract the right side of \eqref{terminal} and divide by \(S\). What remains is
+\[
+ (1-1/S)(1-ah)-md+aI_m+d B(J_m-mh)+\mathbb{E}[Q-d\epsilon D].       \tag{H3}
+\]
+By (H2) and completing a square the last term is at least \(-.155t\,d^2(h-I_m)\).
+
+The contact estimates proved below are
+\[
+ w_*=Tz_*<.46,\quad a>5,\quad B\ge a,\quad
+ a/t>.34w_*,\quad t h_*<2.23 .
+\]
+Use \(1-1/S\ge d^2/2\), since \(1/S=(1-m^2)^{t/2}\sqrt{1-d^2}\), and \(d\le tm\) by concavity of \(\tanh\). Also \(J_m\ge.96m\) by its derivative \(1+\frac12\log(1-m^2)\), and \(I_m\ge0\). Since \(h\le h_*<.07\),
+\[
+ d [B(J_m-mh)-m]\ \ge\ d m(.89a-1)
+ \ \ge\ .69d^2 a/t \ \ge\ .234d^2 w_* .
+\]
+Moreover \(1-ah\ge (1-z_*)^T\ge e^{-1.015w_*}\ge1-1.015w_*\).
+It follows that the first four terms of (H3) together are at least
+\[
+ d^2[.5-(.5075-.234)w_*]>.155(2.23)d^2
+\]
+when \(d>0\). Hence (H3) is strictly positive in this case. If \(d=0\), it reduces to \(\mathbb{E}Q\), with zeros exactly at the claimed posterior support. The argument does not require the prior deviation to shrink at a prescribed rate as the order grows.
+
+\subsection*{Quantitative contact bounds}
+
+Use \(u=1-z,\ w=Tz,\ \ell=-\log z,\ \eta=g/z,\ b=H/z=\ell+\eta,\ P=F/z\) for \(0<z\le1/2\). The series
+\[
+  \eta=1-\sum_{n\ge1}\frac{z^n}{n(n+1)}
+\]
+gives \(1-z/[2(1-z)]\le\eta\le1\), and \(-zb'(z)=-\log(1-z)/z\).
+For \(0<w\le.46\) put
+\[
+ N(w)=1-.484w+w^2/6,\qquad U(w)=1/2-w/3+w^2/8-w^3/30.
+\]
+In this range
+\[
+ P/T\le N(w),\qquad -zP'(z)\ge tw\,U(w),\qquad -zb'(z)\le1.008 .   \tag{H4}
+\]
+The first follows by expanding \(1-(1-z)^T\) through degree three with a nonpositive remainder, using \(t/(2T)>.484\). For the second use
+\[
+ P=T\int_0^1(1-zy)^t\,dy-z^t .
+\]
+In its derivative, \((1-zy)^{t-1}\ge e^{-wy}\) by \(\log(1-x)\ge-x/(1-x)\), since \(w\le1\). Integrate \(y e^{-wy}\) with its cubic Taylor lower bound on the exponential. The last estimate in (H4) follows from \(-\log(1-z)/z\le1+z/[2(1-z)]\).
+
+For the same range \(P/(tb)<.166\). Indeed \(\log T\ge\log33>3.49\), \(-\log .46>.776\), \(\eta>.986\), and the tangent bound
+\[
+ \ell\ge 3.49+.776+1-w/.46
+\]
+applies. Replace \(w^2\) in \(N\) by \(.46w\) and check the resulting affine comparison at \(0,.46\), using \(T/t\le1.032\). At \(w=.46\) we have \(wU(w)>.166(1.008)\). Therefore \(P/b\) has negative derivative there, so \(w_*<.46\) and \(a/t<.166\).
+
+At the contact, \(-zP'=a(-zb')\). From (H4) and \(U(w)\ge U(.46)>.34(1.008)\) we obtain \(a/t>.34w_*\). Also
+\[
+  t h_*=\frac{t F(z_*)}{a}\le1.008\frac{N(w_*)}{U(w_*)}<2.23 .
+\]
+The last comparison is polynomial on \([0,.46]\). The test at \(z=.4/T\) gives
+\[
+ a\ge\frac{.3296 T}{.4(\log T+1.917)}>5 .                       \tag{H5}
+\]
+Indeed \(F(.4/T)\ge1-e^{-.4}-(.4/T)^T>.3296\), \(\eta\le1\) and \(\log(2.5)<.917\). The displayed lower bound increases from \(T=33\).
+
+At \(z=z_*\) use \(G=F-2z(1-z^t)\) to get
+\[
+ \rho:=B/a-1=\frac{2[\eta-(1-z^t)/a]}{\ell-\eta}.
+\]
+This is positive. For \(32\le t\le64\), use \(1-z^t>.999,\ a<.166(64),\ \ell-\eta>3.49+.776-1\) to get \(\rho<.56\). Above 64 simply use \(\log65>4.17\) in the denominator. This proves all the contact bounds.
+
+\subsection*{Proof of the squared estimate for \(0<w\le1\)}
+
+Off the contact, the bound to prove is \(D^2/(4 H Q)\le .155t\). Put \(\mathcal Q=Q/z=ab-P\), and use \(r=\log z\) for the next derivatives. The derivative of the integral for \(P\) gives
+\[
+ -P_{rr}=tw\int_0^1 y(1-zy)^{t-2}(1-tzy)\,dy+t^2z^t
+      \ge tw\int_0^1 y(1-wy)e^{-wy}\,dy .
+\]
+Here \(1-wy\ge0\), and the same exponential lower bound as in (H4) applies. Also \(\eta_{rr}\ge-z/[2(1-z)^2]\) by its series. It follows that
+\[
+ \mathcal Q_{rr}\ge ctw,\qquad
+ c=\begin{cases}.25&0<w\le .46,\\ .10&0<w\le1.\end{cases}          \tag{H6}
+\]
+Indeed the last integral decreases in \(w\) up to one. At \(.46\) and 1 its lower bounds are \(.261,.1036\), respectively. These follow from the alternating series for \((1-x)e^{-x}\) through degree seven, integrated against \(y\). The \(\eta\) debit after division by \(tw\) is at most \(.166/[2(33)(1-1/33)^2]<.0027\).
+
+The value and first derivative of \(\mathcal Q\) vanish at the contact. Applying (H6) on the interval between \(w,w_*\) and using \(w_{rr}=w\) gives
+\[
+ \mathcal Q\ge ct\,[w-w_*-w_*\log(w/w_*)]
+       \ge\frac{ct(w-w_*)^2}{2\max(w,w_*)}.                   \tag{H7}
+\]
+The second inequality follows by integrating \(1-w_*/w\), bounding the denominator by the larger endpoint.
+
+Two cancellations control opposite signs of \(D\). Put
+\[
+ R_1=(D+Q)/z=(a+B)\eta-(B-a)\ell-2(1-z^t),
+\quad
+ R_2=(D+(B/a)Q)/z=2B\eta-2(1-z^t)-\rho P .
+\]
+Both functions vanish at \(z_*\). The first is strictly concave in \(z\) throughout \((0,1/2]\), since \(\eta''\le-1/3\), \(B-a>0\) and \(2t(t-1)2^{2-t}<.001\). It is positive at \(1/2\) by uniqueness of the contact. Consequently \(D\ge-Q\) for \(z\ge z_*\), and \(D<-Q\) for \(z< z_*\). The second function has the one-sided derivative bound
+\[
+ \frac{dR_2}{dw}\le \rho t/2+(2+\rho)\frac tT z^{t-1}<.281t .        \tag{H8}
+\]
+Here \(\eta\) decreases and the integral formula for \(P\) gives \(-P_w\le t/2+(t/T)z^{t-1}\).
+
+\paragraph{Above the contact, \(w_*\le w\le1\).} If \(D\le0\), (H2) follows from \(-D\le Q\le aH\). If \(D>0\), use \(D/z\le R_2\le.281t(w-w_*)\). Equations (H7) and \(b>4.46\) give
+\[
+ \frac{D^2}{4HQ}=\frac{(D/z)^2}{4b\mathcal Q}
+    \le \frac{.281^2t}{4(4.46)(.05)}<.155t .
+\]
+
+\paragraph{Below the contact, \(0<w<w_*\).} If \(Q\ge .7aH\), use \(-D\le BH\), obtaining
+\[
+ \frac{D^2}{4HQ}\le\frac{1.56^2(.166)t}{4(.7)}<.155t .
+\]
+Here \(G\ge0\) since the secant slope of \(x^T\) on \([z,1-z]\) is at most its secant slope on \([0,1]\). This follows by averaging the convex derivative on centered intervals of increasing length.
+
+If \(Q<.7aH\), use (H8) in the other direction,
+\[
+ -D/z\le(B/a)\mathcal Q+.281t(w_*-w).
+\]
+Using \(c=.25,\ b>5.25,\ w_*<.46\) in (H7) gives
+\[
+ \frac{-D}{2\sqrt{tHQ}}
+   \le \frac12\left[
+          1.56\sqrt{.7(.166)}
+          +.281\sqrt{\frac{2(.46)}{.25(5.25)}}\right]
+    <\sqrt{.155}.
+\]
+This covers the entire small-\(w\) interval.
+
+\subsection*{Proof for \(w\ge1\)}
+
+Write \(q_0=F/(aH)\). By Section~\ref{geometry} it decreases above the contact. We have
+\[
+      q_0<.94\quad (w\ge1),\qquad q_0<.77\quad(w\ge2).           \tag{H9}
+\]
+It suffices to check \(w=1,2\). At these points
+\[
+ F(w/T)\le1-\exp[-w-w^2/(2(T-w))]<.638,\ .874
+\]
+respectively. This follows by summing the logarithm series with \(1/n\le1/2\) from degree two. Also \(b\ge\log T-\log w+1-w/[2(T-w)]\). Using (H5) gives the upper bounds
+\[
+ \frac{.4(.638)}{.3296}\frac{\log T+1.917}{\log T+1-.016},
+ \qquad
+ \frac{.4(.874)}{2(.3296)}
+       \frac{\log T+1.917}{\log T-.694+1-.033},
+\]
+both decreasing in \(\log T\). Substituting \(3.49\) proves (H9).
+
+If \(D\le0\) use the concavity of \(R_1\) as in the preceding argument. For \(D>0,\ w\ge2\) use \(D\le F\), giving
+\[
+ \frac{D^2}{4HQ}\le\frac{.166(.77)^2t}{4(1-.77)}<.155t .
+\]
+For \(D>0,\ 1\le w\le2\) use \(B\ge a\), \(G\le F\) and \(J\ge0\) to obtain
+\[
+ \frac{D}{aH}\le q_0-1+\frac{2\eta}{\ell+\eta}
+      \le .94-1+\frac2{3.49-.694+1}.
+\]
+Here \(J>0\) in the open interval by strict concavity and its endpoint zeros. Hence
+\[
+ \frac{D^2}{4HQ}
+ \le .166t\,\frac{(.94-1+2/(3.49-.694+1))^2}{4(1-.94)}<.155t .
+\]
+This completes (H2), including the contact and zero by continuity.
+
+
+\subsection*{Stability on the line}
+
+
+For any real \(t\ge32,\ 1-a(L-C)\) is the normalized lower envelope on the terminal segment \(0\le L-C\le h_*\). Put
+\[
+  \Delta=2^{-t}M_{1+t}-[1-a(L-C)],\qquad
+  \mathcal S_t=\{0,z_*,1-z_*,1\}.
+\]
+Let \(X\) be the posterior under the output law and \(p=\mathbb{E} X\). Then
+\[
+ \boxed{\quad\Delta\ \ge\
+       .01(1-2p)^2+.006aL\,\mathbb{E}\,{\rm dist}(X,\mathcal S_t)^2.\quad}       \tag{S}
+\]
+In particular a small excess above the envelope forces both a nearly uniform prior and posterior probabilities concentrated near the four contact points. The bound controls the actual channel before any merging of equivalent outputs.
+
+Indeed, (H2) gives
+\[
+ Q-d\epsilon D\ge .05 Q-\frac{.155}{.95}t d^2 H .
+\]
+This follows by completing a square in \(\sqrt Q\) with coefficient \(.95\). In (H3) the other terms are bounded below by
+\([.5-.2735(.46)]d^2\). Since \(t\mathbb{E}H\le2.23\), we have
+\[
+ \Delta/S\ \ge\
+ \left[.5-.2735(.46)-\frac{.155(2.23)}{.95}\right]d^2
+       +.05\,\mathbb{E} Q
+ \ \ge\ .01d^2+.05\,\mathbb{E} Q .
+\]
+For \(z=\min(X,1-X)\) put \(\delta_z=\min(z,|z-z_*|)\). This is the distance to \(\mathcal S_t\). When \(0<z\le1/T\), (H7) yields
+\[
+ Q\ \ge\ .05tT\frac z{\max(z,z_*)}(z-z_*)^2
+       \ \ge\ .025tT\,\delta_z^2 .
+\]
+The second step is immediate for \(z\ge z_*/2\). Below that point use \((1-y)^2\ge y/2\) for \(0\le y=z/z_*\le1/2\). If \(z\ge1/T\), (H9) gives \(Q\ge.06aH\). By concavity \(H\ge 2Lz\ge 2L\delta_z^2\). Also \(.025tT\ge .12aL\) by \(a<.166t\). Hence \(Q\ge.12aL\delta_z^2\) everywhere, including zero. Use \(S\ge1\) and \(d\ge|1-2p|\) after relabeling to obtain (S).
+
+

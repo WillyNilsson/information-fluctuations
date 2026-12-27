@@ -1,0 +1,3 @@
+PASS 20 consecutive bands. 170 positive endpoint log entries.
+PASS 1360 ordered knots and indicator ceilings. Minimum distance from an integer > 2.4792732370179183e-05
+PASS reciprocal and affine chord constants, q drift and interval overlap.

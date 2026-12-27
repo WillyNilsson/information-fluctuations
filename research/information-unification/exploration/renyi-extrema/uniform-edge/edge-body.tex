@@ -1,0 +1,370 @@
+\section{Endpoint theorem}
+
+Consider a channel with two inputs and two outputs. Fix its Shannon capacity
+$0<C<\log 2$ and let $y\le1/2$ be the first output probability under a
+capacity-achieving prior. The two rows assign probabilities $u,v$ to this output,
+ordered so that
+\[
+ y_0=1-e^{-C}\le y\le1/2,\qquad
+ D(u\Vert y)=D(v\Vert y)=C,\qquad 0\le v<y<u\le1.
+\]
+Here $D$ is binary relative entropy in nats. These equations uniquely specify $u,v$
+and $p=(y-v)/(u-v)$ is the maximizing prior mass on the first input. Conversely
+these give all such channels up to relabeling, by equality of the active row
+divergences \cite{four}. Write $R=W_{ij}/Q_j$ for the likelihood ratio under
+the product of the input and output marginals and $M_{1+t}=\mathbb E R^{1+t}$.
+Throughout $t>0$. Use the output log odds $\eta=\log(y/(1-y))$ and write
+\[
+ D_0(C,t)=\left.\partial_\eta M_{1+t}\right|_{\eta=\log(e^C-1)+}
+\]
+for the inward derivative on the prescribed capacity level. This is the endpoint
+$v=0$, a Z-channel.
+
+\begin{theorem}\label{edge:thm}
+There is a positive analytic function $t_Z(C)$ such that
+\[
+ \operatorname{sign}D_0(C,t)=\operatorname{sign}(t_Z(C)-t).
+\]
+The Z-channel is a strict local maximum in this family exactly for
+$t\ge t_Z(C)$, including equality. It is a strict local minimum for $t<t_Z(C)$.
+
+The function $t_Z$ starts at the unique positive solution $t_c$ of
+$t_c=e(1-e^{-t_c})$, with strictly negative right derivative at $C=0$.
+It decreases strictly to a single nondegenerate minimum $\tau$ at $C_m$, then
+increases strictly to infinity. More precisely,
+\begin{align*}
+ 2.473362321195 &<\tau<2.473362321197,&
+ .1206813425&<C_m<.1206813428,\\
+ 2.493753530376 &<t_c<2.493753530377.
+\end{align*}
+As $\delta=\log2-C\downarrow0$,
+\[
+                 t_Z(C)\sim\frac1{2\delta\log(1/\delta)} .
+\]
+\end{theorem}
+
+Thus the set of capacities where the Z-channel is a strict local maximum is
+\[
+ \begin{cases}
+  \varnothing & 0<t<\tau,\\
+  \{C_m\} & t=\tau,\\
+  [C_-(t),C_+(t)] & \tau<t<t_c,\\
+  (0,C_+(t)] & t\ge t_c,
+ \end{cases}
+\]
+where $C_-$ and $C_+$ invert the descending and ascending branches, respectively.
+The derivative signs as capacity increases in the third case are $+,-,+$.
+At $t=t_c$ the sign for small positive capacity is already negative.
+For example, the following bounds are certified below.
+\begin{align*}
+ .0530445163 &<C_-(2.48)<.0530445166,\\
+ .1843403990 &<C_+(2.48)<.1843403994,\\
+ .2292284635 &<C_+(t_c)<.2292284638,\\
+ .51404562607&<C_+(3)<.51404562609 .
+\end{align*}
+In particular the zero-capacity slope threshold \cite{order} does not describe
+the first occurrence of endpoint optimality. The present theorem is local.
+A global claim requires a separate control of the interior stationary points.
+
+\section{The derivative and its unique order zero}
+
+At the endpoint put
+\[
+ z=-\log(1-u),\quad E=e^{-z},\quad u=1-E,\qquad
+ a=\frac{z}{e^z-1},\quad k=z+a=\frac zu.
+\]
+The equality of row divergences reduces to
+$\eta_0=\log u-a$. Thus
+\[
+ N=e^C=1+u e^{-a},\qquad y_0=u e^{-a}/N,\qquad p=e^{-a}/N.
+\]
+In particular $C(z)$ increases analytically with positive derivative from
+zero to $\log2$, since $u$ increases and $a$ decreases. The map extends through
+zero with $C'(0)=1/e$. Define
+\[
+ j(x)=\int_0^1 e^{-xv}\,dv,\qquad s=e^{-k},\quad c=1-s,\quad
+ h=j(k)=c/k,\quad W=e^{-at},\quad V=e^{-kt}.
+\]
+Here $a=1/j(-z)$ and $k=1/j(z)$ even at zero by continuation.
+
+\begin{lemma}\label{edge:formula}
+The exact derivative is
+\[
+ D_0(C,t)=N^{t-2} e^{-a} u t e^{at} F(z,t)
+\]
+where
+\begin{equation}\label{edge:F}
+ F=h-1+\frac{1-W}{t}+cW+(c-a)W j(zt)-(h-s)V .
+\end{equation}
+For each $z\ge0$, $F$ has exactly one positive zero in $t$, and $F_t<0$
+there.
+\end{lemma}
+
+\begin{proof}
+Along a capacity level let $\xi=\log(u/(1-u))-\eta$ and
+$\rho=\eta-\log(v/(1-v))$. Implicit differentiation gives
+$u_\eta=(u-y)/\xi$, $v_\eta=(y-v)/\rho$. At the endpoint the limits are
+$u_\eta=uh/N$ and $v_\eta=0$, using $\xi=k$. Also $p_\eta=p(1-h)/N$.
+For any row mass $b$ write
+\[
+  L(b)=e^{-t\eta}b^{1+t}+(1-b)^{1+t}.
+\]
+Then $M_{1+t}=(1-y)^{-t}[pL(u)+(1-p)L(v)]$. All derivatives here
+have finite one-sided limits since $t>0$. Differentiating first, then
+setting $v=0$, gives
+\begin{align*}
+ N^{2-t} e^a D_0
+ &=tuN+(tu e^{-a}+1-h)(u e^{at}+E^{1+t}-1)\\
+ &\quad + u e^{at}[(1+t)h-tN]-(1+t)uh E^t\\
+ &=u e^{at}(1-t+th)-u+tuc
+       +(E-h)(e^{-zt}-1)-tu(h-s)e^{-zt}.
+\end{align*}
+Divide by $ut e^{at}$ and use $z(E-h)/u=a-c$ to get \eqref{edge:F}.
+
+For $z>0$ the dependence on order in \eqref{edge:F} takes the form
+\[
+ F=h-1+\int_0^a e^{-tv}\,dv+c e^{-ta}
+      +\frac{c-a}{z}\int_a^k e^{-tv}\,dv-(h-s)e^{-tk}.
+\]
+Here $h-s>0$. If $c\ge a$ put $\nu=k$, and otherwise put $\nu=a$.
+Then $e^{\nu t}F_t$ is strictly decreasing. Indeed its derivative uses the same
+two integrals and two point masses with the integrands replaced by
+$v(v-\nu)e^{-t(v-\nu)}$. Every contribution is nonpositive and the first is
+strictly negative. Since $F(z,0)=c>0$ by continuation and
+$F(z,\infty)=h-1<0$, there is just one crossing, with $F_t<0$.
+At $z=0$, \eqref{edge:F} becomes $j(t)-1/e$, also strictly decreasing.
+\end{proof}
+
+For completeness, at order one the moment is identically one. At any positive
+order below one the inward derivative diverges to $+\infty$, since the term
+from differentiating $v^{1+t}$ contains a positive multiple of
+$v^t(y-v)/\rho$ for $-1<t<0$, and the other terms stay bounded.
+
+Denote this simple zero by $T(z)$, so $t_Z(C(z))=T(z)$. It is analytic
+including at zero, with $T(0)=t_c$. Implicit differentiation gives
+\[
+           T'=-F_z/F_t,\qquad
+           T''=-F_{zz}/F_t\quad\text{when }F_z=0 .
+\]
+We will show that every stationary point is a strict nondegenerate minimum.
+There can be at most one, since a second would force an intervening maximum.
+
+\section{Large values of the endpoint parameter}
+
+We show $F_z(z,T(z))>0$ for $z\ge4$. For the rest of this section put
+\[
+  b=h-s,\quad \beta=c-a,\quad d=\frac{k-1}{z},\quad \theta=ta.
+\]
+Here $a'=-ad$, $k'=1-ad\in(0,1)$, $h'=-bk'/k$ and $b'<0$.
+The last inequality follows from $e^k>k^2+k+1$ for $k\ge4$, by evaluating
+at 4 and differentiating. We have
+\[
+     .75\le d<1,\quad c>.98,\quad a<.075,\quad h<1/4,\quad
+     a/h<.312,\quad \beta>0 .
+\]
+Indeed $a/h=k^2e^{-z}/c$, whose logarithmic derivative is at most $2/z-1$.
+At $z=4$ use $k<4.075$ and $e^{-4}<.01832$. Also
+$b(1-s)/h=1-(k+1)s>.9$.
+
+At any $t\ge1$ one has $V\le s$. Hence
+\[
+ F=-(1-W)+b(1-V)+s(1-W)+\frac{1-W}{t}+\beta Wj(zt)
+   >-(1-W)+.9h+\beta Wj(zt).
+\]
+In particular $F(z,2)>0$ since $1-W\le2a$. Thus at the root $t=T(z)$
+we have $t>2$ and
+\[
+  \theta\ge1-W>.9h+\beta Wj(zt),\qquad
+  W\ge\frac{1-h-a}{1+j(zt)}>.6.
+\]
+The second inequality follows by bounding $(1-W)/t\le a$ in
+\eqref{edge:F} and $j(zt)\le1/(zt)<1/8$.
+Differentiating at fixed $t$, use $W'=\theta d W$ and
+$-t j'(zt)=[j(zt)-e^{-zt}]/z\le j(zt)/z$.
+Since $c',\beta'>0$ and $b',V'<0$,
+\[
+ \begin{split}
+ F_z&\ge-h/k+d(c\theta-a)W-\beta Wj(zt)/z\\
+    &>[-.25+.45(.98\cdot.9-.312)]h
+                       +[.45\cdot.98-.25]\beta Wj(zt)>0 .
+ \end{split}
+\]
+
+For each fixed $t>0$, \eqref{edge:F} gives $F(z,t)\sim (1+1/t)/z$ at
+infinity, so $T(z)\to\infty$. At the moving root,
+$(1-W)/t\le a=o(h)$, $s=o(h)$ and $j(zt)=o(h)$, whence $1-W\sim h$
+and $\theta\sim h$. Thus
+\[
+ T(z)\sim e^z/z^2,\qquad
+ \log2-C(z)\sim(z+1)e^{-z}/2.
+\]
+This gives the stated capacity asymptotic.
+
+\section{Directed test on the compact part}
+
+The program \file{edge.cpp} proves the following implications by closed
+interval covers, using \eqref{edge:F} and its first two derivatives at fixed $t$.
+\begin{align}
+ 0\le z\le4\quad&\Longrightarrow\quad F(z,2)>0>F(z,6),\label{edge:rect1}\\
+ 0\le z\le4,\quad 2\le t\le6,\quad F=F_z=0
+        \quad&\Longrightarrow\quad F_{zz}>0.\label{edge:rect2}
+\end{align}
+The first test uses 13 intervals in $z$. In the second, bisect the longer side
+of a box until $F$ excludes zero, $F_z$ excludes zero, or $F_{zz}$ is strictly
+positive. All 940 terminal boxes passed. An unresolved box would halt the test
+with failure.
+
+For numerical details, use triples of values and first two $z$-derivatives
+with the ordinary product and chain rules. To enclose $j,j',j''$ evaluate
+\[
+  J_n(x)=\int_0^1 v^n e^{-xv}\,dv,\qquad n=0,1,2
+\]
+at the two endpoints of the argument interval, since each $J_n$ is decreasing.
+These give $j=J_0$, $j'=-J_1$, $j''=J_2$.
+For $|x|\ge1/2$ use $J_0=(1-e^{-x})/x$ and
+$J_n=(nJ_{n-1}-e^{-x})/x$ for $n=1,2$. Otherwise use
+\[
+ J_n(x)=\sum_{i=0}^{20}\frac{(-x)^i}{i!(n+i+1)}+\varepsilon,\qquad
+ |\varepsilon|\le e^{1/2}2^{-21}/21!<2^{-84}.
+\]
+All interval operations use the full MPFR path of
+\file{../uniform-binary/directed.hpp} with outward rounding. Decimal test points
+are ratios of exactly representable integers.
+
+By Lemma~\ref{edge:formula} and \eqref{edge:rect1}--\eqref{edge:rect2}, all
+stationary points are nondegenerate minima. To locate one, put
+\[
+ \begin{array}{ll}
+ l=.3504445356,&r=.3504445358,\\
+ a_0=2.473362321195,&b_0=2.473362321197.
+ \end{array}
+\]
+At $z=l,r$ the code checks $F(z,a_0)>0>F(z,b_0)$.
+For the entire interval $a_0\le t\le b_0$ it checks
+$F_z(l,t)<0<F_z(r,t)$. This proves $T'(l)<0<T'(r)$, so the unique
+minimum lies between them. To certify the lower bound on $T$ at that
+minimum, use the strictly positive interval
+\[
+      F(l,a_0)+([l,r]-l)F_z([l,r],a_0).
+\]
+The upper bound follows at either endpoint. The capacity bounds follow
+from the increasing function $C(z)$. The program also checks
+$F_z(0,t_c)<0$, brackets $t_c$ using $F(0,t)$ and verifies the example
+capacities by strict opposite signs at enclosing values of $z$. The strict
+sign of $F_z$ at zero and the uniqueness of the stationary point give
+strict decrease followed by strict increase. This proves all parts of
+Theorem~\ref{edge:thm} except local optimality at equality, addressed next.
+
+\section{The inward correction and exponentially small gain}
+
+Keep the notation $p,u,y_0,N,E,a$ for the endpoint values. Let $D(C,t,\rho)$
+denote $\partial_\eta M_{1+t}$ in the interior at fixed capacity, in the variable
+$\rho=\eta-\log(v/(1-v))$. Define
+\begin{equation}\label{edge:D1}
+  D_1(C,t)=y_0(1-p)N^t
+      \left[e^{ta}+1+t-\frac{1-E^{1+t}}{u}\right]>0.
+\end{equation}
+Indeed $1-(1-u)^{1+t}\le(1+t)u$.
+
+\begin{lemma}\label{edge:flat}
+For each fixed interior capacity and $t>0$, in a neighborhood of those
+parameters,
+\[
+   D(C,t,\rho)=D_0(C,t)-D_1(C,t)/\rho+O(\rho e^{-\nu\rho})
+                     \qquad(\rho\to\infty)
+\]
+for some $\nu>0$. The remainder extends smoothly and flatly through zero in
+$1/\rho$. In particular the stationary endpoint at $D_0=0$ is a strict local
+maximum.
+\end{lemma}
+
+\begin{proof}
+The equation $D(v\Vert y)=C$ for binary divergence becomes
+\[
+        -\log(1-y)=C+\rho v-\log(1-v),\qquad
+        v=\frac{e^{\eta-\rho}}{1+e^{\eta-\rho}} .
+\]
+At $1/\rho=0$ the limiting derivative of the left side in $\eta$ is
+$y_0>0$. The implicit solution for $\eta$ is smooth there, since
+$e^{-\rho}$ and $\rho e^{-\rho}$ extend smoothly by zero for $1/\rho\le0$.
+In particular $\eta-\eta_0=O(\rho e^{-\rho})$ and the same order applies
+to changes in $u,p$. At fixed $t>0$, $v^t$ and all its parameter
+derivatives extend flatly as well.
+
+Compute $D$ by differentiating the moment in $\eta,u,v$, using the two
+implicit derivatives from Lemma~\ref{edge:formula}. Only $v_\eta=(y-v)/\rho$
+contributes an algebraic correction in $1/\rho$. At the endpoint, the partial
+derivative in $v$, holding $u,y$ fixed but varying $p$, is
+\[
+   -(1-p)N^t\left[1+t+\frac{u e^{ta}+E^{1+t}-1}{u}\right]
+      =-D_1/y_0.
+\]
+All other changes are exponentially small, uniformly with any $\nu$ strictly
+below 1 and the local lower bound for $t$. This proves the expansion.
+\end{proof}
+
+\begin{corollary}\label{edge:gain}
+Near any point $D_0=0$, on the side $D_0>0$ there is exactly one nearby
+interior stationary point. It is a strict local maximum. Write $v_*$ for
+its new entry and $M_*$ for the value there. Put $L=D_1/D_0$ at the moving
+parameters. As $D_0\downarrow0$,
+\[
+  v_*\sim(e^C-1)e^{-L},\qquad
+  M_*-M_{1+t}(y_0)\sim e^C D_0 e^{-L}.
+\]
+Choosing the endpoint on $D_0\le0$, these local maximizing entries and values
+are smooth across the transition, with corrections flat there.
+\end{corollary}
+
+\begin{proof}
+The implicit function theorem in $1/\rho$ applies by $D_1>0$. The solution
+equals $D_0/D_1$ plus a flat function of $D_0$, using $D_0$ as a local coordinate
+because $\partial_t D_0<0$ at the boundary. The solution is positive exactly
+when $D_0>0$ and satisfies $\rho_*=L+o(1)$. Also
+\[
+ -\frac{d\eta}{d\rho}=
+  \frac{\rho v(1-v)}{y-v-\rho v(1-v)}
+     =e^C\rho e^{-\rho}\big[1+O(\rho e^{-\rho})\big]
+\]
+by the level equation. Thus increasing $\eta$ decreases $\rho$ and the derivative
+changes from positive to negative at the stationary point. The formula for
+$v_*$ is immediate. Integrate the derivative from the endpoint to get
+\[
+ M_*-M_{1+t}(y_0)
+ = e^C D_0\int_{\rho_*}^\infty(\rho-L)e^{-\rho}\,d\rho
+      +o(D_0 e^{-L}).
+\]
+Indeed the error integrals are bounded by a fixed polynomial in $\rho_*$
+times $e^{-(1+\nu)\rho_*}$, decreasing $\nu$ if needed. The main integral
+is $(1+\rho_*-L)e^{-\rho_*}\sim e^{-L}$. Flat extension of the maximizing
+entries and gain follows by composing the smooth solution in $1/\rho$
+with the flat functions in Lemma~\ref{edge:flat}.
+\end{proof}
+
+At a simple capacity crossing the exponent $L$ grows as a positive constant
+times the reciprocal distance to the boundary. At $t=\tau$ it grows as a
+positive constant times $|C-C_m|^{-2}$ on both sides, since the minimum of
+$t_Z$ is nondegenerate. In either case the positive gain on the interior side
+precludes real analyticity across the transition.
+
+\section{Separation from the symmetric transition through order four}
+
+In the range $\tau\le t\le3$ every endpoint transition occurs strictly before
+the two-output symmetric transition in capacity. Indeed
+$C_+(t)\le C_+(3)<.515$. For the symmetric test of \cite[Section 1]{phase},
+put $r=7/4$ and $t=9/4$. The directed code verifies
+\[
+ r\tanh r-\log\cosh r>.56,\qquad D(9/4,7/4)>.02 ,
+\]
+where $D$ here denotes the symmetric quadratic sign function in that reference.
+By its strict transition monotonicity the symmetric transition for
+$t\ge\tau>9/4$ occurs beyond this capacity. This establishes separation
+without needing an interior derivative test.
+
+\paragraph{Replay.}
+From the directory \file{uniform-edge}, run \file{sh replay.sh} with C++17,
+pkg-config, MPFR and GMP. The expected output is recorded in \file{edge.log}.
+An independent numerical diagnostic, \file{python3 -B direct.py}, solves the
+row-divergence equations and differences the four-atom moment along the capacity
+level. It checks the inward correction and two exponentially small gains. These
+finite-difference checks are separate from the proof.

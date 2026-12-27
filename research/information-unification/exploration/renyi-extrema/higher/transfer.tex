@@ -1,0 +1,255 @@
+\section{Removing a saturated column at small total scale}\label{sec:transfer}
+
+Here $h(r)=(r-1)^2-2\ph(r)$ and $k\in\{2,3\}$. Fix positive scales
+$s=(s_1,\ldots,s_k)$ with $u=\sum_i s_i\le1/4$. Write $R_s$ for the
+maximum of $\E\sum_i s_i h(r_i)$ over finite laws with $\E r_i=1$,
+$r_i\ge0$ and $\sum_i s_i\ph(r_i)\le1$ on every row. The scales stay
+fixed in this optimization.
+
+\begin{theorem}\label{thm:transfer}
+Suppose $S>0$, $S\ge1-u$, and a finite law of nonnegative ratios
+$(r_1,\ldots,r_k,1+y)$ has all means one and satisfies
+\[
+  \sum_i s_i\ph(r_i)+S\ph(1+y)=1
+\]
+on every row. Then
+\[
+ \E\left[\sum_i s_i h(r_i)+S h(1+y)\right]
+ \ \le\ R_s-\frac{3}{16000S}.
+\]
+In particular, its gain is strictly below that of a feasible profile
+with the first $k$ scales and one quadratic coordinate on $k+2$ rows.
+\end{theorem}
+
+The scale hypothesis holds in particular for $S\ge1$. It is a separate
+condition from the small total $u$. All finite decimals below denote
+rational numbers.
+
+\paragraph{The fixed-scale supporting plane.}
+The cost sublevel set is compact and contains the all-ones vector in
+its interior. The convex hull of the graph of the gain is compact, so
+the maximum at that mean exists. A supporting plane at its upper
+boundary over the mean can be taken as an affine majorant, since this
+mean is interior to the projection. Thus there are prices $s_i\lambda_i$
+such that
+\[
+ P(r):=\sum_i s_i\bigl(h(r_i)-\lambda_i(r_i-1)\bigr)\le R_s
+\]
+throughout the sublevel set, with equality at every supported row of
+an optimal law. Their graph points lie in a face of dimension at most
+$k$. Carath\'eodory's theorem gives an optimal law on at most $k+1$ rows.
+
+Some supported row has $\sum_i r_i\le k$ by balance. Its cost is at most
+$u\max(1,\ph(3))<1$, so there is slack. Every $\lambda_i$ is strictly
+positive, since otherwise increasing the corresponding ratio slightly
+at this row strictly increases $P$. Indeed $h'(r)=2(r-1-\log r)$ and
+$h$ is strictly increasing on $[0,\infty)$. For any $a,p>0$ the function
+$a h(r)-p(r-1)$ on $r>1$ is strictly convex in its cost $a\ph(r)$,
+with second derivative
+\[
+ \frac{2\ph(r)+p/a}{a r(\log r)^3}>0 .
+\]
+Thus a maximizing row with a high ratio ($r_i>1$) must use all its
+budget. No maximizing row has two high ratios, since one could vary
+their costs in opposite directions. The slack row therefore has all
+ratios at most one. On $[0,1]$ each priced gain is strictly concave
+and has a unique maximum at $L_i\in(0,1)$ with $h'(L_i)=\lambda_i$.
+The whole low cube is feasible. Consequently the slack row is $L$ and
+\[
+ b_i=h(L_i)+\lambda_i(1-L_i)>0,\qquad
+ R_s=\sum_i s_i b_i,\qquad m_i=s_i\ph(L_i),\quad m=\sum_i m_i\le u .
+\]
+The intercept $b_i$ is positive by strict concavity and $h(1)=0$.
+Every column needs a high row by balance, so the minimum support
+has exactly $k+1$ rows, one low row and one high row for each column.
+Splitting the low atom equally at quadratic coordinates
+$\pm\sqrt{1-m}$, and giving every other row quadratic coordinate zero,
+realizes $R_s$ on $k+2$ rows.
+
+\paragraph{Scalar estimates.}
+For a low ratio $r\in[0,1]$ put
+$D_L(r)=h(L)+h'(L)(r-L)-h(r)$, $0<L<1$. We use
+\begin{equation}\label{eq:transfer-gap}
+  (\ph(r)-\ph(L))^2\le K D_L(r),\qquad
+  K=\begin{cases}.66&r\ge L,\\1&r<L.\end{cases}
+\end{equation}
+For $r\ge L$ the gap is $2\int_L^r(r-z)(1-z)/z\,dz$, at least
+$(r-L)\int_L^r(1-z)/z\,dz$ by nonnegative covariance of decreasing
+functions. Apply Cauchy--Schwarz to $\int_L^r\log z\,dz$ and use
+$\log^2z\le.66(1-z)/z$. For the latter set $v=-\log z\ge0$ and use
+\[
+ e^v-1-\tfrac{50}{33}v^2\ge vP_0(v),\qquad
+ P_0(v)=1-\tfrac{67}{66}v+v^2/6+v^3/24+v^4/120.
+\]
+Here $P_0''\ge1/3$ and $P_0(8/5)-3P_0'(8/5)^2/2>0$.
+
+For $r<L$ write $z=r/L$, $b=1-z$, $g=\ph(z)$ and $a=-\log L$.
+The gap is $2Lg-L^2 b^2$ and $\ph(r)-\ph(L)=L(g+ab)$.
+Put $Q(a)=2e^a g-b^2-(g+ab)^2$. Then
+$Q(0)=z[2-z((1-\log z)^2+1)]\ge0$ by the quadratic lower bound for
+$e^{-\log z}$. Also $b^2\le(1+\sqrt z)g$ by
+$-\log z\le(1-z)/\sqrt z$, which follows from $\sinh w\ge w$ at
+$w=-(\log z)/2$. Hence
+$Q'(a)/2\ge g(z-a\sqrt z+a^2/2)\ge0$. Use continuity at $z=0$.
+
+For the last ratio, $S\ge3/4$ gives $1+y<3.1$ since $\ph(3.1)>4/3$.
+For $-1\le y\le2.1$ and $r=1+y$,
+\begin{equation}\label{eq:transfer-rem}
+ h(r)\le\tfrac23 y\ph(r)-\gamma\ph(r)^2,\qquad
+ y^2\le G\ph(r),\qquad
+ (\gamma,G)=\begin{cases}(1/6,3.15)&y\ge0,\\(2/9,2)&y<0.\end{cases}
+\end{equation}
+Indeed $\ph(1+y)/y^2=\int_0^1(1-v)/(1+vy)\,dv$ decreases.
+For the first inequality the second derivative of the proposed
+majorant minus $h$ is
+\[
+ z^2\bigl[(4/3-2\gamma)I(z)-2\gamma\bigr],\qquad
+ I(z)=\int_0^1(1-v)e^{-zv}\,dv,\qquad z=\log r .
+\]
+Use $I(z)\ge1/2$ for $z\le0$ and $I(z)\ge I(\log 3.1)>1/3$
+otherwise, by $I(z)=(z-1+e^{-z})/z^2$ for $z\ne0$. Integrate twice
+from one and extend to zero by continuity.
+
+\paragraph{Pricing the saturated row.}
+Write $x_i=r_i-1$, $c_i=s_i\ph(r_i)$, $c=\sum_i c_i$ and put
+\[
+ \beta_i=.15s_i+.00425,\qquad
+ \sum_i\beta_i\le.05025,\qquad
+ D_i=s_iD_{L_i}(r_i)\quad\text{when }r_i\le1 .
+\]
+Subtract the mean-zero price
+$\sum_i(s_i\lambda_i+\beta_i/S)x_i+\frac23(1-m)y$
+from the full gain. Its resulting value $T$ satisfies
+\begin{equation}\label{eq:transfer-price}
+ T\le P(r)-\frac{\sum_i\beta_i x_i}{S}
+      +\tfrac23(m-c)y-\frac{\gamma(1-c)^2}{S}.
+\end{equation}
+Maximize the \emph{actual} priced gain $T$ on the compact equality
+surface. All prices are positive, including the last since $m<1$.
+Strict convexity in the individual high costs, as above, allows
+at most one high ratio among all $k+1$ coordinates at a maximizer.
+
+\paragraph{All first $k$ ratios low.}
+Here $R_s-P(r)=\sum_i D_i$ and $c\le u$. If the mixed term is positive,
+then $(m-c)^2\le K u\sum_i D_i$, with $K=.66$ for $y\ge0$ and $K=1$
+otherwise. For $m>c$, sum only the positive differences $m_i-c_i$,
+which have $r_i>L_i$, and use \eqref{eq:transfer-gap} and weighted
+Cauchy--Schwarz. For $m<c$ sum the opposite positive differences.
+Consequently
+\[
+ \tfrac23(m-c)y\le\sum_i D_i+\frac{KGu(1-c)}{9S},
+\]
+also true for a nonpositive mixed term. With $v=1-c\ge3/4$, we get
+\[
+ S(R_s-T)\ge\gamma v^2-KGv/36-.05025\ge3/16000 .
+\]
+Both quadratics increase on $v\ge3/4$ and the smaller endpoint
+value uses $K=.66$, $G=3.15$, $\gamma=1/6$.
+
+\paragraph{One high ratio among the first $k$.}
+Let it be $r_i=1+x>1$. Now $y\le0$ and we may use the negative-side
+constants in \eqref{eq:transfer-rem}, also valid at zero.
+Subscript $o$ denotes sums over the other first $k$ columns, so
+$u_o=u-s_i$, $D_o=\sum_{j\ne i}D_j$, $c_o=\sum_{j\ne i}c_j$ and
+$\beta_o=\sum_{j\ne i}\beta_j$. Define
+\[
+ d=1-c_o,\qquad s_i\ph(H)=d,\quad X=H-1,\qquad
+ z=c_i/d,\quad \theta=x/X .
+\]
+Here $d\ge1-u_o\ge.75+s_i$, hence $\ph(H)\ge4$ and $H>4.9$.
+Convexity gives $z\le\theta$. The tangent bound
+$\ph(H)-\ph(1+x)\le(X-x)\log H$ gives
+\begin{equation}\label{eq:transfer-angle}
+ 1-\theta\ge\frac{\ph(H)}{X\log H}(1-z)\ge.6(1-z).
+\end{equation}
+Indeed $(1+.4X)\log H-X>0$ at $H=4.9$ and its derivative is
+$.4\log H-.6 X/H>0$ thereafter.
+
+We claim the deficit satisfies
+\begin{equation}\label{eq:transfer-chord}
+ R_s-P(r)\ge(1-\theta)D_o+d z(1-z)B_0,\qquad
+ B_0=\frac{h'(H)-h(H)/X}{\log H}
+    =\frac{X-2}{\log H}+\frac2X .
+\end{equation}
+Hold the other ratios fixed. At $x=0$ the deficit is
+$D_o+s_i b_i$, while at $x=X$ it is nonnegative by the supporting
+plane. Interpolating these two values with weights $1-\theta,\theta$
+cancels the linear price exactly. The true deficit equals this
+interpolation plus $s_i(\theta h(H)-h(1+x))$. Thus we may drop
+$(1-\theta)s_i b_i$ since it is nonnegative.
+
+For the remaining term put $p=h(H)/X$ and
+$A(z)=(h(1+x)-px)/\ph(H)$ where $z=\ph(1+x)/\ph(H)$.
+Both endpoint values of $A$ vanish, $A'(1)=B_0$, and for
+$w=\log(1+x)>0$,
+\[
+ A''(z)=\frac{\ph(H)}{e^w w^3}
+ \left(2\int_0^w v e^v\,dv+p\right).
+\]
+This decreases. With $v=wa$ the integral term is proportional to $w^{-1}\int_0^1 a e^{-(1-a)w}\,da$. Hence $A'$
+is concave. Integrating its affine compositions shows that
+\[
+ \frac{-A(z)}{1-z}=\int_0^1 A'(z+(1-z)a)\,da
+ \qquad(0<z<1)
+\]
+is concave as well.
+The latter quotient has endpoint limits $0,B_0$ and therefore
+dominates $zB_0$. Multiplying by $d(1-z)$ proves
+\eqref{eq:transfer-chord}, including the endpoints by continuity.
+
+Use $1-c=d(1-z)$ and the decomposition
+\[
+ c-m=z(1-m)+(1-z)(c_o-m)
+ \le z+(1-z)\sqrt{u_oD_o}.
+\]
+The last step follows from \eqref{eq:transfer-gap} since $m\ge m_o$.
+Two square completions, using $y^2\le2d(1-z)/S$, give
+\begin{align*}
+ \tfrac23 z|y|
+ &\le d z(1-z) B_0+\frac{2z}{9B_0 S},\\
+ \tfrac23(1-z)|y|\sqrt{u_oD_o}
+ &\le .6(1-z) D_o+\frac{2u_o d(1-z)^2}{9\cdot .6 S}.
+\end{align*}
+Combining \eqref{eq:transfer-price}--\eqref{eq:transfer-chord},
+$x\ge zX$ and $x_j\ge-1$ yields
+\[
+ S(R_s-T)\ge
+ \left(\beta_i X-\frac{2}{9B_0}\right)z
+ +\frac29 d\left(d-\frac{u_o}{.6}\right)(1-z)^2-\beta_o .
+\]
+
+\paragraph{A rational check in one variable.}
+The last expression exceeds $.00075$ uniformly. To verify this,
+$B_0$ increases for $H\ge4.9$, since
+\[
+ B_0'=\frac{\log H-(X-2)/H}{(\log H)^2}-\frac2{X^2}>0 .
+\]
+Indeed $\log H>1.58$ and $(\log H)/X$ decreases from a value
+below $.41$. Divide $[4.9,25]$ into the closed intervals
+$[a,b]=[j/20,(j+1)/20]$, $98\le j<500$. On a finite interval put
+\[
+ s_0=\frac{.75}{b(\log^+ b-1)},\qquad
+ B_*=\frac{a-3}{\log^+ a}+\frac2{a-1},
+\]
+using an upper logarithm enclosure. On $[25,\infty)$ use $a=25$,
+$s_0=0$ and the same $B_*$. These are lower bounds for $s_i,B_0$
+because $s_i(\ph(H)-1)\ge.75$ and $B_0$ increases.
+As $d\ge.75+s_i$ and $u_o\le.25-s_i$, the residual is bounded below by
+$n z+W(1-z)^2-O$ with
+\begin{align*}
+ n&=(.15s_0+.00425)(a-1)-2/(9 B_*),\\
+ W&=\tfrac29(.75+s_0)(1/3+8s_0/3),\qquad
+ O=.046-.15s_0 .
+\end{align*}
+Here $O$ bounds $\beta_o$ since $k-1\le2$.
+The program \texttt{transfer.py} checks $n,W>0$ and evaluates the
+minimum at $z=\max(0,1-n/(2W))$ with exact fractions on all 403 intervals.
+The smallest lower bound exceeds $.000756943$. The program also checks
+the scalar numerical comparisons above. It reduces logarithms to $[1,2]$
+by powers of two, using the same enclosure for $\log 2$. At argument
+$r\in[1,2]$ put $w=(r-1)/(r+1)$. The first 16 terms of
+$2\sum_{j\ge0}w^{2j+1}/(2j+1)$ give a lower bound and adding
+$2w^{33}/(33(1-w^2))$ gives an upper bound.
+
+Thus the maximum priced gain is at most $R_s-3/(16000 S)$ in both
+cases. Averaging removes the prices and proves Theorem~\ref{thm:transfer}.

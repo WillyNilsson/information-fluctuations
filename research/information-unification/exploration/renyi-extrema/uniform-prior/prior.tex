@@ -1,0 +1,143 @@
+\section{A uniform cost for each prior mass}\label{app:prior}
+We prove the following bound throughout $d\ge74$, $0<l\le l_*$,
+including arbitrarily small $l$:
+\begin{equation}\label{eq:prior-sharp}
+ H(a_i)-R+D_i/\lambda\ge 3/8,\qquad
+ R=\delta+\theta/\lambda .
+\end{equation}
+All numerical inequalities below are checked by rational arithmetic
+in \texttt{budget.py}.
+
+\paragraph{A conditional entropy bound.}
+For an active row put $x=dp_i$, $w=-\log x$ and write $\E_i$
+for conditional expectation given $X=i$. Then $u_i>0$ almost surely
+under this law, $\E_i[-\log u_i]=\delta+w$ and
+$\E_i[1/u_i]\le 1/p_i=d/x$. The function
+\[
+ f(y)=\frac{y\log y}{y-1}
+     =\int_0^1\frac{y}{1+t(y-1)}\,dt
+\]
+is increasing and concave on $[1,\infty)$. Jensen's inequality
+with weights $(1-u_i)/D_i$ therefore gives
+\[
+ \delta+w\le D_i f((d/x-1)/D_i).
+\]
+Use continuous limits at $D_i=0$. As $x\le e^\delta<1.14$,
+for $D_i\le .36$ the argument is at least $177$ and hence
+$\log y/(y-1)<.03$. Thus in this range
+\begin{equation}\label{eq:prior-row}
+ \delta+w\le D_i(.03+\log d+w-\log D_i).
+\end{equation}
+
+\paragraph{Parameters.}
+In this appendix alone put $b_0=v-l$ and $L=\log(v/l)$.
+We have $L\ge 2\log n>8$, $b_0\ge72/73$ and
+$dlL\le2\log d/(d-1)<.12$, by monotonicity of $l\log(1/l)$.
+Since $R=(n+d/(2b_0))lL$ and $L'=-1/(vl)$, differentiation
+in $l$ gives
+\[
+ \delta'=nL,\qquad
+ \frac{\lambda'}{\delta'}=\frac{2(b_0/v-dlL)}{\eta L^3}>0,\qquad
+ \frac{\lambda R'}{\delta'}
+   =\frac{2b_0+c/b_0}{L}-\frac{2b_0+c}{vL^2}>\frac{2.5}{L}.
+\]
+Indeed $2b_0+c/b_0\ge3$ by checking $b_0=1-1/n$, and
+$v\ge73/74$. At $l=l_*$ put $t=\log n$. The values
+\[
+ \lambda_*=\frac{1-1/n}{t},\qquad R_*=\frac{2t}{n+1}+\frac{t}{n-1},
+ \qquad\delta_*=\log(1+1/n)+\frac{2t}{n+1}
+\]
+all decrease with $n\ge73$. Consequently
+$\lambda<.23$, $R<.17555$ and $\delta<.13$, while
+$\delta_*(74)>.1295$. Here $4.29<\log73<4.2905$ suffices.
+Absent rows satisfy \eqref{eq:prior-sharp} since $H(-1)=-1$ and
+$D_i=1$.
+
+\paragraph{Reduction to a single dimension and parameter.}
+Fix $w\ge-.13$. As $H'(a)=2\int_0^1 t^2/(1+at)\,dt$ for $a>-1$,
+we have $H\ge-1$ and
+\begin{equation}\label{eq:prior-h}
+ H(e^{-w}-1)\ge\tfrac12-\tfrac23w .
+\end{equation}
+Indeed $e^{-w}H'(e^{-w}-1)$ is at most $2/3$ for $w\ge0$
+and at least $2/3$ for $w\le0$. Define
+\[
+ K=3/8+R-H(e^{-w}-1),\qquad z=\lambda K .
+\]
+Only $K>0$ matters. Then $z<.36$ and
+$z\le.23(.051+2w/3)\le(23/150)e^w$. Write
+\[
+ F=z(.03+\log d+w-\log z)-\delta-w,\qquad
+ J=\partial_z F=\log d+w-\log z-.97>\log d+.8 .
+\]
+It suffices to show $F<0$, since the right side of
+\eqref{eq:prior-row} increases in $D_i$ through $z$.
+
+We claim $F'=(\lambda'K+\lambda R')J-\delta'>0$ at fixed $d$.
+Set $K_0=2\eta L^2$. If $K\le K_0$, then $z\le4\eta L$ and
+\[
+ J\ge L-\log(4L)-1.10>.4L
+\]
+since $\log(d/\eta)\ge L$ and $L>8$. Hence $\lambda R'J>\delta'$.
+If $K>K_0$, the product $KJ$ increases in $K$ up to the trial value,
+as its derivative is $J-1>0$. At $K_0$ we have $J>.4L$ and
+$\lambda' K_0/\delta'=4(b_0/v-dlL)/L>3/L$.
+Thus $\lambda'KJ>\delta'$ in this case. Increasing $l$ to $l_*$
+keeps $K>0$ and increases $F$.
+
+At the endpoint use dots for differentiation in $t=\log n$.
+The formulas above give
+\[
+ \dot F=z\left[\frac n{n+1}-
+                  \left(\frac1t-\frac1{n-1}\right)J\right]
+              +\lambda_*\dot R_* J-\dot\delta_*<0 .
+\]
+Indeed $(1/t-1/(n-1))(t+.8)>1$ and $\lambda_*(t+.8)>1$
+follow from $.8(n-1)>t(t+.8)$, valid at $73$ and preserved
+by differentiation. Also
+$\dot R_*-\dot\delta_*=1/(n+1)-(tn/(n-1)-1)/(n-1)<0$
+and $\dot\delta_*<0$. Decreasing $d$ to $74$ therefore keeps
+$K>0$ and increases $F$.
+
+\paragraph{The last scalar inequality.}
+At $d=74$, $l=l_*$ take $U=.551$ and choose
+\[
+ (q,B,C_0)=
+ \begin{cases}
+  (.048,6.38,.0815) & w\ge0,\\
+  (.04,6.56,.0895) & -.13\le w\le0 .
+ \end{cases}
+\]
+Then $B>\log(74/q)-.97$ and $C_0<\delta_*-q$.
+Using $-z\log z\le q-z(1+\log q)$, it suffices to prove
+\begin{equation}\label{eq:prior-last}
+ w+C_0-.23\,[U-H(e^{-w}-1)](w+B)>0 .
+\end{equation}
+For $-.13\le w\le0$ insert \eqref{eq:prior-h}. The resulting
+concave quadratic is positive at both ends.
+
+For $w>0$ multiply the left side by $(e^w-1)^2$. Since
+$(e^w-1)^2 H(e^{-w}-1)=(2e^w-1)w-e^{2w}+e^w$,
+the result is
+\[
+ (A_1w+A_0)e^{2w}+(B_2w^2+B_1w+B_0)e^w
+                   +w+C_0-.23(w+B)(w+U),
+\]
+where
+\[
+ \begin{aligned}
+ A_1&=1-.23(1+U), & A_0&=C_0-.23B(1+U), & B_2&=.46,\\
+ B_1&=-2+.23(1+2U+2B), & B_0&=-2C_0+.23B(1+2U).
+ \end{aligned}
+\]
+The constant and linear coefficients vanish. For $j\ge2$,
+the coefficient of $w^j$ times $j!$ is
+\[
+  2^{j-1}(jA_1+2A_0)+j(j-1)B_2+jB_1+B_0-.46\,\mathbf1_{\{j=2\}}.
+\]
+It is positive from $j=7$ since $A_1,7A_1+2A_0,B_2,B_1,B_0$
+are positive. Substitution for degrees two through six gives
+a lower bound on the product divided by $w^2$ of
+$.0066-.0172w^2+.0115w^4$, positive by the negative discriminant
+in $w^2$. This proves \eqref{eq:prior-last} and hence
+\eqref{eq:prior-sharp}.

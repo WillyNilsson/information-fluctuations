@@ -1,0 +1,9 @@
+finite 213 integer dimensions, 12079 nodes. Minimum slack across three ray tests 0.026230276
+low 63 integer dimensions, 3151 nodes. Minimum slack across three ray tests 0.020263951
+moderate 43 integer dimensions, 2155 nodes. Minimum slack across three ray tests 0.012453966
+switch 0.2 lower multiplier bound 1.4043571 > 1.4000001
+switch 0.45 lower multiplier bound 1.005143 > 1.0
+switch 0.5 lower multiplier bound 0.9246741 > 0.92
+switch 0.6 lower multiplier bound 0.74629361 > 0.74
+switch 0.7 lower multiplier bound 0.46790468 > 0.46
+Independent checks pass. Displayed decimal values are rounded.

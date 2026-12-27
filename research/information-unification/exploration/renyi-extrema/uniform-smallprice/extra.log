@@ -1,0 +1,11 @@
+h=[260,300]/1000, gamma=0/1000
+PASS nonpositive extra, 190 leaves, depth 17, 75 root brackets
+h=[300,375]/1000, gamma=380/1000
+PASS nonpositive extra, 51 leaves, depth 11, 24 root brackets
+h=[375,500]/1000, gamma=480/1000
+PASS nonpositive extra, 186 leaves, depth 16, 104 root brackets
+h=[500,625]/1000, gamma=550/1000
+PASS nonpositive extra, 143 leaves, depth 14, 81 root brackets
+h=[625,750]/1000, gamma=640/1000
+PASS nonpositive extra, 101 leaves, depth 11, 51 root brackets
+PASS nonpositive extra

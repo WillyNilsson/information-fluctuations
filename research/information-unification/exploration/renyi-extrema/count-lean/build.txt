@@ -1,0 +1,15 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PairwiseCount.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.sym_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Count, Pair compiled and 13 axiom reports match Lean core.

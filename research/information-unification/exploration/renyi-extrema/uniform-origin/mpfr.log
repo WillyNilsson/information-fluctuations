@@ -1,0 +1,4 @@
+PASS Taylor tails and strict margins
+PASS nodes 74 low-order leaves 22 high-order leaves 16
+Minimum certified lower bounds D_W 0x1.9dc19f2aa02bp-13 D_B 0x1.5f13b9046784p-13 E_W 0x1.a96b7f006777bp-4
+Maximum certified upper bounds E_B -0x1.bc6af7a965b87p-4 D_t -0x1.c65f8174398ep-8 D(1,1,9/5) -0x1.00b18f37099dbp-7

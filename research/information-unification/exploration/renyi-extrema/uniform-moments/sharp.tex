@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\logit}{\operatorname{logit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\newcommand{\at}{\operatorname{atanh}}
+\newcommand{\calD}{\mathcal D}
+\title{The lower envelope of binary likelihood moments\\[2pt]
+\large Sharp bounds at Shannon capacity and the upper cutoff $8/3$}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the Shannon capacity of a binary-input channel and use any
+capacity-achieving prior. Under the product of the marginals, we
+determine the minimum of every positive moment of the likelihood
+ratio. The lower boundary is exactly the lower convex envelope of
+the binary symmetric channel curve. Up to order $4.717895\ldots$
+the binary erasure channel minimizes the moment. Above this order,
+one first follows the symmetric curve and then mixes its tangency
+point with noiseless transmission. The symmetric channel maximizes
+at all capacities precisely through order $8/3$. A nonuniform
+optimal prior is essential to the first counterexamples. With a
+uniform optimal prior both envelopes are determined at every order,
+and the upper change occurs at four. The comparisons also give
+sharp information variance bounds. The proof combines analytic
+reductions with directed interval arithmetic.
+\end{abstract}
+
+\section{Results}\label{statement}
+
+Consider a channel $W$ with two inputs and any finite output
+alphabet. Write $C$ for its Shannon capacity in nats. Choose a
+capacity-achieving prior $P$, put $Q=PW$, and on used outputs
+set $R(i,j)=W(j\mid i)/Q(j)$. Expectations without a subscript
+are under $P\otimes Q$. In particular $\E R=1$ and
+$\E R\log R=C$. We study
+\[
+ M_\alpha=\E R^\alpha,\qquad \alpha>0 .
+\]
+For $\alpha\ne1$, $(\log M_\alpha)/(\alpha-1)$ is the R\'enyi
+divergence of the joint law from the product of its marginals.
+The direction of the inequalities reverses below order one under
+this conversion. The output law is always the induced marginal.
+
+Let $L=\log 2$ and let $0\le x\le1$ be determined by
+\[
+ c(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)]=C.
+\]
+Use continuous values at zero. Put $t=\alpha-1$ and define
+\[
+ b_t(C)=\tfrac12[(1+x)^{1+t}+(1-x)^{1+t}],
+ \qquad e_t(C)=1+(2^t-1)C/L .
+\]
+These are the values of the binary symmetric channel (BSC) of
+crossover probability $(1-x)/2$ and the binary erasure channel
+(BEC) of erasure probability $1-C/L$. Both use the uniform input.
+Throughout we identify channels up to relabeling, deleting unused
+outputs and splitting outputs into copies with identical posteriors.
+
+\begin{theorem}[Lower boundary]\label{min}
+The minimum of $M_\alpha$ at capacity $C$ is the greatest convex
+minorant of $b_t$ on $[0,L]$. Write $t_*$ for the unique root
+above two of
+\[
+  2^{t_*}-1=L t_*(1+t_*), \qquad
+ 3.7178951629630<t_*<3.7178951629631 .
+\]
+For $-1<t\le t_*$ the minimum is $e_t(C)$. For $t>t_*$
+let $C_t$ be the unique interior solution of
+\[
+ (L-C_t)b_t'(C_t)=2^t-b_t(C_t), \qquad a_t=2^{-t} b_t'(C_t).
+\]
+Then the minimum is
+\[
+ \begin{cases}
+ b_t(C) &0\le C\le C_t,\\
+ 2^t[1-a_t(L-C)] & C_t\le C\le L.
+ \end{cases}
+\]
+For $0<C<L$ and $\alpha\ne1$, all minimizers have a uniform
+prior. Through the cutoff the minimizer is the BEC. Above it,
+the first piece uses the BSC, and the second uses a BSC of
+capacity $C_t$ with probability $(L-C)/(L-C_t)$ and a noiseless
+channel otherwise, with the choice included in the output.
+These are the only minimizers up to the stated identifications.
+The contact capacity increases continuously from zero to $L$.
+\end{theorem}
+
+\begin{theorem}[Upper cutoff]\label{max}
+The inequality $M_\alpha\le b_t(C)$ holds for every capacity and
+every such channel exactly for $0<\alpha\le8/3$. For
+$0<C<L$ and $\alpha\ne1$ in this range, equality characterizes
+the BSC. For each $\alpha>8/3$ even two-output channels violate
+it at every sufficiently small positive capacity.
+\end{theorem}
+
+\begin{theorem}[Uniform maximizing input]\label{unif}
+If $P$ is uniform, the lower boundary is unchanged. The maximum
+of $M_\alpha$ is the least concave majorant of $b_t$. It equals
+$b_t$ through order four. For $t>3$, let $C_+$ be the unique
+interior solution of $C_+ b_t'(C_+)=b_t(C_+)-1$. Use the
+chord from $(0,1)$ to $(C_+,b_t(C_+))$ up to $C_+$, and $b_t$
+thereafter. The chord is realized by a revealed mixture of a
+constant output and the BSC of capacity $C_+$.
+\end{theorem}
+
+At order one, $M_1=1$ identically. At $C=0$ the joint law is a
+product. At $C=L$ the prior is uniform and the output determines
+the input. These cases settle the endpoint conventions.
+
+\begin{corollary}[Variance]\label{var}
+Let $V$ be the variance of $\log R$ under the joint law $P(i)W(j\mid i)$.
+Then
+\[
+  C(L-C)\le V\le
+  \frac{1-x^2}{4}\log^2\frac{1+x}{1-x}.
+\]
+Interpret endpoints by continuity. In the interior equality at the
+lower end characterizes the BEC and at the upper end the BSC.
+\end{corollary}
+
+The bounds follow by two derivatives in order at one, where the
+values and first derivatives agree. Strictness of the lower bound
+is proved with the erasure comparison below. For strictness of the
+upper bound apply Section~\ref{transfer} to $f(r)=r\log^2 r$,
+for which $r f''(r)=2(1+\log r)$, and subtract $C^2$.
+The conditional means of $\log R$ given each input are $C$.
+The variance therefore agrees with the average of the conditional
+variances, the dispersion quantity in \cite{ppv}.
+
+\paragraph{Scope and earlier work.}
+Guill\'en i F\`abregas, Land and Martinez \cite{extremes} give
+dispersion extremes for binary-input memoryless symmetric channels.
+Their function $F(\rho,1)$ for $0<\rho<1$ also gives the moment
+of order $1-\rho$ there. In the same symmetric class the bounds
+at order two follow by comparing Shannon capacities in
+\cite[Lemma 2(3)]{roo}. For binary input, $M_2-1$ is squared maximal
+correlation \cite[Remark 1]{aso}. The earlier binary estimate in
+\cite[Corollary 3.4]{v4} concerns the slope at zero with two outputs.
+Our question allows arbitrary finite output and an asymmetric
+capacity-achieving prior. Both freedoms affect extremal problems.
+Related comparisons for Arimoto conditional entropy \cite{sak}
+and R\'enyi partial orders for symmetric channels \cite{hir}
+involve different functionals. We make no priority assertion.
+
+\paragraph{Posterior form.}
+From now on take $0<C<L$. Relabel so $P(1)=p\le1/2$ and let $q=1-p$.
+Write $Z$ for the posterior probability of input $1$ under $Q$ and
+$\ph(r)=r\log r-r+1$. The row divergences equal $C$ by stationarity
+in the input probability. Hence
+\begin{equation}\label{post}
+ \E_Q Z=p,\quad
+ \E_Q\ph(Z/p)=\E_Q\ph((1-Z)/q)=C,\qquad
+ 1/e<p\le1/2 .
+\end{equation}
+The classical prior bound \cite{majani,liang} is short to prove here.
+Indeed,
+$G(z)=\ph(z/p)-\ph((1-z)/q)$ has $G(p)=G'(p)=0$ and $G''$ has
+the sign of $q-z$. If $p\le1/e$, convexity up to $q$ and concavity
+from $q$ to $1$, with $G(1)=(-1-\log p)/p\ge0$, imply $G>0$
+except at $p$ and possibly $1$. The mean and $\E_Q G=0$ would
+force independence. In particular $0\le R<e$.
+
+
+\input{upper.tex}
+\input{erasure.tex}
+\input{geometry.tex}
+\input{terminal.tex}
+\input{large.tex}
+\section{A sharp functional consequence}\label{function}
+
+For $0<C<L$, let $t_C>t_*$ be the unique parameter with
+$c(u_{t_C})=C$, supplied by Lemma~\ref{mono}. For $\tau>0$,
+consider functions $f$ continuous on $[0,e]$, twice continuously
+differentiable in its interior, for which $r f''(r)$ is a
+nondecreasing convex function of $r^\tau$.
+
+\begin{corollary}
+The BSC at capacity $C$ minimizes $\E f(R)$ simultaneously for all
+these functions if and only if $\tau\ge t_C$. In the sufficient
+range, strict convexity gives uniqueness up to the stated changes.
+\end{corollary}
+\begin{proof}
+For sufficiency use the secant proof in Section~\ref{geometry}.
+The function $r f''(r)$ is convex increasing in $r^{t_C}$ in
+the weak sense, by composition with a nondecreasing convex power.
+Theorem~\ref{min} gives the required moment inequality at $t_C$.
+For necessity choose $\max(\tau,t_*)<t<t_C$. The function
+$f(r)=r^{1+t}$ qualifies, but $C>C_t$ and the point on
+the symmetric curve lies strictly above the terminal line.
+\end{proof}
+
+Together with Section~\ref{transfer}, this exhibits two different
+functional comparisons. The upper one uses a concavity condition
+with a universal sharp exponent $5/3$. Its sharpness follows from
+Theorem~\ref{max} by testing intervening powers. The lower one
+uses convexity with a sharp exponent depending on capacity.
+The upper envelope at arbitrary nonuniform optimal priors for
+orders above $8/3$ is left open.
+
+\section{Reproducibility and attribution}
+
+The proof includes finite interval certificates. From
+\texttt{uniform-moments} in the proof package, run
+\begin{verbatim}
+sh ../uniform-erasure/curvature.sh
+sh ../uniform-erasure/replay.sh
+sh replay.sh
+\end{verbatim}
+These require Python 3, a C++17 compiler, MPFR, GMP and
+\texttt{pkg-config}. They cover the upper comparison, the lower
+comparison through the erasure cutoff, the remaining compact order
+range and the rational checks for $t\ge32$, respectively, with the
+last command covering the last two stages. The rational checks
+for large order use \texttt{uniform-largeorder/constants.py}.
+The auxiliary notes in \texttt{uniform-binary} give a separate
+three-variable check for the upper cutoff and an elementary proof
+through order two. The proofs here require the analytic arguments
+along with the indicated certificates. The accompanying Lean files
+verify selected algebraic implications. We do not claim a kernel
+proof of these envelopes.
+
+This manuscript was developed for Willy Nilsson by Codex and
+its subagents. It is an unpublished research draft. The independent
+checks in the package are internal computational and AI reviews.
+\begin{thebibliography}{9}
+\bibitem{extremes} A. Guill\'en i F\`abregas, I. Land and A. Martinez,
+\href{https://arxiv.org/abs/1212.1098}{Extremes of error exponents},
+IEEE Transactions on Information Theory 59 (2013), 2201--2207.
+\bibitem{ppv} Y. Polyanskiy, H. V. Poor and S. Verd\'u,
+\href{https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf}
+{Channel coding rate in the finite blocklength regime},
+IEEE Transactions on Information Theory 56 (2010), 2307--2359.
+See in particular Eqs.~(281)--(283) in the linked version.
+\bibitem{majani} E. E. Majani,
+\href{https://thesis.library.caltech.edu/4461/4/Majani_ee_1988.pdf\#page=83}
+{A model for the study of very noisy channels, and applications},
+Ph.D. thesis, Caltech, 1988, Theorem 2.3 and Conjecture 1.
+\bibitem{liang} X.-B. Liang,
+\href{https://repository.lsu.edu/eecs_pubs/841/}
+{On a conjecture of Majani and Rumsey}, IEEE International
+Symposium on Information Theory, 2004, p.~60.
+\bibitem{roo} H. Roozbehani and Y. Polyanskiy,
+\href{https://people.lids.mit.edu/yp/homepage/data/ldmc2.pdf}
+{Low density majority codes and the problem of graceful degradation}.
+\bibitem{aso} S. Asoodeh, F. Alajaji and T. Linder,
+\href{https://arxiv.org/abs/1510.02330}{On maximal correlation,
+mutual information and data privacy}, arXiv:1510.02330.
+\bibitem{v4} W. Nilsson, ChatGPT and Codex,
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}
+{R\'enyi moments at capacity: Verified finite envelopes and
+classical--quantum asymptotics}, certXiv:2612.00086v4 (2026).
+\bibitem{sak} Y. Sakai and K. Iwata,
+\href{https://arxiv.org/abs/1702.00014}{Sharp bounds on Arimoto's
+conditional R\'enyi entropies between two distinct orders},
+arXiv:1702.00014.
+\bibitem{hir} C. Hirche,
+\href{https://arxiv.org/abs/2508.19951}{R\'enyi partial orders for
+BISO channels}, arXiv:2508.19951.
+\end{thebibliography}
+\end{document}
+

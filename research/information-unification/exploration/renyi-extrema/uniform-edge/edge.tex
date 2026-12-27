@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{A window of local optimality for binary Z-channels\\[3pt]
+\large Endpoint derivatives at fixed Shannon capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Along the binary-output family at fixed Shannon capacity, we find the sign of the
+one-sided derivative of the likelihood moment at the Z-channel for every order above one.
+The least order at which this endpoint is locally maximal at some interior capacity is
+$3.47336232119\ldots$. This is strictly below the zero-capacity slope transition
+$3.49375353037\ldots$. Between these orders the Z-channel becomes locally maximal
+and then loses local optimality as capacity increases. The two boundary curves meet at
+a nondegenerate minimum. The nearby asymmetric local optimizer has an exponentially small
+new entry, and the gain has a sharp asymptotic equivalent. The proof uses an analytic
+single-crossing argument, an analytic tail estimate and a directed test on a compact rectangle.
+\end{abstract}
+\input{edge-body.tex}
+\begin{thebibliography}{9}
+\bibitem{order} W. Nilsson, working proof with Codex, \emph{How many outputs maximize a binary likelihood moment?} \file{uniform-order/order.tex}.
+\bibitem{phase} W. Nilsson, working proof with Codex, \emph{At which order does a symmetric binary channel cease to maximize the likelihood moment?} \file{uniform-third/phase.tex}.
+\bibitem{four} W. Nilsson, working proof with Codex, \emph{Two transitions in the maximum fourth likelihood moment}. \file{uniform-fourth/fourth.tex}.
+\end{thebibliography}
+\paragraph{Scope.}
+This is an internal research supplement prepared by Codex for Willy Nilsson. These
+analytic arguments and directed checks have not undergone external review, literature
+priority checks or proof-assistant verification.
+\end{document}

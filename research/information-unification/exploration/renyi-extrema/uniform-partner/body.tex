@@ -1,0 +1,224 @@
+Put \(n=d-1\ge73\), \(0<l\le l_*=1/(dn)\), \(\eta=nl\), \(v=1-\eta\) and
+\[
+ \delta=-v\log v-nl\log l,\qquad P=e^\delta-1,\qquad
+ \lambda=\frac{2(v-l)}{\log(v/l)},\qquad \theta=dl+\lambda\log v.
+\]
+Use \(g(u)=u(1-u)+\lambda u\log u-\theta u\), continuously at zero.
+All logarithms are natural.
+
+\begin{lemma}
+Let \(-1\le a\le P\), \(s=\epsilon/n\), with either
+\begin{enumerate}
+\item \(0<\epsilon\le .1,\quad 0\le u\le\epsilon\),
+and either \(\epsilon\le 4\eta\) or \(l\ge 1/(64d^2)\), or
+\item \(.1<\epsilon\le 1-1/d,\quad l=l_*,\quad 0\le u\le \min(\epsilon,1-\epsilon)\).
+\end{enumerate}
+Then
+\[
+ (1-a)[g(u)-g(s)]-g'(s)(u-s)\ \ge\ -K(\epsilon)\frac{\lambda}{d}a^2,
+ \quad
+ K(\epsilon)=
+ \begin{cases}
+ .12 & \epsilon\le .4,\\
+ .687\epsilon & \epsilon>.4 .
+ \end{cases}
+\]
+Equality requires \(a=0\) and \(u=s\). In particular one may take
+\(K(\epsilon)=.12+.567\epsilon\) throughout.
+\end{lemma}
+
+\begin{proof}
+Put \(k=1/\lambda,\ \alpha=ks,\ A=-\tfrac12\log(n^2vl)\).
+Since \(k(1-\theta)=k(v-l)-\log v=-\tfrac12\log(vl)\), the slope is
+\[
+ b=g'(s)/\lambda=1+\log\epsilon+A-2\alpha .
+\]
+We always have \(P<.139\) and \(A\ge0\). Indeed \(\delta\) increases
+with \(l\) to \(\log(1+1/n)+2\log n/(n+1)\), decreasing for \(n\ge73\).
+Also \(v\ge n/(n+1)\), \(v-l\ge1-1/n\) and \(n^2vl<1\). At the join
+\[
+ l=l_*:\quad A=\log(1+1/n),\qquad k/n=\log n/(n-1)<.06.
+\]
+We need two more estimates when \(0<\epsilon\le.1\),
+\[
+ \log\epsilon+A\le0,\qquad
+ \alpha\le\gamma:=\frac{.1\log(8(n+1))}{n-1}<.009.
+\]
+For \(l\ge1/(64d^2)\) these follow from \(A<2.10\) and
+\(k/n\le\log(8(n+1))/(n-1)<.09\). Both logarithmic quotients
+decrease for \(n\ge73\).
+
+For \(\epsilon\le4\eta\) we have
+\(\log\epsilon+A\le\log(4\sqrt{l/v})\le\log(4/n)<0\).
+Moreover
+\[
+ \eta k=\frac{\eta\log(nv/\eta)}{2(1-(1+1/n)\eta)}
+\]
+increases to its value at \(\eta=1/d\). The numerator has
+derivative \(\log(nv/\eta)-1/v\ge2\log n-74/73>0\), while the
+denominator decreases. Therefore
+\[
+ \alpha(n-1)\le4\eta k\le\frac{4n\log n}{(n+1)(n-1)}
+ <.24<.1\log n.
+\]
+In particular \(\alpha\le\gamma\) and \(2\alpha<.007\)
+on this smaller range for every \(0<l\le l_*\).
+
+Thus \(\alpha\le.06\) and \(b\le1-2\alpha\) in both cases of the lemma,
+using \(\epsilon(1+1/n)\le1\) at the join.
+Also \(b\le .1\) if \(.1<\epsilon\le.4\).
+For \(\epsilon>.4\), \(b>0\) since
+\(1+\log\epsilon-.12\epsilon\) is increasing and positive at \(.4\).
+
+Write \(x=u/s\), \(j(x)=x\log x-x+1\),
+\(R=j(x)-\alpha(x-1)^2\). The negative of the left side in the lemma
+is exactly
+\[
+ \lambda s\,[ab(x-1)-(1-a)R].
+\]
+We prove \(R>0\) when \(x\ne1\). It then suffices for \(a\ne0\) to
+bound
+\[
+ Q=\frac{d}{n}\epsilon\,\frac{ab(x-1)-(1-a)R}{a^2}.
+\]
+Write \(U=74/73\) and \(p=.139\).
+
+\paragraph{Remainder.}
+For \(0\le x<1\), \(R\ge(1/2-\alpha)(1-x)^2\) by integrating
+\(j''(x)=1/x\). For \(x=1+y>1\), write \(R=yF(y)\), where
+\[
+ F(y)=\phi(y)-\alpha y,\qquad
+ \phi(y)=\frac{j(1+y)}{y}=\int_0^1\log(1+ty)\,dt.
+\]
+Then \(F\) is concave. Integrating \(j''\) and applying Jensen gives
+\[
+ \frac{\phi(y)}y=\int_0^1\frac{1-t}{1+ty}\,dt
+ \ge\frac{1}{2+2y/3}.
+\]
+For \(0<y\le1/2\) this gives \(R\ge(3/7-\alpha)y^2\).
+
+We claim \(F(y)>.18\) for all permitted \(y\ge1/2\).
+On \([1/2,4]\) the endpoint values suffice, using
+\(3\log(1.5)-1-.03>.18\) and \(\log 5-1-.24>.18\).
+If \(\epsilon\le.1\) extend to \(n-1\) using
+\[
+ F(n-1)\ge\log n-1-.1\log(8(n+1))
+ >.9\log n-1.21>1.
+\]
+If \(.1<\epsilon\le.5\), use \(F(n-1)\ge\tfrac12\log n-1>1\).
+Otherwise \(y\le M-1\) with \(M=n(1-\epsilon)/\epsilon\le n\).
+Only \(M\ge5\) needs consideration, and here
+\[
+ F(M-1)\ge \log M-1-\frac{k(M-1)}{M+n}.
+\]
+The right side has its minimum on \([5,n]\) at an endpoint, since
+its derivative times \(M\) is \(1-k(n+1)M/(M+n)^2\), nonincreasing
+there. At five use \(k/n<.06\), and at \(n\) the bound
+\(\tfrac12\log n-1\) applies again. This proves the claim and
+strict positivity of \(R\) away from \(x=1\).
+
+\paragraph{Nonnegative slope.}
+If \(b\ge0\), then \(Q\le0\) for \(x-1\ge1/2\), since
+\(p/(1-p)<.18\). On the remaining domain completing the square gives
+\[
+ Q\le \frac{U\epsilon b^2}{4(1-p)(3/7-\alpha)}
+ \le \frac{7U}{12(1-p)}\epsilon<.687\epsilon .
+\]
+Here \((1-2\alpha)^2\le1-(7/3)\alpha\) for \(\alpha\le.06\).
+For \(\epsilon\le.1\) this suffices. For \(.1<\epsilon\le.4\)
+the first bound is below \(.004\) using \(b\le.1\).
+
+\paragraph{Negative slope with \(x<1\).}
+Now \(b<0\) so \(\epsilon\le.4\). Put \(H=\max(.007,.18\epsilon)\).
+By the estimates above \(2\alpha\le H\), hence
+\(0<-b\le B:=-1-\log\epsilon+H\).
+Completing the square gives
+\[
+ Q\le\frac{U}{2(1-p)}
+ \frac{\epsilon\, [B]_+^2}{1-H}.
+\]
+When \(H=.007\), maximizing the numerator over all positive
+\(\epsilon\) gives \(4e^{-3+.007}\), so \(Q<.119\).
+When \(H=.18\epsilon\), extend that formula for \(H\) to the entire
+interval \(0<\epsilon\le.4\).
+On \(B>0\) the derivative of the last fraction has the sign of
+\(B-2(1-H)^2\), strictly decreasing on \(0<\epsilon\le.4\)
+since its derivative is at most \(-1/\epsilon+.90\).
+It tends to \(+\infty\) at zero and is negative at \(\epsilon=.0522\).
+The fraction tends to zero at zero. Thus at its maximum
+\(B=2(1-H)^2\), and \(Q\) is bounded by
+\(2U\epsilon(1-H)^3/(1-p)\) evaluated at this critical point.
+This expression increases up to \(.0522\), where it is below \(.1195\).
+
+\paragraph{Negative slope with \(x=1+y>1\).}
+It suffices to consider \(a=-t\), \(0<t\le1\). We have
+\[
+ Q=\frac dn\frac{\epsilon y}t
+ \left[-1-\log\epsilon-A+2\alpha-(1+1/t)F(y)\right].
+\]
+For \(\alpha\le\beta\) and a positive lower bound \(L\le F(y)\),
+dropping \(A\ge0\) and maximizing the resulting expression
+over a free positive \(\epsilon\) gives
+\begin{equation}\label{partner-exp}
+ Q\le U e^{-2+2\beta}\frac yt e^{-(1+1/t)L}.
+\end{equation}
+The bound \(L\) and \(\beta\) are frozen at this step.
+In particular \(z e^{-z}\le e^{-1}\) at \(z=L/t\) gives
+\[
+ Q\le U e^{-3+2\beta}\frac{y e^{-L}}{L}.
+\]
+
+First take \(0<y\le m\), with
+\[
+ (m,\beta)=
+ \begin{cases}
+ (5,.009)& 0<\epsilon\le .1,\\
+ (3,.024)& .1<\epsilon\le .4.
+ \end{cases}
+\]
+Set \(c=(2+2y/3)^{-1}\) and \(f=c-\beta\). By Jensen as above,
+\(L=yf>0\) is admissible. Hence
+\[
+ Q\le U e^{-3+2\beta}\frac{e^{-yf}}{f}.
+\]
+It suffices to check \(y=0,m\). Indeed
+\[
+ (\log f+yf)'=\frac{c^2}{f}\left[
+    (1-\beta/c)^2-\tfrac23(1+yf)\right].
+\]
+The bracket decreases, since \((yf)'=2c^2-\beta>0\).
+Thus the minimum of \(\log f+yf\) occurs at an endpoint.
+The larger bound from these endpoints is below \(.11793\)
+for the first pair and below \(.11894\) for the second.
+
+If \(.1<\epsilon\le.4\) and \(y\ge3\), then
+\(F(3)\ge(4/3)\log4-1-3\cdot.024>.75\) and
+\(F(n-1)\ge.6\log n-1>.75\).
+Thus \(2F(y)>1.5>\log 10-1+.048\) by concavity, so \(Q<0\).
+
+Finally let \(\epsilon\le.1,\ 5\le y\le n-1\).
+Take \(\beta=.009\), \(\gamma=.1\log(8(n+1))/(n-1)\le\beta\),
+and \(L=\phi(y)-\gamma y\le F(y)\).
+Concavity gives \(L>1\) throughout since \(L(5)>1.1\)
+and \(L(n-1)>.9\log n-1.21>1\).
+Now \(e^{-L/t}/t\le e^{-L}\) for \(0<t\le1\), so
+\eqref{partner-exp} yields \(Q\le U e^{-1.982}y e^{-2L}\).
+The logarithmic derivative of \(y e^{-2L}\) times \(y\) is
+\[
+ -1+2\frac{\log(1+y)}y+2\gamma y.
+\]
+It is convex since \(\log(1+y)/y=\int_0^1(1+ty)^{-1}dt\),
+and negative at five. Thus it can only change sign from negative
+to positive on this interval. At the two endpoints \(y e^{-2L}\)
+is at most \(5e^{-2.2}\) and \(e^{2.42}n^{-.8}\), respectively,
+both below \(.6\). Therefore \(Q<.084\).
+All cases are strict for \(a\ne0\), as required.
+\end{proof}
+
+\paragraph{Reproduction.}
+The accompanying \texttt{uniform-partner/constants.py} checks the numerical
+inequalities using rational arithmetic. It bounds exponentials
+by Taylor polynomials with geometric remainder and tests logarithmic
+inequalities by exponentiation. Run \texttt{python3 -B constants.py}
+in the \texttt{uniform-partner} directory. The proof uses no grid in the dimension or other
+parameters.

@@ -1,0 +1,15 @@
+through 4.000, bands 17 direct 978 local 35 depth(t,v) 5 16 visited 2936
+through 5.000, bands 85 direct 4122 local 305 depth(t,v) 7 16 visited 14530
+through 6.000, bands 213 direct 10182 local 866 depth(t,v) 7 16 visited 39539
+through 8.000, bands 469 direct 24082 local 2144 depth(t,v) 8 17 visited 96086
+through 12.000, bands 981 direct 56888 local 4678 depth(t,v) 9 17 visited 235402
+through 16.000, bands 1493 direct 94172 local 7451 depth(t,v) 9 17 visited 393165
+through 20.000, bands 2005 direct 131334 local 10313 depth(t,v) 9 17 visited 550341
+through 24.000, bands 2517 direct 172372 local 13281 depth(t,v) 9 17 visited 720440
+through 28.000, bands 3029 direct 213049 local 15996 depth(t,v) 9 17 visited 887324
+through 30.000, bands 3285 direct 233067 local 17556 depth(t,v) 9 17 visited 970852
+through 32.000, bands 3541 direct 253442 local 19245 depth(t,v) 9 17 visited 1055776
+PASS terminal supporting line
+PASS 52 exact scalar checks for all real t >= 32
+contact: w_* < .46, .34 w_* < a/t < .166, a > 5, 1 < B/a < 1.56, t h_* < 2.23
+squared bound: D^2 <= 4(.155t) H Q

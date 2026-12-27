@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The ternary slope across R\'enyi orders\\[3pt]
+\large A single-variable optimum and finite-dimensional bounds}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a classical channel with three inputs and three outputs, one rare
+output and one quadratic coordinate suffice to attain the optimal
+small-capacity slope for every R\'enyi order in $(1,2]$. We reduce the
+coefficient to a maximum in one real variable. A finite integer certificate
+handles intermediate scales simultaneously over the whole order interval.
+For larger alphabets we give a pair of finite optimizations with controlled
+ratio and an explicit restriction on their maximizing rows.
+\end{abstract}
+
+\section{Statement and normalization}
+Use the classical quantity from
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{Nilsson, ChatGPT and Codex, v4, Eq.~(1)}.
+For a channel $W$ with at most $d$ inputs and at most $d$ outputs, write
+$p$ for a Shannon-capacity-achieving prior and $q=pW$. Let $A_t(d,C)$ be
+the supremum of $\sum_{i,j}p_iW_{ij}(W_{ij}/q_j)^t$ over such pairs at
+capacity $C$ nats, omitting unused outputs. Fix $0<t\le1$ and define
+\[
+ K_t(d)=\lim_{C\downarrow0}\frac{A_t(d,C)-1}{C},\qquad
+ \kappa=t(1+t),\qquad \ph(r)=r\log r-r+1,\quad \ph(0)=1.
+\]
+We use the profile theorem proved in the companion \texttt{optimum.pdf},
+Theorem~1. With $f_t(r)=r^{1+t}-(1+t)r+t$, put
+\[
+ h_t(r)=\frac{2}{t}\left(\frac{f_t(r)}{\kappa}-\ph(r)\right),\qquad
+ J_t(d)=\frac{2}{\kappa t}(K_t(d)-\kappa).
+\]
+Then $J_t(d)$ is exactly the maximum of $\E\sum_{j=1}^k a_j h_t(r_j)$
+over $0\le k\le d-1$, fixed scales $a_j>0$, and probability laws on at most
+$d$ rows $(r,u)\in[0,\infty)^k\times\R^{d-1-k}$ satisfying
+\[
+ \E r_j=1,\quad \E u=0,\qquad
+ \sum_{j=1}^k a_j\ph(r_j)+\|u\|^2=1\quad\text{on every row}.
+\]
+Each $a_j$ is a limiting output probability divided by capacity.
+The other coordinates record small deviations relative to more frequent outputs.
+
+Write $h=h_t$. For $H>1$ define $L\in(0,1)$, $\lambda$, $F$ by
+\begin{equation}\label{tangent}
+ h(L)+h'(L)(H-L)=h(H),\qquad \lambda=h'(L),\qquad
+ F(H)=\frac{h(L)+\lambda(1-L)}{\ph(H)}.
+\end{equation}
+
+\begin{theorem}\label{ternary}
+For every $0<t\le1$,
+\[
+ \boxed{\quad K_t(3)=\kappa\left(1+\frac t2\max_{H\ge 4}F(H)\right).\quad}
+\]
+At a maximizing $H$, take $k=1$, $s=a_1=1/\ph(H)$. Give the atom $(H,0)$
+mass $(1-L)/(H-L)$ and divide the remaining mass equally between
+$(L,\pm\sqrt{1-s\ph(L)})$.
+\end{theorem}
+
+The result evaluates a limit. It does not assert optimality of one
+fixed channel at positive capacity. The order-two calculation in the companion
+uses a different compact certificate and proves uniqueness of its maximizing
+scale. We do not need uniqueness at other orders.
+
+\section{Tangent and row estimates}
+Allow $t=0$ in the auxiliary functions by continuity, with
+$h_0(r)=r\log^2r-2\ph(r)$ and $h_1(r)=(r-1)^2-2\ph(r)$.
+Each function vanishes to first order at one, and for $z=\log r$,
+\[
+ h_t''(r)=\frac{2}{r}\int_0^z e^{tv}\,dv.
+\]
+Thus $h_t$ increases in $r$, is strictly concave below one and strictly
+convex above one. It also increases pointwise in $t$, since the integral
+increases in $t$ for either sign of $z$ and we integrate twice from one.
+The left side of the contact equation in \eqref{tangent} decreases strictly
+from infinity to zero as $L$ goes from zero to one. The tangent at $L$
+majorizes $h$ up to one by concavity, then up to $H$ by convexity and contact.
+It is positive at one. Thus $F$ is positive, continuous and
+\[
+ F(H)\le\frac{h(H)}{H\ph(H)}\le \frac{H}{\ph(H)}\longrightarrow0.
+\]
+Indeed the value at one interpolates the values $h(L)<0$ and $h(H)>0$,
+with weight $(1-L)/(H-L)\le1/H$ on the latter.
+The maximum in Theorem~\ref{ternary} exists and the proposed law realizes
+$F(H)$ for every $H\ge4$, since $\ph(L)\le1<\ph(H)$. The tangent also proves
+the one-column upper bound at that scale.
+
+\paragraph{Two columns.}
+For $d=3$ a quadratic-only profile has zero gain. With two rare columns,
+order the scales $s\le S$ and set
+\[
+ s\ph(H)=1,\quad X=H-1,\quad x=r_1-1,\quad y=r_2-1,\quad
+ c=s\ph(1+x),\quad 1-c=S\ph(1+y).
+\]
+Some row has $r_1+r_2\le2$. On this row each cost function is at most one,
+so $s+S\ge1$ and $S\ge1/2$. Consequently $-1\le x\le X$ and
+$0\le 1+y\le 18/5$ since $\ph(18/5)>2$. Throughout, finite decimals in
+inequalities denote rationals.
+
+\begin{lemma}\label{rem}
+For $-1\le y\le 13/5$ and $r=1+y$,
+\[
+ h_t(r)\le\tfrac23 y\ph(r)-\gamma\ph(r)^2,\qquad y^2\le G\ph(r),
+ \qquad
+ (\gamma,G)=
+ \begin{cases}
+ ((2-t)/6,3.45)& y\ge0,\\
+ (2/9+(1-t)/3,2)& y<0.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The ratio $\ph(1+y)/y^2=\int_0^1(1-u)/(1+uy)\,du$ decreases.
+This gives the second estimate from the endpoint values. To prove the
+first, the second derivative of the proposed majorant minus $h_1$ is
+\[
+ z^2[(4/3-2\gamma)I-2\gamma],\quad
+ I=\int_0^1(1-u)e^{-zu}\,du,\qquad z=\log r.
+\]
+For $z\ge0$ use $h_t\le (1-t)h_0+t h_1$, by convexity of $h_t''$ in
+$t$ there. Replacing $h_1$ by $h_0$ adds $2z^2 J$ to the second derivative,
+where $J=\int_0^1u e^{-zu}\,du$. The two endpoint bounds therefore follow
+from $I\ge1/3$ and $I+3J\ge1$. Both integrals decrease in $z$ and at
+$z=\log(18/5)$ the two expressions are $(z-13/18)/z^2$ and
+$(z/6+13/9)/z^2$, respectively. Here $1.28<z<1.281$.
+
+For $z\le0$, $I\ge1/2$ and
+\[
+ h_1''-h_t''=2\int_z^0(e^{tv}-e^v)e^{-z}\,dv
+ \ge 2(1-t)\int_z^0(-v)e^{v-z}\,dv\ge(1-t)z^2.
+\]
+With the stated $\gamma$ the second derivative of the difference is
+again nonnegative. Integrate twice from one, extending by continuity at zero.
+\end{proof}
+
+\paragraph{Small scales of the ratio.}
+If $X\le3/8$, subtract $(x+y)/2$ from the row gain, which preserves its
+expectation. For one column omit $y$ and use $c\le1$. For either column
+the positive ratio is at most $H$, so the decreasing integral in the proof
+above gives $|x|\le X\sqrt c$, $|y|\le X\sqrt{1-c}$. Put $a=\sqrt c$,
+$b=\sqrt{1-c}$. By Lemma~\ref{rem} the priced gain is at most
+\[
+ \frac X6\bigl(|4a^3-3a|+|4b^3-3b|\bigr)\le\frac{\sqrt2 X}{6}<\frac18,
+\]
+because the squares of the two cubic expressions sum to one. The lower
+witnesses in Section~\ref{compact} all beat $1/8$.
+
+\section{The large-ratio bound}
+In this section suppose either $H\ge5.6$, or $4.2\le H\le5.6$ and
+$t\le103/256$. Assume two rare columns. We prove that their gain is
+at most $F(H)$, with the same $H$ as the first column.
+
+\begin{lemma}\label{low}
+For $0\le r\le1$ let $D(r)=h(L)+\lambda(r-L)-h(r)$. Then
+\[
+ (\ph(r)-\ph(L))^2\le K D(r),\qquad K=
+ \begin{cases}.66&L\le r\le1,\\1&0\le r<L.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The gap is at least the tangent gap of $h_1$ at the same $L$ by comparison
+of second derivatives. For $r\ge L$ that gap is
+\[
+ 2\int_L^r(r-z)(1-z)/z\,dz\ge (r-L)\int_L^r(1-z)/z\,dz
+\]
+by nonnegative covariance of two decreasing factors. Apply Cauchy--Schwarz
+to the integral of $\log z$, using $\log^2z\le.66(1-z)/z$.
+Indeed with $v=-\log z\ge0$, $e^v-1-(50/33)v^2\ge vP(v)$ where
+\[
+ P(v)=1-(67/66)v+v^2/6+v^3/24+v^4/120.
+\]
+Here $P''\ge1/3$ and $P(8/5)-3P'(8/5)^2/2>0$, so $P>0$.
+
+For $r<L$ set $z=r/L$, $b=1-z$, $a=-\log L$ and $g=\ph(z)$.
+The gap for $h_1$ is $2Lg-L^2b^2$, and the cost difference is $L(g+ab)$.
+It suffices that $Q(a)=2e^a g-b^2-(g+ab)^2\ge0$.
+Now $Q(0)=z[2-z((1-\log z)^2+1)]\ge0$ by the quadratic lower bound
+for $e^{-\log z}$. Also $b^2\le(1+\sqrt z)g$ since
+$-\log z\le(1-z)/\sqrt z$ by $2\sinh(v/2)\ge v$ for $v=-\log z$.
+Therefore $Q'(a)/2\ge g(z-a\sqrt z+a^2/2)\ge0$. Use continuity at zero.
+\end{proof}
+
+\paragraph{The upper branch.}
+Write $A=s(h(1+x)-\lambda x)$, $c_*=s\ph(L)$, $F=F(H)$.
+For $x\ge0$ regard $A$ as a function of $c$. Here $A(0)=0$ and $A(1)=F$.
+For $z=\log(1+x)>0$,
+\[
+ A'=\frac{h'(1+x)-\lambda}{z},\qquad
+ A''=\frac{2\int_0^z v e^{tv}\,dv+\lambda}{s e^z z^3}.
+\]
+The second expression is positive and decreasing, by substituting $v=zu$
+and using $tu\le1$. Thus $A'$ is concave. Put $B=A'(1)$. Then
+\[
+ \frac{F-A(c)}{1-c}=\int_0^1 A'(c+(1-c)w)\,dw\ \ge\ (1-c)F+c B.
+ \tag{2}\label{chord}
+\]
+Indeed the quotient is concave on $(0,1)$, with endpoint limits $F,B$.
+Since $\lambda\le h(H)/X$, integrating $(r-1)h''(r)$ on $[1,H]$
+and using $h''\ge h_0''$ gives
+\[
+ BX\ge\frac{2\ph(H)-\log^2 H}{\log H}>0 .
+\]
+This lower bound increases with $H$ by expanding $e^z(z-1)+1$ in powers
+of $z=\log H$. Put $\beta=2/(9BX)$. The following loose constants suffice.
+\[
+ \begin{array}{c|ccccc}
+ \text{range}&s\le&\beta\le&c_*\le&\gamma_+\ge&\gamma_-\ge\\ \hline
+ 4.2\le H\le5.6,\ t\le103/256&.354&.089&.24&.266&.42\\
+ H\ge5.6&.199&.054&.199&1/6&2/9
+ \end{array}
+\]
+Use $\gamma_+$ for $y\ge0$ and $\gamma_-$ for $y<0$. In the first range $L>.1$: the tangent
+at $.1$ is at least $-2+2.8(H-.1)$ since $h_t'(.1)\ge h_1'(.1)>2.8$.
+This line exceeds $h_1(H)$ at both endpoints, hence throughout by convexity.
+Thus $c_*\le .354\ph(.1)<.24$. All logarithmic endpoint comparisons here
+and in Lemma~\ref{rem} follow, for example, by summing
+$2\sum_{j=0}^{39}w^{2j+1}/(2j+1)$ for $\log r$, $w=(r-1)/(r+1)$,
+with error at most $2|w|^{81}/(81(1-w^2))$.
+
+\paragraph{The row inequality.}
+Subtract $s\lambda x+\beta x/S+\tfrac23(1-c_*)y$, of mean zero.
+By Lemma~\ref{rem} the priced gain is at most
+\begin{equation}\tag{3}\label{priced}
+ A-\beta x/S+\tfrac23(c_*-c)y-\gamma(1-c)^2/S .
+\end{equation}
+We bound this by $F$ on each row.
+
+If $x\le0$, then $F-A=sD(1+x)$. A nonpositive mixed term is harmless
+because $\gamma_+(1-s)^2\ge\beta$ in both ranges and $\gamma_-\ge\gamma_+$.
+For a positive mixed term use Lemma~\ref{low} and a square completion:
+\[
+ \tfrac23(c_*-c)y\le sD(1+x)+\frac{KGs(1-c)}{9S}.
+\]
+If $y<0$, use $K=1,G=2$ and $\gamma_-(1-s)^2-2s(1-s)/9\ge\beta$.
+If $y>0$, then $c<c_*$ and $1+x>L$ and it suffices that
+\[
+ \gamma_+(1-c_*)^2-.66\cdot3.45\,s(1-c_*)/9\ge\beta(1-L).
+\]
+Both comparisons follow by substitution from the table, using $1-L<.9$
+in the first range. The quadratic left sides are increasing in $1-c$
+through the respective ranges of use, so the endpoint bounds suffice.
+
+If $x\ge0$, inequality \eqref{chord} gives $A\le F$. Only a positive
+mixed term needs discussion. For $c\ge c_*$, we have $y<0$ and
+$x\ge cX$ by convexity of $\ph$. Thus
+\[
+ (F-A)\beta x\ge(1-c)c^2 BX\beta=\tfrac29(1-c)c^2 .
+\]
+The sum $F-A+\beta x/S$ covers the mixed term by $y^2\le2(1-c)/S$.
+For $c<c_*$ we have $y>0$ and $F-A\ge(1-c)^2 F$.
+Lemma~\ref{low} at $r=1$ gives $F\ge c_*^2/(.66s)$, so
+$\gamma_+F\ge3.45c_*^2/9$. Also
+$(c_*-c)^2/(1-c)^3\le c_*^2$ by differentiation, as $c_*<2/3$.
+Hence $(F-A)\gamma_+(1-c)^2\ge3.45(c_*-c)^2(1-c)/9$.
+The sum $F-A+\gamma_+(1-c)^2/S$ covers the mixed term. This finishes
+the large-ratio proof.
+
+\section{A finite proof for intermediate scales}\label{compact}
+For each closed order interval $[i/256,j/256]$ the certificate proposes
+a lower witness and an upper bound $T>1/8$ on the range
+\[
+ 3/8\le X\le
+ \begin{cases}16/5& j\le103,\\23/5& j>103.\end{cases}
+\]
+The witness uses a separate ratio $1+U\ge5$ and lower ratio $1+w$,
+$-1\le w<0$. Put probabilities $-w/(U-w)$ and $U/(U-w)$ on these
+ratios. Split the lower atom as in Theorem~\ref{ternary}. The checker proves
+\[
+ \frac{-w h_{i/256}(1+U)+U h_{i/256}(1+w)}{(U-w)\ph(1+U)}>T .
+\]
+By monotonicity this holds for the entire band. The tangent at scale $1+U$
+bounds the witness above by $F(1+U)$, even when $1+w$ is not the contact.
+
+\paragraph{Upper test.}
+Use the upper order endpoint $\tau=j/256$ for both gains. Each closed
+$X$ interval has fixed prices $p,b,\delta\ge0$. Subtract
+$spx+\delta sx/S+\tfrac23(1-b)y$. Set $v=1/\sqrt S$. Then
+\[
+ v^2\le\min(\ph(H),2,\ph(H)/(\ph(H)-1)),
+\]
+ignoring the last term if $\ph(H)\le1$. This uses $S\ge\max(s,1-s)$.
+Apply Lemma~\ref{rem} to bound the priced row gain by
+\[
+ s(h_\tau(1+x)-px)+A v-B v^2,\qquad
+ B=\gamma(1-c)^2+\delta sx ,
+\]
+where $A=1.24(b-c)_+\sqrt{1-c}$ for $y\ge0$ and
+$A=.943(c-b)_+\sqrt{1-c}$ otherwise. These coefficients dominate
+$2\sqrt G/3$. With one rare column use $v=0$ and subtract only $spx$.
+This includes any slack in the first cost. A bound by $T$ on both branches
+carries over by averaging. Together with the small- and large-ratio bounds,
+this proves Theorem~\ref{ternary} subject to the following finite check.
+
+\paragraph{Data and arithmetic.}
+Run \texttt{python3 verify.py} with \texttt{slabs.txt} beside it.
+There are 50 order bands, 2,961 scale intervals and 403,940 interval nodes
+including internal nodes. The program uses standard Python integer arithmetic.
+In the data each header gives $i,j,U,w,T$ and following lines give successive
+right endpoints in $X$ and prices $p,b,\delta$. Except $i,j$, stored
+integers represent multiples of $1/D$ for $D=2^{32}$. Shared endpoints and
+a final coverage check include all boundaries.
+
+Bisect $x$ on $[-1,0]$ and $[0,X_{\rm right}]$. Bound $c$ by monotonicity
+of $\ph$ separately on each side and discard intervals with lower bound
+greater than one. For the base numerator use convexity at the two positive
+endpoints, or increasing $h_\tau$ and decreasing $-px$ separately on the
+negative branch. Divide using the sign of this upper numerator. Use an upper
+bound for $A$, a lower bound for $B$ and an enlarged interval for $v$.
+The maximum is at the vertex if $B>0$ and the vertex belongs to the interval,
+otherwise at the right endpoint. All bounds round outwards.
+
+Scalar evaluation uses units $1/Q$ with $Q=D^3$. Reduce $r=2^k m$ exactly
+with $1\le m\le2$. Put $z=(m-1)/(m+1)\le1/3$. Compute 32 terms of the
+odd series for $\log m$ by downward rounding. In units of $1/Q$ the error
+in $z$ is below one and the error in $z^2$ below $5/3$. Each new odd power
+has error at most $E/9+5/9+1$ if the preceding error was $E$, so $E\le2$
+suffices. Each term loses at most five units. The omitted tail is below
+one unit. Thus a 4,096-unit allowance suffices separately for $\log m$ and
+$\log 2$, taking the sign of $k$ into account. To enclose $r^{j/256}$ use
+the binary digits of $j$, eight successive square roots and directed
+products. Integer square root and its successor bound each root.
+At $r=0$ use $h_t(0)=-2/(1+t)$. These enclosures also apply to the lower
+order endpoint, using $h_0$ when $i=0$.
+
+\section{Numerical examples}
+The companion script \texttt{examples.py} gives the following strict bounds,
+with the same convention of nats per channel use.
+\[
+ \begin{array}{c|c|c}
+ 1+t&\text{lower bound on }K_t(3)&\text{upper bound on }K_t(3)\\ \hline
+ 9/8&.1418623&.1418624\\
+ 5/4&.3185139&.3185140\\
+ 3/2&.7854214&.7854215\\
+ 7/4&1.4313797&1.4313798\\
+ 2&2.3228291&2.3228292
+ \end{array}
+\]
+The lower test again uses an explicit two-ratio chord. For the upper test
+let $T$ be the target in units of $J_t(3)$, rounded down.
+For $H\ge 16384$, $F(H)\le H/\ph(H)<1/8<T$. On the rest it suffices to
+bound, for every $0\le l\le1$,
+\[
+ N(H,l)=(1-l)h(H)+(H-1)h(l)-T(H-l)\ph(H)<0.
+\]
+At either endpoint of an interval in $H$ divide by $H-1$ and bound
+$h(l)+\mu(1-l)-T\ph(H)$, with $\mu=(h(H)-T\ph(H))/(H-1)$.
+A tangent to $h$ at any point in $(0,1]$ is an upper bound on the low
+branch. Evaluate that affine estimate at zero and one with outward rounding,
+using $h_t'(r)=2((r^t-1)/t-\log r)/t$. Floating point only suggests a
+tangent point. The endpoint bounds extend to an interval $[a,b]$ by
+adding $7(b-a)^2/8$ to their maximum. Indeed $T\le1/3$ and
+$\log 16384<10$ give
+\[
+ \partial_H^2 N=(1-l)h''(H)-T(2\log H+1-l/H)\ge-7.
+\]
+Thus $N(H,l)+7H^2/2$ lies below its chord. Recursive bisection proves
+strict negativity on the whole interval.
+
+\section{More than three symbols}
+The next results use only the general profile theorem and scalar
+properties of $h_t$. The compact certificate plays no role here.
+For each integer $k\ge0$, let $R(k)$ be the supremum of
+$\E\sum_{j=1}^k a_j h_t(r_j)$ with $\E r_j=1$, $a_j>0$, $r_j\ge0$,
+any finite number of rows and
+\[
+ \sum_{j=1}^k a_j\ph(r_j)\le1
+\]
+on every row. Thus $R(0)=0$. This optimization omits the quadratic coordinates.
+
+\begin{theorem}\label{sandwich}
+For every $d\ge3$,
+\[
+ R(d-2)\le J_t(d)\le R(d-1)<\frac{d-1}{d-2}R(d-2).
+\]
+Both $R(k)$ and $K_t(d)$ increase strictly in their integer arguments,
+starting at $k=0$ and $d=2$, respectively. For each $k\ge1$ a maximizing law
+for $R(k)$ exists with at most $k+1$ rows. Every maximizing law has at most one
+coordinate above one per row. Every row with a coordinate above one has
+cost one, and at most one distinct row can have slack.
+\end{theorem}
+
+\begin{proof}
+\textbf{Reducing support and taking limits.}
+For a given finite feasible list of rows, optimize the weights subject to
+normalization and the $k$ means. A maximizing extreme point has at most
+$k+1$ positive entries, since otherwise the constraint columns admit a
+nontrivial linear dependence. Take a maximizing sequence so reduced, and
+pass to subsequences of weights and scales in the extended half-line.
+For a scale $a$ tending to zero, if $H$ is its largest ratio, then
+$a\ph(H)\le1$ and
+\[
+ 0\le a\E f_t(r)\le a(H^t-1)=o(1).
+\]
+This follows by splitting bounded and unbounded $H$, as
+$(H^t-1)/\ph(H)\to0$. Also $a\E\ph(r)=o(1)$: the mean constraint gives
+$\E\ph(r)=\E[r\log r]\le\log H$. For $a\to\infty$ the ratios approach one
+uniformly and $h_t(r)/\ph(r)\to0$, so the gain again vanishes.
+The remaining scales have positive finite limits, hence their ratios stay
+bounded and pass to convergent subsequences. Delete zero-weight rows and
+pad any discarded columns with constant ones. This constructs a maximizer.
+The same estimates rule out an infinite supremum.
+
+\paragraph{Increasing the dimension.}
+Take an optimizer for either $R(k)$ or $J_t(d)$ with gain $V$.
+For large $H$ set $a=1/\ph(H)<1$. Multiply the old scales by $1-a$,
+and, if present, the quadratic vectors by $\sqrt{1-a}$. Multiply the old
+weights by $1-1/H$. Append a new column of scale $a$ with ratio zero on the
+old rows. Add a row of probability $1/H$ with old ratios all one, quadratic
+vector zero and new ratio $H$. This preserves the means. The old costs
+$z$ become $(1-a)z+a$, and the new cost is one. In the exact model the
+dimension and rare count both rise by one, so the quadratic dimension
+is unchanged and the row count is allowed. The gain becomes
+\[
+ (1-1/H)(1-a)V+a\bigl(h_t(H)/H+(1-1/H)h_t(0)\bigr).
+\]
+The loss from the first term is $O(1/H)$ and the added term is asymptotic
+to $2H^{t-1}/(\kappa t\log H)$ for fixed $t>0$. This proves both strict
+increases. In particular every column of a global optimizer for $R(k)$ is
+nonconstant, since otherwise it could be deleted.
+
+\paragraph{Prices and the shape of the rows.}
+Fix optimal scales. The cost sublevel set is compact and contains the vector
+of ones in its interior. In the convex hull of its graph of gains, the
+top point over that vector therefore has a supporting affine majorant
+with finite slopes $\lambda_j$. Indeed, a vertical supporting plane is
+excluded by interiority. Every positive-weight row maximizes
+\[
+ \sum_j(a_j h_t(r_j)-\lambda_j(r_j-1))
+\]
+on the cost sublevel set, since the nonnegative majorant gap averages to zero.
+Every $\lambda_j$ is positive. Otherwise replacing an entry below one by
+one saves cost and strictly raises its priced gain. Balance would then
+force the whole column to be constant.
+
+No maximizing entry is zero since $h_t'(0+)=+\infty$ and a small increase
+also saves cost. No entry equals one. Decreasing such an entry by $\epsilon$
+gains $\lambda_j\epsilon+O(\epsilon^3)$ and costs $O(\epsilon^2)$.
+If the budget binds, another entry differs from one and is positive, so
+moving that entry towards one by $O(\epsilon^2)$ can pay the cost with
+only $O(\epsilon^2)$ loss. On the high branch $r>1$ the priced gain as
+a function of its own cost $a\ph(r)$ is strictly convex, with second
+derivative
+\[
+ \frac{2\ph(r^t)/t^2+\lambda/a}{a r(\log r)^3}>0 .
+\]
+Thus a high entry cannot occur with slack, since its cost could move in
+either direction. Two high entries would permit varying their costs in
+opposite directions with fixed sum, contradicting strict convexity.
+On the convex part where all ratios are at most one, the priced gain
+is strictly concave in the ratios. Hence at most one distinct low row
+is a maximizer.
+
+\paragraph{Returning to the exact model.}
+Dropping the quadratic vectors and padding with constant columns gives
+$J_t(d)\le R(d-1)$. Conversely take the optimizer for $R(d-2)$ on at most
+$d-1$ rows. For its only possible slack row with cost $z<1$, split its
+weight equally between copies with scalar coordinates $\pm\sqrt{1-z}$.
+All other coordinates in this new direction are zero. This uses at most
+$d$ rows and proves the lower bound. Finally, from $R(k)$ with $k\ge2$,
+remove a column of smallest expected gain. The remaining gain is at least
+$(k-1)R(k)/k>0$. Every row has acquired strict slack, since no deleted
+entry was one. Increase all remaining scales by a common factor above one
+small enough to stay feasible. The strictly increased gain proves
+$R(k-1)>(k-1)R(k)/k$.
+\end{proof}
+
+\paragraph{Size of the uncertainty.}
+For fixed $t$ the companion \texttt{large-d.pdf} proves
+$K_t(d)=d^t/\log d+o(d^t/\log^2 d)$. The interval for $K_t(d)$ obtained
+by applying $v\mapsto\kappa(1+tv/2)$ to the bounds in
+Theorem~\ref{sandwich} has width at most $(K_t(d)-\kappa)/(d-2)$.
+In particular its absolute width tends to zero, even at order two.
+This statement concerns the values of the optimizations. Computing
+$R(k)$ for general $k$ still requires a global maximization.
+
+\paragraph{A lower bound for individual increments.}
+Take $H=cd$ for any fixed $c>1$ in the dimension construction.
+After converting gain back to slope, the leading added term is
+$H^{t-1}/\log H$ and the leading loss is $K_t(d)/H$. Consequently
+\[
+ \liminf_{d\to\infty}d^{1-t}\log d\,[K_t(d+1)-K_t(d)]\ \ge\
+ \sup_{c>1}(c^{t-1}-c^{-1})=
+ \begin{cases}
+ t(1-t)^{(1-t)/t}&0<t<1,\\
+ 1&t=1 .
+ \end{cases}
+\]
+The large-alphabet equivalent alone would not justify differencing.
+The explicit construction supplies the additional inequality.
+
+\section{Concrete higher-dimensional intervals}
+At order two $K_1(d)=2+J_1(d)$. We obtain the following strict bounds:
+\[
+ \boxed{\quad 2.62816<K_1(4)<2.862,\qquad
+                  2.91991<K_1(5)<3.249.\quad}
+\]
+The checks below are included in \texttt{examples.py}.
+The intervals do not locate the exact higher-dimensional optima.
+
+\paragraph{Lower bounds.}
+Take $k=d-2$ columns, all with scale $s=1/(\ph(H)+(k-1)\ph(B))$.
+For each column use a row with that ratio $H$, the other $k-1$ ratios
+$B$, and probability $p=(1-L)/(H+(k-1)B-kL)$. Give the remaining mass
+to a row with every ratio $L$. These choices enforce the means. Use
+\[
+ \begin{array}{c|ccc}
+ k&H&B&L\\ \hline
+ 2&15.76241&.18628&.00228\\
+ 3&17.39880&.16997&.00115
+ \end{array}
+\]
+with each entry rounded down to a multiple of $2^{-32}$. In both cases
+$0<kp<1$ and $k s\ph(L)<1$, so the last row splits into two as above.
+The certified gain is
+\[
+ k s\bigl[p(h_1(H)+(k-1)h_1(B))+(1-kp)h_1(L)\bigr].
+\]
+
+\paragraph{Upper bounds.}
+Each column contributes at most $R(1)=J_1(3)<.3228292$ by
+Theorem~\ref{ternary} and the one-column construction. Indeed a
+maximizing law for $R(1)$ reduces to a ternary profile by the proof of
+Theorem~\ref{sandwich}. For a column of scale $s$ with $s\ph(H)=1$,
+the tangent estimate gives the following improvements:
+\[
+ \begin{array}{c|cccc}
+ s\ge&.5&.3&.175&.18\\
+ H\le&3.6&4.55&6&5.9\\
+ \text{gain below}&.216&.249&.281&.280
+ \end{array}
+\]
+For $H\le11/8$ use the small-ratio estimate. Above this cutoff,
+the interpolation test of Section~5 bounds $F$ up to the indicated
+right endpoint, with no assumption that the tangent law is feasible.
+
+Only $k=d-1$ needs the improved estimates. In that case each row has
+cost one. Some row has $\sum_j r_j\le k$ by balance. The convex cost
+on this simplex is bounded above by its maximum on the vertices
+$0,k e_1,\ldots,k e_k$. If $S$ denotes the largest scale, this gives
+\[
+ 1\le\sum_j a_j+(\ph(k)-1)S\le(k-1+\ph(k))S\qquad (k=3,4).
+\]
+For $k=3$, $S>.3$ since $\ph(3)<1.3$. If $S\ge.5$, the gain is below
+$.216+2(.3228292)$. Otherwise the second largest scale exceeds $.175$
+since $1\le\ph(3)S+2a_{\rm second}$. The gain is then below
+$.249+.281+.3228292$. For $k=4$, $S>.18$ by $3+\ph(4)<1/.18$.
+The bound $.280+3(.3228292)$ suffices.
+
+\paragraph{Status.}
+This is an unpublished research note. Codex and independent AI reviewers
+developed and tested the arguments for Willy Nilsson. The limiting profile
+theorem and the uniform large-alphabet estimate are separate written proofs.
+The Lean modules in \texttt{optimum-lean} cover selected parts of the
+order-two proof and the reweighting algebra. They do not certify the
+continuous-order argument, interval programs or dimension theorems here.
+No claim of priority or of a quantum optimum is made.
+\end{document}

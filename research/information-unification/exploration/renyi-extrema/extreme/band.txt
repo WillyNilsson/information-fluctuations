@@ -1,0 +1,109 @@
+Chord and deletion bounds passed for k=424 through 550.
+k=424
+3208 tail boxes, minimum lower margin 1.7449979e-05
+from 6: 226 leaves, 562 peaks, left 484, minimum 1 corner 0.054192964
+from 10: 443 leaves, 1034 peaks, left 617, minimum 1 corner 0.032334593
+from 20: 943 leaves, 2094 peaks, left 617, minimum 0.044516228 corner 0.014165928
+from 50: 2004 leaves, 3570 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 110: 2065 leaves, 3689 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 150: 2107 leaves, 3773 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 200: 2159 leaves, 3872 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 300: 2208 leaves, 3969 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 500: 2232 leaves, 4021 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 700: 2355 leaves, 4150 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+k=427
+3184 tail boxes, minimum lower margin 1.4670798e-05
+from 6: 226 leaves, 562 peaks, left 485, minimum 1 corner 0.058835142
+from 10: 434 leaves, 1016 peaks, left 611, minimum 1 corner 0.034760687
+from 20: 929 leaves, 2062 peaks, left 611, minimum 1 corner 0.014585116
+from 50: 1892 leaves, 3438 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 110: 1953 leaves, 3557 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 150: 1995 leaves, 3641 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 200: 2047 leaves, 3740 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 300: 2097 leaves, 3841 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 500: 2121 leaves, 3893 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 700: 2244 leaves, 4022 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+k=433
+3128 tail boxes, minimum lower margin 4.8600477e-06
+from 6: 222 leaves, 554 peaks, left 470, minimum 1 corner 0.068170602
+from 10: 418 leaves, 980 peaks, left 597, minimum 1 corner 0.039537317
+from 20: 900 leaves, 2006 peaks, left 597, minimum 0.71183409 corner 0.015461498
+from 50: 1805 leaves, 3306 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 110: 1867 leaves, 3427 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 150: 1910 leaves, 3511 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 200: 1962 leaves, 3610 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 300: 2014 leaves, 3713 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 500: 2038 leaves, 3765 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 700: 2161 leaves, 3894 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+k=443
+3008 tail boxes, minimum lower margin 1.1309636e-05
+from 6: 215 leaves, 540 peaks, left 403, minimum 0.41288143 corner 0.083876475
+from 10: 396 leaves, 932 peaks, left 528, minimum 0.21018409 corner 0.04761852
+from 20: 848 leaves, 1900 peaks, left 528, minimum 0.21018409 corner 0.016777553
+from 50: 1703 leaves, 3155 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 110: 1772 leaves, 3290 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 150: 1819 leaves, 3382 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 200: 1873 leaves, 3483 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 300: 1927 leaves, 3586 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 500: 1951 leaves, 3638 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 700: 2074 leaves, 3767 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+k=457
+2886 tail boxes, minimum lower margin 4.0092393e-05
+from 6: 199 leaves, 502 peaks, left 392, minimum 0.94116263 corner 0.10615823
+from 10: 362 leaves, 850 peaks, left 526, minimum 0.32717053 corner 0.059187479
+from 20: 778 leaves, 1740 peaks, left 526, minimum 0.32717053 corner 0.018560511
+from 50: 1584 leaves, 2943 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 110: 1657 leaves, 3083 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 150: 1705 leaves, 3175 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 200: 1763 leaves, 3278 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 300: 1818 leaves, 3385 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 500: 1843 leaves, 3439 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 700: 1968 leaves, 3568 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+k=477
+2732 tail boxes, minimum lower margin 3.7113167e-05
+from 6: 190 leaves, 476 peaks, left 398, minimum 1 corner 0.1385426
+from 10: 341 leaves, 794 peaks, left 542, minimum 1 corner 0.076198832
+from 20: 716 leaves, 1598 peaks, left 542, minimum 1 corner 0.021163899
+from 50: 1492 leaves, 2758 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 110: 1569 leaves, 2906 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 150: 1620 leaves, 3005 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 200: 1684 leaves, 3121 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 300: 1741 leaves, 3231 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 500: 1767 leaves, 3285 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 700: 1897 leaves, 3417 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+k=503
+2526 tail boxes, minimum lower margin 1.5571288e-05
+from 6: 187 leaves, 468 peaks, left 444, minimum 1 corner 0.18152593
+from 10: 321 leaves, 750 peaks, left 615, minimum 1 corner 0.096534619
+from 20: 639 leaves, 1440 peaks, left 615, minimum 1 corner 0.024076207
+from 50: 1416 leaves, 2625 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 110: 1502 leaves, 2784 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 150: 1559 leaves, 2895 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 200: 1631 leaves, 3029 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 300: 1694 leaves, 3146 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 500: 1722 leaves, 3204 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 700: 1852 leaves, 3336 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+k=535
+2342 tail boxes, minimum lower margin 6.9940986e-06
+from 6: 186 leaves, 464 peaks, left 506, minimum 1 corner 0.23563683
+from 10: 305 leaves, 716 peaks, left 681, minimum 0.35273123 corner 0.11476601
+from 20: 595 leaves, 1346 peaks, left 681, minimum 0.35273123 corner 0.027422046
+from 50: 1359 leaves, 2539 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 110: 1465 leaves, 2729 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 150: 1536 leaves, 2859 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 200: 1617 leaves, 3002 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 300: 1688 leaves, 3133 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 500: 1717 leaves, 3193 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 700: 1858 leaves, 3343 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+k=550
+2314 tail boxes, minimum lower margin 2.7233689e-05
+from 6: 186 leaves, 464 peaks, left 444, minimum 1 corner 0.26140727
+from 10: 302 leaves, 710 peaks, left 642, minimum 1 corner 0.12362731
+from 20: 571 leaves, 1288 peaks, left 642, minimum 0.27207625 corner 0.028897456
+from 50: 1333 leaves, 2494 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 110: 1450 leaves, 2700 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 150: 1530 leaves, 2856 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 200: 1632 leaves, 3039 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 300: 1708 leaves, 3174 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 500: 1737 leaves, 3234 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 700: 1884 leaves, 3392 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05

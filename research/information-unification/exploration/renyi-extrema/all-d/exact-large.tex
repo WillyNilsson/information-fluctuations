@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newtheorem{theorem}{Theorem}
+\title{The exact order-two slope for sufficiently large alphabets\\[3pt]
+\large Rigidity with a binding budget on every row}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the optimal small-capacity order-two coefficient for
+all sufficiently large classical alphabets. The argument allows
+arbitrary scales, zeros and unequal row probabilities. A column
+identity controls prices despite signed cost multipliers. This
+excludes exceptional columns. Comparing the smallest and largest
+row multipliers then brings all columns into a region where the
+contact equations force exact equality.
+\end{abstract}
+
+\section{Result and dependencies}
+Use natural logarithms. For a stochastic matrix $W$ with at most
+$d$ inputs and at most $d$ outputs, take a Shannon-capacity-achieving
+prior $p$, and write $q=pW$. Let $A_1(d,C)$ be the supremum of
+$\sum_{ij}p_i W_{ij}^2/q_j$ over these choices with capacity
+exactly $C$ nats, omitting unused outputs.
+
+\begin{theorem}
+For every sufficiently large integer $d$,
+\[
+ \boxed{\quad K_1(d)=\lim_{C\downarrow0}\frac{A_1(d,C)-1}{C}
+   =\frac{(d-1)(d-3)}{(d-2)\log(d-2)} .\quad}
+\]
+Every maximizing limiting profile uses $d-1$ equally scaled rare
+outputs. Up to relabeling and merging duplicate rows, the limiting
+profile is unique. No numerical threshold is asserted.
+\end{theorem}
+
+Put $k=d-1$, $\ell=\log k$, $B_k=k(k-2)/((k-1)\log(k-1))$.
+We use the profile theorem of \texttt{optimum.pdf}, the growth and
+support results of \texttt{orders.pdf}, the notation and contraction
+of \texttt{rigidity.pdf}, and the comparison of \texttt{noslack.pdf}.
+Specifically, $R(j)$ is the maximum gain above two on $j$ rare columns
+with row cost at most one. For large $k$,
+\[
+ 2+R(k-1)=E_{k-1}<B_k\le K_1(k+1)\le E_k=2+R(k),\qquad
+ B_k-E_{k-1}\sim1/\ell .
+\]
+Thus every optimizer has $k$ rare columns and cost exactly one on
+each row. Here $V=K_1(k+1)-2\sim k/\ell$.
+Deleting column $j$ leaves a feasible law for $R(k-1)$, so
+\begin{equation}\label{deletion}
+ v_j:=a_j\E h(r_j)\ge V-R(k-1)\ge(1-o(1))/\ell .
+\end{equation}
+All estimates below apply along an arbitrary sequence of optimizers
+as $k$ tends to infinity, uniformly in the indicated indices.
+It suffices to prove equality of the scales. With these scales fixed,
+Section 4 of \texttt{crossover.pdf} bounds every saturated profile
+by $B_k$, and Section 2 gives the attaining permutation law.
+
+Before choosing any multipliers, reduce the original weights to at most
+$k+1$ distinct rows and keep the original scales. All multipliers and
+scale equations below refer to this reduced law.
+
+\input{interiority.tex}
+
+\section{A price bound despite signed multipliers}
+Each column has a high entry by \eqref{deletion}.
+At most one column can be high twice. Let $H_i$ denote the largest
+entry in column $i$, and $p_i^+$ the total mass of rows high there.
+
+Extend the low solution of \texttt{rigidity.pdf} to negative multipliers.
+For $\lambda>0$, $m>-2$, let $U=U(\lambda,m)$ be the unique root
+in $(0,1)$ of $2(U-1)-(2+m)\log U=\lambda$. Even if $m<0$, the
+left side decreases to its minimum and then increases only to zero,
+so $2+m-2U>0$. For $m\le-2$ take $U=0$. Every supported low entry
+equals the corresponding $U$ by Section~\ref{sec:interiority}. Put
+\[
+ W(\lambda,m)=h(U)-\lambda(U-1)-m\ph(U)
+             =\lambda+m(U-1)-(U-1)^2 .
+\]
+The second expression also gives the priced value at a high root
+when $U$ is replaced by that root. For fixed $m$, $W$ is the maximum
+of the scalar expression on $[0,1]$ by its derivative. In particular
+$W(0+,m)\ge0$. Also $W_\lambda=1-U$ is increasing and concave in
+$\lambda$, since for $m>-2$ its derivative is
+$U/(2+m-2U)$, strictly decreasing. Consequently
+\begin{equation}\label{curv}
+ W(\lambda,m)>\tfrac12\lambda(1-U).
+\end{equation}
+Indeed integrate the concave derivative above its chord for $m>-2$.
+For $m\le-2$ use $W=\lambda-1-m$.
+
+Fix column $i$. The mean equation and \eqref{int:scale} show that
+the priced values with multipliers subtracted average to zero.
+Sum \eqref{curv} over rows low in this column, using
+$\sum_{\rm low}p_\alpha(1-U)=\sum_{\rm high}p_\alpha(H-1)$, where
+$H=r_{\alpha i}$ on a high row. The entry equation now gives
+\begin{align*}
+ 0&<\sum_{\rm high}p_\alpha
+ \left[(H-1)^2-m_\alpha(H-1)-\tfrac12(H+1)\lambda_i\right]\\
+ &=\sum_{\rm high}p_\alpha(m_\alpha+2)
+       \left[\frac{H+1}{2}\log H-(H-1)\right].
+\end{align*}
+The bracket is strictly positive by differentiation. Some high
+in this column therefore has multiplier greater than $-2$, whence
+\begin{equation}\label{price}
+ 0<\lambda_i<2(H_i-1).
+\end{equation}
+In particular a unique high has multiplier greater than $-2$.
+This argument needs no regularity of an inverse at a zero entry.
+
+\paragraph{Counting estimates.}
+Write $b_i=W(\lambda_i,0)$ and $L_i=U(\lambda_i,0)$.
+As in \texttt{noslack.pdf}, Section 3, the bounds
+\[
+ v_i\le p_i^+ h(H_i)/\ph(H_i),\quad v_i\le a_iH_i,\quad
+ a_i\le1/\ph(H_i)
+\]
+follow from positivity only on highs and column balance.
+In particular $H_i-1\gg1/\ell$, since $h(H)/\ph(H)=O(H-1)$ near
+one. Thus $a_i b_i\le 2(H_i-1)/\ph(H_i)=O(\ell)$ by \eqref{price}.
+For $\beta=.90,.99$ we have
+\begin{align}
+ \#\{i:H_i<k^\beta\}&=O(\ell k^\beta),&
+ \sum_{H_i<k^\beta}a_i b_i&=O(\ell^2 k^\beta),\label{count}\\
+ H_i\ge k^\beta\quad&\Longrightarrow\quad
+ \log H_i\le(1+o(1))\ell,\quad
+ a_i\le (1+o(1))p_i^+/(\beta^2\ell).\nonumber
+\end{align}
+Indeed $h/\ph=O(H)$, and for large $H$ it is asymptotic to
+$H/\log H$. Use $v_i\le H_i/\ph(H_i)$ for the upper log bound.
+In particular $\sum_{H_i\ge k^{.90}}a_i\le1.26/\ell$ eventually.
+
+\section{Contact estimates}
+For any high $H$ in column $i$ use $Z=\log H$, $m=m_\alpha$,
+$u_i^*=U(\lambda_i,m)$, and $\epsilon=mZ-H+2$. Define
+\[
+ \Omega=V-\sum_j a_j b_j,\quad
+ D_j(r)=b_j-h(r)+\lambda_j(r-1),\quad
+ P(\lambda)=\sum_\alpha p_\alpha W(\lambda,m_\alpha),\quad
+ \Lambda=\lambda-P/P'.
+\]
+Here $D_j\ge0$ on $[0,1]$, including when $U<L_j$. Direct expansion
+of \eqref{int:support} on the high row gives
+\begin{equation}\label{contact}
+ \lambda_i=H-2Z-\epsilon,\qquad
+ a_iH\epsilon=\Omega+a_iL_i(2-L_i)+
+                \sum_{j\ne i}a_jD_j(U(\lambda_j,m)).
+\end{equation}
+On that row $m<2H/Z$, in fact $m<H-1$ by the entry equation.
+For $m\ge0$ we have the original bounds $m\ph(U)\le b_j$ and
+$D_j(U)\le\min(b_j,\lambda_j U+1)$ for $U=U(\lambda_j,m)$.
+
+For any high with $m\ge V$, necessarily $H\ge k^{.99}$ eventually.
+For the estimates in this paragraph assume $H=H_i$, or that all
+highs of this column have ratio to $H_i$ tending to one.
+The bounds on the sum of small $a_j b_j$ and the remaining scales
+give $\sum_{j\ne i}a_j\ph(U)=O(1/\ell)$ by splitting at $k^{.90}$.
+Thus $1/(a_iH)=(1+o(1))Z$. Since $\lambda_j U\le(m+2)/e$,
+\eqref{contact} gives
+\begin{equation}\label{upper}
+ \epsilon\le \frac{\Omega}{a_iH}+.47m
+\end{equation}
+eventually. Indeed the remaining terms, after division by $a_iH$,
+are at most $o(m)+(1.26/e+o(1))m$.
+
+\paragraph{Column averages.}
+Use weights proportional to $p_\alpha(H-u_i^*)$ on the rows high in
+column $i$. Denote this weighted average by $\langle\cdot\rangle_i$.
+The replacements of highs by low roots as in \texttt{rigidity.pdf},
+Section 4, give
+\begin{align}
+ P'(\lambda_i)&=\sum_{\rm high} p_\alpha(H-u_i^*),\nonumber\\
+ \Lambda(\lambda_i)&=\langle m-2Z+2-\epsilon-u_i^*\rangle_i .
+ \label{pair}
+\end{align}
+In fact $P/P'$ is the average of $H+u_i^*-2-m$.
+For $H_i\ge k^{.99}$ the sharper estimate
+$v_i\le a_iH_i\sum_{\rm high}p_\alpha H$ implies the latter sum is
+at least $.99-o(1)$. Thus $P'(\lambda_i)\ge.98$ for a unique high
+or when all highs in that column are comparable with $H_i$.
+Writing $U_\alpha=U(\lambda,m_\alpha)$ gives
+\begin{equation}\label{Lambda}
+ P'\Lambda=\sum_\alpha p_\alpha[m_\alpha\ph(U_\alpha)-h(U_\alpha)]
+ \le V+3 .
+\end{equation}
+Indeed for $m_\alpha\le-2$ the low root is zero. For $-2<m_\alpha<0$
+the error from replacing $m_\alpha\ph(U_\alpha)$ by $m_\alpha$
+is at most two.
+
+\section{Excluding small columns}
+Call a column regular if $H_i\ge k^{.99}$. Suppose first that there
+is a smaller column. On a row high in this smaller column, the other
+entries contribute at most $a_j b_j$ each to the priced value.
+Thus $\Omega\le O(k^{.99})$. To bound it below test the price support
+with entries $L_j$ in the regular columns, ones on the others except
+for a chosen small column $i$, and a high $T$ in that column to
+fill the cost. The regular columns cost less than one by \eqref{count}.
+With $a_i\ph(T_*)=1$, we have $T\le T_*=O(1+\ell H_i)$ by
+$a_iH_i\ge v_i$. Since $H_i\le T_*$,
+\[
+ a_i\lambda_i(T-1)\le 2a_i(T_*-1)^2=O(1+\ell H_i).
+\]
+Here $(T_*-1)^2/\ph(T_*)=O(1+T_*)$. The high gain is positive.
+The omitted $a_j b_j$ terms are bounded in \eqref{count}, so
+\begin{equation}\label{omega}
+ |\Omega|=O(\ell^2 k^{.99}) .
+\end{equation}
+
+Call rows high in a regular column with a unique high the main rows.
+For these $\epsilon\ge-o(V)$ by \eqref{contact}, \eqref{omega} and
+$a_iH_i\ge v_i$. If $m\ge V$, use \eqref{upper}, \eqref{pair}
+and \eqref{Lambda} to get $.53m\le (V+3)/.98+o(V)$.
+Hence on every main row $m\le2.1V$. Highs in smaller columns
+have $m\le H_i=o(V)$. On a low row with positive multiplier,
+saturation and $m\ph(U)\le b_j$ give
+$m\le O(\ell^2 k^{.90})+1.26m/\ell=o(V)+1.26m/\ell$.
+For the at most two rows high in a repeated column, the sum of
+$p_\alpha\max(m_\alpha,0)$ is $O(1)$ by $m_\alpha<H$ and balance.
+
+Now fix a main column. We have $\sum p_\alpha U_\alpha\le.02$
+at its price. By concavity of $1-\ph$ on $[0,1]$, equation
+\eqref{Lambda} gives
+\[
+ P'\Lambda\ge V-2.1V(1-\ph(.02))-O(1)>.78V.
+\]
+Thus $m\gg V$ on every main row by \eqref{pair}. It follows that
+$H_i\asymp k$ there, using $m<2H_i/Z$ and $\epsilon\ge-o(V)$.
+Equation \eqref{upper} also applies with $m\gg V$ in place of
+$m\ge V$ by its proof, so $\epsilon=O(V)$ and $\lambda_i\sim H_i$.
+
+On main columns $U(\lambda_i,m_\alpha)=O(k^{-\delta})$ for some
+fixed $\delta>0$ on every row with $m_\alpha\le 2.1V$. This follows
+from the exponential bound for $m_\alpha>-2$ and the zero convention
+otherwise. The only possible exceptions have a repeated high and
+$m_\alpha>2.1V$, hence mass $O(1/V)$ and total weighted multiplier
+$O(1)$. Consequently, for every fixed $A>0$,
+\[
+ \Lambda(\lambda_i)=V+1+o(V/\ell^A),\qquad
+ \epsilon_i=o(V/\ell^A),\qquad m_i=V+o(V/\ell^A)
+\]
+on main rows. For the first estimate in \eqref{Lambda}, multipliers
+below $-2$ contribute exactly $m_\alpha+1$, so no bound on their
+absolute size is needed. For the second estimate, small columns
+contribute $O(\ell^2 k^{.99})$ before division in \eqref{contact}.
+The remaining main columns contribute $O((1+k^{1-\delta})/\ell)$
+by $D_j(U)\le1+\lambda_j U$. A repeated regular column contributes
+$O(\ell)$ by $a_j b_j=O(\ell)$. Use \eqref{pair} for the last estimate.
+
+Since $\E m=V$, the rows outside the main rows have mass
+$o(\ell^{-A})$ for every fixed $A$. Indeed their positive contribution
+is at most their mass times $o(V)$ plus $O(1)$. On main rows any
+small column $j$ satisfies $1-U(\lambda_j,m_i)=O(k^{.99}/V)$ by
+\eqref{price}. Thus by balance the sum of $p_\alpha(H-1)$ over
+its highs is $o(\ell^{-2})$, and their mass is also $o(\ell^{-2})$.
+Since $a_j\ph(H)\le1$ at each high,
+\[
+ v_j\le\sum_{\rm high}p_\alpha h(H)/\ph(H)
+      \le O(1)\sum_{\rm high}p_\alpha H=o(\ell^{-2}).
+\]
+This contradicts \eqref{deletion}. All columns are regular.
+
+\section{All columns regular}
+Now $\sum a_i\le1.26/\ell$, so every row has a high, and
+$a_i\ph(H)=1-O(1/\ell)$ there. Thus $H/H_i=1+O(1/\ell)$,
+$.99-o(1)\le Z/\ell\le1+o(1)$ and $1/(a_iH)\sim Z$.
+In particular $P'(\lambda_i)\ge.98$ for every column.
+
+\paragraph{Negative missing contact.}
+Suppose $\Omega\le0$. On a singleton high row with $m\ge V$,
+\eqref{upper}, \eqref{pair} and \eqref{Lambda} give $m\le2.1V$.
+As before the high rows of a repeated column contribute at most
+$O(1)$ in positive weighted multipliers. Thus $\Lambda(\lambda_i)
+\ge.78V$ for every column by the same Jensen argument.
+Since $\E m=V$, some singleton high row has $m\ge V-O(1)$.
+Apply \eqref{upper} there (its proof only needs $m\gg V$), obtaining
+\[
+ \frac{\Omega}{a_iH}\ge .53m-2Z-\frac{V+3}{.98}
+ \ge-(.491+o(1))V .
+\]
+This gives $\Omega\ge-.51V/\ell$ eventually. Consequently
+$\epsilon\ge-.52V$ on every row by \eqref{contact}. Hence the
+weighted average of $m$ in \eqref{pair} is at least $.25V$ in
+each column, including a repeated column.
+
+We claim that $m\gg H/\ell$ on every row. If $H_i>10k$, this
+follows directly from $mZ=H-2+\epsilon$. Otherwise $H_i\le10k$
+and the multipliers in the column differ by $o(V)$, since
+\[
+ m(H)=\frac{2(H-1)-\lambda_i}{\log H}-2,\qquad
+ m'(H)=\frac{2\ph(H)+\lambda_i}{H\log^2 H}=O(1/\ell)
+\]
+throughout the range of its highs by \eqref{price}. Their difference
+in $H$ is $O(k/\ell)$. The average lower bound proves the claim.
+
+\paragraph{Removing repetitions.}
+If $\Omega\ge0$, the same claim follows immediately from
+\eqref{contact}, since $\epsilon\ge0$. Thus in both cases a
+repetition is impossible. Indeed the derivative of
+\[
+ a_i\ph(H)+\sum_{j\ne i}a_j\ph(U(\lambda_j,m(H)))
+\]
+between any two such highs is positive. Its first term has derivative
+asymptotic to $1/H$ and the remaining derivative has magnitude
+$O(1/(H\ell))$ by $m'(H)=O(1/\ell)$, $m(H)\gg H/\ell$,
+$\sum a_j=O(1/\ell)$ and
+\[
+ |\partial_m\ph(U)|=\frac{U\log^2 U}{2+m-2U}\le\frac{2\ph(U)}{m}.
+\]
+Both highs cannot have cost one.
+
+\paragraph{Uniform bounds.}
+If $\Omega\le0$, all rows now satisfy $.25V\le m\le2.1V$.
+For $\Omega\ge0$ all multipliers are positive and so is $\Lambda$.
+The smallest high is at most $k$ by balance. There
+\eqref{pair} gives $\epsilon\le m$, so
+\[
+ 0\le\Omega\le a_i H m\le (2+o(1))k/\ell^2 ,
+\]
+using $m<2H/Z$, $a_iH\sim1/Z$ and monotonicity of $H/\log^2 H$.
+Consequently \eqref{upper} and \eqref{pair} imply $m\le6V$ everywhere
+as in \texttt{noslack.pdf}, Section 5. At least $1/11$ of the mass
+has $m\ge V/2$. If $\lambda_i\le V/2$, the low function $U$ is at
+least $e^{-1}$ there since $-\log U\le(\lambda_i+2)/(m+2)\le1$,
+contradicting $P'\ge.98$.
+Thus $\lambda_i>V/2$, all low roots in the column are at most
+$e^{-.08}$, and $\Lambda\ge V\ph(e^{-.08})$ by \eqref{Lambda}.
+This gives $m\gg V$ from \eqref{pair}.
+
+In either case $m\asymp V$, $|\Omega|=O(V/\ell)$ and
+$\epsilon=O(V)$ by \eqref{contact} and the proof of \eqref{upper}.
+It follows that $H\asymp k$ and $\lambda_i\sim H$ on every row.
+
+\section{Conclusion by contraction}
+For precision, put $Q(m)=m-V+\sum_j a_jW(\lambda_j,m)$ and
+$\Theta=m-Q/Q'$. On the rectangle $H,\lambda\asymp k$,
+$m\asymp V$ containing the triples, all the low roots are
+$O(k^{-\delta})$ for some $\delta>0$. The paired row identities
+of \texttt{noslack.pdf} hold since every row has one high and
+all multipliers are positive. In particular with $u^*=U(\lambda,m)$
+each triple satisfies
+\[
+ \epsilon=\frac{2-m}{2+m}u^*
+    +\Theta(m)\left(\log H-1+\frac{2u^*}{2+m}\right).
+\]
+Here $P',Q'$ are bounded below by $1/2$ eventually, $P=O(k)$,
+and $Q=O(V)$. We also have
+\[
+ \Theta=\frac{\Omega+\sum_j a_j D_j(U(\lambda_j,m))}{Q'}=O(V/\ell).
+\]
+Differentiating the low root as in \texttt{rigidity.pdf}, Section 6,
+gives $P''=O(k^{-\delta}/V)$, $Q''=O(k^{-\delta}\ell/V)$, whence
+$\Lambda',\Theta'=O(k^{-\delta}\ell)$. The $H$ derivative of the
+right side above is $\Theta/H=O(\ell^{-2})$. Its other two derivatives
+are $o(\ell^{-2})$, using the bounds on the derivatives of $U$ in
+that section.
+
+Between any two triples put $N=\max(|\Delta H|,|\Delta\lambda|,
+|\Delta m|)$. Then $|\Delta\epsilon|=O(\ell^{-2})N$.
+Equation \eqref{pair} gives $|\Delta m|=O(\ell^{-2})N$, since
+$|\Delta Z|=O(N/k)$. Thus $H=mZ+2-\epsilon$ gives
+$|\Delta H|=o(N)$ and \eqref{contact} gives
+$|\Delta\lambda|=o(N)$. This forces $N=0$ for large $k$.
+All the high and off-diagonal entries now coincide across rows
+up to permutation. Subtracting the row costs pairwise forces equal
+scales since $\ph(H)>\ph(u^*)$. The weight reduction did not change
+the scales.
+
+\paragraph{Equality and a channel realizing the slope.}
+Return to the original law before weight reduction. Write $a$ for
+its common scale and $c=1/(ka)$. Section 4 of \texttt{crossover.pdf}
+excludes $c\le2$ by a strict bound. For $c>2$ every row mean
+$t$ is greater than $1/\ell$. The estimate there gives
+$(1-t)^2-B_k t\ph(t)<0$ unless $t=1$, since $B_k>2\ell$.
+Equality therefore requires $t=1$ on every row and equality in
+the scalar Potts inequality. The uniform vector is excluded by
+$c>2$, leaving the permutations of $(k-1,1/(k-1),\ldots,1/(k-1))$
+as the ratio rows by the two equality points in the scalar proof.
+The means force equal total mass $1/k$ for each high index, and
+$a=1/((k-2)\log(k-1))$. This proves the theorem.
+
+For a concrete channel let $D=(1-2/k)\log(k-1)$ and $0<C<D$.
+Use $k$ equiprobable inputs, output a common erasure with probability
+$1-\rho$ where $\rho=C/D$, and otherwise return the input with
+probability $(k-1)/k$, or a uniformly chosen different label with
+the remaining probability. Conditional on no erasure the output
+is uniform and the row entropy is independent of the input.
+This maximizes output entropy and achieves capacity $\rho D=C$.
+The non-erasure likelihood ratios are exactly the rows above, and
+the erasure ratio is one. Consequently the order-two moment is
+$1+C B_k$ exactly. This supplies a lower witness at positive capacity.
+Our matching upper bound concerns only the limiting slope.
+
+\paragraph{Scope.}
+This is an unpublished research proof developed by Codex and AI
+reviewers for Willy Nilsson. It relies on the written companion
+results specified in Section 1. The proof is asymptotic in the
+alphabet size and identifies a limit in capacity for each such size.
+The threshold $425$ for the equal-scale model is a separate result.
+The full theorem is outside the present Lean verification.
+\end{document}

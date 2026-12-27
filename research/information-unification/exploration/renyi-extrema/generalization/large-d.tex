@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The large-alphabet gap for classical R\'enyi moments\\[3pt]
+\large A second-order estimate uniform in Shannon capacity}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed R\'enyi order $1+t\in(1,2]$, consider the largest excess likelihood
+moment per nat at a capacity-achieving prior, with at most $d$ inputs and
+$d$ outputs. We show that its gap below the scalar upper bound $g_t(d-1)$
+is asymptotic to $d^t/(\log d)^2$, uniformly from arbitrarily small positive
+capacities up to $\log d$. The key cost occurs in columns where a single
+input has posterior probability close to one. Most other inputs then incur
+a relative-entropy cost in the same column at a much smaller likelihood ratio.
+\end{abstract}
+
+\section{The uniform estimate}
+Use natural logarithms. For a finite stochastic matrix $W$, prior $p$ and
+output law $q=pW$, put $R_{ij}=W_{ij}/q_j$ on used outputs and write
+\[
+ I(p,W)=\sum_{i,j}p_iW_{ij}\log R_{ij},\qquad
+ M_t(p,W)=\sum_{i,j}p_iW_{ij}R_{ij}^t .
+\]
+Cells of zero joint mass contribute zero. Let $A_t(d,C)$ be the supremum
+of $M_t$ over matrices with at most $d$ inputs and at most $d$ outputs and
+priors satisfying $I(p,W)=\max_v I(v,W)=C$. Define
+\[
+ S_t(d,C)=\frac{A_t(d,C)-1}{C},\qquad
+ \ph(r)=r\log r-r+1,\qquad
+ g_t(r)=\frac{r^{1+t}-(1+t)r+t}{\ph(r)}
+\]
+with $\ph(0)=1$, $g_t(0)=t$ and $g_t(1)=t(1+t)$ by continuity.
+
+\begin{theorem}\label{main}
+Fix $0<t\le1$ and put $L=\log d$. As the integer $d$ tends to infinity,
+\begin{equation}\label{uniform}
+ \sup_{0<C\le L}\left|\frac{L^2}{d^t}
+       \left(S_t(d,C)-\frac{d^t}{L}\right)\right|\longrightarrow0 .
+\end{equation}
+Consequently, uniformly in the same range,
+\begin{equation}\label{gap}
+ g_t(d-1)-S_t(d,C)=(1+o(1))\frac{d^t}{L^2}.
+\end{equation}
+Both estimates also hold with $S_t(d,C)$ replaced by either its lower or
+its upper limit as $C\downarrow0$ for each $d$.
+\end{theorem}
+
+The normalization is that of \cite[Eq.~(1) and Section~1]{v4}.
+The fixed-positive-capacity leading equivalent for $A_t$ and the strict
+bound $S_t<g_t(d-1)$ are given in \cite[Theorems~4.1 and~5.1]{v4}.
+Here the coefficient of $d^t/L^2$ in $S_t$ is zero, even when $C$ depends
+on $d$. In particular the absolute gap in \eqref{gap} diverges.
+No uniformity as $t\downarrow0$ is claimed.
+
+\section{Lower bound at each prescribed capacity}
+We use the entropy identity $I(p,W)=H(q)-\sum_i p_iH(W_i)$, where
+$H(v)=-\sum_j v_j\log v_j$. A law on $m$ symbols has entropy at most
+$\log m$, with equality at the uniform law, by concavity of $-x\log x$.
+
+For $d\ge3$ and $0<C\le\log(d-1)$ put $n=d-1$. The erasure construction
+of \cite[Eq.~(24)]{v4} reveals the input with probability $\rho=C/\log n$
+and otherwise emits a common erasure symbol. Its mutual information is
+$\rho H(p)$, so the uniform input achieves capacity $C$. Its positive-mass
+ratios are $n$ on revelation and $1$ on erasure. Therefore
+\[
+ \frac{L}{d^t} S_t(d,C)\ \ge\
+ \frac{L}{\log n}\frac{n^t-1}{d^t}=1+o(1/L).
+\]
+For $\log(d-1)<C\le L$ take the $d$-symbol symmetric channel with diagonal
+$1-e$ and off-diagonal entries $e/(d-1)$. Choose $e\in[0,1-1/d]$ so that
+\[
+ -e\log e-(1-e)\log(1-e)+e\log(d-1)=L-C .
+\]
+The left side is continuous, with endpoint values zero and $L$. It is
+the common row entropy. The uniform input makes the output uniform, so
+capacity is exactly $C$. We have
+$e\le\log(d/(d-1))/\log(d-1)=O(1/(dL))$. The diagonal terms alone give
+$M_t\ge d^t(1-e)^{1+t}$. Using $C\le L$ gives the same lower estimate.
+All errors here are uniform in $C$ for fixed $t$.
+
+\section{A scalar inequality and the row bounds}
+We include an elementary proof of the scalar properties used below.
+The integral representation is from \cite[Lemma~3.1]{v4}.
+
+\begin{lemma}\label{scalar}
+For $0<t\le1$, $g_t$ is increasing and concave on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+For $0\le v<1$ and $r>0$ define
+\[
+ F_v(r)=\int_0^\infty \frac{s^{1+v}}{(1+s)^2(r+s)}\,ds,\qquad
+ J_v=\int_0^\infty \frac{u^{1+v}}{(1+u)^3}\,du .
+\]
+The second derivative of $(r-1)^2 F_v(r)$ is $2J_v r^{v-1}$, by
+differentiating and substituting $s=ru$. The integrands and their first
+two derivatives are dominated on compact positive $r$-intervals by
+integrable functions, with bounds of order $s^{1+v}$ at zero and
+$s^{v-2}$ at infinity. Since $J_0=1/2$ and both value and first derivative
+vanish at one, $(r-1)^2 F_0(r)=\ph(r)$. The same comparison gives
+$g_t=t(1+t)F_t/(2J_tF_0)$ for $0<t<1$, while $g_1=1/F_0$.
+
+Normalize the integrand of $F_0(r)$ to a probability density in $s$.
+Write $\mathbb E_r$ for expectation under this density, $h=1/(r+s)$
+and $m_j=\mathbb E_r h^j$. For $t<1$ put
+$a_j=\mathbb E_r(s^t h^j)/m_j$. Then $a_0\ge a_1\ge a_2$.
+Indeed, under each density tilted by $h^j$, the increasing function $s^t$
+and the decreasing function $h$ have nonpositive covariance, as follows
+by averaging the product of their differences at two independent draws.
+Writing $G=F_t/F_0$, differentiation of $G F_0=F_t$ yields
+\[
+ G'=m_1(a_0-a_1),\qquad
+ G''=2m_2(a_2-a_0)+2m_1^2(a_0-a_1)\le0
+\]
+since $m_1^2\le m_2$. For $t=1$ the corresponding derivatives are
+$g_1'=g_1 m_1$ and $g_1''=2g_1(m_1^2-m_2)$. Continuity gives the result
+at zero.
+\end{proof}
+
+Consider any admissible channel and optimal prior. Remove inactive inputs
+and unused outputs. This preserves the achieved information and cannot
+increase the maximum. If necessary split positive prior masses among
+identical copies of their rows to obtain exactly $d$ positive weights.
+Every competing prior on the copies aggregates to one on the original
+rows, so this preserves capacity as well as $M_t$.
+
+Write $g=g_t$ and let $D_i=\sum_j W_{ij}\log R_{ij}$ be the divergence
+of row $i$ from $q$. By the entropy identity, transferring probability
+from input $k$ to input $i$ has directional derivative $D_i-D_k$ for $I$.
+This derivative vanishes at the interior optimum. Since the prior average
+of the divergences is $C$, every row divergence equals $C$.
+With $a_j=q_j/C$ and $c_{ij}=a_j\ph(R_{ij})$ this gives
+\begin{equation}\label{cost}
+ \sum_j c_{ij}=1,\qquad \sum_i p_iR_{ij}=1,\qquad
+ \frac{M_t-1}{C}=\sum_i p_i\sum_j c_{ij}g(R_{ij}).
+\end{equation}
+Indeed the affine corrections in $\ph$ and in its product with $g$
+cancel by normalization. These are the cost identities of
+\cite[Sections~2.1 and~3]{v4}.
+
+In the rest of the proof $\E$ denotes the \emph{uniform} average over
+the $d$ row indices, and $\Pr$ the corresponding fraction of rows.
+Set $x_i=dp_i$ and $z_i=1/p_i=d/x_i$. Then $\E x_i=1$ and
+$R_{ij}\le z_i$ by \eqref{cost}. Define for $0<x\le d$
+\[
+ b_d(x)=\frac{Lx}{d^t}g(d/x),\qquad
+ P_d(x)=b_d(1)+b_d'(1)(x-1)-b_d(x).
+\]
+The function $b_d$ is concave, since $(xg(d/x))''=d^2g''(d/x)/x^3$.
+Thus $P_d$ is convex, nonnegative and minimized at one. Define
+\begin{align}
+ B_d&=\E P_d(x_i),\nonumber\\
+ Q_d&=\E\sum_j c_{ij}\frac{Lx_i}{d^t}
+              \bigl[g(z_i)-g(R_{ij})\bigr]\ \ge0.\label{loss}
+\end{align}
+By \eqref{cost} we have the exact decomposition
+\begin{equation}\label{split}
+ \frac{L}{d^t}\frac{M_t-1}{C}=b_d(1)-B_d-Q_d .
+\end{equation}
+The first loss measures the effect of unequal priors. The second measures
+how much is lost when a ratio falls below its row bound.
+
+\section{The two losses}
+For fixed $t$ we prove
+\begin{equation}\label{goal}
+ \liminf_{d\to\infty} L(B_d+Q_d)\ \ge\ 1
+\end{equation}
+along every sequence of admissible channels, with arbitrary positive
+capacities and $d\to\infty$. It suffices to consider sequences on which
+$L(B_d+Q_d)$ is bounded by a fixed constant $K$, since any violation
+admits such a subsequence.
+
+\subsection{Rows with comparable priors}
+For fixed $0<\epsilon<1$ let
+\[
+ G=\{i:\epsilon\le x_i\le1/\epsilon\},\qquad
+ m=\E[x_i{\bf1}_G],\qquad w=\E[x_i^{1-t}{\bf1}_G].
+\]
+Here $m$ is the prior mass of $G$ and $w$ equals its fraction of rows
+when $t=1$. Both are at most one by $\E x_i=1$ and concavity.
+We first show that for some $e_\epsilon\ge0$ tending to zero as
+$\epsilon\downarrow0$,
+\begin{equation}\label{tails}
+ \liminf_{d\to\infty}(LB_d+m)\ge1-e_\epsilon,\qquad
+ \liminf_{d\to\infty}w\ge1-e_\epsilon .
+\end{equation}
+All dependence of $m,w,G$ on $d$ and $\epsilon$ is implicit.
+
+On compact subintervals of $x>0$, the explicit expression
+\[
+ b_d(x)=\frac{x^{1-t}-(1+t)x/d^t+t x^2/d^{1+t}}
+                   {1-(1+\log x-x/d)/L}
+\]
+gives, uniformly with its first derivative,
+\begin{equation}\label{expand}
+ b_d(x)=x^{1-t}\left(1+\frac{1+\log x}{L}\right)+o(1/L).
+\end{equation}
+Indeed the denominator is bounded away from zero there for large $d$,
+and the omitted terms are $O_t(L^{-2}+d^{-t})$ on each such interval.
+
+If $0<t<1$, $P_d(x)$ converges at fixed $x$ to
+$1+(1-t)(x-1)-x^{1-t}$, strictly positive away from one. By convexity
+and $P_d(1)=0$, the minimum of $P_d$ outside any fixed neighborhood
+$(1-\alpha,1+\alpha)$, $0<\alpha<1$, occurs at a boundary point.
+Since $B_d\to0$, $x_i$ converges in probability under the uniform row
+law to one. For each fixed $\epsilon$, the bounded truncated variables
+in $m,w$ therefore have expectations tending to one.
+
+If $t=1$, \eqref{expand} yields $LP_d(x)\to\psi(x)=x-1-\log x$ at
+fixed $x>0$. Put $U=1/\epsilon$. By monotonicity of $P_d$ below one,
+\[
+ \Pr(x_i<\epsilon)\le\frac{K}{LP_d(\epsilon)},\qquad
+ \Pr(x_i>U)\le1/U .
+\]
+This proves the assertion for $w$, since $\psi(\epsilon)\to\infty$.
+For $x\ge U$, convexity gives $P_d(x)/(x-1)\ge P_d(U)/(U-1)$. Hence
+\[
+ LB_d\ \ge\ \frac{LP_d(U)}{U-1}
+      \E[(x_i-1){\bf1}_{x_i>U}]
+ \ \ge\ \frac{LP_d(U)}{U-1}(1-m-2\epsilon).
+\]
+The mass below $\epsilon$ and the fraction above $U$ are each at most
+$\epsilon$. Since $\psi(U)/(U-1)\to1$ as $U\to\infty$, this proves
+\eqref{tails} also at the endpoint $t=1$.
+
+\subsection{The cost in other rows}
+Fix $\epsilon$ as above. We prove
+\begin{equation}\label{cross}
+ \liminf_{d\to\infty}(LQ_d-mw)\ge0 .
+\end{equation}
+Choose $0<\delta<1/2$. Mark a pair $(i,j)$ if $i\in G$ and
+$p_iR_{ij}>1-\delta$. This product is the posterior probability of
+input $i$ given output $j$. By \eqref{cost} at most one pair per column
+is marked. Let $J$ be the set of columns containing a mark.
+
+On unmarked pairs in rows $i\in G$, the loss per unit cost in
+\eqref{loss} is at least
+\[
+ \frac{Lx_i}{d^t}[g(z_i)-g((1-\delta)z_i)]
+ =x_i^{1-t}\bigl[1-(1-\delta)^t\bigr]+o(1)
+\]
+uniformly by \eqref{expand}, applied at $x_i$ and $x_i/(1-\delta)$.
+This lower bound stays positive for fixed $\epsilon,\delta$.
+Since $Q_d\to0$, the uniform row average of the unmarked costs in $G$
+tends to zero. Multiplying by $x_i\le1/\epsilon$ on $G$ shows that
+\[
+ \sum_{(i,j)\ {\rm marked}}p_i c_{ij}=m-o(1).
+\]
+On marked pairs $R_{ij}>1$ for large $d$, so
+$p_i\ph(R_{ij})\le p_i\ph(z_i)=\log z_i-1+p_i\le L+\log(1/\epsilon)$.
+As $c_{ij}=a_j\ph(R_{ij})$, the absence of duplicate marks per column
+implies
+\begin{equation}\label{marked}
+ L\sum_{j\in J}a_j\ \ge\ m-o(1).
+\end{equation}
+
+Now fix $0<\eta<1$. In each $j\in J$ the unmarked rows have total
+posterior mass at most $\delta$. Since $p_i\ge\epsilon/d$ in $G$,
+at most $1+\delta d/(\epsilon\eta)$ rows in $G$ can have $R_{ij}>\eta$,
+including the marked row. In every remaining row of $G$ we have
+$\ph(R_{ij})\ge\ph(\eta)$ and
+\[
+ \frac{Lx_i}{d^t}[g(z_i)-g(R_{ij})]
+ \ge b_d(x_i)-\frac{Lx_i}{d^t}g(\eta)
+ = x_i^{1-t}+o(1)
+\]
+uniformly. Using $x_i^{1-t}\le\epsilon^{-(1-t)}$ on $G$, the contribution
+of this column to $Q_d$ is at least
+\[
+ a_j\ph(\eta)
+ \left[w-\frac{\delta}{\epsilon^{2-t}\eta}-o(1)\right]_+,
+ \qquad [u]_+=\max(u,0).
+\]
+The errors are uniform in the column, so summing and using
+\eqref{marked} gives
+\[
+ \liminf_{d\to\infty}(LQ_d-mw)
+ \ \ge\ -\bigl(1-\ph(\eta)\bigr)-\frac{\delta}{\epsilon^{2-t}\eta}.
+\]
+Here we used $0\le m,w,\ph(\eta)\le1$. First let $\delta\downarrow0$,
+then $\eta\downarrow0$ to obtain \eqref{cross}.
+
+\section{Conclusion}
+Since $mw\ge m-(1-w)$, \eqref{tails} and \eqref{cross} imply
+$\liminf L(B_d+Q_d)\ge1-2e_\epsilon$. Letting $\epsilon\downarrow0$
+proves \eqref{goal}. By \eqref{expand}, $b_d(1)=1+1/L+o(1/L)$, so
+\eqref{split} gives the required upper estimate along every sequence.
+It passes uniformly to the suprema. Otherwise one could choose a sequence
+of capacities violating the estimate by a fixed positive multiple of
+$1/L$ in the normalization of \eqref{split}, and channels within $1/L^2$
+of the normalized suprema, contradicting \eqref{goal}. These suprema are
+finite by \eqref{split}. Together with the lower constructions this
+proves \eqref{uniform}.
+
+Finally $Lg_t(d-1)/d^t=b_d(d/(d-1))(d-1)/d=1+1/L+o(1/L)$ by
+\eqref{expand}, proving \eqref{gap}. The bounds are independent of $C$
+throughout $0<C\le L$. Thus they persist under lower and upper limits at
+zero capacity, without any exchange of limits. In particular they apply
+to the small-capacity slope whenever that limit exists.
+
+\paragraph{Status.}
+This is a research draft developed by Codex for Willy Nilsson.
+The uniform second-order argument is a written proof outside the Lean
+verification in \cite{v4}. No publication priority is asserted.
+
+\begin{thebibliography}{1}
+\bibitem{v4}
+Willy Nilsson, ChatGPT and Codex,
+\emph{R\'enyi Moments at Capacity: Verified Finite Envelopes and
+Classical--Quantum Asymptotics}, fourth edition, December 2026,
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{certXiv:2612.00086v4}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,131 @@
+\begin{lemma}[Large separated arguments]\label{lem:tail-det}
+For \(1\le t\le3\), \(r\ge14\), \(0\le z\le9\), put \(q=1/r\) and
+\[
+ a(s)=\frac{s}{e^s-1},\qquad
+ b(s)=\frac12+\frac1{e^s-1}-\frac1s,\qquad
+ g(s)=(1-e^{-s})e^{-a(s)} ,
+\]
+using continuous values at zero. Write
+\[
+ E_t(s)=\frac{1-e^{-(1+t)s}}{(1+t)(1-e^{-s})},\qquad
+ F_t(s)=tE_t(s)-\frac{1-e^{-ts}}s,\qquad
+ \mathcal E=\frac{g(r)+g(z)}{g(r+z)}.
+\]
+Let \(\tau=a(z)-a(r),\ \rho=r-\tau,\ \xi=z+\tau\),
+\(\ell=e^{-t\tau}\), and use the separated normalization
+\[
+ S=b(\rho)+b(\xi),\qquad H=E_t(r)-\ell E_t(z),\qquad
+ D_{\rm sep}=\ell F_t(\rho)-F_t(\xi)+SH .
+\]
+Then \(\mathcal E_z>0\) and
+\[
+ \frac{(D_{\rm sep})_q\mathcal E_z-(D_{\rm sep})_z\mathcal E_q}
+      {\mathcal E_z}<-.04
+\]
+on the entire chart, including its smooth extension to \(q=0\).
+Thus the determinant in \(r,z\) is strictly positive for finite \(r\).
+This last sign at a zero is unchanged under a smooth positive
+rescaling of \(D_{\rm sep}\).
+\end{lemma}
+
+\begin{proof}
+Abbreviate \(D=D_{\rm sep},\ E=E_t,\ F=F_t\) within this proof.
+We first bound the displacement in \(z\) along a capacity level.
+For \(s>0\),
+\[
+ T(s)=(\log g)'(s)=\frac{s e^{-s}}{(1-e^{-s})^2},\qquad
+ g'(s)=a(s)e^{-a(s)},\qquad
+ \frac{-a'(s)}{g'(s)}=e^{a(s)}(1/2+b(s)).
+\]
+We have \(0<b<1/2\) because
+\(b'(s)=s^{-2}-(2\sinh(s/2))^{-2}>0\) and \(b(0)=0\).
+Also \(0<-a'(s)\le1/2\) by \(a'(s)+1/2=b(s)+sb'(s)\).
+Consequently \(g(s)\le s/e\), \(e^{-s}\le e\,g'(s)\),
+and \(-a'(s)\le e\,g'(s)\), with \(e=\exp(1)\).
+Here \(g'(s)\le1/e\) follows since \(0<a(s)\le1\).
+In particular \(0<\tau\le1,\ \rho\ge13\) and
+\(.99<1-a(r)\le\xi\le10<\rho\), since \(z+a(z)\ge1\).
+
+The numerical bounds we need are
+\begin{equation}\label{eq:tail-coord}
+  r^2T(r)<.0023,\quad 2500 T(r)<.03,\quad
+  g'(z)>1/2500,\quad \frac1{\xi^2}\le31g'(z).
+\end{equation}
+The first two use monotonicity from \(r=14\) and
+\(e^{14}>1200000\). The third follows from
+\(g'(z)\ge9/(e(e^9-1))\).
+For \(z\le1\), use \(1/(\xi^2 g'(z))\le e(e-1)/.99^2\).
+For \(1\le z\le9\), use \(1/(\xi^2g'(z))\le e\,e^z/z^3\)
+and check the endpoints. Here \(e<2.72,\ e^9<8104\).
+
+Write \(N=g(r)+g(z)\). Since \(N\le1+z/e\) and
+\(T(r+z)/T(r)\le(1+z/r)e^{-z}\), we have \(NT(r+z)\le T(r)\).
+The two nonnegative terms in the numerator below are each bounded
+by \(T(r)\), while the denominator is at least \(.97g'(z)>0\).
+Thus \(\mathcal E_z>0\) and
+\begin{equation}\label{eq:tail-ratio}
+ \left|\frac{\mathcal E_q}{\mathcal E_z}\right|
+ =r^2\frac{|g(r)T(r)-NT(r+z)|}{g'(z)-NT(r+z)}
+ <\frac{.0024}{g'(z)}.
+\end{equation}
+
+\paragraph{Scalar derivative bounds.}
+The representations
+\[
+ E(s)=\int_0^1(1-x+xe^{-s})^t\,dx,\qquad
+ F(s)=\frac{t}{1+t}(1-e^{-ts})(b(ts)+b(s))
+\]
+give \(1/(1+t)\le E\le1,\ |E'|\le1.5e^{-s},\ E'\le0\),
+and \(0\le F\le1,\ F'\ge0\). Direct differentiation gives
+\[
+ \frac1{s^2}-F'(s)=\frac{(1+ts)e^{-ts}}{s^2}-tE'(s),\qquad
+ \frac1{s^2}-b'(s)=\frac{e^{-s}}{(1-e^{-s})^2}.
+\]
+Thus \(F',b'\le1/s^2\). For \(s\ge13\) the two errors are at most
+\(5e^{-s}\) since \((1+3s)/s^2+9/2<5\). As
+\(5\cdot13^2e^{-13}<.002\), both \(s^2F'(s)\) and \(s^2b'(s)\)
+belong to \([.998,1]\) there.
+
+\paragraph{Differentiating in \(q\).}
+Set \(A=-r^2a'(r)\), \(R=r^2-A\). Since \(-a'(r)\le T(r)\),
+\(0<A<.0023\) and \(R/\rho^2>.99\). We have
+\(\tau_q=-A,\ \rho_q=-R,\ \xi_q=-A,\ \ell_q=t\ell A\).
+Consequently
+\begin{align*}
+ D_q={}&t\ell A[F(\rho)-SE(z)]
+     -R[\ell F'(\rho)+H b'(\rho)]\\
+     &+A[F'(\xi)-H b'(\xi)]-r^2 S E'(r).
+\end{align*}
+Here \(0\le S\le1,\ |H|\le1,\ 0<\ell\le1\).
+The key lower bound uses the cancellation
+\[
+ \ell+H=E(r)+\ell(1-E(z))\ge1/4 .
+\]
+It follows that \(\rho^2[\ell F'(\rho)+H b'(\rho)]
+\ge1/4-.004\), regardless of the sign of \(H\).
+Since \(1/\xi^2<2\) and \(r^2e^{-r}\le r^2T(r)\),
+\[
+ D_q\le-.99(.25-.004)+(3+4+1.5)\cdot .0023<-.22.
+\]
+
+\paragraph{Differentiating in \(z\).}
+The derivatives \(\rho_z=-a'(z)\) and \(\xi_z=1+a'(z)\)
+are nonnegative with sum one. Therefore
+\begin{align*}
+ D_z={}&\ell_z[F(\rho)-SE(z)]
+       +\ell F'(\rho)\rho_z-F'(\xi)\xi_z\\
+      &+H[b'(\rho)\rho_z+b'(\xi)\xi_z]-\ell S E'(z),\\
+ |D_z| \le{}&3|a'(z)|+2/\xi^2+1.5e^{-z}
+       \le (4.5e+62)g'(z)<75g'(z).
+\end{align*}
+Combining this with \eqref{eq:tail-ratio} gives
+\(D_q-D_z\mathcal E_q/\mathcal E_z<-.22+75\cdot.0024=-.04\).
+
+At \(q=0\), extend \(q^{-k}e^{-\sigma/q}\) by zero for
+\(q\le0\), for each nonnegative integer \(k\) and \(\sigma>0\).
+Use \(1/\rho=q/(1-q\tau)\) and \(e^{-\sigma\rho}=e^{\sigma\tau}e^{-\sigma/q}\).
+All formulas then extend smoothly. In particular
+\(\mathcal E_z=g'(z)>0,\ \mathcal E_q=0,\ D_q=-(\ell+H)\le-1/4\)
+there. For finite \(r\) the determinant in \(r,z\) is \(-q^2\)
+times the one in \(q,z\), as claimed.
+\end{proof}

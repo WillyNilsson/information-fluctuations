@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A change of optimizer at 425 symbols\\[2pt]
+\large Order-two small-capacity slopes with equally scaled rare outputs}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A pattern that is optimal for three, four and five symbols cannot be
+optimal in every dimension. Starting at 425 symbols, a construction with
+one more rare output strictly beats the entire preceding family, even
+allowing arbitrary laws on the rows of that family. Within the class
+with equal rare scales we identify the exact large-dimensional answer.
+We locate the comparison threshold by elementary inequalities and finite
+rational checks. The unrestricted problem allows unequal scales and remains
+a separate question.
+\end{abstract}
+
+\section{The comparison}
+For a classical channel $W$ with at most $d$ inputs and outputs, a
+Shannon-optimal prior $p$ and output $q=pW$, let $A_1(d,C)$ be the
+supremum of $\sum_{ij}p_iW_{ij}^2/q_j$ at capacity $C$ nats, omitting unused
+outputs. Write
+\[
+ K_1(d)=\lim_{C\downarrow0}\frac{A_1(d,C)-1}{C},\qquad
+ \ph(x)=x\log x-x+1,\qquad h(x)=x^2-1-2x\log x ,
+\]
+where $0\log0=0$. This is the order-two question of
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{Nilsson, ChatGPT and
+Codex, v4, Eq.~(33)}. The companion \texttt{optimum.pdf}, Theorem~1,
+identifies $K_1(d)$ with the largest value of
+\begin{equation}\label{model}
+ 2+\E\sum_{j=1}^m s_j h(r_j),\qquad
+ \E r_j=1,\quad \E u=0,\quad
+ \sum_{j=1}^m s_j\ph(r_j)+\|u\|^2=1 .
+\end{equation}
+Here $0\le m\le d-1$, the scales $s_j$ are positive, and the law on
+$(r,u)\in[0,\infty)^m\times\R^{d-1-m}$ has at most $d$ rows.
+The cost equality holds on every row. Each rare scale is the limiting
+output mass divided by capacity. The vector records the other,
+quadratic contributions.
+
+Set $k=d-2\ge1$. Let $E_k$ be the maximum of
+\[
+ 2+s\E\sum_{j=1}^k h(r_j),\quad
+ \E r_j=1,\quad s\sum_{j=1}^k\ph(r_j)\le1
+\]
+over $s>0$ and arbitrary finite laws on nonnegative rows. No symmetry of
+the \emph{rows} is assumed. By the support reduction in
+\texttt{orders.pdf}, Section~6, this value is realizable in \eqref{model}.
+In detail, for fixed scales reduce the weights by linear programming
+to at most $k+1$ rows. Give them signed square roots of their slack
+in one quadratic coordinate. If necessary split the weight of the row
+at which the cumulative weighted square roots first cross half their sum.
+The new signed mean is zero, using at most $k+2$ rows. Conversely dropping
+the vector and padding missing rare columns with ratio one shows that
+$E_k$ bounds every profile with at most $k$ equal rare scales.
+
+Write $B_2=2$ and $B_n=n(n-2)/((n-1)\log(n-1))$ for $n\ge3$.
+Let $K^{\rm eq}_1(d)$ impose the single restriction in \eqref{model}
+that all rare scales used are equal.
+
+\begin{theorem}\label{comparison}
+The following comparisons are strict:
+\[
+ \begin{array}{ll}
+ E_k>B_{k+1} & (1\le k\le422),\\
+ E_k<B_{k+1} & (k\ge423).
+ \end{array}
+\]
+For every $d\ge425$,
+\[
+ \boxed{\quad K_1(d)\ \ge\ K^{\rm eq}_1(d)
+      =B_{d-1}=\frac{(d-1)(d-3)}{(d-2)\log(d-2)} > E_{d-2}.\quad}
+\]
+In fact $K^{\rm eq}_1(d)=E_{d-2}$ for $3\le d\le424$.
+\end{theorem}
+
+In particular, at $d=425$ we obtain the explicit separation
+\[
+ E_{423}<69.94731<69.94734628<B_{424}<69.94734629.
+\]
+Thus the previous design fails even if the remaining parameters and all
+row probabilities are chosen optimally. This is a counterexample to its
+unrestricted optimality in every dimension. It leaves open whether an
+unequally scaled design improves on $B_{d-1}$.
+
+\paragraph{Attainment for equal scales.}
+The maximum defining $E_k$ exists. At fixed $s$ the row set is compact,
+and the preceding weight reduction bounds the support uniformly.
+If $s\to0$, let $H>1$ satisfy $s\ph(H)=1$. Each $r_j\le H$ and
+$s\E h(r_j)\le s\E r_j^2\le sH\to0$. If $s\to\infty$ all ratios
+tend uniformly to one and $h/\ph\to0$ there. A maximizing sequence
+with gain bounded away from zero thus has a convergent subsequence
+after padding the lists of rows with zero masses and ratios one.
+Such a positive gain exists by using just one nonconstant column,
+as in the first witness below.
+
+\section{The competitor and lower witnesses}
+For $n=k+1\ge3$ use $n$ equal rare scales
+\[
+ s=\frac1{(n-2)\log(n-1)}
+\]
+and the $n$ equiprobable permutations of
+$(n-1,1/(n-1),\ldots,1/(n-1))$. All means are one.
+The sum of $\ph$ on each row is $(n-2)\log(n-1)$ and the sum of
+squared deviations is $n(n-2)^2/(n-1)$. This gives exactly $B_n$
+in \eqref{model} with no quadratic coordinate. The extra output in
+the channel model supplies the remaining common mass. For $n=2$
+we use $B_2$ only as the binary benchmark.
+
+\paragraph{An independent bound for one row.}
+For a probability vector $q$ of length $n\ge3$, put
+$D=\sum_i q_i\log(nq_i)$ and $J=n\sum_i q_i^2-1$. We use
+\begin{equation}\label{potts}
+ J\le B_n D.
+\end{equation}
+This inequality follows from the critical zero-field free energy of
+the Curie--Weiss--Potts model, as summarized by
+\href{https://arxiv.org/pdf/0811.2735\#page=3}{Gandolfo, Ruiz and Wouts,
+Eq.~(2.3) and Theorem~2.3(v)}. We include the argument to make the
+numerical dependencies explicit.
+
+Minimize $D-J/B_n$ on the simplex. A zero entry cannot occur at a minimum
+because transferring a small mass there has an entropy derivative of
+negative infinity. Stationarity gives a common value of
+$\log q_i-2n q_i/B_n$. Hence at most two values occur, and the larger,
+if distinct, occurs once. Indeed the derivative of this scalar expression
+is negative at the larger root, so varying two such entries oppositely
+contradicts minimality. It suffices to check a vector with one entry $a$
+and the others $(1-a)/(n-1)$. Put $p=1/n$. The difference becomes
+\[
+ f(a)=a\log(a/p)+(1-a)\log((1-a)/(1-p))
+ -\frac{\log((1-p)/p)}{1-2p}(a-p)^2 .
+\]
+It vanishes at $p,1-p$ and its derivative vanishes at $p,1/2,1-p$.
+Since $f''$ is $1/(a(1-a))$ minus a constant, it has at most two
+zeros. Rolle's theorem gives both, strictly between the three zeros of
+$f'$. Thus $f'$ has signs $-,+,-,+$, proving \eqref{potts}.
+
+\paragraph{The other side through $k=422$.}
+For $1\le k\le422$ set $H=13+17k/15$, $B=9/(8k)$ for $k\ge2$,
+and ignore $B$ when $k=1$. Put $P=H+(k-1)B$,
+$Z=H\log H+(k-1)B\log B$ and $s=1/(Z-P+k)$.
+Use the $k$ permutations of $(H,B,\ldots,B)$ each with mass $1/P$,
+and put the remaining mass on the all-zero row. The means equal one.
+The check \texttt{crossover.py} verifies $P>k$, $1/s>k$ and
+\[
+ 2+\frac{k(H^2+(k-1)B^2-2Z-P)}{P(Z-P+k)}>B_{k+1}
+\]
+by rational log enclosures. The left side is the value of this feasible
+law, including the zero row. The smallest certified margin exceeds
+$.00011489$ and occurs at $k=422$.
+
+\section{Excluding the previous design in large dimensions}
+Write $w=\log k$. Our target is $2+V=B_{k+1}$, except that we use the
+slightly smaller $2+V=69.94731$ at $k=423$. In this section
+$V>.97k/w>66$, $2+V>B_k$ and $w>6$. Indeed for the unmodified target
+$Vw/k=1-1/k^2-2w/k$ is increasing, and the constants at the left endpoint
+are checked in the script.
+
+\paragraph{A cutoff in the scale.}
+The ratio $g(r)=(r-1)^2/\ph(r)$ is increasing with continuous value
+two at one, by the integral of $(1-v)/(1+v(r-1))$ on $[0,1]$
+for its reciprocal. If $1/s\le\ph(.75k)$, every ratio is at most $.75k$.
+Thus the gain on each row is at most $g(.75k)-2<V$, since
+\[
+ g(.75k)<\frac{.75k}{w-1.29}<\frac{.99k}{w}<2+V .
+\]
+We may now take $b=V/(ks)>.55k$ by
+$\ph(.75k)>.75k(w-1.29)$. Choose the unique $L\in(0,1)$ for which
+\[
+ \lambda=h'(L)=2(L-1-\log L),\qquad
+ b=h(L)+\lambda(1-L)=\lambda-(1-L)^2 .
+\]
+The tangent height decreases continuously from infinity to zero.
+We have $L\le e^{-\lambda/2}$ and $2L-L^2<\eta=10^{-8}$.
+
+\paragraph{A price shared by the columns.}
+Maximize $\sum_j[h(r_j)-\lambda(r_j-1)]$ under the cost constraint.
+When every $r_j\le1$, strict concavity gives the bound $kb$, with
+equality only at the constant $L$. A maximizing row can have at most
+one entry above one, since on that branch the second derivative of the
+priced function in cost $\ph(r)$ is $(2\ph(r)+\lambda)/(r\log^3 r)>0$.
+Two high costs could move oppositely. By averaging the other entries,
+strict concavity below one and convexity of $\ph$ force those entries
+to agree. If this high row ties or beats $kb$, its high entry $H$
+satisfies $h(H)-\lambda(H-1)\ge b>0$. Thus $H-1>\lambda>.55k$.
+
+Put $t=\sum_j r_j/k$ and $q_j=r_j/(kt)$. In this proof $t$ is a row
+mean, unrelated to the R\'enyi order. Use $D,J$ from \eqref{potts}
+with $n=k$. The average cost is $c=\ph(t)+tD\le1/(ks)$.
+Since $b\ge Vc$, the priced excess over $kb$, divided by $kt$, is at most
+\begin{equation}\label{psi}
+ \Psi=tJ-(2+Vt)D+t-1-2\log t-V\ph(t)+(2L-L^2)(1-1/t).
+\end{equation}
+Indeed $\sum_j h(r_j)/k=t^2(1+J)-1-2t(\log t+D)$.
+For $t\le1$ we have $t>.55$ and $q_{\max}>.55$.
+The entropy bound $D\ge q_{\max}w-\log 2$ gives $D>2.6$.
+The first two terms of \eqref{psi} are at most
+$-[2(1-t)+(2+V-B_k)t]D$, and
+$t-1-2\log t\le(2/.55-1)(1-t)$. Thus $\Psi<0$.
+
+For $t>1$ put $z=t-1$ and $A=(B_k-V)t-2$.
+The last term in \eqref{psi} is at most $\eta z$.
+If $A\le0$, \eqref{potts} suffices since
+$(1+\eta)z-2\log t-V\ph(t)$ is strictly decreasing from zero.
+It remains to consider $A>0$.
+
+\paragraph{The infinite range $k\ge428$.}
+Write $d_w=1-1/w$. For $F(x)=(x-1/x)/\log x$,
+the derivative satisfies
+\[
+ F'(x)\ge\frac{\log x-1}{\log^2 x}\ge d_w/w
+ \qquad(k-1\le x\le k).
+\]
+The second inequality uses monotonicity above $e^2$. Therefore
+$B_{k+1}-B_k\ge d_w/w$. Since $D\le w$, \eqref{potts} gives
+\[
+ \Psi\le U_w(z)=-d_w+(2w-d_w+1+\eta)z-2\log(1+z)-V(w)\ph(1+z),
+ \quad V(w)=\frac{e^w-e^{-w}}{w}-2 .
+\]
+At $w=\log428$ the right side is strictly negative for all $z\ge0$,
+as certified by the tangent test below.
+
+To propagate this strict inequality put $y=wz$. From $A>0$ we have
+$y>d_w/2>.4$. Keep $y$ fixed as $w$ varies from $\log428$ to its
+given value. In $U_w(y/w)$ the terms $-d_w$ and $(1-d_w+\eta)y/w$
+decrease, while $2y$ is constant. The derivative of $-2\log(1+z)$
+is at most $2z/w$. On the other hand
+\[
+ \frac{d}{dw}\bigl[V(w)\ph(1+y/w)\bigr]\ge
+ (V'(w)-2V(w)/w)\ph(1+z)
+ \ge \frac{V(w)z^2}{4(1+z)}>\frac{2z}{w}.
+\]
+Here $z\log(1+z)\le2\ph(1+z)$ follows by differentiation,
+$V'-2V/w\ge V/2$ follows directly for $w\ge6$, and the integral
+formula gives $\ph(1+z)\ge z^2/(2(1+z))$.
+Finally $wz/(1+z)>.375$ and $V>66$. This proves the claimed propagation.
+
+\paragraph{Five boundary dimensions.}
+For $423\le k\le427$, write
+$q=(1-e,e/(k-1),\ldots,e/(k-1))$ with $0\le e\le1-1/k$.
+Set $e_0=1/k$, $\ell=\log(k-1)$, $D_0=(1-2/k)\ell$,
+$C=kV-2k^2/(k-1)>0$ and $G=tJ-(2+Vt)D$.
+If $e\ge e_0$, the divergence decreases with $e$, so $G\le A D_0$.
+If $e\le e_0$, use
+\[
+ J=k-1-2ke+\frac{k^2e^2}{k-1},\qquad
+ D=w+e\log e+(1-e)\log(1-e)-e\ell .
+\]
+At $e_0$ we have $G=A D_0$, $G'=-2A\ell$ by the two contacts in
+\eqref{potts}, and on $(0,e_0]$ we have $G''\le-t C$.
+Maximizing the resulting upper quadratic yields
+\[
+ G\le A D_0+\frac{2\ell^2}{C}\frac{A^2}{t}.
+\]
+
+\paragraph{Six rational tangents.}
+Each upper bound in the preceding two paragraphs has the form
+\[
+ U(t)=a t-2D_*+\gamma t(\beta-2/t)^2
+ +(1+\eta)(t-1)-2\log t-V\ph(t).
+\]
+For the five smaller cases use $\beta=B_k-V$, $D_*=D_0$,
+$a=\beta D_0$ and $\gamma=2\ell^2/C$. At 428 take
+$\beta=\gamma=0$, $D_*=w$ and $a=2w-d_w$.
+All are concave for $t\ge1$ since $tU''=2/t+8\gamma/t^2-V<0$.
+The checker verifies $U'(x)<0$ and $U(x)-(x-1)U'(x)<0$ at the
+following values, so the tangent is negative on the entire ray:
+\[
+ \begin{array}{c|rrrrrr}
+ k&423&424&425&426&427&428\\ \hline
+ 10^6 x&1166941&1166650&1166360&1166070&1165790&1166470 .
+ \end{array}
+\]
+Consequently a high row cannot tie the price bound. The sole possible
+low equality row has all entries $L<1$ and cannot alone satisfy
+balance. The price terms have expectation zero. Attainment of $E_k$
+therefore gives the strict upper comparison.
+
+\section{Saturated rows with equal scales}
+It remains to consider $n=k+1$ equal scales with every row of cost one.
+The row mean $t$ now satisfies $\E t=1$ and the average cost
+$c=1/(ns)=\ph(t)+tD$ is the same on every row. At $t=0$ read every
+term containing $tD$ or $t^2J$ as zero. For $n\ge3$ use
+\eqref{potts} with $B=B_n$. The value of the profile is at most
+\begin{equation}\label{sat}
+ \frac{\E[t^2(1+J)]-1}{c}\le B+
+ \frac{\E[(1-t)^2-B t\ph(t)]}{c}.
+\end{equation}
+
+\paragraph{Exact saturated answer for $n\ge200$.}
+Put $w=\log n\ge5.29$. Then $B>.99n/w>2w$.
+If $c\le2$, $\ph(.7n)>2n$ shows that every entry is below $.7n$.
+The ratio bound gives an upper estimate $g(.7n)<.7n/(w-1.36)<B$.
+If $c>2$, no row has $t\le1/w$, since then
+$\ph(t)+tD\le1+tw\le2$. Thus $(1-t)^2\le Bt\ph(t)$ on every row,
+by $\ph(t)\ge(t-1)^2/(2\max(1,t))$. Equation \eqref{sat} now bounds
+the value by $B$. The permutation law in Section~2 attains equality.
+
+\paragraph{Bounding $12\le n<200$.}
+Write $x=t-1$ and $U=(1-t)^2-B t\ph(t)$.
+For $x\ge0$, $U\le-(B/2-1)x^2$. For $x<0$, $-x\le\sqrt{2c}$
+and $U\le\sqrt{2c}(-x)$. Hence $U+\sqrt{2c}\,x\le c/(B-2)$
+on both branches by maximizing a quadratic. Averaging proves that
+the excess over $B$ in \eqref{sat} is at most $1/(B-2)$.
+The witness of Section~2 beats this larger bound in all 188 cases.
+
+\paragraph{Bounding $5\le n\le11$.}
+Here $B>2.7$. If $c\ge1/2$, use
+\[
+ U=(1-t)+t(t-1-B\ph(t))\le(1-t)+.215t.
+\]
+Indeed the maximum of $t-1-2.7\ph(t)$ over $t\ge0$ is
+$2.7(e^{1/2.7}-1)-1<.215$. If $c<1/2$, then $t>.18$
+as $\ph(.18)>1/2$. For $x<0$ we have
+$U\le .757 x^2$ by $\ph(t)\ge x^2/2$.
+Put $a=\sqrt{2c}$. On this branch
+$U+.544a x\le(.757-.544)a^2$ by $-x\le a$.
+For $x\ge0$ we have $U\le-.35x^2$, hence
+$U+.544a x\le .544^2a^2/1.4<.215a^2$.
+Averaging in either cost range bounds the excess by $.43$.
+The witnesses beat this bound in all seven cases.
+The sequence $B_n$ increases since $B_n=2\sinh(\log(n-1))/\log(n-1)$.
+For $n=2,3,4$ the companion proofs in \texttt{optimum.pdf} and
+\texttt{higher.pdf} already give unrestricted optima attained with
+$k=n-1$ equal rare scales. This completes Theorem~\ref{comparison}.
+
+\section{Size of the loss}
+\begin{theorem}
+As $k\to\infty$ with $w=\log k$,
+\[
+ E_k=B_k+(2+o(1))\frac{w^2}{k},\qquad
+ B_{k+1}-E_k\sim\frac1{\log k}.
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound use row mean $t=1+2w^2/k$ and the $k$ permutations
+of $t(k-1,1/(k-1),\ldots,1/(k-1))$ with total probability $1/t$.
+The other row is zero. Put $D_0=(1-2/k)\log(k-1)$ and
+$c=\ph(t)+tD_0$. With $s=1/(kc)$ the high rows use cost one and
+the zero row costs $1/c<1$ for large $k$. The means are one. By
+the equality case of \eqref{potts}, the value minus $B_k$ equals
+\[
+ \frac{2(t-1)D_0+(t-1)-2\log t-(B_k-2)\ph(t)}{c}
+ =(2+o(1))w^2/k
+\]
+since $D_0\sim c\sim w$, $B_k\sim k/w$, and
+$\ph(t)\sim(t-1)^2/2$.
+
+For any fixed $\epsilon>0$ rerun the price argument with target
+$2+V=B_k+(2+\epsilon)w^2/k$. All coarse estimates hold for large
+$k$. In the only remaining case $t>1$, $A>0$, use $D\le w$ to get
+\[
+ \Psi\le -(2+\epsilon)w^3/k+(2w+2)z-V\ph(1+z).
+\]
+The maximum over $z\ge0$ of the last two terms is
+$V(e^{(2w+2)/V}-1-(2w+2)/V)\sim 2w^3/k$.
+This proves the upper bound. Finally $B_{k+1}-B_k\sim1/\log k$
+by differentiating $F$ from Section~3.
+\end{proof}
+
+\paragraph{Arithmetic record.}
+Run \texttt{python3 -B crossover.py} beside the source. It needs no
+third-party packages. For $\log x$ reduce $x$ to $2^j v$ with
+$1\le v\le2$. For $y=(v-1)/(v+1)$ use the first 30 odd terms of
+$2\sum_{i\ge0}y^{2i+1}/(2i+1)$ rounded down to multiples of
+$10^{-25}$. The tail is at most $2/(61\cdot 3^{61}(1-1/9))<10^{-25}$.
+Add 31 units for the upper bound and respect the sign of $j$ in
+the contribution of $\log 2$. All remaining operations use fractions.
+The exponential at $10/27$ is bounded above by summing degrees zero
+through six and bounding the rest geometrically with ratio $(10/27)/8$.
+For the tangent test the affine value at one is evaluated as
+\[
+ a-2D_*+\gamma(\beta^2-4\beta+8/x-4/x^2)
+ -2\log x+2(x-1)/x+V(x-1-\log x).
+\]
+The program substitutes a lower bound for $V$ in the entire upper
+function before differentiating it, so it checks a common majorant.
+
+\paragraph{Status.}
+This is an unpublished research note. Codex and independent AI reviewers
+developed and checked the argument for Willy Nilsson. The companion
+\texttt{potts-lean} module checks the competitor algebra and the
+averaged inequality \eqref{sat} from their scalar hypotheses. The analytic
+steps and rational threshold checks are outside that formalization.
+The result rules out universal optimality of the specific symmetric
+construction. It does not show that the full optimizer must always
+have equal rare scales.
+\end{document}

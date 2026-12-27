@@ -1,0 +1,42 @@
+small.cpp
+PASS R(423) with slack, deletion > .10863, H > 12, s > 6, lambda > 3.
+548 closed intervals, minimum directed gap 0x1.381e08d42p-19
+pair.cpp
+B 69.947346286948 d 0.19528112829107
+Hessian bounds 6.12199086 6.53216429 7.15230071 46.5676875
+from 6: 1986 leaves, 4991 peaks, margin > 0.003729844
+from 10: 2060 leaves, 5135 peaks, margin > 0.003729844
+from 14: 2543 leaves, 6483 peaks, margin > 0.003729844
+from 20: 3023 leaves, 7403 peaks, margin > 0.002817199
+from 50: 4314 leaves, 9527 peaks, margin > 4.511612e-10
+from 69.94: 4441 leaves, 9822 peaks, margin > 2.219266e-10
+from 69.955: 5269 leaves, 10758 peaks, margin > 2.219266e-10
+from 96: 5448 leaves, 11076 peaks, margin > 2.219266e-10
+from 300: 5673 leaves, 11322 peaks, margin > 2.219266e-10
+slack.cpp
+from 6: 226 leaves, 562 peaks, left 495, minimum 5.6199544 corner 0.052649419
+from 10: 446 leaves, 1040 peaks, left 626, minimum 2.7469684 corner 0.031529246
+from 20: 948 leaves, 2100 peaks, left 626, minimum 0.37977517 corner 0.014029056
+from 50: 2073 leaves, 3658 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 110: 2134 leaves, 3777 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 150: 2176 leaves, 3861 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 200: 2228 leaves, 3960 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 300: 2277 leaves, 4057 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 500: 2301 leaves, 4109 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 700: 2424 leaves, 4238 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+tail.cpp
+3217 tail boxes, minimum lower margin 4.8116313e-06
+Maximum-scale estimates passed, threshold 0.0015
+Minimum-scale estimates passed, threshold 0.000396, 2698 closed intervals
+Additional slack comparison at 69.94731
+from 6: 226 leaves, 562 peaks, left 495, minimum 5.6171518 corner 0.052647708
+from 10: 446 leaves, 1040 peaks, left 626, minimum 2.7090473 corner 0.031527696
+from 20: 948 leaves, 2100 peaks, left 626, minimum 0.37067167 corner 0.014027682
+from 50: 2321 leaves, 3940 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 110: 2382 leaves, 4059 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 150: 2424 leaves, 4143 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 200: 2476 leaves, 4242 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 300: 2525 leaves, 4339 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 500: 2549 leaves, 4391 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 700: 2672 leaves, 4520 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+3217 tail boxes, minimum lower margin 3.9381127e-06

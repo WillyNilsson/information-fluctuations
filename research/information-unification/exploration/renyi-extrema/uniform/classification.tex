@@ -1,0 +1,1091 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ph}{\varphi}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{A change of optimal channel at 425 symbols\\[3pt]
+\large Order-two likelihood moments at small Shannon capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a classical channel with at most $d$ inputs and at most
+$d$ outputs, used at a Shannon-capacity-achieving input distribution.
+How large can the chi-square information be per nat of capacity?
+We determine its limiting supremum as capacity tends to zero, for every
+$d\ge2$, and classify the limiting maximizers. Through $d=424$ the
+optimal channel has two common outputs and $d-2$ rare ones.
+Starting at $425$ it has a single common output and $d-1$ rare ones.
+This change persists at all larger dimensions. At sufficiently small
+positive capacity the first branch has strictly negative curvature
+and the second is exactly linear. We also obtain a sharp inequality
+at arbitrary capacity when the smaller alphabet has size at least 424.
+The proof uses directed interval arithmetic. This article joins the
+analytic and computational lemmas in the accompanying proof package.
+\end{abstract}
+
+\section{The coefficient}
+
+Write $W_{ij}$ for the conditional probability of output $j$ on
+input $i$. Use natural logarithms. Let $p$ achieve Shannon capacity
+$C$ in nats, let $q=pW$ and omit unused symbols. Put
+\[
+ R_{ij}=\frac{W_{ij}}{q_j},\qquad
+ M=\sum_{i,j}p_i q_jR_{ij}^2
+   =1+\chi^2(P_{XY}\Vert p\otimes q).
+\]
+Here $P_{XY}(i,j)=p_i W_{ij}$. Thus $\log M$ is the order-two
+R\'enyi divergence from the joint law to the product of its marginals.
+Let $A_1(d,C)$ be the supremum of $M$ with both alphabet sizes at
+most $d$ and capacity exactly $C$, allowing any maximizing prior.
+The subscript follows \cite{v4}, where the order is one plus the
+subscript. We answer the small-capacity question following equation
+(33) there. With one input or one output positive capacity is impossible.
+
+Define $B_2=2$ and
+\[
+ B_n=\frac{n-1-1/(n-1)}{\log(n-1)}\qquad (n\ge3).
+\]
+The numbers $E_k$ below are specified by two scalar equations in
+Section~\ref{sec:witness}. All dimensions in this article are integers.
+
+\begin{theorem}\label{main}
+At every fixed $d\ge2$,
+\[
+ K_1(d)=\lim_{C\downarrow0}\frac{A_1(d,C)-1}{C}
+   =\begin{cases}
+     2 & d=2,\\
+     E_{d-2} & 3\le d\le424,\\
+     B_{d-1} & d\ge425 .
+    \end{cases}
+\]
+For $3\le d\le424$ one has $E_{d-2}>B_{d-1}$. In each branch
+the maximizing profile is unique up to relabeling, merging identical
+rows and orthogonal coordinates as described in Section~\ref{sec:witness}.
+\end{theorem}
+
+The distinction concerns an optimization over \emph{all} priors,
+all admissible probabilities and arbitrary, possibly unequal, rare
+output scales. Comparing two proposed constructions alone cannot
+give the threshold. For example, the advantage at the first new
+dimension is less than four hundred-thousandths.
+
+\begin{center}\small
+\begin{tabular}{rlll}
+\toprule
+$d$ & $K_1(d)$ & maximizing rare count & common outputs at small $C$\\
+\midrule
+2 & $2$ & 0 & 2\\
+3 & $2.322829146\ldots$ & 1 & 2\\
+4 & $2.628169824\ldots$ & 2 & 2\\
+5 & $2.919917956\ldots$ & 3 & 2\\
+424 & $69.809424359\ldots$ & 422 & 2\\
+425 & $69.947346286\ldots$ & 424 & 1\\
+426 & $B_{425}$ & 425 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d=425$ the best value allowing only 423 rare columns is
+$E_{423}\in[69.947307099,69.947307100]$. In contrast,
+$69.9473462869<B_{424}<69.9473462870$. The gap is strictly
+between $.00003918$ and $.00003919$.
+
+\begin{theorem}\label{pos}
+For each fixed $d$ the following formulas hold on some interval
+$0<C<\varepsilon_d$.
+\begin{itemize}
+\item For $d=2$, $A_1=1+x^2$, where
+$[(1+x)\log(1+x)+(1-x)\log(1-x)]/2=C$ and $0<x<1$.
+This holds all the way to $\log 2$ with the endpoint value by continuity.
+\item For $3\le d\le424$, $A_1$ is real analytic at zero and
+\[
+ A_1(d,C)=1+E_{d-2}C-\Gamma_{d-2}C^2+O_d(C^3),
+ \qquad\Gamma_{d-2}>0 .
+\]
+The unique channel up to relabeling has two equally probable
+common outputs and $d-2$ equally probable rare outputs.
+\item For $d\ge425$, $A_1(d,C)=1+B_{d-1}C$ exactly.
+The optimal channel consists of a $(d-1)$-ary symmetric channel
+with an independent erasure, up to relabeling, unused inputs and
+splitting identical input rows.
+\end{itemize}
+\end{theorem}
+
+The proof of Theorem~\ref{pos} is in Section~\ref{sec:finite}.
+No explicit $\varepsilon_d$ is asserted for $d\ge3$. The
+arbitrary-capacity inequality in Section~\ref{sec:arb} has a different
+coefficient and a separate equality statement.
+
+\paragraph{What is already known.}
+The scalar constant $B_n$ for $n\ge3$ and its extremizers are classical.
+If $U_n$ is uniform, the critical zero-field free energy of the
+Curie--Weiss--Potts model \cite[Eq.~(2.3), Thm.~2.3(v)]{potts}
+gives $\chi^2(v\Vert U_n)\le B_n D(v\Vert U_n)$, with equality
+at $U_n$ and the permutations of
+\[
+ \left(\frac{n-1}{n},\frac1{n(n-1)},\ldots,\frac1{n(n-1)}\right).
+\]
+Indeed subtract the free energy at $U_n$ using
+$\beta_c=2(n-1)\log(n-1)/(n-2)$. Averaging over posteriors
+settles the uniform-input bound with $n$ active inputs.
+Closely related symmetric channels with an extra output occur in
+the information bottleneck problem \cite[Thm.~5]{ib}. For Potts
+channels see also \cite[Thm.~3]{gu}. The difficulty here is to
+optimize the prior, enforce capacity on every active input and
+respect the output budget. For example, an identity channel at a
+very biased prior can have $M=d$ and very small mutual information,
+but its capacity is $\log d$.
+
+\section{The limiting optimization}\label{sec:profile}
+
+Use $\ph(t)=t\log t-t+1$ with $0\log0=0$ and
+$h(t)=(t-1)^2-2\ph(t)$. Each active input has
+$D(W_i\Vert q)=C$, by stationarity under exchanges of positive
+prior weights. Conversely if all rows satisfy this equality and
+$pW=q$, then for any prior $v$,
+$I(v,W)=C-D(vW\Vert q)$. In particular these data define a channel
+of the required capacity. The equalities imply
+\[
+ \sum_j(q_j/C)\ph(R_{ij})=1,\quad \sum_i p_iR_{ij}=1,\quad
+ (M-1)/C=2+\sum_{ij}p_i(q_j/C)h(R_{ij}).
+\]
+
+\begin{lemma}[Profile formula]\label{profile}
+Choose $0\le m\le d-1$, positive scales $a_1,\ldots,a_m$, and
+a finite probability law on at most $d$ rows
+$(r_i,v_i)\in[0,\infty)^m\times\R^{d-1-m}$. Require
+\begin{equation}\label{feasible}
+  \E r_j=1,\qquad \E v=0,\qquad
+  \sum_j a_j\ph(r_{ij})+\|v_i\|^2=1\quad\text{for every row}.
+\end{equation}
+Then $K_1(d)$ exists and equals two plus the maximum gain
+$V=\E\sum_j a_jh(r_j)$ on these data.
+\end{lemma}
+
+\begin{proof}
+Here are the compactness and realization steps of
+\file{optimum/optimum.tex}, Theorem 1. Along a sequence tending to
+zero capacity, take limits of the weights and extended limits of
+$q_j/C$. The $m$ finite positive limits give the scales and their
+entries are bounded by the cost equations. A column with
+$b=q_j/C\to0$ disappears. It has zero limiting cost on every
+positive limiting row by $R_{ij}\le1/p_i$. Even including vanishing
+rows, its moment excess is bounded by $b(H-1)$, where $H$ is its
+largest ratio and $b\ph(H)\le1$. This tends to zero since
+$H/\ph(H)\to0$ at infinity.
+
+At least one column has $q_j/C\to\infty$. Each such column
+has all ratios tending to one. The entries
+$\sqrt{q_j/(2C)}(R_{ij}-1)$ stay bounded, and their limiting
+squares give the limiting costs by Taylor expansion. The gain
+from these columns tends to zero since $h/\ph\to0$ at one.
+Row normalization, divided by $\sqrt{2C}$, makes the limiting
+vectors on the positive limiting rows orthogonal to the vector of
+limiting $\sqrt{q_j}$ on these columns. The latter is a unit vector.
+The remaining dimension is at most $d-1-m$. Choose an orthonormal
+basis and pad by zeros. This yields \eqref{feasible}, also for a
+sequence approaching the limsup.
+
+Conversely, put $s=C(1+C^{1/8})$. Give the rare outputs masses
+$sa_j$, the next $d-1-m$ outputs masses $\sqrt{s}$, and the last
+output the remainder. For each row add displacements $sa_j(r_{ij}-1)$
+and $\sqrt2s^{3/4}v_{il}$ respectively, balancing the sum at the
+last output. These displacements average to zero. For small $s$
+the rows are probability vectors and their divergences from the
+output law are $s+O(s^{5/4})>C$. By continuity and strict convexity
+there is a unique factor $\theta_i\in(0,1)$ scaling each row's
+displacement to give divergence $C$. Convexity gives
+$\theta_i\ge C/(s+O(s^{5/4}))$, so $\theta_i\to1$.
+Prior weights proportional to $p_i/\theta_i$ preserve the mean.
+The cost identities and the Taylor expansion now recover the profile
+value along every sufficiently small capacity. This also proves
+attainment in the limiting problem.
+\end{proof}
+
+Let $R(m)$ be the maximum gain on $m$ rare columns with arbitrary
+finite support and the row inequalities $\sum a_j\ph(r_j)\le1$,
+dropping $v$. The letter $R$ with an argument denotes this relaxed
+value, distinct from the original likelihood ratios $R_{ij}$.
+Write $V_d=K_1(d)-2$. Set, from now on,
+\[
+                     k=d-2,\qquad n=d-1=k+1 .
+\]
+
+\begin{lemma}[Two counts]\label{counts}
+$R(k)\le V_d\le R(n)$. Both $R(m)$ and $V_d$ are strictly
+increasing in their dimension. Every optimizing profile uses
+$m=k$ or $m=n$. In the first case its projection attains $R(k)$.
+In the second every row uses the full rare cost, and we call the
+profile saturated.
+\end{lemma}
+
+\begin{proof}
+At fixed scales and on a fixed list of rows, optimize the weights
+subject to normalization and the $m$ means. Each vertex uses at most
+$m+1$ rows by linear dependence. Compactness for the relaxation now
+follows by taking subsequences of the scales in $[0,\infty]$. A
+scale tending to zero has vanishing gain by the preceding maximum
+estimate and $a\E\ph(r)\le a\log H$. A scale tending to infinity
+also has vanishing gain. One may pad the remaining list with
+constant columns.
+
+For strict growth take an optimizer and add a column with scale
+$a=1/\ph(H)$ for large $H$. Multiply all old scales by $1-a$,
+quadratic coordinates by $\sqrt{1-a}$, and old probabilities by
+$1-1/H$. Use zero in the new column on every old row. Add a row
+of mass $1/H$ with old ratios one, quadratic coordinates zero,
+and new entry $H$. This is feasible for either growth step.
+The added gain is asymptotic to $1/\log H$, while the old gain
+loses only $O(1/H)$.
+
+Dropping $v$ gives the upper bound. In a relaxed optimizer there
+is at most one distinct slack row, by the supporting-plane argument
+in \file{generalization/orders.tex}, Theorem 4. In detail the
+priced gain on the cost sublevel has strictly positive prices, since
+a nonpositive one would allow improving a low by moving it to one.
+The high priced gain is strictly convex in its cost, so a high
+requires binding. The gain on each low is strictly concave in the
+entry, giving a unique possible slack row. After weight reduction
+at $m=k$, split that row equally with opposite scalar coordinates
+of magnitude the square root of the slack. This uses at most
+$k+2=d$ rows and proves $R(k)\le V_d$. Strict growth now excludes
+$m<k$. A constant saturated column could be removed followed by
+weight reduction, giving the same value or better in dimension
+$d-1$, also impossible.
+\end{proof}
+
+\section{The maximizing profiles}\label{sec:witness}
+
+\paragraph{Binary.}
+At $d=2$ the two rows have equal mass and scalar coordinates
+$+1,-1$. To check strictness against a single rare column, its
+ratios must be $1+x,1-z$ with equal positive cost $c\le1$.
+Here $x>z$ by the strict comparison of the two costs at the same
+displacement. For $c<1$ the inequalities
+$x^2/(2+x)<c<z^2/(2-z)$ follow from the strict logarithm bounds
+obtained using $\operatorname{atanh}(t)>t$ for $0<t<1$.
+Thus $0<x-z<xz/2$ and
+\[
+ \frac{d(xz)}{dc}=\frac{z}{\log(1+x)}+
+ \frac{x}{-\log(1-z)}
+ <\frac zx+\frac xz-\frac{x-z}2<2 .
+\]
+Integration gives $xz<2c$, including $c=1$ by the increasing
+strict gap. Balance gives slope $xz/c<2$.
+
+\paragraph{Two common outputs.}
+For a price $\lambda>0$ and multiplier $s>0$ write $U_s$ for
+the subunit root
+\[
+  2(U_s-1)-s\log U_s=\lambda.
+\]
+There is one such root by convexity and the endpoint values.
+For $s\le0$ put $U_s=0$. Define
+$z_s=1-U_s$ and $W_s=\lambda+(2-s)z_s-z_s^2$.
+The price is understood from context. In this paragraph take
+$1\le k\le423$. Given $H,\epsilon$, put
+\[
+ X=\frac{H-2+\epsilon}{\log H},\quad
+ \lambda=H-2\log H-\epsilon,\quad u=U_{2+X},\quad \ell=U_2 ,
+\]
+\[
+ D=\ph(H)+(k-1)\ph(u),\qquad
+ p_*=\frac{1-\ell}{H+(k-1)u-k\ell}.
+\]
+Use the root certified in \file{uniform-small/centered.cpp},
+routine \file{root}, of the two equations
+\begin{align}
+ H\epsilon&=\ell(2-\ell)+(k-1)
+   \big[W_2-W_{2+X}-X\ph(u)\big],\label{r1}\\
+ W_2&=p_*XD .\label{r2}
+\end{align}
+The enclosure gives $H>12,\ X>4,\ \lambda>3,\ 0<kp_*<1$ and
+$D>k\ph(\ell)$. For clarity the existence step uses a numerical
+center $b$ and invertible preconditioner $N$ only as proposals.
+For the residual $F$ of \eqref{r1}--\eqref{r2}, directed arithmetic
+checks
+$-NF(b)+(I-NF'(b+J))J\subset\operatorname{int}J$
+on an explicit rectangle $J$ about zero. The fixed point theorem
+then gives a zero. We need no assertion about roots outside the
+certified box.
+Define
+\[
+         E_k=2+kp_*X,\qquad a=1/D,\qquad S=1-ka\ph(\ell)>0 .
+\]
+Use $k$ rare columns of scale $a$. Each of the $k$ positions of the
+high in $(H,u,\ldots,u)$ has mass $p_*$ and scalar coordinate zero.
+The two remaining rows have ratios $(\ell,\ldots,\ell)$, masses
+$(1-kp_*)/2$ each and coordinates $\pm\sqrt S$.
+
+Indeed balance and the cost identities follow by substitution.
+To see the gain, subtract $\lambda(r-1)$ from $h(r)$.
+An entry $\ell$ has priced value $W_2$. Replacing it by $u$
+loses $W_2-W_{2+X}-X\ph(u)$, and replacing it by $H$
+gains $H\epsilon-\ell(2-\ell)$. Thus \eqref{r1} equalizes the
+row values, and \eqref{r2} gives expected gain $kW_2/D=E_k-2$.
+Section~\ref{sec:relax} proves that even the unrestricted
+relaxation with $k$ columns cannot do better. In the exact model
+this gives the first nonbinary branch, through $k=422$.
+
+\paragraph{One common output.}
+For $k\ge2$ write $L=\log k$ and $T=(k-1)L$. Use $n=k+1$
+rare columns with scales $1/T$ and the $n$ permutations of
+$(k,1/k,\ldots,1/k)$ with equal masses. This has no quadratic
+coordinate. Each column has mean one and
+\[
+ \ph(k)+k\ph(1/k)=T,\qquad
+ (k-1)^2+k(1-1/k)^2=B_n T .
+\]
+Thus $K_1(d)\ge B_n$. For $k=1$ the same lower bound $2$
+follows from the binary construction. A special feature here for
+$k\ge2$ is that the sum of the rare ratios on each row equals $n$.
+One can therefore assign actual output masses $C/T$ to the rare
+columns and an independent output of mass $1-nC/T$ for every
+$C\le T/n$, attaining the line $1+B_nC$.
+
+\section{Column equations and the counting argument}\label{sec:price}
+
+For the relaxation and the saturated case we will need the prices
+of the means and the multipliers of the row costs at the same
+time. We describe these facts before using the computational lemmas.
+All file references in this proof are relative to the package root.
+
+\begin{lemma}[Support equations]\label{support}
+In the relaxation use a maximizing law with positive weights. In
+the saturated case take $n\ge3$, $V_d>0$ and reduce the maximizing
+weights at fixed scales to a vertex. There are prices
+$\lambda_j>0$ and shifted row multipliers $s_i$ such that
+\begin{align}
+ 2(r_{ij}-1)-s_i\log r_{ij}&=\lambda_j
+        &&\text{at positive entries},\label{entry}\\
+ \E[(r_j-1)^2-s\ph(r_j)]&=0,\qquad
+ \E s=2+V &&\text{at gain }V .\label{scale}
+\end{align}
+There is at most one high (entry above one) in each row, at least
+one in each column, and no unit entries. All other entries on row
+$i$ are $U_{s_i}$ at their respective prices.
+In the relaxation $s_i\ge2$ and every high row binds.
+In the saturated problem the multipliers can have either sign.
+\end{lemma}
+
+\begin{proof}
+We record the points at which the two problems differ. Full
+constraint qualifications are given in \file{all-d/interiority.tex}
+and \file{uniform-small/relaxation.md}, Section 2. At fixed scales
+the mean $\ones$ is interior to the convex hull of feasible rows.
+This is immediate for the sublevel set. On the saturated surface
+put $u_0=\sum a_j$. One has rows differing from $\ones$ by a
+positive displacement in any one coordinate. If $u_0>1$ one
+can add a constant row strictly below one. Otherwise let
+$\ph(H_j)=1+(1-u_0)/a_j$ with $H_j>1$. The axis rows $H_j e_j$
+supply a mean below one provided $\sum1/H_j>1$. At $u_0=1$
+this is $n/e>1$. Below one, strict convexity gives cost less than
+one inside the simplex spanned by the axes and the origin, except
+at those axis rows. Averaging $\sum r_j/H_j\ge1$ forces
+$\sum1/H_j\ge1$, with equality requiring just the axes.
+At equality put $\epsilon/(u_0-a_i)$ in every off-diagonal entry
+of row $i$ and correct the diagonals by $O(\epsilon)$ to keep the means.
+All costs fall by $\delta+o(\delta)$, where
+$\delta=\epsilon\log(1/\epsilon)$. The cost matrix before scaling
+is the all-ones matrix plus a positive diagonal, hence invertible.
+Solving for unit costs gives scales $(1+\delta)a+o(\delta)$ and
+raises gain by $(2+V)\delta+o(\delta)$, a contradiction.
+
+An affine upper support for the gain over this mean first excludes
+unit entries. Prices are positive by a low-to-high switch at equal
+cost, or a move to one in the relaxation. Lowering a unit entry
+would give a linear improvement at quadratic cost, paid by moving
+another coordinate toward one. To obtain compatible multipliers
+append finitely many test rows of zero weight surrounding the mean.
+Weight reduction permits these tests in the saturated case. Vary
+scales, original rows and weights jointly. For a zero entry on the
+surface use $z=1-\ph(r)$ on the low branch, with $dr/dz\to0$
+and $dh/dz\to2$ at zero. Each nonzero row has a positive nonunit
+entry controlling its cost, and the common scale direction controls
+a supported origin. Test weights control the means and normalization.
+Taking $\dot z=1$ at zeros and $\dot a=a$ preserves a supported
+origin's cost to first order. After fixing the other row costs,
+strictly increasing test weights can restore the centered means
+and proportional changes of the original weights restore total mass.
+For the relaxation use strictly feasible tests and decrease the scales.
+
+The multiplier rule gives \eqref{entry}--\eqref{scale} by using
+$a_j\lambda_j$ for the means and $p_i(s_i-2)$ for the cost excess.
+Sum scale stationarity with weights $a_j$ to get the expectation
+in \eqref{scale}. An original zero forces $s_i\le0$ by one-sided
+stationarity in $z$. The spanning tests bound the prices, the
+entry equations bound multipliers on nonzero rows, and the mean
+bounds a remaining multiplier at the origin. Compactness gives a
+common choice valid for all tests. Thus all supported rows have equal
+priced gain $V$ and maximize
+$\sum a_j[h(r_j)-\lambda_j(r_j-1)]$ on the tested surface. An
+unsupported isolated origin when $u_0=1$ need not be a valid test.
+All low-to-high cost switches remain valid and the prices are positive.
+Two high costs on one row could be varied oppositely. The second
+derivative of each priced gain in its high cost is
+$(2\ph(H)+\lambda_j)/(a_j H\log^3 H)>0$, precluding a maximum.
+Every nonconstant column of mean one has a high. The remaining
+assertions follow from \eqref{entry} and complementarity.
+\end{proof}
+
+At a fixed price the scalar expression
+\[
+       (r-1)^2-s\ph(r)-\lambda(r-1)
+\]
+has low maximum $W_s$ at $U_s$. Replacing that entry by a stationary
+high $H$ subtracts a positive quantity
+\[
+ \Delta=Y A,\qquad Y=H-U_s,\qquad A=H+U_s-s .
+\]
+Indeed $s=2(H-U_s)/\log(H/U_s)$ for $s>0$ and the logarithmic
+mean is strictly below the arithmetic mean. For $s\le0$ use
+$U_s=0$ directly. Write $\mathcal H_j$ for the rows high in
+column $j$. For any positive column price define
+$P(\lambda)=\E W_s$. Then $P'(\lambda)=\E z_s$ by differentiation.
+Stationarity and balance give the crucial identities
+\begin{equation}\label{press}
+   P(\lambda_j)=\sum_{i\in\mathcal H_j}p_i\Delta_i,\qquad
+   P'(\lambda_j)=\sum_{i\in\mathcal H_j}p_iY_i .
+\end{equation}
+The averages on the left include \emph{all} rows, using the
+hypothetical low even on each high row.
+
+\begin{lemma}[Counting columns]\label{counting}
+Give column $j$ weight $c_j>0$ and a shift $u_j\ge0$. On a high
+in that column put
+\[
+       T_i=\frac{c_j(\Delta_i+u_jY_i)}
+                     {P(\lambda_j)+u_jP'(\lambda_j)} .
+\]
+We also allow $u_j=\infty$ by putting
+$T_i=c_jY_i/P'(\lambda_j)$. This uses only the balance identity.
+Then for arbitrary real $f_i$,
+\begin{equation}\label{count}
+ \sum_j c_j=\sum_{\rm high}p_i
+ \left[2f_i-\frac{f_i^2}{T_i}+\frac{(T_i-f_i)^2}{T_i}\right].
+\end{equation}
+In particular the sum counts a repeated column only once.
+\end{lemma}
+\begin{proof}
+Sum $p_i T_i$ within each column using \eqref{press}, then expand
+the square. The same shift must be used at both highs of a repeated
+column.
+\end{proof}
+
+The term $f_i^2/T_i$ is \emph{linear} in the partner law. It can
+be estimated on pairs of scalar multipliers, independently of the
+original number of rows. This step makes it possible to verify
+uniform estimates across dimensions.
+
+\section{Solving the relaxed branch}\label{sec:relax}
+
+\begin{lemma}\label{relax}
+For $1\le k\le423$, $2+R(k)=E_k$. All optimizers, after merging
+identical rows, are the projections described in
+Section~\ref{sec:witness}. For $k\le422$, $E_k>B_{k+1}$.
+For $k\ge423$, $m=k$ cannot maximize the exact profile.
+\end{lemma}
+
+\begin{proof}
+We first give the proof for $k\le423$ using the scalar certificate
+in \file{uniform-small/relaxation.md}. Its Sections 2--3 apply
+in every dimension. On each high they give $s>6$ and $\lambda>3$.
+Here is why very small highs can be excluded even without assuming
+a slack row. The entry $U_2$ can replace the high at no extra cost.
+When $H\ge e$ this is immediate. Otherwise the low cost mate
+$w=e^{-v}$ satisfies $H\le1+v$ by comparing
+$\ph(1+v)-\ph(e^{-v})=(1+v)[\log(1+v)-1+e^{-v}]\ge0$.
+Contact gives $\lambda\le H+w-2\le v+w-1$, whence $U_2\ge w$.
+Thus
+\[
+ h(H)-\lambda(H-1)\ge W_2 .
+\]
+In each column some high has $A\le P/P'\le W_2/z_2$
+by \eqref{press} and monotonicity of $W_s/z_s$ in $s\ge2$.
+The two inequalities force $H>12$ for that high and then
+$\lambda>3$ for the column. The smallest high in the column
+also meets the $A$ test, hence $H>12$ throughout. This is the
+one-variable comparison of Section 3, with the compact part in
+\file{uniform-small/range.cpp}. The same section excludes a binding
+all-low row. Consequently all rows outside the high rows have $s=2$.
+
+Put $b=E_k-2,\ c=b/k$. On the high rows write
+$x_i=s_i-2,\ v=\sum p_i x_i=R(k)\ge b$ and give them weights
+$\pi_i=p_i x_i/v$. For a partner $t=2+y$ and a first multiplier
+$s=2+x$, evaluated at the first price, set
+\[
+ K(y)=W_2-\frac b y(W_2-W_{2+y}),\qquad
+ F(x,y)=\frac{xK(y)}{c\Delta}.
+\]
+As $W_s$ is decreasing in $s$,
+\[
+ P=W_2-v\,\E_\pi\frac{W_2-W_{2+y}}{y}\le \E_\pi K(y).
+\]
+Use Lemma~\ref{counting} with weights $c$, shifts zero and
+$f_i=x_i$. Dropping the squares gives
+\begin{equation}\label{budget}
+       b\ge 2v-v\,\E_{\pi\otimes\pi} F(x,y).
+\end{equation}
+
+The pair bound in Sections 5--7 of the cited certificate is
+\begin{equation}\label{pair}
+ F(x,y)+F(y,x)
+ \le 2+g(x)(b/y-1)+g(y)(b/x-1)-2Z(x)Z(y).
+\end{equation}
+The price in the reversed term is the partner's own price.
+Here $g,Z$ are the functions tabulated there, evaluated at $x/X$
+and $y/X$, with $X$ fixed by \eqref{r1}--\eqref{r2}. The estimate
+holds for $x,y\ge4$ and both prices at least three. It is strict
+except when $x=y=X$ and both prices equal the witness price.
+Two features of this auxiliary bound are important. First, $g\ge0$
+and $\E_\pi(b/y)=b\sum_{\rm high}p_i/v\le1$. Second, the last
+term averages to a nonpositive square even if it is positive on
+some pairs. Thus $\E F\le1$, and \eqref{budget} forces $b=v$.
+
+Every high has positive weight in $\pi$, so equality fixes all
+high parameters and all prices. The high mass is $v/X=kp_*<1$.
+Balance gives mass $p_*$ in every high position. The binding
+high costs force equal scales because $\ph(H)>\ph(u)$, with the
+single cost sufficient for $k=1$. This proves the claimed
+classification. The same directed calculations enclose all 423
+values and compare them with $B_{k+1}$. In particular
+$E_k-B_{k+1}>.0001175$ through 422. At 423 the comparison reverses
+by the gap in Section 1.
+
+\paragraph{Above 423.}
+Suppose $m=k$ attains the exact optimum. Then $2+R(k)\ge B_n$
+and a reduced relaxed maximizing law must have slack. Otherwise it
+gives the same value in dimension $d-1$, contrary to strict growth.
+For $424\le k\le427$ this contradicts the continuation estimate in
+\file{extreme/reduction.tex}, in the section on the column count
+through 552. For $428\le k\le22026$ use
+\file{uniform/bands.md}, including its price extension, and for
+$\log k\ge10$ use \file{uniform/shifted.tex}. These give
+$2+R(k)<B_n-\theta/\log k$ with $\theta>0$.
+Both use \eqref{budget} with the reduced comparison target in place
+of $E_k$ and a strict pair bound after averaging. The hypotheses on
+highs and prices are provided by the dimension-independent argument
+above. The intervals overlap since $22026<e^{10}<22027$.
+\end{proof}
+
+\paragraph{How the pair estimates are certified.}
+In the finite relaxed range, multiplying \eqref{pair} by $xy$
+makes the right side piecewise bilinear. The dependence of
+$yK(y)$ on $y$ is convex. A bound for the negative part of the
+other second derivative controls interpolation in $x$.
+At a corner a proposed upper bound for $K/\Delta$ is tested for
+\emph{every} price by tangent and curvature inequalities, followed
+by an analytic tail. At the equality point direct interval testing
+would fail. There the proof splits the right side into two parts,
+one for each orientation, choosing their linear terms to give
+zero gradient. A positive Hessian in the two multipliers and price
+gives strictness off center. The large-dimension checks use scaled
+variables and a uniform analytic tail. There is no extrapolation
+from a finite list of near-equalities.
+
+\section{Saturated competitors}\label{sec:sat}
+
+There are $n$ columns and at most $n+1$ rows. A reduced optimizer
+therefore has one of two forms. Every row may contain a high, with
+at most one repeated column. Alternatively there is one all-low
+row and a different high row in every column. In the latter case
+there is no repetition. Define the target
+\[
+  K=\begin{cases}E_k&1\le k\le422,\\ B_n&k\ge423.\end{cases}
+\]
+The two witnesses already give $2+V_d\ge K$.
+
+\paragraph{Signs.}
+A direct positivity observation prevents a negative multiplier
+from being the only high in its column. At any low root
+$W_s>\lambda z_s/2$, by integrating the concave derivative
+$\partial_\lambda W_s=z_s$ from zero, or using
+$W_s=\lambda+1-s$ for $s\le0$. Combining this strict inequality
+on the actual lows with \eqref{press} and \eqref{entry} gives
+\[
+ \sum_{i\in\mathcal H_j}p_i s_i
+       \left[\frac{H_i+1}{2}\log H_i-(H_i-1)\right]>0.
+\]
+The bracket is positive. Thus in the first form, a high at $s\le0$
+is an axis row in a repeated column with a positive companion.
+In that event $\sum a_j\le1$, all highs are at least $e$, and
+all prices are at least $e-2$. See \file{negative-axis.md}.
+The compatible test at the isolated origin is never needed.
+At $s=0$ the low is zero, whereas $s=2$ corresponds to zero
+\emph{unshifted} multiplier and has a strictly positive low root.
+
+\paragraph{The exceptional row.}
+In the second form let row 0 be all-low and let $a$ index a
+minimum-price column and its high row. The support estimates in
+\file{support-audit.md} give
+\begin{equation}\label{low}
+   s_0<2,\qquad x_i=s_i-2>0\quad(i\ne0),\qquad
+   \lambda_a\le x_a .
+\end{equation}
+One useful way to obtain them is to consider
+\[
+ Q(t)=t-(2+V_d)+\sum_j a_jW(\lambda_j,t),
+\]
+where $W(\lambda,t)=W_t$ at price $\lambda$. It is convex,
+with $Q=Q'=0$ at $\max(0,s_0)$. At a high row its value and
+derivative are $a_i\Delta_i$ and $a_i[\ph(H_i)-\ph(U_{s_i})]$.
+Integrating the curvature gives $H_i U_{s_i}>1$, hence $s_i>2$.
+Bounding the ratio $Q/Q'$ by the largest individual ratio of
+the integrated terms at the least price gives
+$H_a(\lambda_a+2-s_a)/s_a\le0$. The small-high exclusion in the
+support proof rules out $s_0\ge2$. If $s_0\le0$ then row 0 is
+the supported origin and $\sum a_j=1$. The argument imposes no
+initial lower bound on $s_0$.
+
+\begin{lemma}[Saturated alternatives]\label{alts}
+For $k\le422$ no saturated optimizer exists. For $k\ge423$
+every reduced saturated optimizer is the permutation profile of
+Section~\ref{sec:witness}.
+\end{lemma}
+
+\begin{proof}
+We give the assembly of the estimates. The tables identify the
+exact component proofs, with all indices converted to $k=d-2$.
+Sections of earlier notes treating cases beyond their cited range
+are not needed. In particular we make no asymptotic assumption
+about an unknown starting dimension.
+
+\paragraph{The first six cases.}
+At $k=1$ the two-column estimate in \file{optimum/optimum.tex}
+gives strict exclusion. It treats the compact range by an integer
+certificate and the remaining unbounded range by an analytic
+estimate. For $k=2,3$ use \file{higher/higher.tex} and for $4\le
+k\le6$ use \file{cutoff-bands/README.md}. These bounds partition
+the ordered scales into intervals. They compare directly to a
+strict lower witness or transfer to a smaller number of columns
+with a strict loss. The strictness checks are detailed in
+\file{uniform-audit/support-review.md}, Section 3. This also handles
+$n=2$ without using Lemma~\ref{support} there. For the rest of the
+proof assume $k\ge7$.
+
+\paragraph{Every row has a high.}
+For clarity take $K'$ equal to $K$ or a certified lower enclosure
+of $K$ as specified in the corresponding finite proof. Use
+$c_j=K'/n$ in \eqref{count}. For a first row with high multiplier
+$s$ and column shift $u_j$, let
+\[
+ R_s(t)=2f_i-s+\alpha_i(K'-t)
+       -\frac{f_i^2(W_t+u_jz_t)}{c_j(\Delta_i+u_jY_i)} .
+\]
+The two random rows are independent. Using
+$\bar s=\E s=2+V_d\ge K'$ and $\alpha_i\ge0$ gives
+\[
+ K'\ge \bar s+(\E\alpha)(\bar s-K')+\E_{s,t}R_s(t).
+\]
+The following estimates either make the symmetric sum strictly
+positive or bound it below by zero with equality only at the
+permutation parameters. An ordered comparison against an
+antisymmetric function suffices because the latter averages to zero.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+$k$ & Component bounding the high pairs\\
+\midrule
+7--219 & \file{uniform-high/finite.md}\\
+220--422 & \file{uniform-sub/comparison.md}\\
+423 & \file{extreme/reduction.tex}, signed comparison\\
+424--427 & \file{low/neighbors.md}\\
+428--900 & \file{uniform-signed/comparison.md}\\
+$901$ through $\log k\le10$ & \file{uniform-high/skew.md}\\
+$10\le\log k\le15$ & \file{uniform-high/ten.md}\\
+$15\le\log k\le20$ & \file{uniform-high/fifteen.md}\\
+$\log k\ge20$ & \file{uniform-high/dual.md}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four notes call the rare count $k$, which is our $n$.
+Their logarithmic variable is exactly $\log(d-2)$.
+The finite tests include both orientations when signs differ.
+For instance a negative high can only occur with the unique positive
+high of its column. A shift adjusted at that positive high is
+copied unchanged to the negative one. Small-price bounds using
+a switch of an actual low to its high cost mate also apply to
+the hypothetical low needed on the diagonal, as checked in
+\file{uniform-audit/support-review.md}, Section 2.
+
+Thus for $k\le422$ we have a contradiction. For $k\ge423$,
+$K'=B_n$ and every high has $s=B_n$, $H=k$ and the same price
+$k+1/k-2$. Every low equals $1/k$. Column means force total
+weight $1/n$ in each position. Subtracting two binding costs
+forces equal scales, which then equal $1/[(k-1)\log k]$.
+Any repeated rows are identical.
+
+\paragraph{A row with no high.}
+Use \eqref{low}. If applying the previous high comparison on the
+other rows, keep the full law in the denominator of $T_i$. In
+particular, when the high-pair sum is nonnegative, the residual of
+the remaining partner must satisfy
+\begin{equation}\label{leftover}
+        0\ge -s_0+\sum_{i\ne0}p_i R_{s_i}(s_0).
+\end{equation}
+This follows by expanding \eqref{count}, omitting the nonnegative
+squares and $\sum_{i\ne0} p_i\alpha_i(\bar s-K')$, then dividing
+by $p_0$. An intercept bound on $R_s(s_0)$ consequently bounds
+$p_0$ and $p_0(2-s_0)$. For example, for $220\le k\le422$
+the signed estimate gives
+\[
+ p_0\le\begin{cases}
+  (.67+1.33s_0)/(7.50+.16s_0),&0<s_0<2,\\
+  (.67-.10w)/(7.50+1.03w),&s_0=-w\le0 .
+ \end{cases}
+\]
+These imply $p_0(2-s_0)<.32$. The corresponding inequalities for
+other ranges are supplied in the following table. Each entry is
+used with the auxiliary estimates cited by that component.
+Here $L=\log k$. The endpoint overlaps are intentional.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$k$ or $L$ & $s_0$ & Exclusion proof\\
+\midrule
+7--69 & $\le1$ & \file{uniform-high/conditional.md}\\
+7--49 & $[1,1.4]$ & \file{uniform-high/moderate.md}\\
+7--49 & $[1.4,2)$ & \file{uniform-low/compression.md}, \file{retained.md}\\
+50--69 & $[1,2)$ & \file{uniform-bridge/fifty.md}\\
+70--99 & all & \file{uniform-bridge/seventy.md}\\
+100--129 & all & \file{uniform-bridge/hundred.md}\\
+130--219 & all & \file{uniform-bridge/small.md}\\
+220--422 & all & \file{uniform-bridge/bridge.md}\\
+423 & all & \file{low/endpoint.tex}\\
+424--427 & all & \file{low/neighbors.md}\\
+428--600 & all & \file{uniform-low/short.md}\\
+601--22026 & all & \file{uniform-low/extended.md}\\
+$10\le L\le15$ & all & \file{uniform-low/middle.md}\\
+$L\ge15$ & all & \file{uniform-low/signed-low.md}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We detail the interface between these estimates and the original
+problem. In the first two lines the comparison conditions on being
+a high row. Its count uses the original denominators, so the
+conditional expectation is $K'/(1-p_0)$. The second line assigns
+a separate weight to one minimum-price high. Neither argument
+requires that there be a unique least price.
+
+When $s_0$ is close to two, a delicate case arises. The exceptional
+row and a minimum-price high can approximate a split slack row.
+There is no reason to expect a uniform gap over saturated profiles.
+For the third line write $r=H_a-1$, $\eta=2-s_0$ and set, at
+price $\lambda_a$,
+\[
+ d_a=\frac{x_a(1+r)+\lambda_a-r^2}{r},\qquad
+ T(t)=W_t+d_a z_t,\qquad F_0=\eta-T(s_0).
+\]
+Here $T(t)$ is a scalar function, independent of the counting
+variable $T_i$. Balance and \eqref{scale} give exactly
+\[
+  p_a r=\sum_{i\ne a}p_i z_{s_i},\qquad
+  p_a x_a=\sum_{i\ne a}p_i T(s_i) .
+\]
+The bound $F_0\ge r^2/[8(1+r)^2]>0$ is proved in
+\file{uniform-low/strict-charge.md}. Put
+\[
+ \rho_0=\frac{F_0}{1+z_{s_0}/r},\qquad
+ C_i=\rho_0(1+z_{s_i}/r)+T(s_i).
+\]
+Eliminating $p_a,p_0$ gives the identity
+\[
+  \sum_{i\ne0,a}p_i(x_i+C_i)=\bar s-2+\rho_0 .
+\]
+The strict term $\rho_0$ survives no matter how close the two
+multipliers come to two. The compression estimates give
+$0<\rho_0\le .15$ and nonnegative $C_i$. Apply \eqref{count}
+to the $k$ retained columns with weights based on the displayed
+identity. A competing law requires a pair expectation at least one.
+The retained comparison bounds it strictly below one by interpolation
+between the stages $0,23/320,.15$ in $\rho_0$. Only stage zero
+permits equality, which cannot occur here.
+
+\paragraph{When a column is harmful.}
+In the five ranges from 50 through 422 with the indicated $s_0$
+restrictions, combine the mass bounds in \file{uniform-mass/bounds.md}
+or the respective companion proof with the centered comparison of
+\file{uniform-bridge/bridge.md} and its specified changes. The
+first range uses its own mass estimates and $s_0\ge1$.
+At $220$ through $422$ use the signed input just displayed.
+These proofs remove the least-price column from the count. The
+cost of any further small high is bounded strictly below its count
+weight. The square in \eqref{count} and the loss away from the
+center in a version of \eqref{pair} exclude all such further highs.
+The remaining bounds compare the costs on rows $a$ and 0,
+controlling both
+\[
+  \ph(H_a)-\ph(U_{s_0}(\lambda_a)) \quad\text{and}\quad
+  \frac1{p_0}\sum_{i\ne0,a}\frac{p_i}{x_i}.
+\]
+Here $U_{s_0}(\lambda_a)$ denotes the low at price $\lambda_a$.
+These are the hypotheses of the scalar deletion estimate
+\file{low/deletion.md}, with the variants specified in the
+component proofs. They imply $\E h(r_a)<0$ in column $a$.
+Deleting that column leaves $k$ balanced columns with costs at
+most one and strictly higher gain. This contradicts
+$R(k)\le V_d$. Exactly this contradiction is used at $423$,
+in the separate proof for $424$--$427$, and in the short range
+$428$--$600$, with their own constants.
+
+\paragraph{The infinite part of the proof.}
+For $601\le k\le22026$ use the signed high-pair and intercept
+bounds up to 900 and the ordered comparison from 901 onward.
+These are precisely the two inputs to \file{uniform-low/extended.md}.
+Its second comparison uses \file{uniform/bands.md}. In particular
+the permutation witness forces the excess over the reduced target
+to be at least $\theta/L$, which exceeds the allowed remainder.
+For $L\ge10$ the relaxed bound in \file{uniform/shifted.tex}
+implies every column contributes more than $.6/L$ to the gain,
+since deleting it gives a feasible relaxed law. This supplies both
+deletion hypotheses in the last two lines of the table. The other
+inputs are the unshifted and shifted pair estimates in the same
+source. In the last range replace the reference multiplier 2 by
+$20\exp((L-15)/6)$ and retain the highs above this reference.
+An extra omitted high contradicts the count. If only $a$ is omitted,
+its required column gain and \eqref{low} force too large a cost
+from the omitted rows. This works even for an arbitrarily negative
+$s_0$.
+
+Thus in every case an all-low row precludes saturation at a maximum.
+This proves Lemma~\ref{alts}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Lemmas \ref{counts}, \ref{relax} and \ref{alts} force the stated
+values. Below 425 the projection must be the relaxed optimizer.
+Only its slack row can carry a nonzero quadratic coordinate. There
+is only one such direction. The two permitted signs of $\sqrt S$
+must have equal total mass. The $k$ high rows and both signs
+already use all $d$ rows, so there is no further freedom.
+
+Above and including 425 we must pass from reduced to arbitrary
+weights. Keep the original scales and all individual rows, and
+decompose the weight vector into vertices under normalization and
+the column means. The gain is linear in these weights. Every vertex
+with positive coefficient must therefore be optimal. Each has the
+same scales and the same set of ratio rows with the same masses,
+up to permutations. Every positive original row occurs in such a
+vertex, and the total mass in each high position is $1/n$.
+This proves the classification of every optimizer.
+\end{proof}
+
+\section{Positive capacities}\label{sec:finite}
+
+\begin{proof}[Proof of Theorem~\ref{pos}]
+The binary-input moment inequality in
+\file{uniform-binary/binary.tex} specializes to the claimed
+upper bound, attained by the binary symmetric channel. Its expansion
+is $1+2C-2C^2/3+O(C^3)$.
+
+For $1\le k\le422$ write $M_H=kp_*$, $\rho=1-M_H$ and
+$A=ka(1-\ell)$ with the other constants from
+Section~\ref{sec:witness}. Then
+\[
+  \Gamma_k=2\rho\left(\frac{S^2}3-AS+
+              \frac{X\rho A^2}{4M_H}\right).
+\]
+Theorem~\ref{main} supplies precisely the profile hypothesis in
+\file{uniform-finite/curvature.tex}. Its theorem gives this formula,
+strict positivity, and an $o(C^2)$ remainder. It allows one of the
+two common probabilities to tend to zero in the initial compactness
+argument. Theorem 1 of \file{uniform-finite/analytic.tex} then gives
+analyticity, uniqueness and the exact channel by solving at most
+three stationary equations. In brief, use the common masses
+$Q\theta,Q(1-\theta)$ and, instead of $\theta$, the scaled imbalance
+\[
+      \sqrt{2C/Q}\,\frac{1-2\theta}{\sqrt{\theta(1-\theta)}} .
+\]
+This tends to zero since both common masses divided by $C$ diverge.
+In these coordinates the problem extends analytically through
+zero. At the limit the Hessian is negative definite. In the block
+fixed by exchanging the two low rows, averaging over permutations
+of the rare positions and taking differences reduces the kernel
+test to two matrices of order two. The other block is controlled
+by a strict quadratic loss in the curvature calculation.
+The interval tests in \file{blocks.cpp} and \file{curvature.cpp}
+cover all 422 integers. The implicit function theorem and symmetry
+force exact balance. Any improvements or other ties arbitrarily
+close to zero would have a subsequence converging into this same
+strictly concave neighborhood by Lemma~\ref{profile}. This justifies
+passing from local stationarity to the global optimum.
+
+For $k\ge423$ apply the transfer theorem in
+\file{uniform-finite/positive.tex}, again with the full classification
+of Theorem~\ref{main}. Here a row of vanishing mass could have
+escaped the profile limit. A supporting plane at fixed scales first
+forces \emph{all} active rows close to the permutation rows. Let
+$\delta$ be the average fraction of cost on the common output.
+That output contributes $(2+o(1))\delta$ to the normalized excess.
+Holding low ratios fixed and changing the common scale factor, the
+highs and their group masses lets the rare columns alone use the
+full cost, with the column means preserved. At the limit the mass
+derivatives span the zero-sum subspace and the scale derivative
+is a nonzero constant vector. The change gains
+$(B_n+o(1))\delta$ on the rare columns, uniformly even for inputs of
+vanishing mass. If $\delta>0$ this contradicts Theorem~\ref{main}
+for a law meeting or beating the line, since $B_n>2$. If $\delta=0$
+the channel already gives an exact saturated profile. This leaves
+only the independent-erasure construction.
+\end{proof}
+
+There is a useful distinction between the two optimality statements.
+For $d\ge425$ the line is attainable up to $T/n$. It is proved
+optimal only near zero. In fact it cannot be the global upper
+line for the $d$ by $d$ problem. At capacity
+$(d-2)\log(d-1)/d$ the symmetric channel with $d$ equiprobable
+inputs attains the strictly larger coefficient $B_d$.
+Here $B_d>B_{d-1}$ follows by writing $B_n=2\sinh u/u$ for
+$u=\log(n-1)$.
+
+\section{A sharp bound without a small-capacity assumption}\label{sec:arb}
+
+The next result drops the cardinality restriction on one alphabet.
+It is a consequence of the limiting problem, even though its
+conclusion holds for individual channels at any capacity.
+
+\begin{theorem}\label{arb}
+Let $b\ge2$. Suppose a finite channel has at most $b$ inputs or
+at most $b$ outputs. At any Shannon-optimal prior and capacity
+$C>0$ one has
+\[
+                        M-1\le K_1(b+1)C.
+\]
+If $b\ge424$, the constant is $B_b$ and is best possible. More
+precisely, put $T_b=(b-2)\log(b-1)$. Up to relabeling, merging
+identical active input rows and merging outputs with identical
+posteriors, equality for $b\ge424$ requires exactly $b$ equiprobable
+inputs. The informative outputs have mass $C/T_b$ each and ratios
+given by the permutations of $(b-1,1/(b-1),\ldots,1/(b-1))$.
+The remaining output, if present, is independent of the input
+and has probability $1-bC/T_b$. Each such channel attains equality.
+\end{theorem}
+
+\begin{proof}
+First suppose the number of active inputs is at most $b$.
+Delete columns identically one in likelihood ratio, retaining
+the original scales $a_j=q_j/C$ on the others. Such deletions do
+not affect either the cost or the excess. Keep their column ratios
+and the prior fixed. Consider the polytope
+\[
+ \mathcal P=\{(u_j)\ge0:\ \sum_j u_j\ph(R_{ij})=1
+                           \text{ for every active input } i\}.
+\]
+It contains $(a_j)$. Each coordinate is bounded since its column
+has a positive cost on some row. Every vertex therefore has at most
+$b$ positive coordinates. At each vertex the columns of positive
+weight have mean one, the same input law, and exact row cost one.
+They give a feasible profile for dimension $b+1$, putting zero
+in every unused quadratic direction. Consequently the linear
+functional $\sum u_j\E_p(R_j-1)^2$ is at most $K_1(b+1)$ there
+and hence throughout $\mathcal P$. At the original scales its
+value is $(M-1)/C$. The vertex construction need not give a
+normalized channel at the original $C$. Its role is solely to
+give an admissible limiting profile.
+
+If $b\ge424$, equality forces every vertex in a positive
+decomposition to be the maximizing profile at dimension $b+1$.
+This uses $b$ distinct input rows, so the prior is uniform and
+every nontrivial original column is of the stated form. Group the
+columns by high position. Unit row costs force equal total scale
+in each group since the high and low costs differ. Their common
+scale is $1/T_b$. Restoring probabilities proves the assertion.
+
+If the output count is at most $b$, first vary the row weights
+on the original active set keeping $q$ fixed. All these priors
+still achieve capacity by the row divergence identities. The
+constraints have rank at most $b$ since normalization is implied.
+The moment is linear on this polytope, so it suffices to treat its
+vertices, which have at most $b$ inputs. For equality with
+$b\ge424$ every vertex used in a decomposition must attain the
+bound. Every output is used since $q$ is fixed. There are exactly
+$b$ informative outputs, each occurring just once, and no room
+for an independent output. Thus $C=T_b/b$. Every active original
+row occurs in some such vertex, so merging copies of each row
+gives the claimed uniform law. The witness calculation in
+Section~\ref{sec:witness} with $n=b$ proves sufficiency and
+sharpness.
+\end{proof}
+
+In particular with at most $b\ge424$ inputs and at least $b+1$
+available outputs, the exact optimum is $1+B_b C$ on the explicit
+interval $0\le C\le T_b/b$. With both budgets $b$, the coefficient
+$B_b$ is attained only at the right endpoint among positive
+capacities. In the opposite rectangular direction, any problem
+with an output budget $b$ and input budget at least $b$ has the
+same supremum as the square problem at each fixed capacity,
+by the row-weight reduction in the proof.
+
+For $3\le b\le73$ the coefficient $B_b$ already fails for small
+positive capacities with both budgets $b$, because $E_{b-2}>B_b$.
+For $74\le b\le423$ the two witnesses have the reverse ordering.
+The witness comparison by itself supplies no upper bound in this
+range. The companion \file{uniform/unrestricted.tex} gives the
+additional argument for sharpness and equality when a single
+alphabet is bounded. The two thresholds concern different
+optimization problems. Run \file{uniform/compare.py} for the
+comparisons of the witnesses.
+
+\section{Verification and scope}
+
+The proof is computer-assisted. The named component lemmas and
+their directed arithmetic tests are part of the proof. In particular
+the finite tables of proposed coefficients are inputs to inequalities
+checked over closed domains. Floating-point searches alone would not
+justify these inequalities. In the unbounded dimension range both
+the variable domains and the dimension tails are covered by explicit
+arguments. With C++17, Python 3, MPFR, GMP, pkg-config and Lean 4.36.0
+available, the main offline driver from the package root is
+\begin{verbatim}
+sh replay-uniform.sh
+\end{verbatim}
+The review record gives individual commands, assumptions on machine
+arithmetic, additional MPFR runs and proof coverage. The Lean modules
+verify individual algebraic implications. The optimization, the
+analysis of limiting channels, and the numerical enclosure engines
+still require the written arguments. A successful replay does not
+constitute end-to-end kernel verification.
+
+This draft treats classical channels and the second likelihood
+moment. It does not determine the full curve $A_1(d,C)$ for
+$d\ge3$. The binary-order companions address other orders with
+two inputs. The quantum problem is separate.
+
+\begin{thebibliography}{9}
+\bibitem{v4} W. Nilsson, ChatGPT and Codex,
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{R\'enyi moments
+at capacity: Verified finite envelopes and classical--quantum
+asymptotics}, certXiv:2612.00086v4 (2026).
+\bibitem{potts} D. Gandolfo, J. Ruiz and M. Wouts,
+\href{https://arxiv.org/abs/0811.2735}{Limit theorems and coexistence
+probabilities for the Curie--Weiss Potts model with an external field},
+arXiv:0811.2735.
+\bibitem{ib} E. Benger, S. Asoodeh and J. Chen,
+\href{https://arxiv.org/abs/2305.07000}{The cardinality bound on the
+information bottleneck representations is tight}, arXiv:2305.07000.
+\bibitem{gu} Y. Gu and Y. Polyanskiy,
+\href{https://arxiv.org/abs/2005.05444}{Non-linear log-Sobolev
+inequalities for the Potts semigroup and applications to reconstruction
+problems}, arXiv:2005.05444.
+\end{thebibliography}
+
+\paragraph{Provenance.}
+This is an unpublished manuscript for review. Codex and its
+subagents developed the arguments, code, drafts and internal
+checks for Willy Nilsson. The proof package retains the earlier
+stages of the argument so their hypotheses can be inspected.
+The range tables here specify which parts are used and supersede
+older descriptions of cases still open at intermediate stages.
+\end{document}

@@ -1,0 +1,695 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ph}{\varphi}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{A sharp capacity bound when only one alphabet is small\\[3pt]
+\large A second transition for chi-square information, at 74 symbols}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a finite channel be used at a Shannon-capacity-achieving input
+law. We determine the least constant multiplying capacity that bounds
+the chi-square information when either alphabet has at most $b$ symbols.
+Through $b=73$ the sharp value is approached only as capacity tends to
+zero. From 74 onward it is attained by a symmetric channel, possibly
+followed by erasure. This also determines the small-capacity coefficient
+for every rectangular pair of alphabet budgets, with a different
+transition at 425 for equal budgets.
+This is a computer-assisted companion to the dimension theorem.
+It includes the reduction, the case split and a guide to the
+analytical and directed arithmetic proofs in the supplement.
+\end{abstract}
+
+\section{Statement and distinctions}
+
+Write $p$ for the input law, $W$ for the channel and $q=pW$. Assume
+$p$ maximizes mutual information, denote its value in nats by $C$ and
+omit unused symbols. Write $R_{ij}=W_{ij}/q_j$ and
+\[
+ M=\sum_{i,j}p_iq_j R_{ij}^2
+   =1+\chi^2(P_{XY}\Vert p\otimes q).
+\]
+For an integer $b\ge2$ let $U(b)$ be the supremum of $(M-1)/C$
+over all positive capacities and finite channels with at most $b$
+inputs. We will also treat channels with at most $b$ outputs.
+For $d\ge3$ define
+\[
+ B_d=\frac{d-1-1/(d-1)}{\log(d-1)},\qquad T_d=(d-2)\log(d-1),
+ \qquad B_2=2 .
+\]
+Let $K_1(d)$ denote the limiting coefficient with both budgets $d$,
+as in \cite[Theorem 1]{dimension}. Write $E_k$ for its two-common-output
+candidate, specified by two equations in \cite[Section 3]{dimension}.
+It is only needed here for $1\le k\le422$.
+
+\begin{theorem}\label{main}
+At every integer $b\ge2$,
+\[
+ U(b)=\max\{K_1(b),B_b\}
+      =\begin{cases}
+           2 & b=2,\\
+           E_{b-2} & 3\le b\le73,\\
+           B_b & b\ge74 .
+        \end{cases}
+\]
+The same sharp bound holds with an output budget $b$ alone,
+or with both budgets $b$. For $2\le b\le73$ it is strict at every
+positive capacity.
+
+For $b\ge74$ equality at $C>0$ has the following form, up to
+relabeling and merging identical active input rows and outputs with
+identical posteriors. There are $b$ equiprobable inputs, $b$ informative
+outputs with mass $C/T_b$ each, and a possible independent output of
+mass $1-bC/T_b$. Each informative column of ratios has one entry $b-1$
+and all other entries $1/(b-1)$, with the high positions distinct.
+Under the output budget alone or under both budgets the independent
+output is absent and $C=T_b/b$.
+\end{theorem}
+
+In particular the permutation channel wins at some positive capacity
+from 74 onward under the square budget. At small capacity the square
+problem can still prefer the two-common-output construction, since
+a further output is needed for independent erasure.
+
+\begin{corollary}\label{rect}
+Let $A(m,n,C)$ be the supremum of $M$ at fixed $C$ with at most $m$
+inputs and $n$ outputs, $m,n\ge2$. Then
+\[
+ \lim_{C\downarrow0}\frac{A(m,n,C)-1}{C}
+   =\begin{cases}
+       K_1(n) & n\le m,\\
+       U(m)   & m<n .
+     \end{cases}
+\]
+For $74\le m<n$ the exact optimum is $1+B_m C$ throughout
+$0\le C\le T_m/m$. For $n\le m$ we have
+$A(m,n,C)=A(n,n,C)$ at every feasible capacity.
+\end{corollary}
+
+\begin{proof}[Deduction given Theorem~\ref{main}]
+At fixed output law $q$, vary the probabilities of the original active
+inputs with $pW=q$. Row divergences are all $C$, so these priors
+still achieve capacity. The moment is linear on the resulting polytope.
+Its vertices have at most $n$ positive entries, since the $n$ output
+constraints already imply normalization. This proves the assertion for
+$n\le m$. If $m<n$, the square problem gives the right lower bound for
+$m\le73$, and the equality channel of Theorem~\ref{main} fits for
+$m\ge74$.
+\end{proof}
+
+For the proof below we use the following facts from \cite{dimension}.
+The square coefficient $K_1(d)$ increases strictly. It is $E_{d-2}$
+for $3\le d\le424$, with a unique optimizing limiting profile
+which uses a nonzero quadratic direction. For $d\ge425$ it is
+$B_{d-1}$. The finite comparisons in \file{uniform/compare.py} give
+\[
+ \begin{split}
+ .000719879 &< E_{71}-B_{73} < .000719881,\\
+ .000730482 &< B_{74}-E_{72} < .000730484.
+ \end{split}
+\]
+They also check both orderings throughout $3\le d\le424$.
+For larger $d$, $B_d>B_{d-1}$ follows from the strict increase of
+$2\sinh u/u$ for $u>0$.
+
+\section{An optimization over balanced columns}\label{cone}
+
+Set $\ph(r)=r\log r-r+1$, continuously at zero. Use $d\le b$ positive
+input masses $p_i$ summing to one. Allow two kinds of column, with
+cost $c$ and return $w$ as follows.
+\[
+\begin{array}{c|c|c|c}
+ &\text{conditions} &c_i&w\\ \hline
+ \text{ordinary}&r\ge0,\ \E_p r=1,\ r\ne\mathbf1
+                    &\ph(r_i)&\E_p(r-1)^2\\
+ \text{quadratic}&\E_p v=0,\ v\ne0
+                    &v_i^2&2\E_p v^2
+\end{array}
+\]
+Choose any finite family of columns with scales $a_j>0$, subject to
+$\sum_j a_j c_{ij}=1$ for each $i$. Maximize $V=\sum_j a_j w_j$.
+
+Every channel in the problem gives such a system, using just the
+nonconstant ordinary columns with $a_j=q_j/C$. Indeed, equality
+of row divergences and stochasticity give the cost identities.
+The return is $(M-1)/C$. In the other direction, the profile
+realization of \cite[Section 2]{dimension} gives actual channels
+approaching the value of each system as $C\downarrow0$. With $m$
+ordinary columns and $\ell$ quadratic columns, use the vectors with
+coordinates $\sqrt{a_j}v_{ij}$ for the latter and $m+\ell+1$ outputs.
+That construction leaves the number of inputs unchanged. It permits
+small changes to the prior, which is being optimized here.
+
+\begin{lemma}\label{basis}
+A maximum exists with at most $d$ columns whose costs are linearly
+independent. If there are at most $d-1$ such columns, then
+$V\le K_1(d)$. In all cases $V\le K_1(d+1)$ at such a basis.
+\end{lemma}
+
+\begin{proof}
+A dependence of the cost vectors has both signs. Move the scales
+along it, choosing a sign which does not decrease $V$, until a
+scale vanishes. Repetition proves the reduction at fixed masses,
+including for columns introduced by a later perturbation. An
+independent system fits the profile for $d+1$, or for $d$ with
+one fewer column. In particular a maximizing sequence can be
+chosen with a bounded return and fixed numbers of rows and columns
+of each kind.
+
+Pass to limiting masses and extended limits of the ordinary scales.
+Keep the rows of positive limiting mass. Absorb quadratic scales in
+their vectors, which then have entries bounded by one. Ordinary
+columns with scales tending to a positive finite number have bounded
+entries. If $a\to0$, costs on retained rows vanish, and the return
+of the entire column is at most $a(H-1)$ for $H=\max_i r_i$, by
+$r_i^2\le Hr_i$. This tends to zero since $a\ph(H)\le1$ and
+$H/\ph(H)\to0$ at infinity. If $a\to\infty$, extract a limit of
+$\sqrt{a/2}(r_i-1)$. The entries are bounded, the mean is zero,
+the squared entries agree with the scaled costs up to $o(1)$ and the
+quadratic return is exact. The resulting limit still has unit row
+costs, so at least two rows remain. Discard zero columns and reduce
+again at the new masses.
+\end{proof}
+
+The lower bound $U(b)\ge K_1(b)$ follows from the square problem.
+For $b\ge3$ direct substitution in the stated equality channel gives
+$\sum_{j=1}^b\ph(R_{ij})=T_b$ and
+$\sum_{j=1}^b(R_{ij}-1)^2=B_b T_b$ on every row. The columns have
+mean one and the row divergence identities prove optimality of the
+uniform prior. This proves $U(b)\ge B_b$.
+
+For $d=2$ the binary theorem \cite{binary} gives the bound $2$,
+strict at positive capacity. For $d\ge424$, Lemma~\ref{basis}
+gives $V\le B_d$ directly, and \cite[Section 8]{dimension} gives
+the stated equality classification. It remains to examine full
+bases at a maximum with $3\le d\le423$. We include $424$ as a
+check in the finite tests. Throughout this range $V<70$ by
+$K_1(d+1)\le K_1(425)<70$.
+
+\section{A supporting inequality and a row identity}
+
+Take a maximizing system with $d$ independent columns. Define real
+numbers $s_i$ by $\sum_i p_i s_i c_{ij}=w_j$. The matrix is invertible
+and $p_i>0$, so the solution exists and is unique. Multiplying by the
+scales gives $V=\E_p s$. Adding a new column at small positive scale
+and adjusting the old scales preserves feasibility. The incremental
+return per unit scale is its return minus its dual cost, hence
+\begin{align}
+ \sum_i p_i[(r_i-1)^2-s_i\ph(r_i)]&\le0
+             &&(r\ge0,\ \E_p r=1),\label{dual}\\
+ \sum_i p_i(s_i-2)v_i^2&\ge0
+             &&(\E_p v=0).\label{hessian}
+\end{align}
+Here the new system can have more than $d$ columns. Equality holds
+on each selected column of the relevant kind. We call such an
+ordinary equality column a contact.
+
+A transfer between two positive entries gives a common price
+$\lambda_j=2(r_{ij}-1)-s_i\log r_{ij}$ at the positive entries of
+an ordinary contact. At a quadratic contact
+$\mu_j=2(2-s_i)v_{ij}$ is common to all rows. Varying the masses
+gives a further identity on each row,
+\begin{equation}\label{rows}
+ \sum_{j\ {\rm ord}} a_j\big[(r_{ij}-1)^2-\lambda_j(r_{ij}-1)\big]
+ +\sum_{j\ {\rm quad}} a_j(2v_{ij}^2-\mu_j v_{ij})=V .
+\end{equation}
+Indeed, for each nearby prior restore balance in one positive entry
+of each ordinary column and one entry of each quadratic column,
+then restore the costs by solving for the scales. All old zeros
+of ordinary columns are fixed. Subtract the row constraints with
+weights $p_i s_i$ and the mean constraints with weights $a_j\lambda_j$
+or $a_j\mu_j$, all weights taken at the initial point. Derivatives
+of the scales vanish by contact, and those of entries by stationarity.
+The coefficients of changes in the prior thus agree. Their original
+average is $V$, which proves \eqref{rows}.
+Details are in \file{uniform-check-lean/dual.md}.
+
+By testing \eqref{hessian} on pairs there are just two possibilities.
+All $s_i\ge2$, or there is exactly one $s_0=2-h<2$ and all
+$s_i=2+x_i$ for $i>0$ have $x_i>0$.
+
+\subsection{Positive prices}
+
+At $\lambda>0$, write $U_s$ for the root in $(0,1)$ of
+$2(r-1)-s\log r=\lambda$ when $s>0$ and use $U_s=0$ for $s\le0$.
+Let $H_s$ be the root above one for $s>0$. Define
+\[
+ z_s=1-U_s,\quad W_s=\lambda+(2-s)z_s-z_s^2,\quad
+ Y_s=H_s-U_s,\quad \Delta_s=Y_s(H_s+U_s-s).
+\]
+Here $Y_s,\Delta_s$ are used for positive multipliers. The function
+\[
+ f_s(r)=(r-1)^2-s\ph(r)-\lambda(r-1)
+\]
+has maximum $W_s$ on $[0,1]$. For $s>0$ its minimum on $[1,\infty)$
+is $W_s-\Delta_s$. A zero entry is impossible at a positive
+multiplier, by the infinite right derivative. Two positive entries
+with strictly positive second derivative are impossible by transfer.
+Thus at positive price there is just one high entry, the others
+being the low roots, including the convention at a nonpositive
+multiplier as justified in Section~\ref{signed}. We say that the
+row of the high owns the contact. At such a contact with owner $i$
+of positive multiplier, balance and equality in \eqref{dual} give
+\begin{equation}\label{contact}
+             p_i Y_{s_i}=\E_p z_s,\qquad
+             p_i\Delta_{s_i}=\E_p W_s.
+\end{equation}
+Both equations use a common price across all rows in that column.
+
+\section{All multipliers at least two}\label{positive}
+
+A below-unit entry forces a positive price, since $-\log r>1-r$
+there. Hence each ordinary column has just one owner.
+
+\begin{lemma}
+At a maximizing full basis with $s_i\ge2$ all columns are ordinary
+and each row owns exactly one.
+\end{lemma}
+
+\begin{proof}
+A quadratic column would be supported on the set $Z$ where $s_i=2$,
+with $\mu_j=0$. Apply \eqref{dual} to $\mathbf1+\epsilon v$
+for either sign and every centered direction supported there.
+The vanishing quadratic term forces $\E_p v^3=0$. Pair directions
+force equal masses on $Z$, and the triple $(1,1,-2)$ excludes
+three indices. Thus $Z$ is a pair and all quadratic costs are
+equal on it.
+
+Suppose some row $b_0$ does not own a high. In \eqref{rows} subtract
+$s_{b_0}$ times the unit row cost from each side. In every ordinary
+column this row realizes the positive low maximum at multiplier
+$s_{b_0}$. Its quadratic terms are zero and the corresponding terms
+on all other rows are nonpositive. A high $H=1+x$ on $Z$ would
+give a priced value at most $-x^2+2x-2\log(1+x)<0$ and could
+never compensate for this loss. If a quadratic occurs there must be
+a row without a high, and both rows of $Z$ are low in every ordinary
+column. Their cost rows coincide, contradicting independence.
+
+For a missing owner in the all-ordinary case, the same comparison
+shows that every owning row has at least one high with
+\[
+             x^2-2\ph(1+x)-\lambda x>0.
+\]
+At such a high no second contact price for that owner is possible.
+Here are the details of the rescaling in \file{uniform-input/contacts.md}.
+Write $G_i=-f_{s_i}(H_{s_i})$ at a variable positive price.
+Contact and balance imply
+\[
+ \frac{\lambda G_i'-G_i}{\lambda^2}
+ =\sum_{j\ne i}\frac{p_j}{p_i}
+       \frac{\lambda W_{s_j}'-W_{s_j}}{\lambda^2}.
+\]
+The right side decreases strictly, since each quotient is the integral
+of $uW_{s_j}''(u\lambda)$ from zero to one and
+$W_s''=U_s/(s-2U_s)$ decreases. Write $T$ for the left side.
+Then $\lambda^2(T-1/4)$ increases strictly since
+$G_i''=1/(2-s_i/H_{s_i})>1/2$. At the indicated high, writing
+$z=\log H$ gives
+\[
+ s_i>(x-2)/z+2H/x>4(x-z)/z^2,\qquad
+ \lambda^2(1/4-T)=s_i[s_i z^2/4-(x-z)]>0.
+\]
+The middle comparison follows by the series of
+$z\sinh z+z^2-4(\cosh z-1)$, positive from degree six on.
+Thus $T$ is strictly smaller at every earlier price and strictly
+larger at every later price. No second contact is possible.
+Identical prices and owners give identical columns. Hence a missing
+owner would contradict the count of $d$ independent columns.
+\end{proof}
+
+\subsection{The count at positive prices}
+
+We summarize the two numerical lemmas of \file{uniform-ordinary}.
+For prices all at least $1/20$, take $K$ equal to a certified lower
+endpoint for $E_{d-2}$ when $d\le72$, and equal to $B_d$ otherwise.
+Put $S=s_i/K$, $T=s_j/K$, and use $g(S,\lambda,T)=dW_{KT}/\Delta_{KS}$.
+For each admissible owner and price the certificate in
+\file{ordinary.md} supplies $f\ge0$ and $a\ge-.95-\beta(S)$ so
+that, for all partners $T\ge2/K$,
+\begin{equation}\label{tangent}
+ 2f-f^2g-S-P(S)+P(T)+(1-S)\beta(T)+(1-T)a\ge0 .
+\end{equation}
+The functions $P,\beta$ are fixed for the dimension. The only possible
+zero has $d\ge73$, $S=T=1$ and $\lambda=d-3+1/(d-1)$.
+Averaging over the partner gives $\E_T g=d p_i$ by \eqref{contact}.
+The first two terms then total at most $1/(d p_i)$ by completing
+the square. Averaging over the owner gives
+$0\le(1-V/K)(1+\E_p[a+\beta(S)])$, with second factor at least
+$.05$. Thus $V\le K$. Equality requires all prices and multipliers
+as above. Substitution gives $H=d-1$, $U=1/(d-1)$ and $p_i=1/d$.
+
+For a least price at most $1/20$, \file{low.md} proves
+$V<E_{d-2}$. Its argument removes the two rows forced to have small
+multipliers, bounds their contribution by a secant estimate and
+averages a strict two-row inequality over the remaining rows.
+This uses the price floors in \file{uniform-cone/smallh.md} and the
+pair estimates of \file{uniform-low}. The full domains and numerical
+charges are specified in \file{uniform-ordinary/low.md}.
+
+\section{One multiplier below two}\label{signed}
+
+Put $s_0=\sigma=2-h$, $s_i=2+x_i$ for $i>0$,
+$n=d-1$, $x=\min_{i>0}x_i$ and $K_*=\max(E_{n-1},B_{n+1})$.
+Our goal for this section is the strict exclusion $V<K_*$.
+Testing \eqref{hessian} with $v_i=1/x_i$ for $i>0$, balancing
+on row zero, gives
+\begin{equation}\label{mass}
+                      p_0\ge h\sum_{i>0}p_i/x_i .
+\end{equation}
+
+\subsection{Which contacts are available?}
+
+Call an entry on row $i>0$ strong if $r_i>s_i/2$. This is where
+its second derivative in \eqref{dual} is positive. We use the
+following lemmas in \file{uniform-input}. The distinctions between
+strong and weak entries and between positive and nonpositive
+prices matter in applying the numerical tests.
+
+\begin{enumerate}
+\item By \file{exceptional.md}, each row $i>0$ must have a strong
+entry. The comparison uses \eqref{rows} on that row and row zero
+after subtracting $s_i$ times their costs. In a column without a
+strong entry on $i$ the weak entry maximizes the priced term on
+the relevant interval, so it cannot lose to row zero. There would
+be a strict advantage somewhere if it were always weak.
+For $\sigma\le0$, row zero has entry zero throughout. Indeed at
+a positive stationary entry the unpriced summand less
+$\lambda(r-1)/2$ equals $-s[(r+1)\log r/2-r+1]$.
+With a positive entry on row zero the signs and balance would
+contradict contact, as detailed in that note.
+
+\item An active quadratic direction is proportional to
+$v_i=1/(s_i-2)$ by stationarity. There can be only one in a basis.
+Its mean and the cubic term of \eqref{dual} in that direction give
+\[
+             \sum_i p_i/(s_i-2)=
+             \sum_i p_i s_i/(s_i-2)^3=0.
+\]
+Thus $0<\sigma<2$, and equality holds in \eqref{mass}.
+Sections 2--4 of \file{exceptional.md} exclude a nonpositive strong
+price by comparing the high and low branches at matched costs
+and using the cubic identity. All $n$ remaining columns are
+accounted for by the $n$ required owners.
+
+\item Without a quadratic direction and with $0<\sigma<2$,
+\file{nonpositive.md} supplies a strong positive-price contact for
+every $i>0$ at which, writing $H$ for its high,
+\begin{equation}\label{strict}
+         s_i<J_*(H,U_\sigma)
+         =\frac{(H-U_\sigma)^2}
+                {H-U_\sigma-U_\sigma\log(H/U_\sigma)} .
+\end{equation}
+This rewrites $f_{s_i}(H)<f_{s_i}(U_\sigma)$ by stationarity.
+The contact need not be the only one on that row. The ordering
+argument in \file{exceptional.md} and the exclusion in
+\file{nonpositive.md} are what allow a \emph{positive} selection.
+A nonpositive strong contact would be an additional contact on a
+minimum multiplier.
+
+\item With $\sigma\le0$, \file{origin.md} selects the largest entry
+on each ordinary row. It exceeds $s_i>e$, so at a positive price
+\eqref{strict} holds with $J_*(H,0)=H$. For a selected nonpositive
+price that note instead gives $s_i>4.92$, $\ph(s_i/2)<h-1$ and
+$p_i(s_i-1)\le p_0$. These alternatives are included explicitly in
+the conditional estimate below.
+\end{enumerate}
+
+\subsection{An active quadratic direction}
+
+Removing that direction gives the relaxed problem on $n$ ordinary
+columns with the same gain $V-2$, since this gain subtracts twice
+the expected cost. Hence $V\le E_n$ by \cite[Section 5]{dimension}.
+For $n=423$ this is already strict against $B_{424}$.
+For $2\le n\le422$ the hypotheses of \file{uniform-cone/pressure.md}
+now hold. In particular $\nu_i=p_i(1+h/x_i)$ is a probability
+law with $\E_\nu x_i=V-2+h$. The null identities and contact
+comparison there imply
+\[
+ h+h^2/6<\min_i x_i\le 2h/(2-h).
+\]
+Here and below the minimum over $x_i$ uses $i>0$. At $h\le .1$
+the small exceptional pair is removed by \file{smallh.md}
+and \file{secants.md}. At $.1\le h<2$ the argument in
+\file{pressure.md} averages a strict two-row estimate under $\nu$,
+with an additional correction for $8\le n<90$ and $h\le .24$.
+Together they prove $V<K_*$.
+
+\subsection{An exceptional multiplier at most five quarters}
+
+Condition on indices $i>0$. Set $Z=p_0/(1-p_0)$,
+$\mu_i=p_i/(1-p_0)$ and $M_0=\E_\mu s_i$. With $K$ a certified
+lower bound on $K_*$, the putative inequality $V\ge K$ implies
+\[
+   \frac h{M_0-2}\le Z=\frac{M_0-V}{V-2+h}
+                        \le\frac{M_0-K}{K-2+h},\qquad M_0\ge K+h .
+\]
+This follows from \eqref{mass}, Jensen's inequality and factoring.
+At a positive selected price use $j=3$ for prices through $3$
+and $j=0$ above. By \eqref{contact},
+\[
+ \mu_i D=\E_\mu J(t),\quad D=\Delta_{s_i}+jY_{s_i},\quad
+ J(t)=W_t+jz_t+Z(W_\sigma+j z_\sigma).
+\]
+Here $t$ is a partner multiplier. For a selected nonpositive price
+use $D=s_i-1$, $J(t)=Z$ and $\mu_iD\le\E_\mu J(t)$.
+The conditional test in \file{uniform-conditional/conditional.md}
+constructs a common $m>0$ on each parameter box and sets $c=m/n$.
+For every admissible first row and selection it proves
+\[
+ 2f-f^2 J(t)/(cD)-m-P(s_i)+P(t)
+             -\beta(t)(s_i-M_0)+a(M_0-t)>0
+\]
+for all partners with $f,a$ independent of the partner. Averaging
+over the partner bounds the first two terms by $c/\mu_i$.
+Averaging over the first row then bounds the expression by zero.
+This excludes the whole range including negative $\sigma$.
+
+\subsection{The remaining ordinary bases}
+
+Suppose $0<h\le .75$. We give the exclusion tests in the order
+in which their hypotheses become available.
+
+\paragraph{The smallest offset.}
+For $x\le1$ let $a$ be a minimizing index. By
+\file{uniform-smallprice/half.md} and the two-contact argument of
+\file{smallprice.md},
+\[
+                 \sum_{j\ne0,a}\frac{p_j}{p_a x_j}>1/2.
+\]
+If $x\le h+.04$, \file{windows.md} uses this estimate to remove
+rows $0,a$ and compare all remaining pairs, giving $V<K_*$.
+This does not assume that row zero owns a high. The same note shows
+that when $x>h+.04$ all selected contacts satisfying \eqref{strict}
+have price above $1/20$.
+
+\paragraph{Counting two types of each row.}
+A useful mechanism for the other cases is to bracket the mass
+of row zero between two sums $\sum_{i>0}p_i r_g(x_i)$, $g=0,1$.
+Choose common weights $q_g$ interpolating these sums to $p_0$.
+Put
+\[
+ \psi_g(y)=1/(1+r_g(y)),\quad
+ L_g(y)=(y+h)\psi_g(y)-h,\quad
+ \nu_{ig}=q_g p_i/\psi_g(x_i).
+\]
+Then $\nu$ is a probability law and $\E_\nu L=V-2$.
+For the price of first row $i$ and its type $t$ let
+\[
+ D=\psi_t(x_i)\Delta_{s_i},\qquad
+ J_g(y)=W_\sigma+\psi_g(y)(W_{2+y}-W_\sigma).
+\]
+By \eqref{contact}, $\E_\nu J=p_i\Delta_{s_i}$.
+Given $b_*>0$ put $c=b_*/n$. Then
+\[
+                  \E_{i,t\sim\nu}\frac{cD}{\E_\nu J}=b_*.
+\]
+Indeed each type counts each row with weight $c q_t$.
+If $b_0$ is a lower enclosure of $K_*-2$, the pointwise test is
+\begin{multline}\label{support}
+ 2f-f^2J_g(y)/(cD)-b_*-P_t(x_i)+P_g(y)\\
+       -\beta_g(y)(L_t(x_i)-b_0)+A(b_0-L_g(y))>0 ,
+\end{multline}
+where $\beta,A\ge0$ and $f,A$ may depend on the first row, its
+type and price. Now take two independent draws under $\nu$.
+The square bound and the count cancel $b_*$, the potential
+differences average to zero, and $V\ge K_*$ makes the two remaining
+terms nonpositive. This is impossible.
+
+\paragraph{Interpolation detail.}
+It is important that the partner variable in \eqref{support}
+is $L=L_g(y)$, called $Y$ in the checks. Convexity of $J_g$ in
+$y$ alone can fail. On each partner piece, $L$ is increasing and
+convex. Put $W=W_{2+y}$ and suppress the type subscript. Then
+\[
+ J''L'-J'L''=\psi W''L'
+ +(2(\psi')^2-\psi\psi'')\big[(y+h)W'-(W-W_\sigma)\big]\ge0.
+\]
+The two signs follow from convexity of $W$ in its multiplier,
+its tangent inequality and the formulas for $\psi$. Thus $J$ is
+convex in $L$. The potentials $P$ are nondecreasing and affine on
+each piece in $y$, hence concave in $L$. Interpolate $\beta$
+affinely in $L$ at fixed $h$ after verifying the $h$ interpolation
+at partner knots. This proves the partner step. The first-row
+interpolation requires its own product error allowance, as detailed
+in \file{uniform-smallprice/partner.md} and the case notes below.
+
+\paragraph{Offsets at least one.}
+When $x\ge1$, \file{uniform-input/repeat.md} bounds
+$p_0\le\sum_{i>0}2p_i/(x_i+\kappa)$ with $\kappa$ depending on the
+shift interval. This includes repeated owners. Together with
+\eqref{mass} this supplies the two types. The test in
+\file{uniform-separate/separate.md} proves \eqref{support}.
+
+\paragraph{A high on row zero.}
+For $h+.04<x<1$ suppose row zero has a high. It then has positive
+price. Write its entry as $1+r$, a partner entry as $1-z$ and
+$u=z/r$. The stationary equations and the inequalities
+$-\log(1-z)>2z/(2-z)$ and $\log(1+r)>2r/(2+r)$ give
+\[
+ (u^2+u)r^2+[2u^2+(y+h)u-2]r+2(uy-h)<0 .
+\]
+This gives a bound on $u$ depending only on $h,y$.
+The concave inverse estimate and the slab construction in
+\file{uniform-owner/owner.md} turn it into the upper type by
+$p_0=\sum_{i>0}p_i z_i/r$. The lower type again comes from
+\eqref{mass}. The same note proves \eqref{support} with these types.
+
+\paragraph{No high on row zero.}
+There is one further column after selecting $n$ contacts.
+If its price is nonpositive it may have a strong ordinary entry or
+only weak ordinary entries. The estimates in
+\file{uniform-noowner/weak.md} and \file{uniform-smallprice/extra.md}
+give $h>.30$ and
+\[
+                p_0\le h(1+\gamma h)\sum_{i>0}p_i/x_i
+\]
+with $\gamma$ specified on four intervals. The two types are
+treated in \file{uniform-noowner/nonpositive.md}.
+If all prices are positive, one ordinary row occurs twice.
+In this last case \file{uniform-noowner/anchor.md} removes row
+zero and a minimum ordinary row, which need not be the repeated
+row. The retained probability law and the correction for a
+truncated shift there yield the strict comparison.
+These alternatives exhaust the extra column. Thus every full
+basis with a multiplier below two has been excluded.
+
+\section{Sharpness, equality and compactness}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The maximum in Lemma~\ref{basis} is at most
+$\max(K_1(d),B_d)$ by Sections~\ref{positive} and \ref{signed} and
+the cases settled directly there or in Section~\ref{cone}.
+This bound increases strictly in $d$, so the constructions prove
+the value and equality requires $d=b$.
+
+Consider a channel attaining the bound with $b$ active inputs.
+At its fixed prior and nonconstant ratios take the polytope of
+nonnegative scales satisfying the unit row costs. It is bounded
+since each column has a positive cost somewhere. Every vertex
+occurring with positive weight in a decomposition of the channel's
+scales must also attain the bound. Such a vertex has independent
+cost columns and no quadratic direction. With fewer than $b$
+columns it cannot attain $K_1(b)$ for $3\le b\le73$, since the
+unique square limiting optimum requires a nonzero quadratic
+direction. For $b\ge74$ it cannot attain $B_b>K_1(b)$ either.
+
+A full basis for $3\le b\le73$ was strictly excluded. For
+$74\le b\le423$ each maximizing full basis is the uniform
+permutation system of Section~\ref{positive}. For $b\ge424$ the
+same conclusion follows from \cite[Section 8]{dimension}.
+Consequently every nonconstant column of the original channel
+is of this form. Group the columns by high position. Unit row costs
+force equal total scale in every group since the costs of high and
+low differ. Their common scale is $1/T_b$. Restoring probabilities
+proves exactly the stated form. The binary case follows from
+\cite{binary}.
+
+For an output budget alone decompose the prior as in
+Corollary~\ref{rect}. Equality at positive capacity requires
+every vertex used to attain the input bound at the same $q$.
+There are exactly $b$ informative outputs, with no room for
+independence or splitting. Hence $C=T_b/b$. Every original active
+row occurs in some such vertex, so merging copies of each row gives
+the stated uniform law. Sharpness with both budgets follows because
+the square limiting profiles and the permutation channel at
+$C=T_b/b$ already fit.
+\end{proof}
+
+\begin{lemma}
+For $2\le b\le73$ any sequence approaching the bound must have
+capacity tending to zero, even when the other alphabet is unbounded.
+\end{lemma}
+
+\begin{proof}
+Reduce to at most $b$ inputs without decreasing the moment, as above.
+At a fixed prior and fixed positive $C$, one may further reduce to
+at most $2b$ outputs by varying $q$ on the given ratios with
+\[
+           \sum_j q_j R_{ij}=1,\qquad
+           \sum_j q_j\ph(R_{ij})=C
+\]
+on every row. The former equations imply normalization and the
+column means are unchanged. The objective is linear, so a vertex
+suffices. If $C$ stayed bounded away from zero, take limits of
+$p,W,C$ along a subsequence. Capacity achievement persists by
+continuity. To see continuity of the moment on these sequences,
+each nonnegative term is $p_i W_{ij}R_{ij}\le W_{ij}$. If
+$q_j\to0$, then $q_j\ph(R_{ij})\le C\le\log b$ implies
+$W_{ij}\to0$ by superlinear growth. For $q_j$ bounded away from
+zero continuity is immediate. The limit would attain equality at
+positive capacity, a contradiction.
+\end{proof}
+\section{Reproducing the proof}
+
+The supplement is part of the proof. In particular the strict
+comparisons on unbounded parameter sets require the tail arguments
+in the cited notes. A list of values at integer dimensions would
+not suffice. Run sequentially from the root of the review bundle
+with Lean 4.36.0, Python 3, C++17, pkg-config, MPFR and GMP.
+\begin{verbatim}
+sh replay-uniform.sh
+sh replay-cone.sh
+\end{verbatim}
+The first script regenerates the dimension bounds used as inputs.
+The second has the following independently selectable groups.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Group & Purpose\\\midrule
+\file{input} & Scalar restrictions, matched parameters and repeated owners\\
+\file{quadratic} & Quadratic direction, all ordinary counts $2$ through $423$\\
+\file{unsigned} & Both price ranges for $s_i\ge2$\\
+\file{separate} & Ordinary offsets at least one\\
+\file{nearby} & Reciprocal mass, small offsets and extra column bounds\\
+\file{noowner} & No exceptional high, both possible extra columns\\
+\file{owner} & Exceptional high and mixed mass bounds\\
+\file{conditional} & All exceptional multipliers at most $5/4$\\
+\file{formal} & Lean support for interpolation and averaging\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval code uses directed enclosures, including residual
+checks for proposed roots. Fitted coefficients are only proposals.
+The algebraic Lean lemmas do not certify the full analytical
+optimization or the interval arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dimension} \emph{A change of optimal channel at 425 symbols},
+companion manuscript and proofs, \file{uniform/classification.tex}.
+\bibitem{binary} \emph{Erasure and symmetric extremizers for arbitrary
+binary-input channels at fixed capacity}, companion proof,
+\file{uniform-binary/binary.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Sums.lean
+Checking Grid.lean
+'Saturation.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.at_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tilt.lean
+'Saturation.Table.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Average.lean
+'Saturation.Table.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.cancel_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.law_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoints.lean
+'Saturation.High.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Low.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate.lean
+'Saturation.Table.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: six modules compiled and fourteen axiom reports match Lean core.

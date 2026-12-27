@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{All available rare outputs are eventually necessary\\[3pt]
+\large Rigidity of order-two optimizers with a slack row}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the small-capacity model for a Shannon-optimal prior, the classical
+order-two optimum with alphabet budget $d$ eventually uses $d-1$ rare
+outputs. We allow arbitrary positive scales. The key step concerns the
+relaxation with $k=d-2$ columns and row costs at most one. For all
+sufficiently large $k$, any optimizer with a slack row must have equal
+scales. A lower bound on the loss from deleting a column excludes
+exceptional coordinates. The stationary equations then force exact
+equality. This does not identify the scales of the saturated optimum
+or give a numerical threshold for the unrestricted problem.
+\end{abstract}
+
+\section{Definitions and result}
+Use nats. For a finite channel $W$ and input prior $p$ write $q=pW$.
+Let $A_1(d,C)$ be the supremum of $\sum_{ij}p_iW_{ij}^2/q_j$ over
+channels with at most $d$ inputs and at most $d$ outputs and priors
+satisfying $I(p,W)=\max_v I(v,W)=C$. Omit unused outputs. This is the
+classical setting of
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{Nilsson, ChatGPT and
+Codex, v4, Eq.~(1)}. Define
+\[
+ K_1(d)=\lim_{C\downarrow0}\frac{A_1(d,C)-1}{C},\quad J(d)=K_1(d)-2,
+ \quad \ph(r)=r\log r-r+1,\quad h(r)=(r-1)^2-2\ph(r)
+\]
+with $0\log0=0$. The profile theorem in \texttt{optimum.pdf}, Theorem~1,
+identifies $J(d)$ with the maximum of $\E\sum_{j=1}^n a_j h(r_j)$ for
+$0\le n\le d-1$, $a_j>0$, on at most $d$ rows satisfying
+\begin{equation}\label{exact}
+ r_j\ge0,\quad \E r_j=1,\quad
+ w\in\R^{d-1-n},\quad \E w=0,\quad
+ \sum_{j=1}^n a_j\ph(r_j)+\|w\|^2=1 .
+\end{equation}
+The last equality holds on every row. Each rare output has limiting
+mass divided by capacity equal to its scale $a_j$. We work throughout
+with finite laws and call a positive-mass row a supported row.
+
+Let $R(k)$ be the maximum of $\E\sum_{j=1}^k a_j h(r_j)$ over arbitrary
+positive scales and any finite number of rows with
+\begin{equation}\label{rel}
+ r_j\ge0,\qquad \E r_j=1,\qquad \sum_{j=1}^k a_j\ph(r_j)\le1 .
+\end{equation}
+Call a supported row slack when the last inequality is strict. Write $E_k$ for
+two plus the supremum in \eqref{rel} restricted to equal scales. Put
+$B_n=n(n-2)/((n-1)\log(n-1))$ for $n\ge3$.
+
+\begin{theorem}\label{main}
+For all sufficiently large $k$, if a maximizing law in \eqref{rel}
+has a slack row, its scales are equal. Furthermore
+\[
+ \boxed{\quad 2+R(k)=\max\{K_1(k+1),E_k\}<K_1(k+2).\quad}
+\]
+Consequently, for all sufficiently large $d$, every maximizing profile
+in \eqref{exact} has exactly $d-1$ rare outputs and no quadratic coordinate.
+\end{theorem}
+
+The strict inequality compares the unrestricted optimum with every
+profile having at most $d-2$ rare outputs, including unequal scales.
+An equal-scale construction gives $K_1(k+2)\ge B_{k+1}$. The theorem
+leaves open whether this construction is optimal or beats $2+R(k)$
+in the case where the relaxation has no optimizing law with slack.
+
+\paragraph{Inputs from the companion notes.}
+We use attainment of $R(k)$, strict increase of $J(d)$ and $R(k)$, and
+$J(k+1)\le R(k)\le J(k+2)$ from \texttt{orders.pdf}, Theorem~4.
+We use only the leading equivalent $K_1(d)\sim d/\log d$ from
+\texttt{large-d.pdf}, Theorem~1. In particular with $\ell=\log k$ and
+$V=R(k)$,
+\begin{equation}\label{asym}
+ V\sim k/\ell .
+\end{equation}
+For the equal-scale comparison we give a short asymptotic proof below.
+The numerical cutoffs in the four- and five-symbol calculation and
+the finite checks in \texttt{crossover.pdf} are unnecessary here.
+
+\section{The cost of deleting one column}
+We first need a lower bound on an individual increment. Append a column
+to a maximizer of $R(k-1)$. Take $H=k\ell$, $a=1/\ph(H)$ for large $k$.
+Multiply all old scales by $1-a$ and the old probabilities by $1-1/H$.
+On the old rows set the new ratio to zero. Add a row of probability $1/H$
+with old ratios one and new ratio $H$. This preserves the means. An old
+cost $z$ becomes $(1-a)z+a$, and the new cost is one. Hence
+\[
+ R(k)\ge(1-1/H)(1-a)R(k-1)+a(H-1-2\log H).
+\]
+The loss on the old gain is $O(\ell^{-2})$ by \eqref{asym}, whereas
+the added term is asymptotic to $1/\ell$. For every column of every
+maximizer of $R(k)$, deleting that column leaves a feasible law for
+$R(k-1)$. Thus its actual expected gain satisfies
+\begin{equation}\label{delete}
+ v_i:=a_i\E h(r_i)\ge R(k)-R(k-1)\ge(1-o(1))/\ell .
+\end{equation}
+This uses the extension construction of \texttt{orders.pdf}, Section~6.
+The equivalent \eqref{asym} alone would not justify differencing.
+
+\section{The equations for an optimizer with slack}
+Suppose there are arbitrarily large $k$ with a slack optimizer. Take
+any sequence of these optimizers as $k\to\infty$. All asymptotic bounds
+below are uniform in the indicated indices along this sequence. The
+constants will be independent of the choices of optimizers.
+
+\paragraph{Retaining slack and proving rank.}
+With scales and rows fixed, the weights form a polytope cut out by
+nonnegativity, the $k$ means and normalization. Decompose the optimal
+weights into extreme points. Every extreme point used is optimal, and
+at least one retains positive weight at a chosen slack row. Use this
+one, with at most $k+1$ supported rows. The augmented row vectors
+$(1,r)$ on its support are linearly independent. Otherwise perturbing
+the positive weights in both directions along a dependence contradicts
+extremality. The scales have not changed.
+
+At the fixed optimal scales the cost sublevel set is compact and contains
+the all-ones vector in its interior. The upper boundary of the convex
+hull of the graph of the gain therefore admits an affine supporting
+majorant over this mean. Write it as
+\[
+ \sum_j a_j[h(r_j)-\lambda_j(r_j-1)]\le V .
+\]
+Equality holds at every supported row. We recall the row argument of
+\texttt{orders.pdf}, Theorem~4. Each $\lambda_j>0$ since otherwise one
+could increase that ratio slightly at the slack row. Here $h$ is strictly
+increasing with $h'(r)=2(r-1-\log r)$. No entry is zero since
+$h'(0+)=+\infty$ and a small increase saves cost. Lowering a unit entry
+by $\epsilon$ gains a positive linear term at quadratic cost. On a
+binding row another positive nonunit entry can pay this cost by moving
+towards one by $O(\epsilon^2)$. Thus no entry is one.
+
+On $r>1$ the priced gain $a[h(r)-\lambda(r-1)]$ is strictly convex in
+its cost $a\ph(r)$, with second derivative
+$(2\ph(r)+\lambda)/(ar\log^3 r)$. Hence a high entry requires full
+cost and two high entries cannot coexist on a maximizing row, by
+varying their costs in opposite directions. The slack row is entirely
+low. Each column must have its own high row by balance. We therefore
+have exactly $k+1$ rows. Call the slack row $0$ and the row high in
+column $i$ row $i$. Use probabilities $p_0,\ldots,p_k>0$ and put
+\[
+ r_{0j}=L_j,\qquad r_{ii}=H_i>1,\qquad Z_i=\log H_i .
+\]
+All remaining entries lie in $(0,1)$.
+
+\paragraph{Differentiation.}
+The multiplier for cost on row $i$ is $m_i\ge0$, with $m_0=0$.
+On a binding row the cost gradient has a nonzero high component
+$a_i Z_i$. Stationarity of the priced gain gives
+\begin{equation}\label{row}
+ 2(r_{ij}-1)-(2+m_i)\log r_{ij}=\lambda_j .
+\end{equation}
+In particular $m_i<2(H_i-1)/Z_i-2<H_i-1$, using
+$\log H>2(H-1)/(H+1)$ for $H>1$.
+
+One can vary the scales independently in an open neighborhood. Hold
+all low entries fixed and solve each high cost for $H_i$ since
+$a_i Z_i>0$. The low row stays slack. Solve for the probabilities by
+the means and normalization, using the independence proved above.
+All masses stay positive nearby. This rank argument works in any
+dimension without diagonal dominance.
+
+Differentiate the expected priced gain with the coefficients of
+$(r_j-1)$ fixed at their original values $a_j\lambda_j$. The expectation
+of these corrections stays zero. Weight derivatives cancel at the
+base point by equal contact values. The high-entry derivatives contribute
+$p_i m_i a_i Z_i\,dH_i$ and the cost gives
+$a_i Z_i\,dH_i=-\sum_j\ph(r_{ij})\,da_j$. Thus
+\begin{equation}\label{scale}
+ \sum_{i=0}^k p_i[h(r_{ij})-m_i\ph(r_{ij})]=0
+ \quad(1\le j\le k),\qquad \sum_{i=0}^k p_i m_i=V .
+\end{equation}
+The second identity follows by summing the first with weights $a_j$
+and using saturation on every high row.
+
+\section{Two scalar functions common to all columns}
+For $\lambda>0$, $m\ge0$, let $U=U(\lambda,m)$ be the unique root
+in $(0,1)$ of $2(U-1)-(2+m)\log U=\lambda$. The left side decreases
+from infinity to zero. We have
+\begin{equation}\label{U}
+ e^{-(\lambda+2)/(2+m)}\le U\le e^{-\lambda/(2+m)},\quad
+ U_\lambda=-\frac{U}{2+m-2U},\qquad
+ U_m=-\frac{U\log U}{2+m-2U}.
+\end{equation}
+Every low entry is $r_{ij}=U(\lambda_j,m_i)$, in particular
+$L_j=U(\lambda_j,0)$. For the diagonal define the auxiliary low
+solution $u_i=U(\lambda_i,m_i)$, distinct from the actual entry $H_i$.
+Write
+\begin{align*}
+ W(\lambda,m)&=h(U)-\lambda(U-1)-m\ph(U),\\
+ b_j&=W(\lambda_j,0)=\lambda_j-(1-L_j)^2,\qquad V=\sum_j a_j b_j,\\
+ D_j(r)&=b_j-h(r)+\lambda_j(r-1).
+\end{align*}
+Here $W$ is the maximum of the corresponding scalar expression on
+$[0,1]$ by strict concavity, and $V$ is the low contact. In particular
+$W\ge0$, $W_\lambda=1-U$, $W_m=-\ph(U)$. For $U=U(\lambda_j,m)$,
+we have $L_j\le U\le1$ and
+\begin{equation}\label{cheap}
+ m\ph(U)\le b_j,\qquad
+ 0\le D_j(U)\le b_j,\qquad D_j(U)\le\lambda_j U+1 .
+\end{equation}
+Indeed $D_j$ increases from zero to $b_j$ on $[L_j,1]$, and
+$-1\le h(U)\le0$.
+
+Introduce the functions
+\[
+ P(\lambda)=\sum_{i=0}^k p_i W(\lambda,m_i),\qquad
+ Q(m)=m-\sum_{j=1}^k a_j[b_j-W(\lambda_j,m)] .
+\]
+Both derivatives are positive. In particular
+$Q'(m)=1-\sum_j a_j\ph(U(\lambda_j,m))\ge Q'(0)>0$ by slack.
+Set
+\[
+ \Lambda(\lambda)=\lambda-P(\lambda)/P'(\lambda),\qquad
+ \Theta(m)=m-Q(m)/Q'(m).
+\]
+Directly from the definitions, with $U_i=U(\lambda,m_i)$ in the
+first sum,
+\begin{align}
+ \Lambda(\lambda)&=\frac{\sum_{i=0}^k p_i[m_i\ph(U_i)-h(U_i)]}
+                             {P'(\lambda)},\label{Lambda}\\
+ \Theta(m)&=\frac{\sum_j a_j D_j(U(\lambda_j,m))}{Q'(m)} .
+ \label{Theta}
+\end{align}
+
+\paragraph{Contact identities.}
+At either root $r$ of \eqref{row}, the scalar priced value with the
+cost multiplier subtracted is
+\[
+ h(r)-\lambda(r-1)-m\ph(r)=\lambda+m(r-1)-(r-1)^2 .
+\]
+Its value at $u_i$ minus its value at $H_i$ is
+$(H_i-u_i)(H_i+u_i-2-m_i)$. Using the mean and \eqref{scale} in
+column $i$, and the cost and contact in row $i$, respectively, gives
+\begin{align}
+ P'(\lambda_i)&=p_i(H_i-u_i),&
+ P(\lambda_i)&=p_i(H_i-u_i)(H_i+u_i-2-m_i),\label{pairP}\\
+ Q'(m_i)&=a_i[\ph(H_i)-\ph(u_i)],&
+ Q(m_i)&=a_i(H_i-u_i)(H_i+u_i-2-m_i).\label{pairQ}
+\end{align}
+Indeed the low roots in each sum replace just one high entry.
+Subtracting the two root equations gives
+$\log(H_i/u_i)=2(H_i-u_i)/(2+m_i)$, so
+\[
+ \frac{\ph(H_i)-\ph(u_i)}{H_i-u_i}=Z_i-1+\frac{2u_i}{2+m_i}.
+\]
+Define $\epsilon_i=m_iZ_i-H_i+2$. Substitution in \eqref{row} and
+division of the pairs \eqref{pairP} and \eqref{pairQ} now yield
+\begin{align}
+ \lambda_i&=H_i-2Z_i-\epsilon_i,\label{e1}\\
+ m_i&=2Z_i-2+\epsilon_i+u_i+\Lambda(\lambda_i),\label{e2}\\
+ \epsilon_i&=\frac{2-m_i}{2+m_i}u_i+
+ \Theta(m_i)\left(Z_i-1+\frac{2u_i}{2+m_i}\right).\label{e3}
+\end{align}
+There is a second, nonnegative expression. Compare the original priced
+gain on the low row and row $i$. Since
+$h(H_i)=H_i^2-1-2H_iZ_i$, their equality implies
+\begin{equation}\label{eps}
+ H_i\epsilon_i=L_i(2-L_i)+\frac{1}{a_i}
+       \sum_{j\ne i}a_jD_j(U(\lambda_j,m_i))\ \ge0 .
+\end{equation}
+
+\section{Excluding exceptional coordinates}
+\begin{lemma}\label{size}
+For every sufficiently large $k$ along the sequence, uniformly in $i$,
+\[
+ H_i\asymp k,\qquad \lambda_i\asymp k,\qquad m_i\asymp V
+ \qquad(1\le i\le k).
+\]
+Here $\asymp$ means upper and lower bounds by fixed positive multiples.
+\end{lemma}
+\begin{proof}
+Call an index regular for the moment if $H_i\ge k^{.99}$. All other
+column indices are exceptional. In estimates of prior mass we include
+the low row $0$ with the exceptional rows. We use a second cutoff
+$k^{.90}$ in an intermediate estimate. Finite decimals are exact.
+
+\paragraph{Counting small ratios.}
+The only positive contribution to column $i$ comes from row $i$.
+Combining saturation, balance and \eqref{delete} gives
+\begin{equation}\label{basic}
+ (1-o(1))/\ell\le v_i\le p_i\frac{h(H_i)}{\ph(H_i)},\qquad
+ p_iH_i\le1,\qquad a_i\le1/\ph(H_i).
+\end{equation}
+For $H>1$, $h(H)/\ph(H)=O(H)$ by continuity at one and growth at
+infinity. Also
+\[
+ 0<a_i b_i\le h'(H_i)/\ph(H_i)=O(1)
+\]
+by \eqref{row}, since the last ratio tends to two at one and zero
+at infinity. For either $\beta=.90$ or $.99$, every $H_i<k^\beta$
+therefore has $p_i\ge c/(\ell k^\beta)$ for some fixed $c>0$.
+There are at most $O(\ell k^\beta)$ such indices, and
+\begin{equation}\label{count}
+ \sum_{H_i<k^\beta}a_i b_i=O(\ell k^\beta).
+\end{equation}
+In particular regular indices exist. For $H_i\ge k^\beta$ use
+$h(H_i)/\ph(H_i)=(1+o(1))H_i/Z_i$ uniformly. Then
+\begin{equation}\label{bulk}
+ p_iH_i\ge(1-o(1))Z_i/\ell,\qquad Z_i\le(1+o(1))\ell,\qquad
+ a_i\le(1+o(1))p_i/(\beta^2\ell).
+\end{equation}
+The last estimate uses $a_i\le(1+o(1))/(H_i Z_i)$.
+In particular $\sum_{H_i\ge k^{.90}}a_i\le1.26/\ell$ eventually.
+
+\paragraph{An upper bound on the multipliers.}
+Fix a regular $i$ and write $m=m_i$. By \eqref{eps},
+$m\ge(H_i-2)/Z_i\gg k^{.99}/\ell$. Put $U_j=U(\lambda_j,m)$.
+Equations \eqref{cheap}, \eqref{count} and \eqref{bulk} give
+\[
+ \sum_j a_j\ph(U_j)\le O(\ell k^{.90})/m+1.26/\ell=O(1/\ell).
+\]
+Thus $a_i\ph(H_i)=1-O(1/\ell)$ by saturation, so
+$1/(a_iH_i)=(1+o(1))Z_i$. By \eqref{U},
+$\lambda_j U_j\le(m+2)/e$, where $e=\exp(1)$. Using the two bounds
+on $D_j$ in \eqref{cheap} separately at the two sides of the $.90$
+cutoff gives
+\[
+ \sum_{j\ne i}a_jD_j(U_j)
+ \le O(\ell k^{.90})+\frac{1.26}{\ell}
+                \left(1+\frac{m+2}{e}\right).
+\]
+It follows from \eqref{eps} and $Z_i\le(1+o(1))\ell$ that
+$\epsilon_i/m_i\le1.26/e+o(1)<.47$. Also
+$m_i<2H_i/Z_i$, so $\lambda_i/H_i\to1$ uniformly on regular indices.
+
+By \eqref{pairP} and \eqref{bulk}, $P'(\lambda_i)\ge.98$ eventually.
+The numerator of \eqref{Lambda} is at most $V+1$ by \eqref{scale}.
+Hence \eqref{e2} gives
+\[
+ .53m_i\le 2Z_i+(V+1)/.98,\qquad m_i\le2.1V
+\]
+for all large $k$, since $Z_i=O(\ell)=o(V)$. On exceptional indices
+$m_i<H_i<k^{.99}=o(V)$, so the upper bound $2.1V$ holds on every row.
+
+\paragraph{A lower bound on the regular multipliers.}
+Since $\E m=V$ and $0\le m\le2.1V$, at least $.3$ of the prior mass
+has $m_j\ge V/2$. If a regular $i$ had $\lambda_i\le V$, then
+$U(\lambda_i,m_j)\ge e^{-2}$ on those rows by \eqref{U}. This would give
+$P'(\lambda_i)\le1-.3e^{-2}<.98$. Thus $\lambda_i>V$. It follows that
+all $U(\lambda_i,m_j)\le e^{-.45}$ for large $k$, since
+$V/(2+2.1V)>.45$. Equation \eqref{Lambda} gives
+$\Lambda(\lambda_i)\ge V\ph(e^{-.45})$, using $P'\le1$.
+By \eqref{e2}, $m_i\gg V$. Now $m_i<2H_i/Z_i$,
+$H_i\le m_i Z_i+2$ and \eqref{bulk} show that
+$H_i\asymp k$, $\lambda_i\asymp k$ and $m_i\asymp V$ for every regular $i$.
+
+\paragraph{Mass outside the regular rows.}
+There is a fixed $\delta>0$ such that
+$U(\lambda_i,m_j)\le k^{-\delta}$ for all regular $i$ and all $j$
+including zero, by \eqref{U} and \eqref{asym}. In the next estimates
+$A>0$ is any fixed constant. Uniformly for regular $i$,
+\[
+ P'(\lambda_i)=1+O(k^{-\delta}),\qquad
+ \Lambda(\lambda_i)=V+1+o(V/\ell^A).
+\]
+Indeed for $0<U\le k^{-\delta}$ both $\ph(U)=1+O(k^{-\delta}\ell)$
+and $h(U)=-1+O(k^{-\delta}\ell)$, so \eqref{Lambda} applies.
+For the sum in \eqref{eps}, the exceptional indices contribute
+$O(\ell k^{.99})$ by \eqref{count}. The regular indices contribute
+$O((1+k^{1-\delta})/\ell)$ by \eqref{cheap} and \eqref{bulk}.
+Since $1/(a_i H_i)=O(\ell)$, we obtain
+\[
+ \epsilon_i=o(V/\ell^A),\qquad m_i=V+o(V/\ell^A)
+\]
+by \eqref{e2}. On the other hand all exceptional rows, including
+row zero, have $m_j=o(V)$. Subtracting $\E m=V$ from $V$ shows
+their combined mass $\rho$ is $o(\ell^{-A})$.
+
+Suppose an exceptional column $j$ remains. Since
+$\lambda_j\le2H_j\le2k^{.99}$, on every regular row $i$ we have
+$1-U(\lambda_j,m_i)\le(\lambda_j+2)/(2+m_i)=O(k^{.99}/V)$.
+Column balance therefore implies
+\[
+ p_j(H_j-1)=\sum_{i\ne j}p_i(1-r_{ij})
+ \le\rho+O(k^{.99}/V)=o(\ell^{-2}),
+\]
+where row zero is included. Also $p_j\le\rho$, so
+$v_j=O(p_jH_j)=o(\ell^{-2})$ by \eqref{basic}. This contradicts
+\eqref{delete}. The regular bounds now hold for every column.
+\end{proof}
+
+\section{From uniform estimates to equality}
+We compare two indices in the same optimizer. In particular $P$ and
+$Q$ stay fixed as functions in this comparison. By Lemma~\ref{size}
+all triples $(H_i,\lambda_i,m_i)$ lie in a rectangle
+\[
+ ck\le H,\lambda\le Ck,\qquad cV\le m\le CV
+\]
+with fixed $c,C>0$. Here $C$ is only a comparison constant.
+Throughout this rectangle, decreasing $\delta>0$ if necessary,
+$U=O(k^{-\delta})$ and $|\log U|=O(\ell)$ by \eqref{U}.
+Also $U(\lambda,0)=O(k^{-\delta})$. We have
+$\sum_j a_j=O(1/\ell)$ by \eqref{bulk}.
+
+Differentiation gives
+\begin{align*}
+ P''(\lambda)&=\sum_{i=0}^k p_i
+   \frac{U(\lambda,m_i)}{2+m_i-2U(\lambda,m_i)}=O(k^{-\delta}/V),\\
+ Q''(m)&=\sum_{j=1}^k a_j
+   \frac{U(\lambda_j,m)\log^2 U(\lambda_j,m)}
+        {2+m-2U(\lambda_j,m)}=O(k^{-\delta}\ell/V).
+\end{align*}
+The estimate for $P''$ holds on the high rows by $m_i\asymp V$.
+On row zero it follows from $U(\lambda,0)\le e^{-ck/2}$.
+Now $P',Q'$ are bounded below by $1/2$ eventually, $0\le P\le\lambda$
+and $0\le Q\le m$. Consequently
+\[
+ \Lambda'=PP''/(P')^2=O(k^{-\delta}\ell),\qquad
+ \Theta'=QQ''/(Q')^2=O(k^{-\delta}\ell).
+\]
+In addition, \eqref{Theta} and \eqref{cheap} imply
+$\Theta=O((1+k^{1-\delta})/\ell)$ uniformly.
+
+View the right side of \eqref{e3} as a function of $H,\lambda,m$
+with $Z=\log H$ and $u=U(\lambda,m)$. Each of its three partial
+derivatives is $o(\ell^{-2})$. To see this, the $H$ derivative is
+$\Theta/H$. The derivatives of $u$ are $O(k^{-\delta}\ell/V)$ by
+\eqref{U}, the derivative of $(2-m)/(2+m)$ is $O(V^{-2})$, and the
+factor multiplying $\Theta'$ is $O(\ell)$. Differentiating $2u/(2+m)$
+costs at most $O(k^{-\delta}\ell/V^2)$. These bounds decay faster
+than the indicated inverse log power after multiplication by the
+remaining factors.
+
+Write $\Delta$ for a difference between two column indices and set
+$N=\max(|\Delta H|,|\Delta\lambda|,|\Delta m|)$. The mean value bound
+on the rectangle now gives
+\[
+ |\Delta\epsilon|+|\Delta u|+|\Delta\Lambda|
+ =o(\ell^{-2})N,\qquad |\Delta Z|\le N/(ck).
+\]
+Equation \eqref{e2} gives $|\Delta m|=o(\ell^{-2})N$.
+From $H=mZ+2-\epsilon$ it follows that
+\[
+ |\Delta H|\le O(\ell)|\Delta m|+O(V)|\Delta Z|+|\Delta\epsilon|
+ =o(1)N.
+\]
+Equation \eqref{e1} gives $|\Delta\lambda|=o(1)N$. For sufficiently
+large $k$ this forces $N=0$. Finally \eqref{pairP} and \eqref{pairQ}
+give identical probabilities $p_i$ on the high rows and identical
+scales $a_i$, since the denominators are positive. We chose the
+original slack optimizer arbitrarily and never changed its scales.
+This proves the rigidity assertion of Theorem~\ref{main}.
+
+\section{An asymptotic equal-scale comparison}
+We include the comparison $E_k<B_{k+1}$ for sufficiently large $k$
+to make the application independent of any finite threshold calculation.
+For a probability vector $q$ of length $n\ge3$ put
+$D(q)=\sum q_j\log(nq_j)$ and $J_q=n\sum q_j^2-1$. We use
+\begin{equation}\label{potts}
+ J_q\le B_n D(q).
+\end{equation}
+This follows by subtracting the uniform value of the critical
+Curie--Weiss--Potts free energy in
+\href{https://arxiv.org/abs/0811.2735}{Gandolfo, Ruiz and Wouts,
+Eq.~(2.3) and Theorem~2.3(v)}.
+
+Here is also a direct check. A minimizer of $D(q)-J_q/B_n$ has no
+zero entries by the infinite negative right derivative of $x\log x$.
+Under the sum constraint, $\log q_j-2nq_j/B_n$ is constant, giving
+at most two distinct entries. If there are two, the larger is above
+$B_n/(2n)$ and cannot occur twice by the negative second derivative
+in an exchange between two such entries. Thus we need only consider
+one entry $s\ge1/n$ and equal remaining entries. The objective and its
+first derivative vanish at both $1/n$ and $1-1/n$. Its second derivative
+is $1/[s(1-s)]-2n^2/((n-1)B_n)$, positive at both points since
+$B_n=2\sinh(\log(n-1))/\log(n-1)>2$. This derivative has at most two
+zeros, so the first derivative has at most three. Hence between the
+two minima there is just one intervening maximum and the function
+increases after the second minimum. This proves \eqref{potts}.
+
+For $n=k+1$ use the uniform law on cyclic permutations of the probability
+vector with $s=1-1/n$ above. Multiply the entries by $n$ to get the
+ratios, and use the common scale $1/(n D(q))$. This gives $n$ rows
+with unit cost, means one and objective $2+\E\sum a_j h(r_j)=B_n$ in
+\eqref{exact}. Thus $K_1(k+2)\ge B_{k+1}$.
+
+Let $V_*=B_{k+1}-2$ and fix an equal scale $s>0$ in \eqref{rel}.
+If $s\ge1/\ph(k/2)$, every ratio is at most $k/2$ for large $k$.
+The function $(r-1)^2/\ph(r)$ increases by the integral identity
+$\ph(r)/(r-1)^2=\int_0^1(1-u)/(1+u(r-1))\,du$. Hence the row
+gain is at most $(k/2-1)^2/\ph(k/2)-2<V_*$ eventually, using the
+unit cost bound and the equivalent $B_{k+1}\sim k/\ell$.
+
+For smaller $s$, choose $\lambda>0$ so that
+$b=W(\lambda,0)=V_* /(ks)$. This is possible since $W(\lambda,0)$
+is continuous, strictly increasing from zero and unbounded. Here
+$b>V_*\ph(k/2)/k>k/3$ eventually. Put $L=U(\lambda,0)$, so
+$b=\lambda-(1-L)^2$. Subtract the mean-zero price
+$s\lambda\sum_j(r_j-1)$. Each low entry contributes at most $sb$,
+with equality only at $L$. If the priced row gain is at least $V_*$
+and some entry is high, one high entry $H$ must have
+$h(H)-\lambda(H-1)\ge b$. Thus $H-1>\lambda\ge b$.
+
+Put $t=\sum_j r_j/k>1/3$, $q_j=r_j/(kt)$ and $D=D(q)$.
+Then $b\ge V_*[tD+\ph(t)]$ by the row cost. Expanding $h$ and using
+\eqref{potts}, the priced row gain minus $V_*$ divided by $skt$
+is at most
+\begin{equation}\label{psi}
+ [2(t-1)-\delta_k t]D+t-1-2\log t-V_*\ph(t)
+                  +(2L-L^2)(1-1/t),\qquad
+ \delta_k=B_{k+1}-B_k\sim1/\ell .
+\end{equation}
+Indeed before the cost and Potts bounds this expression is
+$tJ_q-2D+t-1-2\log t-b+(2L-L^2)(1-1/t)$.
+The increment equivalent follows by differentiating
+$(x-1/x)/\log x$ on $[k-1,k]$.
+
+If $t\le1$, some $q_j>1/3$, so $D\ge\ell/3-\log2$ by conditioning
+on this coordinate and bounding the remaining entropy by $\log(k-1)$.
+The positive part of $t-1-2\log t$ is at most $6(1-t)$.
+Thus \eqref{psi} is strictly negative for large $k$, including at one.
+If $t>1$, set $x=t-1$. We have $\ph(t)\ge x^2/(2t)$ by the integral
+identity above. When $2x-\delta_k t<0$ we have $0<x<1$ eventually,
+and
+\[
+ x-2\log(1+x)+x/(1+x)\le x^3/3
+\]
+by differentiating. This is smaller than $V_*\ph(t)$.
+When $2x-\delta_k t\ge0$, use $D\le\ell$, $x/t\ge\delta_k/2$ and
+$2L-L^2\le1$ to bound \eqref{psi} by
+$[2(\ell+1)-V_*\delta_k/4]x<0$ eventually. These strict inequalities
+exclude the proposed high row. The only possible equality row is
+therefore entirely low with all entries $L<1$, incompatible with
+the column means as the sole support.
+
+For completeness the equal-scale supremum is attained for large $k$.
+At fixed $k$ reduce to $k+1$ rows by the weight argument above.
+As $s\to0$, the largest permissible high ratio $H$ satisfies
+$s\ph(H)=1$. Each column has gain at most
+$s\E(r-1)^2\le s(H-1)\to0$. As $s\to\infty$ the ratios approach one
+uniformly and $h/\ph\to0$. A positive feasible gain exists by using
+the cyclic construction with $n=k\ge3$. Thus a maximizing sequence
+has a subsequence with a positive finite limiting scale and bounded
+ratios. Compactness gives attainment. The preceding strict comparison
+now yields $E_k<B_{k+1}$ for all sufficiently large $k$.
+
+\newpage
+\section{Conclusion}
+Both $K_1(k+1)$ and $E_k$ are at most $2+R(k)$. If a maximizing law
+for $R(k)$ has slack, the rigidity result gives $2+R(k)=E_k$ for
+large $k$. The cyclic construction then gives
+$K_1(k+2)\ge B_{k+1}>2+R(k)$. If there is no such slack optimizer,
+reduce an optimizer to at most $k+1$ supported rows. Its rows all
+have cost one, so it is feasible in \eqref{exact} at $d=k+1$ with
+$k$ rare columns. Hence $2+R(k)=K_1(k+1)<K_1(k+2)$ by strict
+dimension growth. This proves the claimed maximum identity and strict
+inequality in both cases. Finally any profile with at most $k$ rare
+columns at $d=k+2$ has gain at most $R(k)$ by dropping $w$ and
+padding with unit ratios. This proves Theorem~\ref{main}.
+
+\begin{corollary}[Shape of the conditional optimizer]
+Along any unbounded sequence of $k$ admitting a slack optimizer, the
+reduced law of Section~3 has common parameters $H,Z,\lambda,m,L,u,a,p$
+on its $k$ high rows. Here $u$ is the actual off-diagonal ratio and
+$p$ is the probability of one high row. The equations yield
+\begin{align*}
+ H&=k+2\ell^2+O(\ell), & p_0&=\frac{2\ell^2+O(\ell)}{k},\\
+ u&\sim 1/k, & p&\sim1/k,\qquad a\sim1/(k\ell).
+\end{align*}
+In particular, the slack weight is much larger than the weight of
+one high row, though it tends to zero.
+\end{corollary}
+
+\begin{proof}
+We have $m\sim V$ and $\epsilon=o(V/\ell^2)$ by the estimates
+in Lemma~\ref{size}. Hence $H=mZ+2-\epsilon\sim k$ since
+$Z=\ell+O(1)$. By \eqref{e1} we have $\lambda\sim k$ and $L\le e^{-k/3}$
+eventually. The difference of the root equations gives
+\[
+ \log u=Z-2Z\frac{H-u}{H-2+\epsilon+2Z}
+       =-Z+O\left(\frac{Z(\epsilon+Z)}{H}\right)=-Z+o(1).
+\]
+Thus $u\sim1/k$, and \eqref{cheap} and \eqref{eps} give $\epsilon=O(1)$.
+Put $T=H+(k-1)u$ and $F=\ph(H)+(k-1)\ph(u)$. By balance, saturation,
+the low contact and \eqref{scale},
+\[
+ p=\frac{1-L}{T-kL},\qquad a=1/F,\qquad
+ kpm=V=kab,\qquad b=\lambda-(1-L)^2 .
+\]
+In particular $p\sim1/k$ and $a\sim1/(k\ell)$. We may now evaluate
+$F$ in two ways. Direct expansion and then the preceding identities
+give
+\begin{align*}
+ F&=HZ-H+k+(k-1)u(\log u-1)=HZ-H+k+O(Z),\\
+ F&=\frac{T-kL}{1-L}\,\frac{b}{m}
+   =(H+O(1))\frac{(H-2Z+O(1))Z}{H+O(1)}
+   =HZ-2Z^2+O(Z).
+\end{align*}
+Consequently $H-k=2Z^2+O(Z)=2\ell^2+O(\ell)$, and
+$p_0=1-kp=(T-k)/(T-kL)$ gives the stated slack weight.
+\end{proof}
+
+\paragraph{Scope.}
+This is an unpublished research draft developed by Codex for Willy
+Nilsson. The proof uses the companion written results identified in
+Section~1. It has no Lean certification. All large-$k$ comparisons
+are asymptotic, with no numerical cutoff claimed for rigidity.
+\end{document}

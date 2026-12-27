@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Pressure.low_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.low_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.low_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.gap_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.upper_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.lower_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.price_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Low, Signs, Span compiled and 15 axiom reports match Lean core.

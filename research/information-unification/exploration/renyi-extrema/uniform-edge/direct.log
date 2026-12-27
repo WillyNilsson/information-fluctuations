@@ -1,0 +1,8 @@
+PASS z=0.1 t=2.48 D0=0.0004370943 residual at rho=80 1.152E-34
+PASS z=0.35 t=2.48 D0=-0.0025481900 residual at rho=80 4.407E-34
+PASS z=0.75 t=2.48 D0=0.0120504053 residual at rho=80 1.129E-33
+PASS z=2.25 t=3 D0=0.0522942064 residual at rho=80 1.207E-32
+PASS rho≈103.68301600 v≈6.420090E-46 gain≈8.249396E-47 relative error 8.104E-40
+PASS z=2.3 t=3 D0=0.0902111691 residual at rho=80 1.239E-32
+PASS rho≈60.94416278 v≈2.371911E-27 gain≈5.212616E-28 relative error 6.131E-22
+PASS z=6 t=5.5 D0=8.1536742752 residual at rho=80 4.915E-31

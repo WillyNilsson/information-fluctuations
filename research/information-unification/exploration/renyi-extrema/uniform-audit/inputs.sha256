@@ -1,0 +1,15 @@
+2c96cd370ff817432d8395f1c033f37c379bf5bd7fd6a8d38746190f4cfc9bfb  ../uniform/shifted.tex
+c4fa31e8b870089a04551768fe23ddd161979616e4a7cfb59c49c689282533b6  ../uniform/wide.cpp
+0d71c3853ef47d6c4349ca0c9a537a3aca275b0b9a24808d6e62096b37088b5d  ../uniform/wide.log
+b840b4c6746971f510a2ba634b142991daa4bc563de59c565546b52f4dcc08f8  ../uniform/bands.md
+c5b472ef7a87cf3ca8668b82a76aeebc3f2a49e11928129a4a67a0841ddf4a46  ../uniform/band.cpp
+802d1312826c2fc25bdf891e198b04b1770fbc6ed406f8bfbcfb014765cf5d16  ../uniform/bands.py
+0689a2ce186b33fa882670809b88ba4b2f84c296978984c4a4dfbbe8d905e8a6  ../uniform/bands.log
+737ce70b2fac8502fba31cdf88487efe7b64b23dc370de3908852b6b78f1df93  ../uniform/bands.tsv
+4373cdf9a5e07defe4675905fb08cca062d1bf37d89f274c82ba375b8d5bd319  ../uniform-low/middle.md
+029058af559ed0c55b298b530e25643c4a4988f2e8eee5d04a628a3d6645e484  ../uniform-low/signed-low.md
+a08d24a2ac4c12a9a57c17e0b7e1565b686999811a2ccc8c3443043b74d59b70  ../uniform-low/short.md
+9a1e014c49d94cbeb1c7a614a7dd1b2099b131c193ea711960c94f7eb0aeb2f1  ../uniform-low/middle.cpp
+3a2df82674c7b2f5a822c95cfdb8d623964d452d4752e467d1b6acd0ff08b2db  ../uniform-low/additional.cpp
+9554fbec8d77cd45033fad2eada7f6373e6c43e7dd2b89c922527ae4dbd6a6b2  ../uniform-low/signed-low.py
+938914f2b2a60fe79ebaca6de0a446a85bc956881db768fab924f52ac8ce69eb  ../uniform-low/short.py

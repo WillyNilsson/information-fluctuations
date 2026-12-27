@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The small-capacity slope for classical R\'enyi moments\\[3pt]
+\large A finite variational formula and the ternary order-two case}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a capacity-independent maximization for the limiting excess moment
+per nat, at a Shannon-optimal prior, when both alphabet sizes are bounded.
+For three symbols and order two the maximizer has one rare output and one
+quadratic degree of freedom. The resulting coefficient is between
+$2.32282914639$ and $2.32282914640$. The proof includes a finite integer
+certificate. This is a research draft, separate from the existing Lean results.
+\end{abstract}
+
+\section{The quantity being optimized}
+Use natural logarithms. For a finite channel $W$, prior $p$ and output $q=pW$,
+put $R_{ij}=W_{ij}/q_j$ on used outputs and
+$M_t=\sum p_iW_{ij}R_{ij}^t$. Let $A_t(d,C)$ be the supremum of $M_t$ over
+channels with at most $d$ inputs and at most $d$ outputs, Shannon capacity $C$,
+and a prior attaining capacity. This is the classical quantity in
+\href{https://certxiv.org/abs/certxiv:2612.00086v4}{Nilsson, v4, Eq.~(1)}.
+The question after Eq.~(33) concerns the leading coefficient as $C\downarrow0$.
+Here $d\ge2$ and $0<t\le1$ are fixed. Set
+\[
+ \ph(r)=r\log r-r+1,\quad f(r)=r^{1+t}-(1+t)r+t,\quad \kappa=t(1+t),
+\]
+with $\ph(0)=1$. Delete unused inputs and outputs. The active rows have
+$D(W_i\Vert q)=C$, by differentiating mutual information along exchanges of
+positive prior weights. Conversely, if all rows satisfy this equality and $pW=q$,
+then for every prior $v$ we have $I(v,W)=C-D(vW\Vert q)$ by expanding the logs.
+This proves capacity optimality. Consequently
+\begin{equation}\label{balance}
+ \sum_j(q_j/C)\ph(R_{ij})=1,\quad
+ \sum_i p_iR_{ij}=1,\quad
+ (M_t-1)/C=\sum_{i,j}p_i(q_j/C)f(R_{ij}).
+\end{equation}
+
+\begin{theorem}\label{general}
+The limit $K_t(d)=\lim_{C\downarrow0}(A_t(d,C)-1)/C$ exists.
+It is the following maximum. Choose $0\le k\le d-1$ and $a_j>0$ for
+$j\le k$. Use at most $d$ rows with probabilities $p_i>0$, summing to one.
+The row variables $r_{ij}\ge0$ and $u_i\in\R^{d-1-k}$ satisfy
+\begin{equation}\label{profile}
+ \sum_i p_i r_{ij}=1,\qquad \sum_i p_i u_i=0,\qquad
+ \sum_{j=1}^k a_j\ph(r_{ij})+\|u_i\|^2=1 \quad\text{for each }i .
+\end{equation}
+Maximize $\sum_i p_i(\sum_j a_j f(r_{ij})+\kappa\|u_i\|^2)$.
+\end{theorem}
+
+\begin{proof}
+For each fixed $C$, the inequality $R_{ij}\le 1/p_i$ gives
+$M_t\le\sum_i p_i^{1-t}\le d$ on the active alphabet.
+Take a sequence of feasible positive capacities tending to zero that realizes the
+limsup, with moment errors $o(C)$. Pass to subsequences so the alphabet sizes
+are fixed, priors and output laws converge, and every $q_j/C$ has an extended
+limit. There are three classes of columns.
+
+\paragraph{Finite positive limits.}
+If $q_j/C\to a_j\in(0,\infty)$, the row budget in \eqref{balance} bounds each
+$R_{ij}$ by coercivity of $\ph$. Pass to a limit $r_{ij}$. These $k$ columns
+give the terms with weights $a_j$. The column means pass to the limit.
+
+\paragraph{Vanishing limits.}
+For each row of positive limiting prior $R_{ij}\le1/p_i$ stays bounded, so
+these columns cost nothing in the limit on those rows. For the entire objective
+in one such column write $b=q_j/C$ and $H=\max_i R_{ij}\ge1$.
+By \eqref{balance}, $b\ph(H)\le1$ and
+\[
+ 0\le b\sum_i p_i f(R_{ij})=b\left(\sum_i p_iR_{ij}^{1+t}-1\right)
+ \le b(H^t-1)\to0 .
+\]
+Indeed bounded $H$ is immediate, and $(H^t-1)/\ph(H)\to0$ at infinity,
+including $t=1$. Thus vanishing priors cause no lost objective.
+
+\paragraph{Infinite limits.}
+At least one column has $q_j/C\to\infty$. In every such column
+$R_{ij}\to1$ and $v_{ij}=\sqrt{q_j/(2C)}(R_{ij}-1)$ is bounded.
+Taylor expansion at one gives limiting costs $v_{ij}^2$ and rewards
+$\kappa v_{ij}^2$, using the same letters for subsequential limits.
+Each limiting column has mean zero. Row normalization, divided by $\sqrt{2C}$,
+gives $\sum_{j:\,q_j/C\to\infty}\sqrt{q_j^*}\,v_{ij}=0$ on rows of
+positive limiting prior, where $q^*$ is the limiting output law. All other
+columns have bounded ratios on those rows and $q_j=O(C)$.
+The vector of square roots has norm one. The remaining Euclidean dimension
+is at most $d-1-k$. Use an orthonormal basis and pad with zeros.
+Deleting rows of zero limiting prior now gives \eqref{profile} and the
+limsup value.
+
+\paragraph{Realizing every profile.}
+We give a direct construction that preserves the output law while equalizing
+row costs. Let $s=C(1+C^{1/8})$. Give the first $k$ outputs masses $s a_j$,
+the next $d-1-k$ outputs masses $\sqrt{s}$, and the last output the
+remaining mass $q_0$. For row $i$ let its displacement from this law be
+\[
+ \Delta_{ij}=s a_j(r_{ij}-1),\qquad
+ \Delta_{i,k+l}=\sqrt{2}\,s^{3/4}u_{il},\qquad
+ \Delta_{i0}=-\sum_{j\ne0}\Delta_{ij}.
+\]
+The mean displacement is zero. For small $s$, $q+\Delta_i$ is a probability
+vector, allowing zero rare entries. Its divergence is $s+O(s^{5/4})$.
+Indeed the rare costs are exact, the quadratic columns have ratio perturbation
+$O(s^{1/4})$ and the final column costs $O(s^{3/2})$. The divergence exceeds
+$C$ for all sufficiently small $C$. Along the segment $q+\theta\Delta_i$
+it increases strictly from zero by strict convexity. Choose $\theta_i\in(0,1)$
+with divergence exactly $C$. Necessarily $\theta_i\to1$, since convexity gives
+$C\le\theta_i D(q+\Delta_i\Vert q)$. Give the new rows probabilities
+proportional to $p_i/\theta_i$. Their average is exactly $q$, so these
+are capacity-achieving priors at the prescribed capacity. Continuity on the
+rare entries and the same Taylor expansions on the other entries yield the
+claimed objective in the limit. Every profile therefore bounds the liminf
+from below. The profile obtained from the limsup attains the maximum.
+\end{proof}
+
+\section{The ternary order-two answer}
+Write $\ph$ as above and $h(r)=(r-1)^2-2\ph(r)$. For $H\ge10$, let
+$L=L(H)\in(0,1)$ be defined by
+\[
+ \log(H/L)=\frac{(H-L)(H-L+2)}{2H}.
+\]
+Equivalently the tangent to $h$ at $L$ meets $h$ at $H$.
+Put $\lambda=h'(L)$, $b=\lambda-(1-L)^2$ and $F(H)=b/\ph(H)$.
+\begin{theorem}\label{ternary}
+For $d=3,t=1$ the exact slope is
+\[
+ K_1(3)=2+F(H_*),\qquad
+ (1-L)(1+(L-2)/H)=F(H)\log H\quad\text{at }H=H_*,
+\]
+where the displayed equation has a unique solution on $[10,\infty)$.
+The following enclosing intervals use outward rounding.
+\[
+ \begin{array}{rcl}
+ H_*&\in&[14.12927905079,14.12927905080],\\
+ L(H_*)&\in&[0.00446444379,0.00446444380],\\
+ K_1(3)&\in&[2.32282914639,2.32282914640].
+ \end{array}
+\]
+\end{theorem}
+
+\paragraph{The one-variable maximum.}
+For fixed $H$ the tangent height $h(L)+h'(L)(H-L)$ decreases strictly
+from infinity to zero as $L$ runs from zero to one, since $h''(L)<0$.
+The target $h(H)>0$. Thus $L$ exists uniquely.
+Differentiation of the tangent identity gives
+\[
+ \lambda'=1+(L-2)/H,\qquad L'=-\lambda'L/(2(1-L)),\qquad b'=(1-L)\lambda'.
+\]
+Here $b=h(L)-\lambda(L-1)$.
+Since $L(10)<0.026$, $L\le0.026\exp(-0.4(H-10))$.
+Consequently $b'\ge0.974\cdot0.8$, whereas
+\[
+ H\log H\, b''\le\frac{2\log H}{H}
+ +\frac{H\log H\, L}{2\cdot0.974}<0.770 .
+\]
+For the last estimate use the exponential majorant and note that both
+majorants decrease from $H=10$. Thus $b'/\log H$ decreases strictly.
+The sign of $F'$ is the sign of $\ph(H)b'/\log H-b$, whose derivative is
+strictly negative. The signs at 14 and 15 are positive and negative respectively.
+The file \texttt{root.py} checks these signs, $F(14)>0.3223$, and the
+enclosures by rational intervals and the logarithm bounds below.
+
+\paragraph{Attainment in the limiting model.}
+Use one rare scale $s=1/\ph(H_*)$. Put probability $(1-L)/(H_*-L)$ at
+$r=H_*$ with quadratic coordinate zero. Split the remaining probability equally
+between $r=L$ with coordinates $\pm\sqrt{1-s\ph(L)}$.
+The means and costs are as required. The gain over 2 is $s\E h(r)=F(H_*)$
+because both support points are on the tangent. Theorem~\ref{general}
+transfers this value to the limit through all small capacities.
+
+\paragraph{Reduction for the upper bound.}
+A purely quadratic profile gives 2. For two rare columns let the smaller scale
+be $s$ and the other $S$. Since both ratios have mean one, some row has
+$r_1+r_2\le2$. On that row $\ph(r_i)\le1$, so $s+S\ge1$ and $S\ge1/2$.
+Put $u=1/\sqrt{s}$, $v=1/\sqrt{S}$ and let $w=(r_1-1)/u$,
+$z=(r_2-1)/v$. A single rare column and a quadratic coordinate are included
+by taking $v=0$ and $z=\sqrt{2}\,u_i$ for the scalar coordinate in \eqref{profile}. Indeed $e_0(z)=u_i^2$ and $z^2=2u_i^2$. The mean of $(w,z)$ is
+zero and each row satisfies
+\[
+ e_u(w)+e_v(z)=1,\qquad
+ e_u(w)=\ph(1+uw)/u^2,\quad e_0(w)=w^2/2 .
+\]
+The objective is $\E(w^2+z^2)$. Section~\ref{box} below proves an upper
+bound $2.3223$ for $0\le u\le3.75,\ 0\le v\le2900/2048$, covering
+$1/s\le\ph(10)$ since $\ph(10)<3.75^2$. It remains to handle
+$H\ge10$, where $\ph(H)=1/s$. With only one rare column the tangent line
+at $L$ majorizes $h$ on $[0,H]$, by concavity up to one and convexity
+thereafter. Averaging proves the bound. We next handle two rare columns.
+
+\section{Two rare columns in the remaining regime}
+Assume $H\ge10$. Write $x=r_1-1$, $y=r_2-1$, $X=H-1$, $c=s\ph(r_1)$,
+$1-c=S\ph(r_2)$, $c_*=s\ph(L)$. We have $s<0.1$, $S>0.9$, $r_2<3$ and
+$c_*\le s$. All finite decimals in inequalities denote exact rationals.
+
+\paragraph{Remainder bound.}
+For $0\le r\le3$,
+\begin{equation}\label{rem}
+ h(r)\le\tfrac23(r-1)\ph(r)-\gamma\ph(r)^2,\qquad
+ \gamma=\begin{cases}2/9&r\le1,\\1/6&r>1.\end{cases}
+\end{equation}
+The difference of right and left sides vanishes to first order at one.
+Its second derivative is
+$(4/3-2\gamma)(z-1+e^{-z})-2\gamma z^2$, $z=\log r$.
+For $z\le0$ apply the quadratic lower bound for $e^{-z}$. For $z>0$ the ratio
+$(z-1+e^{-z})/z^2=\int_0^1(1-u)e^{-zu}\,du$ decreases and is greater
+than $1/3$ at $\log3$, since $1<\log3<2$. Extend by continuity at zero.
+Also $(r-1)^2/\ph(r)$ is increasing by
+$\ph(1+y)/y^2=\int_0^1(1-u)/(1+uy)\,du$.
+Thus $y^2\le G(1-c)/S$, with $G=2$ for $y\le0$ and $G=3.1$ otherwise.
+
+\paragraph{Subtracting two terms of mean zero.}
+Put $A=s(h(r_1)-\lambda x)$, $F=F(H)$.
+Subtract $s(\lambda+0.8/S)x+\tfrac23(1-c_*)y$ from
+$s h(r_1)+S h(r_2)$. The expectation is unchanged. By \eqref{rem} the
+resulting row contribution is at most
+\begin{equation}\label{dual}
+ A-0.8s x/S+\tfrac23(c_*-c)y-\gamma(1-c)^2/S .
+\end{equation}
+
+\paragraph{Case $x\le0$.}
+Put $D=F-A$. We claim $(c-c_*)^2\le1.2sD$.
+Indeed $D/s=h(L)+\lambda(r_1-L)-h(r_1)$. For $L\le r_1\le1$ this equals
+$2\int_L^{r_1}(r_1-z)(1-z)/z\,dz$, at least
+$(r_1-L)\int_L^{r_1}(1-z)/z\,dz$ by the integral inequality for two
+decreasing factors. Apply Cauchy--Schwarz and
+$\log^2 z\le(1-z)^2/z\le(1-z)/z$ on this interval.
+For $r_1<L$ the tangent gap is at least $(1-L)(L-r_1)^2/L$
+by the second derivative. The average of $-\log z$ on $[r_1,L]$ is at
+most $1-\log L$. The required ratio is bounded by
+$L(1-\log L)^2/(1-L)<1.2$ for $0<L\le0.026$
+(the expression is increasing there).
+Thus the mixed term in \eqref{dual} is at most
+$D+1.2s\cdot3.1/(9S)$ by completing a square. Since $c\le s<0.1$,
+$0.8s+1.2s\cdot3.1/9<0.9^2/6$ proves the bound $F$.
+
+\paragraph{Case $x\ge0$.}
+View $A$ as a function of cost $c$ using the increasing branch.
+It is convex since its derivative is $(2x-\lambda)/\log(1+x)-2$,
+increasing by $2\ph(1+x)+\lambda>0$. Its endpoints are $0,F$.
+Put $M=sX^2$ and let $\theta=x/X$ at $c=0.4$.
+Then $M\ge5$ by monotonicity of the preceding ratio, and
+$0.4\le\theta\le\sqrt{0.4}$ by convexity of $\ph$ and the same ratio.
+Also $F\le s\lambda\le sX<1$, since $h(H)-h(L)\le X^2-2\ph(H)+1<X^2$
+and $H-L>X$.
+Hence
+\[
+ A(0.4)=-M\theta(1-\theta)-0.8+(2+F)\theta<0
+\]
+using $\theta(1-\theta)>0.232$. For $c\le0.4$ the first two terms in
+\eqref{dual} are nonpositive. If $y\le0$, maximizing the remaining
+upper bound in $1/\sqrt S$ gives $c^2/(1-c)\le 4/15$.
+If $y>0$ the terms are nonpositive unless $c<c_*\le0.1$, in which
+case the same quadratic maximization gives at most
+$(2/3)^2\cdot0.1^2\cdot3.1/(4\cdot0.9^2/6)<0.026$.
+Both are below $F(H_*)$.
+
+For $c\ge0.4$ the chord from $0.4$ to one gives
+$A\le F-B(1-c)$, with $B\ge(0.232 M-0.465)/0.6$ by the displayed identity.
+A positive mixed term requires $y<0$, and is at most
+$(2\sqrt2/3)\sqrt{(1-c)/S}$. This is covered by $B(1-c)+0.8s x/S$ because
+\[
+ B\cdot0.8s x\ge (0.232-0.465/5)(0.8\cdot0.4/0.6) M^2/X>2/9 .
+\]
+Indeed $\ph(1+X)\le0.55X^{3/2}$ for $X\ge9$, by checking at nine and
+using that $\log(1+X)/\sqrt X$ decreases there and is below $0.825$.
+This proves the required row bound $\max(F,4/15)$ and hence the
+upper bound in this regime.
+
+\section{The compact certificate}\label{box}
+The input to \texttt{check.py} is a list of integer rectangles and two
+prices per rectangle in \texttt{prices.txt}. No optimization software is
+needed to check the list. Use $U=2048$, $N=512$, $W=2^{20}$, $P=10^7$.
+Each line $i,j,k,l,a,b$ proposes the bound
+\[
+ w^2+z^2-(a/P)w-(b/P)z<2.3223
+\]
+on $u\in[i/U,j/U]$, $v\in[k/U,l/U]$ at total cost one.
+The prices are fixed on each rectangle, hence disappear after averaging.
+The checker verifies by vertical strips that all 1,657 rectangles tile
+$[0,7680/U]\times[0,2900/U]$, including the required range.
+
+\paragraph{Bounding coordinates.}
+Divide $e_u(w)$ into $N$ closed bins $[a_0/N,(a_0+1)/N]$.
+Pair each bin with its reversed bin for $e_v(z)$.
+For fixed cost the positive and negative solutions for $w$ increase
+with $u$ since
+\[
+ e_u(w)=w^2\int_0^1\frac{1-y}{1+yuw}\,dy .
+\]
+At $u=0$ use the continuous extension. For a cost bin $[A,B]$, the upper
+bound is the positive root at the greatest scale and cost $B$. For the
+lower bound take the negative root at the least scale $u_0$ and cost $B$,
+saturated at $-1/u_0$ if $u_0^2 B\ge1$. If $u_0^2 A>1$, no negative
+solution is possible, so use the positive root at $u_0$ and cost $A$ instead.
+The checker verifies outward endpoints on a grid of denominator $W$.
+Convexity of each coordinate's priced quadratic then requires only its two
+endpoints. The largest certified upper bound across 848,384 cost boxes is
+\[
+ 25533364136722475648/10995116277760000000 < 2.3223 .
+\]
+
+\paragraph{Arithmetic.}
+Binary floating point proposes endpoints only. Each is accepted by an integer
+inequality, using the monotonicity just proved. For the logarithm,
+reduce a positive rational to $2^j v$ with $1\le v\le2$. Put $y=(v-1)/(v+1)$.
+Sum the first 27 terms of $2\sum_{n\ge0}y^{2n+1}/(2n+1)$ with downward
+and upward integer rounding on the grid $2^{-90}$. The remaining tail is
+at most $3y^{55}$ since $y\le1/3$. The code encloses $\log 2$ in the same
+way and accounts for the sign of $j$. It handles zero separately.
+The script \texttt{root.py} uses these same enclosures to bracket $L$,
+the maximizing $H$ and the final objective. The published v4 Lean
+verification does not cover either the new analysis or these programs.
+
+\paragraph{Scope and provenance.}
+The v4 certXiv referee's column argument and three-output example motivated
+this investigation. Codex and independent AI subagents developed and checked
+the limiting model, analytic bounds and computational certificates. The result
+here evaluates the classical slope at $d=3,t=1$ only. Theorem~\ref{general}
+leaves a finite optimization for other parameters. No evaluation at a
+prescribed positive capacity or optimality result for quantum channels is claimed.
+\end{document}

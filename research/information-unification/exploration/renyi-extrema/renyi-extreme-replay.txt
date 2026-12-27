@@ -1,0 +1,650 @@
+Python 3.13.5
+d=3 t=0.1 a=0.1 lower 0.11009530 upper 0.11254044 previous 0.11272990
+d=3 t=0.5 a=0.1 lower 0.75334259 upper 0.84490630 previous 0.85019912
+d=3 t=1 a=0.1 lower 2.01845666 upper 2.57137436 previous 2.58869945
+d=4 t=0.1 a=0.1 lower 0.11014322 upper 0.11416064 previous 0.11449707
+d=4 t=0.5 a=0.1 lower 0.75497107 upper 0.91316811 previous 0.92307331
+d=4 t=1 a=0.1 lower 2.02710926 upper 3.05298379 previous 3.08680831
+d=8 t=0.1 a=0.1 lower 0.11021631 upper 0.11808674 previous 0.11857424
+d=8 t=0.5 a=0.1 lower 0.75746300 upper 1.10190281 previous 1.11794310
+d=8 t=1 a=0.1 lower 2.04040413 upper 4.66319696 previous 4.72355955
+d=3 t=1 a=1 lower 2.11157565 upper 2.57137436 previous 2.58869945
+All 30 finite channels passed. These are numerical checks only.
+1657 scale boxes, 848384 cost boxes, exact upper bound < 2.3223
+Maximum scaled integer: 25533364136722475648 denominator: 10995116277760000000
+H in [14.12927905079, 14.12927905080]
+L in [0.00446444379, 0.00446444380]
+Slope in [2.32282914639, 2.32282914640]
+PASS: excess <= 322/1000 for 1/10 <= s <= 4
+227820 rectangles evaluated, deepest split at depth 24
+C=1e-4  slope=2.299574883134
+C=1e-8  slope=2.317893628489
+C=1e-12  slope=2.321923413216
+C=1e-16  slope=2.322698535882
+C=1e-24  slope=2.322827479235
+C=1e-32  slope=2.322829129201
+PASS: 50 order bands, 2961 scale slabs, 403940 intervals tested.
+Each compact upper bound is strictly beaten by a feasible one-column witness.
+PASS: order 9/8,  0.1418623 < K < 0.1418624,  179 nodes
+PASS: order 5/4,  0.3185139 < K < 0.3185140,  203 nodes
+PASS: order 3/2,  0.7854214 < K < 0.7854215,  233 nodes
+PASS: order 7/4,  1.4313797 < K < 1.4313798,  193 nodes
+PASS: order 2,  2.3228291 < K < 2.3228292,  197 nodes
+PASS: order two, d=4 and d=5 scale bounds and explicit witnesses.
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+4.2.2
+6.3.0
+PASS: order 2,  2.3228291 < K < 2.3228292,  197 nodes
+PASS: order two, d=4 and d=5 scale bounds and explicit witnesses.
+PASS: initial scale, ratio, price and value cutoffs for both stationary systems.
+PASS: scalar comparisons and 403 closed ratio intervals.
+Every high-row residual exceeds 0.00075. Smallest certified lower bound at j = 155
+That bound, rounded down in units of 10^-9: 756943
+n 3 certified 1888 unresolved 0 transferred 572
+n 4 certified 16759 unresolved 0 transferred 3116
+MPFR 4.2.2, GMP 6.3.0
+k=2: 757 nodes, 13 surviving boxes, 18848 low and 9528 high endpoints checked
+  H      [15.762112216453628, 15.762115359976063]
+  a      [0.034241527374162639, 0.034241539219011859]
+  p      [0.062576905357585047, 0.062576919345266158]
+  lambda [10.168065097785794, 10.168068405476478]
+  m      [5.0191816130050082, 5.0191823688981093]
+  eps    [0.078828593241807326, 0.078828695700845595]
+  V      [0.62816977464416401, 0.62816987576135808]
+PASS: 13 by 13 Jacobian regular, strict inclusion, unique symmetric root.
+  H      [15.762113743680814, 15.762113743681582]
+  a      [0.034241533503619338, 0.03424153350362208]
+  p      [0.06257691258787737, 0.062576912587880493]
+  lambda [10.168066705665657, 10.168066705666292]
+  m      [5.0191819813229781, 5.0191819813231318]
+  eps    [0.07882864555860887, 0.078828645558645619]
+  V      [0.62816982421581724, 0.62816982421582191]
+k=3: 14053 nodes, 84 surviving boxes, 658950 low and 220190 high endpoints checked
+  H      [17.398564004790067, 17.398570257389317]
+  a      [0.029106880770947047, 0.02910689811425812]
+  p      [0.056320485463263791, 0.0563205072026432]
+  lambda [11.532631196866297, 11.532637451397625]
+  m      [5.4445414434210128, 5.4445429706837994]
+  eps    [0.15315694680451658, 0.15315723436181653]
+  V      [0.91991787210265829, 0.91991802935863887]
+PASS: 19 by 19 Jacobian regular, strict inclusion, unique symmetric root.
+  H      [17.398567227744464, 17.398567227746135]
+  a      [0.029106889146951985, 0.029106889146956573]
+  p      [0.05632049598505108, 0.056320495985056556]
+  lambda [11.532634405498869, 11.532634405500261]
+  m      [5.444542231386686, 5.4445422313870103]
+  eps    [0.1531571030515616, 0.15315710305164704]
+  V      [0.919917956649831, 0.91991795664984244]
+PASS: four- and five-symbol calculations. Binaries in /var/folders/yg/fmsvp1lj2zgb7btrq86897pr0000gn/T/tmp.qfS7km1xDK
+d=4, predicted slope 2.6281698242158, ratios H=15.762113744, B=0.186287265, L=0.002284178
+  C=1e-4  slope=2.5836058435983
+  C=1e-8  slope=2.6178883370469
+  C=1e-16  slope=2.6278508500176
+  C=1e-24  slope=2.6281652728860
+  C=1e-32  slope=2.6281697762809
+  C=1e-48  slope=2.6281698242110
+d=5, predicted slope 2.9199179566498, ratios H=17.398567228, B=0.169970646, L=0.001153258
+  C=1e-4  slope=2.8541135968537
+  C=1e-8  slope=2.9039725452768
+  C=1e-16  slope=2.9193428474318
+  C=1e-24  slope=2.9199084328170
+  C=1e-32  slope=2.9199178526092
+  C=1e-48  slope=2.9199179566393
+PASS: 12 numerical capacity and marginal tests.
+optimum-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Slope.lean
+'TernarySlope.priced_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.priced_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.weighted_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.compact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Replay.lean
+'TernarySlope.replay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Attainment.lean
+'TernarySlope.upper_one_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.one_rare_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Equalize.lean
+'TernarySlope.equalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tail.lean
+'TernarySlope.tail_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.tail_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.tail_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySlope.tail_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: five modules compiled, thirteen axiom reports match Lean core.
+orders-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Bounds.lean
+'OrderPricing.low_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.credit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branches.lean
+'OrderPricing.low_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.high_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.high_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pricing.lean
+'OrderPricing.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.upper_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.tail_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.tail_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Analytic.lean
+'OrderPricing.scale_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.scale_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.analytic_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.analytic_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.analytic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compact.lean
+'OrderPricing.small_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.small_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.compact_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPricing.compact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: five Lean modules compiled, 21 axiom reports match Lean core.
+dimension-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Profiles.lean
+'Dimension.Profile.sizes' depends on axioms: [propext]
+'Dimension.Profile.cost_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.cost_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension.lean
+'Dimension.Profile.extend_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.extend_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.extend_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.Profile.extend_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scalar.lean
+'Dimension.gain_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.improves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.large_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Increase.lean
+'Dimension.improving_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.attained' does not depend on any axioms
+'Dimension.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.relaxed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.exact_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.relaxed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.slope_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Renyi.lean
+'Dimension.quadratic_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.renyi_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.renyi_slope_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimension.renyi_relaxed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: five modules compiled, 22 axiom reports match Lean core or use no axioms.
+higher-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Higher.mean_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.correction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Stationarity.lean compiled and both axiom reports match Lean core.
+PASS: all numerical programs and all Lean packages completed.
+PASS: saturated equal scales, n=5,...,199 and base comparisons for n>=200.
+PASS: strict lower witnesses for k=1,...,422.
+Smallest downward margin in 1e-10 units: 1148963 at k = 422
+k = 423 tangent at 1166941 / 1000000; upper slope and intercept at 1 in 1e-10 units: -329823 -124528
+k = 424 tangent at 1166650 / 1000000; upper slope and intercept at 1 in 1e-10 units: -2451757 -13315310
+k = 425 tangent at 1166360 / 1000000; upper slope and intercept at 1 in 1e-10 units: -2219577 -24309153
+k = 426 tangent at 1166070 / 1000000; upper slope and intercept at 1 in 1e-10 units: -1308282 -35378811
+k = 427 tangent at 1165790 / 1000000; upper slope and intercept at 1 in 1e-10 units: -5444899 -45574450
+k = 428 tangent at 1166470 / 1000000; upper slope and intercept at 1 in 1e-10 units: -1411621 -3674400
+PASS: five refined tangents and the base of the monotonicity argument.
+d=4, C=0.01 nats, observed slope=2.164042561333445
+d=4, C=1E-30 nats, observed slope=2.164042561333445
+d=5, C=0.01 nats, observed slope=2.427304604338233
+d=5, C=1E-30 nats, observed slope=2.427304604338233
+d=424, C=0.01 nats, observed slope=69.809306759732585
+d=424, C=1E-30 nats, observed slope=69.809306759732585
+d=425, C=0.01 nats, observed slope=69.947346286948139
+d=425, C=1E-30 nats, observed slope=69.947346286948139
+d=1001, C=0.01 nats, observed slope=144.640866950610543
+d=1001, C=1E-30 nats, observed slope=144.640866950610543
+d=1000001, C=0.01 nats, observed slope=72382.346507267503739
+d=1000001, C=1E-30 nats, observed slope=72382.346507267503739
+PASS: 12 positive-capacity witnesses, relative slope errors below 1e-50.
+saturation-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Sums.lean
+Checking Grid.lean
+'Saturation.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.at_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tilt.lean
+'Saturation.Table.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Average.lean
+'Saturation.Table.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.cancel_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.law_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoints.lean
+'Saturation.High.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Low.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate.lean
+'Saturation.Table.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.Table.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: six modules compiled and fourteen axiom reports match Lean core.
+potts-lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Potts.one_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Potts.competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Potts.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Potts.lean compiled and 3 axiom reports match Lean core.
+PASS: full numerical and Lean replay completed.
+PASS k=4: witness > 120069/100000, U=47/200, transfer residual >= 3/16000
+  witness lower bound, billionths: 1200697184
+  403 high intervals, minimum at j = 157 lower bound in billionths: 850772
+PASS k=5: witness > 36817/25000, U=11/50, transfer residual >= 3/16000
+  witness lower bound, billionths: 1472689307
+  403 high intervals, minimum at j = 159 lower bound in billionths: 925237
+PASS k=6: witness > 43431/25000, U=1/5, transfer residual >= 3/16000
+  witness lower bound, billionths: 1737246223
+  403 high intervals, minimum at j = 162 lower bound in billionths: 2412125
+MPFR 4.2.2, GMP 6.3.0
+PASS d=6 k=4 direct=1536 transfer=206 excluded=0 visits=3065 bands=69
+PASS d=7 k=5 direct=10618 transfer=1862 excluded=0 visits=22045 bands=91
+PASS d=8 k=6 direct=115498 transfer=17366 excluded=0 visits=238048 bands=123
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+MPFR 4.2.2, GMP 6.3.0
+scalar partition 1427 nodes, low-H exclusion 49 nodes.
+k=4
+  high   [18.786037336518575, 19.481344909827858]
+  eps    [0.20435897629880334, 0.24015202081245821]
+  margin [0.039281977400322472, 0.039281977400322473]
+symmetric search nodes 3, surviving leaves 1
+  H      [19.03591531016821, 19.035915310169898]
+  ep     [0.22234738803556186, 0.22234738803562715]
+  V      [1.2007974165376924, 1.2007974165380145]
+  a      [0.025180149328692877, 0.025180149328696281]
+  p      [0.051249979231754005, 0.051249979231759037]
+  L      [0.00057572481570914259, 0.00057572481570966324]
+  B      [0.15578565285347431, 0.15578565285354088]
+PASS k=4, 81496 low endpoints verified.
+k=5
+  high   [19.917464693267952, 21.703525042650715]
+  eps    [0.23125309095055043, 0.34677555672072874]
+  margin [0.032799431059742423, 0.032799431059742424]
+symmetric search nodes 7, surviving leaves 1
+  H      [20.670321331308151, 20.670321331310128]
+  ep     [0.28592345898070825, 0.28592345898078736]
+  V      [1.4727791147360493, 1.4727791147364691]
+  a      [0.02210124024398679, 0.022101240243989983]
+  p      [0.047062111326336135, 0.047062111326341153]
+  L      [0.00028494480246697148, 0.00028494480246726964]
+  B      [0.14339104914548583, 0.14339104914555262]
+PASS k=5, 81670 low endpoints verified.
+k=6
+  high   [19.788111816317368, 25.41246018906924]
+  eps    [0.17776042002528832, 0.59294006929873922]
+  margin [0.018946736403872843, 0.018946736403872844]
+symmetric search nodes 31, surviving leaves 1
+  H      [22.29791742645753, 22.297917426459805]
+  ep     [0.3438935918263154, 0.34389359182640745]
+  V      [1.7373283409546707, 1.7373283409551919]
+  a      [0.01963706243080187, 0.019637062430804868]
+  p      [0.043548538157412067, 0.043548538157417057]
+  L      [0.0001402087150915246, 0.00014020871509169272]
+  B      [0.13251750775679646, 0.13251750775686336]
+PASS k=6, 82578 low endpoints verified.
+slack False {'balance': 448, 'ratio': 4794, 'contract': 1708} peak (Fraction(3528291, 5000000), 574, 126) fails []
+slack True {'balance': 447, 'ratio': 4804, 'contract': 1699} peak (Fraction(8321193, 10000000), 574, 126) fails []
+PASS: all 13,900 boxes excluded or contracted.
+PASS: outlier contacts and both price margins for 1 to 424 retained columns.
+d=423  feasible evaluations=119426  ratio>1.30=62619  best minus B=4.263e-14  best outside minus B=-0.00055686
+d=424  feasible evaluations=119425  ratio>1.30=62619  best minus B=4.263e-14  best outside minus B=-0.00055652
+d=425  feasible evaluations=119438  ratio>1.30=62625  best minus B=2.842e-14  best outside minus B=-0.00055618
+d=426  feasible evaluations=119433  ratio>1.30=62620  best minus B=2.842e-14  best outside minus B=-0.00055583
+d=427  feasible evaluations=119372  ratio>1.30=62564  best minus B=2.842e-14  best outside minus B=-0.00055549
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Columns.low_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.signed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.signed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.low_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.multiplier_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.some_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.priced_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Columns.lean compiled and 11 axiom reports match Lean core.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Rigidity.lean
+'Rigidity.cost_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction.lean
+'Rigidity.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Secants.lean
+'Rigidity.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.from_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Symmetry.lean
+'Rigidity.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: four modules compiled and ten axiom reports match Lean core.
+PASS: cumulative numerical and Lean replay through the cutoff review.
+small.cpp
+PASS R(423) with slack, deletion > .10863, H > 12, s > 6, lambda > 3.
+548 closed intervals, minimum directed gap 0x1.381e08d42p-19
+pair.cpp
+B 69.947346286948 d 0.19528112829107
+Hessian bounds 6.12199086 6.53216429 7.15230071 46.5676875
+from 6: 1986 leaves, 4991 peaks, margin > 0.003729844
+from 10: 2060 leaves, 5135 peaks, margin > 0.003729844
+from 14: 2543 leaves, 6483 peaks, margin > 0.003729844
+from 20: 3023 leaves, 7403 peaks, margin > 0.002817199
+from 50: 4314 leaves, 9527 peaks, margin > 4.511612e-10
+from 69.94: 4441 leaves, 9822 peaks, margin > 2.219266e-10
+from 69.955: 5269 leaves, 10758 peaks, margin > 2.219266e-10
+from 96: 5448 leaves, 11076 peaks, margin > 2.219266e-10
+from 300: 5673 leaves, 11322 peaks, margin > 2.219266e-10
+slack.cpp
+from 6: 226 leaves, 562 peaks, left 495, minimum 5.6199544 corner 0.052649419
+from 10: 446 leaves, 1040 peaks, left 626, minimum 2.7469684 corner 0.031529246
+from 20: 948 leaves, 2100 peaks, left 626, minimum 0.37977517 corner 0.014029056
+from 50: 2073 leaves, 3658 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 110: 2134 leaves, 3777 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 150: 2176 leaves, 3861 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 200: 2228 leaves, 3960 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 300: 2277 leaves, 4057 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 500: 2301 leaves, 4109 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+from 700: 2424 leaves, 4238 peaks, left 626, minimum 0.00027695489 corner 1.3438383e-06
+tail.cpp
+3217 tail boxes, minimum lower margin 4.8116313e-06
+Maximum-scale estimates passed, threshold 0.0015
+Minimum-scale estimates passed, threshold 0.000396, 2698 closed intervals
+Additional slack comparison at 69.94731
+from 6: 226 leaves, 562 peaks, left 495, minimum 5.6171518 corner 0.052647708
+from 10: 446 leaves, 1040 peaks, left 626, minimum 2.7090473 corner 0.031527696
+from 20: 948 leaves, 2100 peaks, left 626, minimum 0.37067167 corner 0.014027682
+from 50: 2321 leaves, 3940 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 110: 2382 leaves, 4059 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 150: 2424 leaves, 4143 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 200: 2476 leaves, 4242 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 300: 2525 leaves, 4339 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 500: 2549 leaves, 4391 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+from 700: 2672 leaves, 4520 peaks, left 626, minimum 2.1798695e-06 corner 9.9328723e-08
+3217 tail boxes, minimum lower margin 3.9381127e-06
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Pressure.low_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.low_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.low_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.gap_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.upper_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.lower_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.price_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pressure.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Low, Signs, Span compiled and 15 axiom reports match Lean core.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PairwiseCount.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.sym_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Count, Pair compiled and 13 axiom reports match Lean core.
+PASS: cumulative numerical and Lean replay through the unequal-scale review.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PairwiseCount.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.sym_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.price_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.weighted_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.pair_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlackCount.from_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Count, Pair, Weights, Slack compiled and 23 axiom reports match Lean core.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Clip.square_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.sym_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairwiseCount.identity_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.one_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.budget_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clip.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Clip, Count, Pair, Bridge compiled and 29 axiom reports match Lean core.
+extend
+from 0: 49 leaves, 0 regular, 202 quadratic, 1231 extra, margin 0.009112473
+from 1: 93 leaves, 0 regular, 305 quadratic, 2338 extra, margin 0.009112473
+from 2: 135 leaves, 0 regular, 401 quadratic, 3273 extra, margin 0.009112473
+from 3: 180 leaves, 0 regular, 517 quadratic, 4223 extra, margin 0.009112473
+from 4: 228 leaves, 0 regular, 641 quadratic, 5160 extra, margin 0.009112473
+from 5: 285 leaves, 103 regular, 696 quadratic, 5292 extra, margin 0.004894837
+from 6: 359 leaves, 268 regular, 747 quadratic, 5292 extra, margin 0.004894837
+from 7: 401 leaves, 351 regular, 763 quadratic, 5292 extra, margin 0.002686434
+from 8: 1469 leaves, 3471 regular, 851 quadratic, 5292 extra, margin 0.002686434
+from 10: 1509 leaves, 3550 regular, 872 quadratic, 5292 extra, margin 0.002686434
+from 12: 1542 leaves, 3615 regular, 883 quadratic, 5292 extra, margin 0.002686434
+from 14: 2006 leaves, 4939 regular, 920 quadratic, 5292 extra, margin 0.002686434
+from 20: 2043 leaves, 5014 regular, 937 quadratic, 5292 extra, margin 0.002686434
+from 24: 2546 leaves, 6198 regular, 1639 quadratic, 5292 extra, margin 0.001247297
+from 50: 5801 leaves, 13560 regular, 7679 quadratic, 5292 extra, margin 1.47496e-10
+from 69.94: 7352 leaves, 17675 regular, 11763 quadratic, 5292 extra, margin 1.47496e-10
+from 69.955: 8397 leaves, 19079 regular, 13006 quadratic, 5292 extra, margin 1.47496e-10
+from 96: 8898 leaves, 19990 regular, 13553 quadratic, 5292 extra, margin 1.47496e-10
+from 220: 8919 leaves, 20028 regular, 13553 quadratic, 5292 extra, margin 1.47496e-10
+from 300: 9144 leaves, 20286 regular, 13553 quadratic, 5292 extra, margin 1.47496e-10
+ends
+clip ceiling .27 on 23 slabs, inactive in central band margin 0.10888418
+central endpoint spare after clipping 0.0015973075
+smallprice
+from 0: 434 leaves, 912 cached, 97972 visits, margin 0.000888326
+from 1: 815 leaves, 1730 cached, 119752 visits, margin 0.0002279936
+from 2: 1270 leaves, 1874 cached, 119752 visits, margin 0.0002279936
+from 3: 1441 leaves, 1931 cached, 119752 visits, margin 0.0002279936
+from 4: 1540 leaves, 1963 cached, 119752 visits, margin 0.0002279936
+from 5: 1620 leaves, 1988 cached, 119752 visits, margin 0.0002279936
+from 6: 1693 leaves, 2013 cached, 119752 visits, margin 0.0002279936
+from 7: 1757 leaves, 2013 cached, 119752 visits, margin 0.0002279936
+from 8: 1852 leaves, 2013 cached, 119752 visits, margin 0.0002279936
+from 10: 1920 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 12: 2085 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 14: 2181 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 20: 2237 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 24: 2315 leaves, 2019 cached, 124198 visits, margin 0.0002279936
+from 40: 2365 leaves, 2021 cached, 124198 visits, margin 0.0002279936
+from 50: 2438 leaves, 2029 cached, 124198 visits, margin 0.0002279936
+from 96: 2525 leaves, 2041 cached, 124198 visits, margin 0.0002279936
+from 220: 2572 leaves, 2043 cached, 124198 visits, margin 0.0002279936
+from 300: 2936 leaves, 2103 cached, 124198 visits, margin 0.0002279936
+signed
+floors 242, margin 0.0045936403
+from 0: 679 leaves, 1072 cached, 377110 visits, margin 0.0002457647
+from 1: 1689 leaves, 3100 cached, 687630 visits, margin 6.344022e-05
+from 2: 2461 leaves, 4569 cached, 796219 visits, margin 6.344022e-05
+from 3: 3127 leaves, 5741 cached, 884970 visits, margin 6.344022e-05
+from 4: 3728 leaves, 6751 cached, 967832 visits, margin 6.344022e-05
+from 5: 4212 leaves, 7513 cached, 1046379 visits, margin 6.344022e-05
+from 6: 4551 leaves, 8017 cached, 1096093 visits, margin 3.07952e-06
+from 7: 4878 leaves, 8463 cached, 1119679 visits, margin 3.07952e-06
+from 8: 5287 leaves, 8865 cached, 1119679 visits, margin 3.07952e-06
+from 10: 5682 leaves, 9205 cached, 1119679 visits, margin 3.07952e-06
+from 12: 6289 leaves, 9592 cached, 1119679 visits, margin 3.07952e-06
+from 14: 8144 leaves, 10613 cached, 1119679 visits, margin 3.07952e-06
+from 20: 9539 leaves, 11204 cached, 1119679 visits, margin 3.07952e-06
+from 24: 10928 leaves, 11750 cached, 1119679 visits, margin 3.07952e-06
+from 40: 11210 leaves, 11847 cached, 1119679 visits, margin 3.07952e-06
+from 50: 11649 leaves, 11984 cached, 1119679 visits, margin 3.07952e-06
+from 96: 11883 leaves, 12040 cached, 1119679 visits, margin 3.07952e-06
+../support-check
+PASS 16347 closed boxes, largest recorded bounds 0.399944715 and 0.0199977188
+PASS: extended comparisons, signed coefficients and supporting low-row checks.
+PASS: cumulative numerical and Lean replay through the signed comparison.
+423-column witness > 69.947307099; localization error < 0.00000176
+Relaxed contraction factor < 0.65
+Largest scale > .0094 if total >=1, intervals: 14
+from 6: 225 leaves, 560 peaks, left 381, minimum 0.61412035 corner 0.052617573
+from 10: 442 leaves, 1034 peaks, left 510, minimum 0.61412035 corner 0.031497574
+from 20: 945 leaves, 2098 peaks, left 510, minimum 0.15683056 corner 0.013997573
+from 50: 1177 leaves, 2626 peaks, left 510, minimum 0.010490774 corner 0.00072051568
+from 74: 2579 leaves, 4302 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 89: 2651 leaves, 4429 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 110: 2712 leaves, 4548 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 150: 2754 leaves, 4632 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 200: 2806 leaves, 4731 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 300: 2855 leaves, 4828 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 500: 2879 leaves, 4880 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+from 700: 3002 leaves, 5009 peaks, left 510, minimum 4.0340694e-07 corner 7.1613189e-10
+3218 tail boxes, minimum lower margin 0.00012097719
+Chord and deletion bounds passed for k=424 through 550.
+k=424
+3208 tail boxes, minimum lower margin 1.7449979e-05
+from 6: 226 leaves, 562 peaks, left 484, minimum 1 corner 0.054192964
+from 10: 443 leaves, 1034 peaks, left 617, minimum 1 corner 0.032334593
+from 20: 943 leaves, 2094 peaks, left 617, minimum 0.044516228 corner 0.014165928
+from 50: 2004 leaves, 3570 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 110: 2065 leaves, 3689 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 150: 2107 leaves, 3773 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 200: 2159 leaves, 3872 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 300: 2208 leaves, 3969 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 500: 2232 leaves, 4021 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+from 700: 2355 leaves, 4150 peaks, left 617, minimum 0.0010647023 corner 2.601221e-06
+k=427
+3184 tail boxes, minimum lower margin 1.4670798e-05
+from 6: 226 leaves, 562 peaks, left 485, minimum 1 corner 0.058835142
+from 10: 434 leaves, 1016 peaks, left 611, minimum 1 corner 0.034760687
+from 20: 929 leaves, 2062 peaks, left 611, minimum 1 corner 0.014585116
+from 50: 1892 leaves, 3438 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 110: 1953 leaves, 3557 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 150: 1995 leaves, 3641 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 200: 2047 leaves, 3740 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 300: 2097 leaves, 3841 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 500: 2121 leaves, 3893 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+from 700: 2244 leaves, 4022 peaks, left 611, minimum 0.00096015323 corner 6.1504566e-06
+k=433
+3128 tail boxes, minimum lower margin 4.8600477e-06
+from 6: 222 leaves, 554 peaks, left 470, minimum 1 corner 0.068170602
+from 10: 418 leaves, 980 peaks, left 597, minimum 1 corner 0.039537317
+from 20: 900 leaves, 2006 peaks, left 597, minimum 0.71183409 corner 0.015461498
+from 50: 1805 leaves, 3306 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 110: 1867 leaves, 3427 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 150: 1910 leaves, 3511 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 200: 1962 leaves, 3610 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 300: 2014 leaves, 3713 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 500: 2038 leaves, 3765 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+from 700: 2161 leaves, 3894 peaks, left 597, minimum 0.0012018848 corner 1.2915899e-05
+k=443
+3008 tail boxes, minimum lower margin 1.1309636e-05
+from 6: 215 leaves, 540 peaks, left 403, minimum 0.41288143 corner 0.083876475
+from 10: 396 leaves, 932 peaks, left 528, minimum 0.21018409 corner 0.04761852
+from 20: 848 leaves, 1900 peaks, left 528, minimum 0.21018409 corner 0.016777553
+from 50: 1703 leaves, 3155 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 110: 1772 leaves, 3290 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 150: 1819 leaves, 3382 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 200: 1873 leaves, 3483 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 300: 1927 leaves, 3586 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 500: 1951 leaves, 3638 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+from 700: 2074 leaves, 3767 peaks, left 528, minimum 0.0074417158 corner 2.1916566e-05
+k=457
+2886 tail boxes, minimum lower margin 4.0092393e-05
+from 6: 199 leaves, 502 peaks, left 392, minimum 0.94116263 corner 0.10615823
+from 10: 362 leaves, 850 peaks, left 526, minimum 0.32717053 corner 0.059187479
+from 20: 778 leaves, 1740 peaks, left 526, minimum 0.32717053 corner 0.018560511
+from 50: 1584 leaves, 2943 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 110: 1657 leaves, 3083 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 150: 1705 leaves, 3175 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 200: 1763 leaves, 3278 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 300: 1818 leaves, 3385 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 500: 1843 leaves, 3439 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+from 700: 1968 leaves, 3568 peaks, left 526, minimum 0.0015016696 corner 3.1002556e-05
+k=477
+2732 tail boxes, minimum lower margin 3.7113167e-05
+from 6: 190 leaves, 476 peaks, left 398, minimum 1 corner 0.1385426
+from 10: 341 leaves, 794 peaks, left 542, minimum 1 corner 0.076198832
+from 20: 716 leaves, 1598 peaks, left 542, minimum 1 corner 0.021163899
+from 50: 1492 leaves, 2758 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 110: 1569 leaves, 2906 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 150: 1620 leaves, 3005 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 200: 1684 leaves, 3121 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 300: 1741 leaves, 3231 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 500: 1767 leaves, 3285 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+from 700: 1897 leaves, 3417 peaks, left 542, minimum 0.0011803928 corner 3.8532389e-05
+k=503
+2526 tail boxes, minimum lower margin 1.5571288e-05
+from 6: 187 leaves, 468 peaks, left 444, minimum 1 corner 0.18152593
+from 10: 321 leaves, 750 peaks, left 615, minimum 1 corner 0.096534619
+from 20: 639 leaves, 1440 peaks, left 615, minimum 1 corner 0.024076207
+from 50: 1416 leaves, 2625 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 110: 1502 leaves, 2784 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 150: 1559 leaves, 2895 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 200: 1631 leaves, 3029 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 300: 1694 leaves, 3146 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 500: 1722 leaves, 3204 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+from 700: 1852 leaves, 3336 peaks, left 615, minimum 0.0038989148 corner 4.0472938e-05
+k=535
+2342 tail boxes, minimum lower margin 6.9940986e-06
+from 6: 186 leaves, 464 peaks, left 506, minimum 1 corner 0.23563683
+from 10: 305 leaves, 716 peaks, left 681, minimum 0.35273123 corner 0.11476601
+from 20: 595 leaves, 1346 peaks, left 681, minimum 0.35273123 corner 0.027422046
+from 50: 1359 leaves, 2539 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 110: 1465 leaves, 2729 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 150: 1536 leaves, 2859 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 200: 1617 leaves, 3002 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 300: 1688 leaves, 3133 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 500: 1717 leaves, 3193 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+from 700: 1858 leaves, 3343 peaks, left 681, minimum 0.011797982 corner 3.2061587e-05
+k=550
+2314 tail boxes, minimum lower margin 2.7233689e-05
+from 6: 186 leaves, 464 peaks, left 444, minimum 1 corner 0.26140727
+from 10: 302 leaves, 710 peaks, left 642, minimum 1 corner 0.12362731
+from 20: 571 leaves, 1288 peaks, left 642, minimum 0.27207625 corner 0.028897456
+from 50: 1333 leaves, 2494 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 110: 1450 leaves, 2700 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 150: 1530 leaves, 2856 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 200: 1632 leaves, 3039 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 300: 1708 leaves, 3174 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 500: 1737 leaves, 3234 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+from 700: 1884 leaves, 3392 peaks, left 642, minimum 0.0015581426 corner 2.6124605e-05
+PASS: localization and continuation through d=552.

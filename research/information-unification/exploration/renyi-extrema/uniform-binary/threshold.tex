@@ -1,0 +1,643 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\logit}{\operatorname{logit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\newcommand{\at}{\operatorname{atanh}}
+\newcommand{\calD}{\mathcal D}
+\title{The critical upper order is eight thirds\\[2pt]
+\large Sharp likelihood moments of binary-input channels at fixed capacity}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The binary symmetric channel maximizes the likelihood moment of
+order $\alpha$ at every Shannon capacity exactly in the range
+$0<\alpha\le8/3$, among positive orders. Above the threshold, binary
+channels with only two outputs already beat it at arbitrarily small
+positive capacities. The binary erasure channel still minimizes the
+moment through order three when arbitrary finite output alphabets
+are allowed. A companion proof sharpens the lower threshold to
+$4.717895\ldots$. For a uniform maximizing prior the upper
+threshold becomes four. We give an analytic lower proof, an analytic
+counterexample family, and a computer-assisted proof confined
+to one scalar inequality in three real variables for the upper
+bound. The capacity-achieving input can be asymmetric.
+\end{abstract}
+
+\section{Results}
+
+Let $W$ have two inputs and any finite number of outputs. Choose an
+input law $P$ attaining its Shannon capacity $C$ in nats. Write
+$Q=PW$ and let $R=W(j\mid i)/Q(j)$ under the product law $P\otimes Q$
+on used outputs, so $\E R=1$ and $\E R\log R=C$. Put $L=\log 2$
+and choose $0\le x\le1$ by
+\[
+ c(x)=\frac{(1+x)\log(1+x)+(1-x)\log(1-x)}2=C.
+\]
+
+\begin{theorem}\label{t}
+For every $0<\alpha\le 8/3$,
+\begin{equation}\label{bounds}
+ 1+(2^{\alpha-1}-1)C/L
+ \ \le\ \E R^\alpha\ \le\
+ \frac{(1-x)^\alpha+(1+x)^\alpha}2.
+\end{equation}
+The left inequality holds through $\alpha=3$. For $0<C<L$ and
+$\alpha\ne1$, the lower equality is precisely the binary erasure
+channel (BEC) of erasure probability $1-C/L$. The upper equality
+is precisely the binary symmetric channel (BSC) of crossover
+probability $(1-x)/2$. In each characterization allow permutations,
+unused outputs and splitting an output into several copies with
+the same posterior. For every fixed $\alpha>8/3$ the right inequality
+fails at all sufficiently small positive capacities even with just
+two outputs.
+\end{theorem}
+
+The upper and lower bounds apply to a moment at a Shannon-optimal
+prior. For R\'enyi divergence from the joint law to the product
+of its marginals, take logarithms and divide by $\alpha-1$,
+reversing the bounds for $\alpha<1$. We do not optimize the output
+reference measure. The companion note \cite{binary} gives a shorter
+proof without numerical checks through order two, including a
+variance bound. Earlier work \cite{extremes} gives dispersion and
+other extremes in the symmetric class. We allow all binary-input
+channels at their maximizing input. The companion \cite{erasure}
+shows that the exact endpoint for the lower bound is $1+t_*$,
+where $t_*>2$ solves $2^{t_*}-1=(\log 2)t_*(1+t_*)$. Section 7
+gives a separate analytic result for a larger class of functions.
+
+\paragraph{Posterior form.}
+We take $0<C<L$, since independence and perfect transmission give
+the endpoints. Relabel so $P(1)=p\le1/2$ and let $q=1-p$.
+Write $Z$ for the posterior probability of input $1$ under $Q$ and
+$\ph(r)=r\log r-r+1$. The row divergences equal $C$ by stationarity
+in the input probability. Hence
+\begin{equation}\label{post}
+ \E_Q Z=p,\quad
+ \E_Q\ph(Z/p)=\E_Q\ph((1-Z)/q)=C,\qquad
+ 1/e<p\le1/2 .
+\end{equation}
+For completeness, the last strict inequality follows since
+$G(z)=\ph(z/p)-\ph((1-z)/q)$ has $G(p)=G'(p)=0$ and $G''$ has
+the sign of $q-z$. If $p\le1/e$, convexity up to $q$ and concavity
+from $q$ to $1$, with $G(1)=(-1-\log p)/p\ge0$, imply $G>0$
+except at $p$ and possibly $1$. The mean and $\E_Q G=0$ would
+force independence. In particular $0\le R<e$.
+
+\section{Why the upper threshold cannot increase}
+
+Fix $t=\alpha-1>5/3$. For small positive $a$ take $H=1+a$ and
+$B=1-b$ with $0<b<1$ chosen by $\ph(H)=\ph(B)=\tau$. Put
+$p_*=b/(a+b)$. Taylor expansion gives
+$b=a-a^2/3+O(a^3)$, for instance by inverting
+$\sqrt{2\ph(1-b)}=b+b^2/6+O(b^3)$.
+
+Take a two-output channel with probabilities $uH,uB$ of the first
+output in the two rows. Write $uM$ for its output probability at
+the maximizing prior. Then $B\le M\le H$. Equality of row costs,
+expanded as $u\downarrow0$ with $a$ fixed, gives
+\[
+ 0=H\log(H/M)-H-B\log(B/M)+B+O(u)
+   =-(H-B)\log M+O(u).
+\]
+Thus $M=1+O(u)$, the high-row prior is $p_*+O(u)$, and
+$C=u\tau+O(u^2)$. Normalize the moment by
+\[
+ f_t(r)=\frac{r^{1+t}-(1+t)r+t}{t(1+t)} .
+\]
+On the common output both ratios differ from one by $O(u)$, hence
+\[
+ \E f_t(R)=u\,\E_* f_t(1+D)+O(u^2),
+\]
+where $D$ takes $a,-b$ with probabilities $p_*,1-p_*$. Now
+$\E_*D^3=ab(a-b)=a^4/3+O(a^5)$ and
+$\E_*D^4=a^4+O(a^5)$. Consequently
+\begin{align*}
+ \E_* f_t(1+D)-\tau
+ &=\frac t6\E_*D^3+\frac{t(t-3)}{24}\E_*D^4+O(a^5)\\
+ &=\frac{t(3t-5)}{72}a^4+O(a^5)>0
+\end{align*}
+for small enough $a$. The BSC has $\E f_t(R)=C+O(C^2)$.
+Fixing such an $a$ and then taking $u$ small proves a strict
+improvement. Continuity of capacity in $u$, starting at zero,
+gives all sufficiently small positive capacities.
+
+\section{One upper bound implies an entire family}
+
+Let $T=5/3$. We shall prove
+\begin{equation}\label{crit}
+ \E f_T(R)\le\frac{f_T(1+x)+f_T(1-x)}2
+\end{equation}
+with strict inequality except for the BSC up to the allowed changes.
+Here is the consequence for general functions $f$ continuous on
+$[0,e]$ and twice continuously differentiable in the interior.
+If $k(r)=r f''(r)$ is a nondecreasing concave function of $r^T$,
+then
+\[
+ \E f(R)\le [f(1+x)+f(1-x)]/2 .
+\]
+The same strictness holds when $k$ is strictly increasing.
+
+Indeed, let $R_*$ put equal masses on $1\pm x$ and let
+$H(v)=\E(R-v)_+-\E(R_*-v)_+$. By equal means it is nonnegative
+outside $[1-x,1+x]$, and inside that interval it is convex.
+Taylor integration from one gives
+\[
+ \int_0^e H(v)\frac{dv}v=0,\qquad
+ \int_0^e v^T H(v)\frac{dv}v\le0,\qquad
+ \E f(R)-\E f(R_*)=\int_0^e k(v)H(v)\frac{dv}v ,
+\]
+using $\ph$ and \eqref{crit}. Near zero $f''$ has constant weak
+sign and continuity of $f$ ensures integrability of the remainder.
+Unless $H\equiv0$, its negative set is a single nonempty interval.
+Choose $A+Bv^T$ matching $k$ at both ends of this interval.
+Concavity in $v^T$ gives $k\ge A+Bv^T$ inside and the reverse
+outside, with $B\ge0$. This proves the assertion and $B>0$ in
+the strict case. If $H\equiv0$, \eqref{crit} is an equality.
+For $f(r)=r^\alpha$, $k(r)=\alpha(\alpha-1)r^{\alpha-1}$ has these
+properties for $0<\alpha\le1+T$, with the trivial exception to
+strictness at one.
+
+\section{A tilted tangent at the critical order}
+
+For the rest of the upper proof use $t=T=5/3$. Parametrize the
+input and one posterior by
+\[
+ m=1-2p,\quad s=2z-1,\quad y=s+m,\qquad
+ r_+=\frac{1+s}{1-m},\qquad r_-=\frac{1-s}{1+m}.
+\]
+Define
+\begin{align*}
+ C_m(s)&=p\ph(r_+)+q\ph(r_-),&
+ G_m(s)&=\ph(r_+)-\ph(r_-),\\
+ F_m(s)&=p f_t(r_+)+q f_t(r_-),&
+ f(s)&=F_0(s).
+\end{align*}
+Thus $C_0(s)=c(s)$. For $0\le x\le1$ let
+\begin{align*}
+ \beta(x)&=\frac{f'(x)}{c'(x)}
+   =\frac{(1+x)^t-(1-x)^t}{2t\,\at x},\\
+ h(x)&=\frac1x\left[
+   \frac{(1+x)^{t+1}-(1-x)^{t+1}}{2(t+1)}-tG_0(x)
+ \right].
+\end{align*}
+Use $\beta(0)=h(0)=1$, $\beta(1)=0$, and extend $h$ evenly.
+
+\begin{lemma}[Scalar inequality]\label{scalar}
+For $0\le m\le17/64$, $-1\le s\le1$, $0\le x\le1$,
+\begin{equation}\label{D}
+\begin{split}
+ \calD={}& f(x)-F_m(s)+\beta(x)[C_m(s)-c(x)]\\
+ &+ t m G_m(s)+[h(x)-\beta(x)]m(s+m)\ \ge0 .
+\end{split}
+\end{equation}
+For $x>0$ equality requires $m=0$ and $s^2=x^2$.
+\end{lemma}
+
+The prior bound gives $0\le m<1-2/e<17/64$. Take expectations
+in \eqref{D} under $Q$. The last two terms vanish by \eqref{post}.
+The $\beta$ term vanishes by $c(x)=C$. This proves \eqref{crit}.
+For equality the prior is uniform and the two posterior values
+$(1\pm x)/2$ have equal masses by their mean, giving exactly the
+claimed BSC.
+
+The two added terms are chosen to use both constraints in
+\eqref{post}. Indeed at $m=0$ the difference is the symmetric
+tangent gap and its first derivative in $m$ is $s[h(x)-h(s)]$,
+zero at both symmetric contacts. Near the origin the leading
+term is a square
+\[
+ \frac5{54}\left[x^2-y(y-6m)\right]^2.
+\]
+It vanishes in many additional directions. We treat that
+degeneracy by an exact power-series certificate. Away from the
+origin a second calculation handles the two contacts, including
+their approach to the endpoints. Sections 5 and 6 give the proof
+of Lemma~\ref{scalar}.
+
+\section{Proof near zero by homogeneous polynomials}
+
+Here $R_0=4/15$ and $\max(m,|y|,x)\le R_0$. Write $X=x^2$,
+$Y=y(y-6m)$, $Z_0=X-Y$, and use
+\[
+ b_i=\frac1{2i+1},\quad a_i=\binom t{2i+1}/t,\quad
+ c_j=\frac1{2j(2j-1)},\quad f_j=\binom{t+1}{2j}/[t(t+1)] .
+\]
+Then $B=\at(x)/x=\sum b_iX^i$, $\beta B=\sum a_iX^i$,
+$c(x)=\sum_{j\ge1} c_jX^j$, $f(x)=\sum_{j\ge1} f_jX^j$ and
+\[
+ h(x)=1+\sum_{j\ge1}h_jX^j,\qquad
+ h_j=\binom{t+1}{2j+1}/(t+1)+2t/[2j(2j+1)] .
+\]
+These expansions, and those in $y/(1\mp m)$ for the row functions,
+converge absolutely in this box. Let $P_n$ be the homogeneous part
+of degree $2n$ of $B\calD$, counting $X$ with weight two.
+There are only even total degrees and $P_0=P_1=0$.
+
+\paragraph{Rational coefficients.}
+To form $P_n$, for each $1\le j\le n$ put $i=n-j$ and add
+\[
+ (b_i f_j-a_i c_j)X^n+
+ \begin{cases}
+ (b_i-a_i)myX^{n-1},&j=1,\\
+ b_i h_{j-1}myX^{n-1},&j>1 .
+ \end{cases}
+\]
+Also add the following terms over $2\le l\le2j$, with
+$u_l=(-1)^l/[l(l-1)]$, $v_l=\binom{t+1}l/[t(t+1)]$.
+\[
+ X^i y^l m^{2j-l}
+ \left[(a_i u_l-b_i v_l)\binom{2j-2}{l-2}
+       +2b_i t u_l\binom{2j-2}{l-1}\right].
+\]
+These follow by expanding $r_\pm=1\pm y/(1\mp m)$.
+For example the two weighted rows supply the exponent $1-l$
+of $1\mp m$, while the unweighted difference $G_m$ supplies
+exponent $-l$ and one outside factor $m$.
+
+\paragraph{Resolving the zero directions.}
+Expand each monomial $X^i$ about $Y$ to first order with the
+remaining polynomial written as a multiple of $Z_0^2$. The
+remaining quotient is $\sum_{u=0}^{i-2}(i-1-u)X^uY^{i-2-u}$.
+Thus
+\[
+ P_n=A_n Z_0^2+B_n(my)Z_0+C_n(my)^2,\quad
+ B_n=\partial_XP_n(Y)/(my),\quad C_n=P_n(Y)/(my)^2 .
+\]
+The quotients are polynomials, with values on the axes given
+by continuation. For divisibility by $y$ and $y^2$, respectively,
+use $Y$ divisible by $y$ and the coefficient formulas with $n\ge2$.
+For divisibility by $m$ and $m^2$, at $m=0$ the tangent gap and
+its $X$ derivative vanish at $X=y^2$. Its first $m$ derivative
+there is zero also when $y$ is held fixed, because the $s$ derivative
+vanishes at the same contacts. These are power-series identities,
+hence apply in each degree. Directly
+$A_2=5/54,\ B_2=C_2=0$. The next coefficient includes
+\[
+ C_3=\frac{20}3m^2-\frac{64}{27}my+\frac8{27}y^2 .
+\]
+
+\paragraph{Bounding all higher terms.}
+Use coefficient absolute sums, denoted by $\|\cdot\|$.
+For each fixed $X^i$ the sum of absolute coefficients in $P_n$
+is at most $10\cdot4^{n-i}$. For $i<n$ this follows by summing
+the two binomial rows above, with $|a_i|,|b_i|,|h_j|\le1$ and
+$|u_l|,|v_l|\le1/2$. These bounds follow from the binomial
+recurrence. For $i=n$ use $\sum c_j=L$ and $\sum|f_j|\le1$ since
+$f_1=1/2$ and all later $f_j$ are negative. As $\|Y\|=7$,
+geometric summation gives
+\[
+ \|C_n\|\le24\cdot7^n,\qquad
+ \|B_n\|\le24\cdot7^n(n/7),\qquad
+ \|A_n\|\le24\cdot7^n(n/7)^2 .
+\]
+For the last bound use the quotient formula and
+$\sum_{u=0}^{i-2}(i-1-u)7^{i-2-u}\le i^2 7^{i-2}$ for $i\ge2$.
+
+Put $\rho=\max(m,|y|)$ and $A=\sum A_n$, $B_*=\sum B_n$,
+$C_*=\sum C_n$. For $n\ge28$ the tails in $C_*/\rho^2$,
+$B_*/\rho^2$, $A/R_0^2$ have absolute values at most
+$.0005,.003,.009$, respectively. Indeed $B_n,C_n$ are independent
+of $X$ and have degree $2n-4$. Since $7 R_0^2<1/2$, the three
+series are bounded by
+\[
+ 24\cdot7^3\sum_{n\ge28} 2^{3-n}(n/7)^j,\qquad j=0,1,2.
+\]
+Use continuous homogeneous estimates when $\rho=0$.
+
+\paragraph{Finite part.}
+The rational script \texttt{local.py} constructs the coefficients
+above through $n=27$. It bounds $A$ below by retaining its constant
+and the worst signs on the box for all higher monomials, including
+the negative tail allowance. This gives $A>.06$. For the other two
+series normalize $(m,y)$ by $\rho>0$. On the four faces
+$(1,\pm u),(u,\pm1)$ divide $0\le u\le1$ into 64 equal intervals.
+Bound each power of $u$ at the two ends of the interval. Use
+$\rho^{2n-6}\in[0,R_0^{2n-6}]$ for $n>3$ and the exact factor one
+for $n=3$. Including the tails, if $l\le B_*/\rho^2\le u'$ and
+$v\le C_*/\rho^2$ are the resulting enclosures, every interval gives
+\[
+ 4(.06)v-R_0^2\max(|l|,|u'|)^2>.009.
+\]
+This proves positive definiteness of the two-variable quadratic
+form in $Z_0$ and $my$. At $\rho=0$ only the $A$ term is needed.
+Thus $B\calD\ge0$, with equality requiring $Z_0=my=0$. For $x>0$
+this forces $m=0$ and $s^2=x^2$.
+
+\section{Completion of the scalar proof on the full box}
+
+The remaining certificate \texttt{outer.cpp} subdivides
+$0\le m\le17/64,\ 0\le a=|s|\le1,\ 0\le x\le1$ separately
+for $s=\epsilon a$, $\epsilon=\pm1$. The preceding box is used
+as a stopping test. For $m=0$ the assertion follows analytically
+from the strict symmetric tangent inequality below. For $m>0$
+we will prove strict positivity outside the preceding box.
+
+\subsection{Separation of the symmetric contacts}
+
+Set $J=f(x)-f(a)+\beta(x)[c(a)-c(x)]$. Expanding in $m$ with
+an exact remainder yields
+\begin{equation}\label{U}
+ \calD=J+m s[h(x)-h(a)]+m^2 U,
+\end{equation}
+where
+\begin{align*}
+ \ell(m)&=-\log(1-m^2)/(2m^2)-1,&
+ n(m)&=(\at m-m)/m^2,\\
+ d(v)&=\frac{-\log(1-v)/v-1}{1-v},&
+ q_0(v)&=\frac{(1-v)^{-t}-1-tv}{2t(t+1)v^2}.
+\end{align*}
+\begin{align*}
+ U={}&h(x)+\beta(x)[\ell(m)+s n(m)]\nonumber\\
+ &+\sum_{\eta=\pm1}\Bigg[
+ t\frac{(1+\eta s)\log(1+\eta s)}{1-\eta m}
+ +t(1+\eta s)d(\eta m)\\
+ &\hspace{39mm}-(1+\eta s)^{1+t}q_0(\eta m)\Bigg].
+\end{align*}
+Indeed $C_m=c(s)+s\at m-\log(1-m^2)/2$,
+and expanding each $(1\mp m)^{-t}$ in $F_m$ to first order
+gives the $q_0$ terms. For $G_m$ subtract $G_0$ before dividing
+by $m$. Use continuous limits throughout.
+
+Write $\widetilde w(u)=w(\sqrt u)$ for $w=c,f,h$.
+The series of Section 5 show that $\widetilde c'$ is positive and
+increasing, $\widetilde f'$ is positive and decreasing (positivity
+also follows by differentiation), and $\widetilde h$ has positive
+coefficients. In particular $\beta(x)=\widetilde f'(x^2)/
+\widetilde c'(x^2)$ is decreasing, and $f$ is a strictly concave
+function of $c$. Hence $J\ge0$ with equality only at $a=x$.
+On disjoint intervals for $a,x$, the smallest $J$ occurs at the
+nearest endpoints, by differentiating the tangent gap in each
+argument.
+
+\subsection{Bounding the remainder}
+
+The functions $\ell,n$ and their first derivatives are increasing
+for $0\le m\le17/64$ by their series. Also $\ell+n<0$ there
+by $-\log(1-m^2)\le m^2/(1-m^2)$ and
+$n\le m/[3(1-m^2)]$. Thus $U$ increases with $x$ and we may use the
+lower endpoint of $x$ throughout its evaluation. Both $q_0$ and its
+derivative increase on $[-.27,.27]$ by
+\[
+ q_0(v)=\tfrac12\int_0^1(1-u)(1-uv)^{-t-2}\,du .
+\]
+For $d$ put $\delta(v)=-\log(1-v)/v=\int_0^1(1-uv)^{-1}du$.
+We have $\delta''>0$, $\delta'\ge1/(2(1.27)^2)$ and
+$\delta-1\ge-.27/2$. Consequently
+$d'=(\delta'+d)/(1-v)>0$ and $d''=(\delta''+2d')/(1-v)>0$.
+
+The program bounds $U$ by interval substitution using endpoints
+of these monotone functions. For $w\log w$ include its minimum
+$-1/e$ if the interval can meet $1/e$ (the program enlarges the
+test to $[.36,.37]$ and uses $-.37$). When the $a$ interval omits
+one, the code also uses $U$ at the midpoint in $a,m$ plus interval
+bounds on the two first derivatives times the respective deviations.
+The better of the two lower bounds is denoted by $u_0$.
+
+\subsection{The numerical tests}
+
+After the local test and direct interval evaluation of \eqref{U},
+the checker has the following two ways to finish a box.
+
+\paragraph{Near one.}
+When $a,x\ge255/256$, put $v=\at a$ and
+$N=[(1+a)^t-(1-a)^t]/(2t)$. Then $v>3.1$, $N>.9$,
+$N'\le1$ by concavity of $r^{2/3}$, and
+\[
+ -\frac{\beta'(a)}{c'(a)}
+ =\frac{N\cosh^2 v-N'v}{v^3}
+ \ge \frac{.9e^{2v}}{4v^3}-\frac1{v^2}>\frac{13}4 .
+\]
+For the last inequality use monotonicity on $v\ge3.1$ and
+$e^{6.2}>480$. Thus $J\ge(13/8)[c(a)-c(x)]^2$.
+Also $h_j/c_j\le2t$ by
+$2j(2j-1)\binom t{2j}\le4t$, true at $j=1$ and decreasing
+on the left by the binomial recurrence. Hence
+$|h(x)-h(a)|\le2t|c(x)-c(a)|$. The checker accepts if
+$4(13/8)u_0>(2t)^2$. The endpoint cases follow by continuity.
+
+\paragraph{Secants and quadratics.}
+For a smooth function $w$ set
+\[
+ [w]_{r,v}=\frac{w(r)-w(v)}{r-v},\qquad
+ [w]_{r,v,v}=\frac{w(r)-w(v)-w'(v)(r-v)}{(r-v)^2}.
+\]
+Use continuous diagonal values. For $\widetilde h$ the first
+divided difference is positive and increasing in each coordinate.
+For $b\ge0$, the second divided difference of
+$b\widetilde c-\widetilde f$ is positive and increasing in
+each coordinate, including $b$, by Taylor integration of its
+increasing second derivative. With $a_\pm,x_\pm$ the endpoints
+of a box, take
+\[
+ j_0=[\beta(x_+)\widetilde c-\widetilde f]_{a_-^2,x_-^2,x_-^2},
+ \qquad h_0=[\widetilde h]_{a_+^2,x_+^2}.
+\]
+The checker uses a downward bound on $j_0$ and an upward bound on
+$h_0$, skipping this test if $a_+=x_+=1$. Half the second
+derivative at the smaller argument, or at zero, is also a valid
+lower bound on $j_0$. Then $J\ge j_0(x^2-a^2)^2$.
+Putting $v=\epsilon(x^2-a^2)/m$, we have
+\[
+ \calD/m^2\ge j_0v^2-a_+h_0(-v)_++u_0 .
+\]
+The test succeeds if $4j_0 u_0>(a_+ h_0)^2$. Otherwise it suffices
+to check the quadratic on the indicated interval for $v$.
+On a positive interval use its left endpoint. On the negative
+side use either a lower bound for $-v$ to the right of the
+vertex or an upper bound to its left, checking positivity at
+that bound. In the latter test positivity implies $u_0>0$,
+also sufficient for any nonnegative $v$ in the same box.
+
+\paragraph{Reproduction.}
+Run \texttt{sh replay.sh} in the source directory. Use
+\texttt{sh replay.sh --mpfr} for directed MPFR operations
+throughout. Python 3, C++17, pkg-config, MPFR and GMP suffice.
+The default binary64 implementation uses the two adjacent numbers
+around each rounded basic operation, with gradual underflow,
+round-to-nearest and contraction disabled. Both versions use MPFR
+for logs and cube roots. The closed boxes meet at shared dyadic
+splits. A failed bound leads to subdivision or an error, never
+acceptance. The two successful runs used 4,648,950 and 4,647,160
+tests respectively, both with maximum depth 35. This completes
+the computer-assisted proof of Lemma~\ref{scalar}.
+
+\section{An analytic erasure bound through order three}
+
+Suppose $k(r)=r f''(r)$ is nondecreasing and concave as a function
+of $r^2$, with the continuity assumptions of Section 3.
+We prove the BEC minimizes $\E f(R)$, with the same equality
+condition for nonconstant $k$. This covers $f(r)=r^\alpha$ for
+every $0<\alpha\le3$ other than the affine case.
+
+It suffices to prove the assertion for the family with
+$k(r)=\min(r^2,v^2)$, $0<v\le e$. Indeed, represent the concave
+function of $r^2$, after subtraction of its value at one, as
+\[
+ k(r)-k(1)=\int_{(0,e]}[\min(r^2,v^2)-\min(1,v^2)]\,\nu(dv).
+\]
+Here the measure on $v^2$ is the decrease of the right derivative,
+with its residual slope placed at $e^2$. This formula follows by
+integration of the decreasing right derivative. Integrate again
+twice from $1$ after dividing by $r$. The integrands have one
+sign on each side of one, so Tonelli's theorem and continuity
+at zero justify this operation, including singular derivatives.
+Affine functions and $\ph$ have fixed expectations by the
+constraints. Strict inequality for every member of this family
+therefore suffices whenever $\nu$ is nonzero.
+
+Use the representative vanishing at zero given by
+\[
+ f(r)=\begin{cases}
+ r^3/6,&r\le v,\\
+ v^2 r\log(r/v)-v^2 r/2+2v^3/3,& r\ge v.
+ \end{cases}
+\]
+Put
+\[
+ b=\frac{f(2)/2-f(1)}L,\qquad
+ A=\frac{f(1)-f(2)+f'(2)}{1-L},\qquad
+ c_0=A/b,\qquad w=1/2+c_0(p-1/2).
+\]
+We need
+\begin{align}
+ 0<b<1,\quad 1\le c_0\le \frac{5L}{3(1-L)},\quad
+ 0<w<1,\quad
+ \max\{bw/p,b(1-w)/q\}<v^2. \label{con}
+\end{align}
+For $v\le1$ one has $A=v^2,\ b=v^2-v^3/(3L)$. For $v\ge2$,
+$A=5/[6(1-L)]$ and $b=1/(2L)$. On $[1,2)$, writing $u=\log(2/v)$,
+\[
+ (1-L)A'=2v(2-v-u),\qquad L b'=2v(u-1+v/2).
+\]
+Both are positive. Their ratio $A'/b'$ increases since
+$u/(2-v)$ is the decreasing average of $1/r$ on $[v,2]$.
+Its initial value is $L/(L-1/2)>c_0(1)$.
+Thus $c_0$ increases up to $2$ by weighted averaging.
+The displayed upper bound on $c_0$ gives $w\in(0,1)$ since
+$[5L/(3(1-L))](1-2/e)<1$ (use $L<.6932$ and $e<2.719$).
+For $v\le1$ the final two strict inequalities in \eqref{con}
+follow from $bw=Ap+(b-A)/2$, and the analogous identity with
+$q$. For $v\ge1$, $b/v^2$ is nonincreasing because $f''(r)/v^2$
+is nonincreasing in $v$ and $Lb$ is a midpoint convexity gap.
+Therefore $b/v^2\le1-1/(3L)<.52$. Both $w/p$ and $(1-w)/q$
+are at most $1+(c_0-1)/4<1.7$, since $p,q<2/3$ and
+$(r-1/2)/r<1/4$ on $(0,2/3)$. This proves \eqref{con}.
+
+At a posterior $z$ let
+\[
+ D(z)=p f(z/p)+q f((1-z)/q)-f(1)
+      -b[w\ph(z/p)+(1-w)\ph((1-z)/q)] .
+\]
+Then $D(p)=D'(p)=0$. Write
+$J(p)=pD(1)=p^2 f(1/p)-p f(1)-b[p-w(1+\log p)]$.
+By construction $J(1/2)=J'(1/2)=0$ and
+\[
+ p J''(p)=
+ \begin{cases}
+ 4pv^3/3-v^2,&pv\le1,\\
+ 1/(3p^2),&pv\ge1
+ \end{cases}
+ + A+\frac{A-b}{2p}>0 .
+\]
+For $v\le1$ use $A=v^2$. For $v\ge1$ use $A\ge1$ and
+$4pv^3/3-v^2\ge-1/(12p^2)>-1$ on the prior range.
+Hence $D(1)\ge0$ with equality only at $p=1/2$.
+The same reasoning applies to $D(0)$ by replacing $p$ with $q$.
+
+It remains to show that $z(1-z)D''(z)>0$ on a single interval
+containing $p$. This expression equals
+\[
+ (1-z)\min\{(z/p)^2,v^2\}
+  +z\min\{((1-z)/q)^2,v^2\}
+  -b[w(1-z)/p+(1-w)z/q].
+\]
+It is positive at $p$ by \eqref{con} and
+$w q/p+(1-w)p/q\le1$. Expand the minima into four alternatives.
+The doubly capped expression is positive everywhere. Without
+either cap the expression is a cubic or lower, negative at both
+ends, so its positive set is a single interval. If only the
+second term is capped, division by $1-z$ gives the increasing
+function
+\[
+ (z/p)^2-bw/p+\frac{z}{1-z}\left[v^2-b(1-w)/q\right].
+\]
+The remaining single cap follows by reflection. The intersection
+of the positive intervals is the required interval.
+
+Thus $D$ is strictly convex around $p$ and concave on the remaining
+tails. Its endpoint values give $D\ge0$, with strict positivity in
+the interior except at $p$. Taking expectations proves the lower
+inequality, and equality requires $p=1/2$ and $Z$ supported on
+$\{0,1/2,1\}$. The mean and capacity give the BEC probabilities.
+This completes Theorem~\ref{t}.
+
+
+\section{Why a uniform prior has a different upper cutoff}
+
+\begin{proposition}
+If the uniform input law attains capacity and is the law used for
+the moment, the right side of \eqref{bounds} holds at every capacity
+exactly for the positive orders $\alpha\le4$. The same equality
+description holds for $\alpha\ne1$.
+\end{proposition}
+
+\begin{proof}
+Put $u=|2Z-1|$, $a=1+u$, $b=1-u$, $q=\alpha-1$ and
+$F(u)=(a^\alpha+b^\alpha)/2$. Then $C=\E_Q c(u)$ and
+$\E R^\alpha=\E_Q F(u)$. For $0<u<1$,
+\[
+ \frac{d}{du}\frac{F''(u)}{c''(u)}
+ =\frac{\alpha q}{2}\big[qab(a^{q-2}-b^{q-2})-(a^q-b^q)\big].
+\]
+This is negative by signs if $-1<q\le2$ and $q\ne0$. For
+$2<q\le3$, let $v=\tfrac12\log(a/b)$. After canceling positive
+factors the required inequality is
+$q\sinh((q-2)v)<\sinh(qv)$. It follows from $q-2\le1$ and strict
+increase of $\sinh z/z$ on the positive axis. Since $F'(0)=c'(0)=0$,
+the quotient $F'/c'$ is a strictly decreasing weighted average of
+$F''/c''$. Thus $F\circ c^{-1}$ is strictly concave. Jensen gives
+the stated upper bound, with $u$ constant at equality. The mean of
+$Z$ forces the two symmetric posteriors to have equal weights for
+$C>0$. The endpoint chord also yields the lower bound through order
+four for this prior.
+
+For $q>3$ the displayed derivative is positive near zero, since
+$q\sinh((q-2)v)-\sinh(qv)=q(q-3)v+O_q(v^3)$.
+Choose between a BSC of capacity zero and a BSC of capacity $2C$
+by an independent fair coin and include the coin in the output.
+The uniform input maximizes both components, so the capacity is
+$C$. Strict convexity near zero makes this channel beat the BSC
+of capacity $C$ for every sufficiently small $C>0$.
+\end{proof}
+
+Consequently the obstruction at $8/3$ needs unequal input
+probabilities. The lower threshold, by contrast, stays the same
+when one restricts to uniform maximizing priors, since the
+counterexamples beyond the threshold in \cite{erasure} already
+have such a prior.
+
+\begin{thebibliography}{9}
+\bibitem{erasure} \emph{The sharp lower cutoff for the binary
+erasure channel}, companion proof in this package, \texttt{erasure.pdf}.
+\bibitem{binary} \emph{Erasure and symmetric extremizers for arbitrary
+binary-input channels at fixed capacity}, companion proof,
+\texttt{binary.pdf}.
+\bibitem{extremes} A. Guill\'en i F\`abregas, I. Land and A. Martinez,
+\href{https://arxiv.org/abs/1212.1098}{Extremes of error exponents},
+IEEE Transactions on Information Theory 59 (2013), 2201--2207.
+\end{thebibliography}
+\end{document}
+

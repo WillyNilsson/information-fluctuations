@@ -1,0 +1,54 @@
+nice: setpriority: Operation not permitted
+PASS 3.02592741925 < w_0 < 3.02592741927, 0.50577015394 < C_0 < 0.50577015396
+PASS 5.2911495662 < limiting r < 5.2911495663
+PASS infinite strip direct 94 centered 0 determinant 0
+PASS diagonal direct 0 centered 64135 determinant 0
+PASS diagonal direct 0 centered 1370 determinant 0
+PASS diagonal direct 0 centered 210 determinant 0
+PASS diagonal direct 0 centered 55 determinant 0
+PASS diagonal direct 0 centered 28 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 8 determinant 0
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 6 determinant 0
+PASS diagonal direct 0 centered 12 determinant 0
+PASS diagonal direct 0 centered 31 determinant 22
+PASS diagonal direct 0 centered 4 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 0 centered 2 determinant 0
+PASS diagonal direct 1 centered 1 determinant 0
+PASS diagonal direct 0 centered 1 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS diagonal direct 1 centered 0 determinant 0
+PASS separated direct 0 centered 12018 determinant 0
+PASS separated direct 0 centered 3268 determinant 0
+PASS separated direct 0 centered 1008 determinant 0
+PASS separated direct 0 centered 3215 determinant 1802
+PASS separated direct 0 centered 1081 determinant 515
+PASS separated direct 0 centered 496 determinant 987
+PASS separated direct 2 centered 227 determinant 144
+PASS separated direct 9 centered 62 determinant 159
+PASS separated direct 8 centered 16 determinant 113
+PASS separated direct 10 centered 2 determinant 86
+PASS separated direct 10 centered 1 determinant 55
+PASS separated direct 8 centered 0 determinant 39
+PASS separated direct 7 centered 0 determinant 32
+PASS separated direct 7 centered 0 determinant 28

@@ -1,0 +1,3 @@
+PASS 52 exact scalar checks for all real t >= 32
+contact: w_* < .46, .34 w_* < a/t < .166, a > 5, 1 < B/a < 1.56, t h_* < 2.23
+squared bound: D^2 <= 4(.155t) H Q

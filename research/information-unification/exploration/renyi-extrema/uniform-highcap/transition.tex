@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{The full capacity curve for a sufficiently large input alphabet\\[3pt]
+\large Uniformity forced by the posterior error of small input masses}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the input of a finite channel attain its Shannon capacity.
+For every sufficiently large input bound $d$, allowing arbitrarily
+many outputs, we find the exact largest chi-square information at every prescribed
+capacity. The upper branch is the symmetric channel. It joins the
+line achievable by independent erasure at
+$(1-2/d)\log(d-1)$ nats. The upper branch has length asymptotic to
+$2\log(d)/d$. The proof first obtains an unweighted posterior
+support and uses it to force nearly uniform input masses in any
+potential counterexample. An entropy tilt then gives a strict
+quadratic deficit for unequal priors. The high-capacity part is
+analytic and independent of the global linear bound.
+\end{abstract}
+
+\section{Statement}
+
+Use natural logarithms. For a finite channel with capacity $C$,
+capacity-achieving prior $p$ and output law $q$, put
+$M=1+\chi^2(P_{XY}\Vert p\otimes q)$.
+For $d\ge3$ define
+\[
+  l_*=\frac{1}{d(d-1)},\qquad C_*=(1-2/d)\log(d-1),\qquad
+  B_d=\frac{d-1-1/(d-1)}{\log(d-1)}.
+\]
+Write $h(t)=-t\log t$, $h(0)=0$, and $b(t)=t(1-t)$.
+For $C_*\le C\le\log d$ use the unique $0\le l\le l_*$ with
+\[
+ v=1-(d-1)l,\qquad
+ \delta=h(v)+(d-1)h(l)=\log d-C,\qquad
+ M_s=d[v^2+(d-1)l^2].
+\]
+The parametrization follows from $\delta'=(d-1)\log(v/l)>0$.
+Put $\lambda=2(v-l)/\log(v/l)$ for $l>0$, and $\lambda=0$ at zero.
+
+\begin{theorem}\label{high}
+Fix $0<\tau<1/2$. For all sufficiently large $d$ depending only
+on $\tau$, every such channel with at most $d$ inputs and any
+finite output size satisfies, throughout $C_*\le C\le\log d$,
+\begin{equation}\label{goal}
+             M_s-M\ \ge\ \tau\lambda\sum_{i=1}^d(dp_i-1)^2.
+\end{equation}
+Pad absent inputs by zero prior. Equality in the sharp bound
+$M\le M_s$ requires the uniform prior and the symmetric channel
+with diagonal $v$ and off-diagonal $l$, up to relabeling and
+splitting outputs into copies of identical posterior. The same
+sharp value holds with just an output bound $d$, where additional
+inputs may be copies of the symmetric rows.
+\end{theorem}
+
+\begin{corollary}\label{full}
+For all sufficiently large $d$ the optimum under an input bound
+$d$ alone is
+\[
+ \sup M =
+ \begin{cases}
+    1+B_d C & 0\le C\le C_*,\\
+    M_s & C_*\le C\le \log d.
+ \end{cases}
+\]
+The same formula holds with an additional output budget of at least
+$d+1$. The upper branch already needs only $d$ outputs.
+\end{corollary}
+
+\begin{proof}
+The first range is the large-input linear bound of
+\cite{dimension,cone}, valid in particular for $d\ge424$.
+Use the symmetric channel at $l=l_*$ and keep its output with
+independent probability $C/C_*$, otherwise reporting an erasure.
+Each row divergence and the chi-square information are multiplied
+by this probability. The endpoints agree since
+$M_s(l_*)=1+B_d C_*$. On the upper branch $dM_s/dC=d\lambda$,
+and $d\lambda(l_*)=B_d$. Theorem~\ref{high} completes the result.
+\end{proof}
+
+The interval length is
+$\log d-C_*=\log(d/(d-1))+2\log(d-1)/d$.
+The threshold in dimension in Theorem~\ref{high} is existential.
+No assumption of a uniform input is made in its proof.
+
+\section{Two kinds of error}
+
+Write $u_i=P(X=i\mid Y)$ for the random posterior. Put
+\[
+ x_i=dp_i,\quad a_i=x_i-1,\quad S=\sum a_i^2,\quad
+ D=d-M,\quad D_*=d-M_s=d(d-1)l(2-dl).
+\]
+For an active row write $\E_i$ for conditional expectation given
+$X=i$, and put $D_i=\E_i(1-u_i)$. For an absent row put $D_i=1$.
+Then
+\begin{equation}\label{error}
+ D=\sum_i D_i,\qquad
+ d\,\E\sum_i b(u_i)=\sum_i x_i D_i.
+\end{equation}
+Indeed $M=\sum_{i:p_i>0}\E_i u_i$. Equality of the active row
+divergences to $C$ gives, on each such row,
+\begin{equation}\label{identity}
+ \E_i[-\log u_i]=\delta-\log x_i,\qquad
+ \E h(u_i)=p_i(\delta-\log x_i).
+\end{equation}
+For completeness, at a maximizing prior the derivative of
+$I(p',W)=\sum_i p'_i D(W_i\Vert q)-D(p'W\Vert q)$ on any mass
+transfer between active rows is zero. The last divergence has zero
+derivative there, proving equality of the row divergences.
+Substituting $u_i=p_i W_{iY}/q_Y$ proves \eqref{identity}.
+
+The first useful bound is $x_i\le1+P$, $P=e^\delta-1$.
+The second quantifies the price of an unusually small prior mass.
+For an active row with $x_i<1$ put $w=-\log x_i$. Then $D_i>0$ and
+\begin{equation}\label{row}
+   \delta+w\le D_i(1+\log d+w-\log D_i).
+\end{equation}
+In fact $u_i>0$ almost surely under $\E_i$ and
+$\E_i(1/u_i)\le 1/p_i$. Bound the part
+$\E_i[u_i\log(1/u_i)]$ by $D_i$ using $h(u_i)\le1-u_i$.
+Jensen's inequality for the logarithm with weights
+$(1-u_i)/D_i$ bounds the rest by $D_i\log(1/(p_iD_i))$.
+The right side of \eqref{row} increases in $D_i\in(0,1]$.
+
+Assume $l>0$ throughout the proof. At $l=0$ the capacity equality
+itself forces perfect recovery with a uniform prior. Use
+\[
+ t=\log d,\qquad L=\log(1/l),\qquad
+ \theta=dl+\lambda\log v,\qquad m=-vl,\qquad
+ g(r)=b(r)-\lambda h(r)-\theta r.
+\]
+As in \cite{endpoint}, direct substitution gives
+\begin{equation}\label{g}
+       g(v)=g(l)=m,\quad g'(v)=g'(l)=\lambda-v-l,\quad
+       D_*/d=dm+\lambda\delta+\theta.
+\end{equation}
+All order estimates below are uniform in the indicated intervals
+as $d\to\infty$. For $0<l\le l_*$,
+\[
+ \delta\le (d-1)l(L+1)=O(t/d),\quad P=O(t/d),\quad
+ \lambda\sim2/L,\quad dl=o(\lambda),\quad |\theta|=O(dl).
+\]
+Here $L\ge\log(d(d-1))$ and $Le^{-L}$ is decreasing.
+We have $\theta+dm=dl(1-v)+\lambda\log v\le0$.
+Moreover $\lambda$ increases with $l$ throughout this interval.
+Indeed the sign of its derivative is that of
+$(v-l)/(vl)-d\log(v/l)>0$ by $dlL=o(1)$.
+Thus
+\[
+             \lambda\le\lambda(l_*)=
+             \frac{d-2}{(d-1)\log(d-1)}<\frac1t .
+\]
+The last comparison follows from
+$(d-2)\log(1+1/(d-1))<\log(d-1)$ for large $d$.
+At the uniform posterior we have
+\begin{equation}\label{unif}
+                      g(1/d)\ge m ,
+\end{equation}
+with equality only at $l=l_*$. To see this,
+$d[g(1/d)-m]=1-1/d-D_*/d-\lambda(\log d-\delta)$
+vanishes at $l_*$ and has derivative $-\lambda'(l)C<0$.
+
+\section{A posterior support and its weighted perturbation}
+
+For $s>0$ write $J(r,s)=r\log(r/s)-r+s$, continuously at zero.
+We use two elementary inequalities
+\begin{align}
+ (r-s)^2&\le2\max(r,s)J(r,s),\label{KL}\\
+ J(r,s)+z(r-s)&\ge-\tfrac12 s z^2 e^{|z|}.\label{tilt}
+\end{align}
+The first integrates the lower curvature of $r\log r$. The second
+follows by minimizing at $r=se^{-z}$.
+
+\begin{lemma}\label{support}
+For all sufficiently large $d$, every posterior $u$ satisfies
+\[
+                       \sum_i g(u_i)\ge dm .
+\]
+Equality requires a permutation of $(v,l,\ldots,l)$ or, only
+when $l=l_*$, the uniform posterior.
+
+Suppose in addition $\max_i|a_i|=o(\lambda)$ and $D=O(1)$.
+For a posterior law as above,
+\begin{equation}\label{weighted}
+   \E\sum_i (1-a_i)g(u_i)
+       \ge dm-o(\lambda/d)S .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\beta_i=1-a_i$. Then $\sum\beta_i=d$.
+For the pointwise assertion set all perturbations in the following
+estimates to zero, independently of any prior or law. Only the
+averaged perturbed assertion uses the bounds on $a_i,D$.
+
+\paragraph{Near a vertex.}
+Suppose $\epsilon=1-\max_i u_i\le\lambda/12$. Place $v$ at a
+maximal index $j$ and $l$ elsewhere, giving a vector $r$.
+Write $\Delta_i=u_i-r_i$ and $J_i=J(u_i,r_i)$.
+The identity
+\[
+ g(u_i)-g(r_i)=g'(r_i)\Delta_i+\lambda J_i-\Delta_i^2
+\]
+is exact. By \eqref{KL},
+$\sum_{i\ne j}\Delta_i^2\le(\lambda/6)\sum_{i\ne j}J_i$
+since $l=o(\lambda)$. Cauchy and $\sum_i\Delta_i=0$ give
+\[
+ \Delta_j^2\le 2\left(\epsilon+(d-1)l\right)\sum_{i\ne j}J_i .
+\]
+Since $\beta_i=1+o(1)$, we may retain at least
+$(\lambda/2)\sum_{i\ne j}J_i$ after the quadratic losses. Thus
+\[
+ \sum_i\beta_i g(u_i)-dm
+ \ge \sum_{i\ne j}\left(\frac{\lambda}{2}J_i+
+                (\lambda-v-l)(a_j-a_i)\Delta_i\right)
+ \ge -O(l/\lambda)(S+d a_j^2).
+\]
+Here \eqref{tilt} applies with $z=o(1)$. The probability of this
+case with specified $j$ is at most $p_j/(1-\lambda/12)=O(1/d)$.
+Hence the expected loss is $O(l/\lambda)S=o(\lambda/d)S$,
+using $dlL^2=o(1)$. With no perturbations equality requires
+$J_i=0$ on all the small coordinates and thus $u=r$.
+
+\paragraph{Remaining posteriors when $l<d^{-3}$.}
+Then $\lambda\le(2+o(1))/(3t)$. For $\epsilon\ge\lambda/12$,
+$\sum b(u_i)\ge\epsilon$ and
+$\sum h(u_i)\le\epsilon[1+t+\log(1/\epsilon)]$ by concavity
+on all but a largest entry. Consequently
+\[
+ \sum g(u_i)-dm\ge
+ \epsilon[1-\lambda(1+t+\log(12/\lambda))]\ge\epsilon/4 .
+\]
+The perturbation has size at most
+$\max|a_i|\sum|g(u_i)|=o(\lambda)$ since
+$\sum|g(u_i)|\le 1+\lambda t+|\theta|=O(1)$.
+Strict positivity remains.
+
+\paragraph{Diffuse posteriors when $d^{-3}\le l\le l_*$.}
+In this range $\lambda\asymp1/t$. Suppose
+$\max_i u_i\le\lambda/12$. Use the tangent at $1/d$, which
+also lies below $\lambda/12$ for all large $d$.
+As before \eqref{KL} leaves at least $\lambda/2$ times the
+entropy remainder. We have $g'(1/d)=O(1)$, so by
+\eqref{unif} and \eqref{tilt},
+\[
+ \sum\beta_i g(u_i)-dm\ \ge\
+ \sum_i\left[\frac\lambda2 J(u_i,1/d)
+          -g'(1/d)a_i(u_i-1/d)\right]
+ \ \ge -O(1/(\lambda d))S .
+\]
+Without perturbation, equality requires the uniform posterior
+and $l=l_*$. The probability of this case is $O(1/d)$, since
+$\sum b(u_i)\ge1-\lambda/12$ and by \eqref{error} its expectation
+is at most $(1+P)D/d$. Its expected loss is therefore
+$O(1/(\lambda d^2))S=o(\lambda/d)S$.
+
+\paragraph{Intermediate posteriors when $d^{-3}\le l\le l_*$.}
+Write $y=\max_i u_i\ge\lambda/12$ and
+$\epsilon=1-y\ge\lambda/12$. If $y\ge3/4$, use
+$\sum b(u_i)\ge2y\epsilon$ and the earlier entropy bound.
+This gives $\sum g(u_i)-dm\ge\epsilon/4$ for large $d$.
+Otherwise let $J$ be the set of coordinates at least $\lambda^3$
+and $z$ their total mass. Then $z\ge y\ge\lambda/12$. We have
+\[
+ \sum b(u_i)\ge z/4+(1-z)-\lambda^3,\qquad
+ \sum h(u_i)\le 3z\log(1/\lambda)+(1-z)t+z .
+\]
+Indeed on $J$ each $1-u_i\ge1/4$. On the complement use the
+entropy of equal entries of total mass $1-z$ and
+$h(1-z)\le z$. Since $\lambda t\le1$,
+\[
+ \sum g(u_i)-dm\ge
+ z[1/4-\lambda(1+3\log(1/\lambda))]-\lambda^3\ge z/8 .
+\]
+Both gaps are at least a constant times $\lambda$. The perturbation
+is again $o(\lambda)$ uniformly, so these inequalities remain strict.
+\end{proof}
+
+\section{Small masses cannot compete}
+
+We next prove that the weighted perturbation required by
+Lemma~\ref{support} is small in every possible counterexample.
+In particular, we cannot assume that $d$ rows are active at the
+start. The capacity $C_*$ is less than $\log(d-1)$.
+
+\begin{lemma}\label{almost}
+Suppose $d\to\infty$, $0<l\le l_*$, and
+\begin{equation}\label{contender}
+                         D\le D_*+\tau\lambda S .
+\end{equation}
+Then $D=O(1)$ and $\max_i|a_i|=o(\lambda)$.
+\end{lemma}
+
+\begin{proof}
+The total positive and negative deviations agree and are at most
+$dP=O(t)$. Therefore $S\le(1+P)dP=O(t)$ and \eqref{contender}
+gives $D=O(1)$. For $l<d^{-3}$, we directly have
+$dP=O(d^2 lL)=o(\lambda)$, because $L\ge3t$ and
+$d^2 e^{-L}L^2=o(1)$ uniformly there.
+
+In the rest of the proof $d^{-3}\le l\le l_*$, so
+$\lambda\asymp 1/t$. Apply the unweighted part of
+Lemma~\ref{support} and use \eqref{error}--\eqref{identity}
+with $\ph(x)=x\log x-x+1$ continuous at zero. This gives
+\[
+         \sum_i x_i D_i\ge D_*-\lambda\sum_i\ph(x_i).
+\]
+Subtract from \eqref{contender}, using
+$\sum_{x_i>1}(x_i-1)D_i\le PD$ and
+$\sum_{x_i>1}[\ph(x_i)+\tau a_i^2]\le (1/2+\tau)dP^2$.
+It follows that
+\begin{equation}\label{budget}
+ \sum_{x_i<1}\left[
+     (1-x_i)D_i/\lambda-\ph(x_i)-\tau(1-x_i)^2\right]
+ \le O(t^2/d).
+\end{equation}
+
+Choose fixed constants $\sigma,\alpha$ such that
+\[
+             \tfrac12+\tau<\sigma<1,\qquad
+             0<\alpha<1/\sigma-1 .
+\]
+For $0<x_i<1$ put $w=-\log x_i$, $z=1-x_i$.
+Whenever $d^{-\alpha}\le w\le2$, \eqref{row} implies
+\[
+                        D_i\ge\sigma w/t .
+\]
+In fact at the proposed value the right side of \eqref{row} is
+at most
+\[
+ \sigma w\left[1+\alpha+\frac{3+\log(t/\sigma)}{t}\right]<w .
+\]
+For $w\ge2$ the same comparison at $2\sigma/t$ gives
+$D_i\ge2\sigma/t$, since the right side increases in $w$ with
+slope $2\sigma/t<1$ and the left side with slope one.
+
+Use
+\[
+       \ph(x_i)/z=1-\frac{w}{e^w-1}\le\min(w/2,1),
+\]
+where the first bound follows from $(w/2)\coth(w/2)\ge1$.
+As $\lambda\le1/t$ and $z\le\min(w,1)$, every summand
+of \eqref{budget} with $w\ge d^{-\alpha}$ is at least
+$(\sigma-1/2-\tau)z^2$. The same lower bound holds for
+$x_i=0$ since then $D_i=1$.
+For the remaining $0<w<d^{-\alpha}$ the summands are bounded
+below by $-(1/2+\tau)d^{-\alpha}z$, and their total $z$ is
+$O(t)$. Their sum of squares is itself $O(td^{-\alpha})$.
+Together with the positive deviations this yields
+\[
+           S=O(t^2/d+td^{-\alpha}),\qquad
+           \max_i|a_i|\le\sqrt S=o(1/t).
+\]
+This excludes absent rows and proves the lemma.
+\end{proof}
+
+\section{Recovering the full entropy penalty}
+
+\begin{proof}[Proof of Theorem~\ref{high}]
+Consider any sequence of contenders \eqref{contender} with
+$d\to\infty$. Lemma~\ref{almost} justifies \eqref{weighted},
+and all rows are active eventually. Since $1/x_i\ge1-a_i$,
+\eqref{error} gives
+\[
+ \frac Dd=\E\sum_i\frac{b(u_i)}{x_i}
+               \ge \E\sum_i(1-a_i)b(u_i).
+\]
+Write $\overline{z}=d^{-1}\sum_i z_i$. Insert \eqref{weighted}
+and evaluate the entropy and mean by \eqref{identity}.
+Subtracting \eqref{g} gives
+\begin{align*}
+ \frac{D-D_*}{d}
+ &\ge\lambda\overline{a-(1-a^2)\log(1+a)}
+       -(\lambda\delta+\theta+o(\lambda))\overline{a^2}\\
+ &\ge (1/2-o(1))\lambda\overline{a^2}.
+\end{align*}
+The last step uses $\max|a_i|\to0$, $\delta\to0$ and
+$\theta=o(\lambda)$. Since $\tau<1/2$, a sequence of contenders
+with $S>0$ is impossible. This proves \eqref{goal} with strict
+inequality for every nonuniform prior and all large $d$.
+
+For a uniform prior the unweighted support gives $D\ge D_*$.
+Equality forces only the symmetric posteriors, except that at
+$l=l_*$ it also allows the uniform posterior. The expected
+entropy must equal $\delta$ and every symmetric posterior
+already has that entropy, strictly less than $\log d$, so the
+uniform posterior has zero probability. Mean balance gives
+weight $1/d$ on each high position. Conversely the symmetric
+channel with uniform prior has identical row divergences to
+its output mixture, hence attains capacity and the claimed
+moment.
+
+For an output bound alone, vary the active input probabilities
+keeping the output mixture fixed. The objective is linear and
+the divergences are unchanged. Each vertex of this polytope
+has at most $d$ active rows, so satisfies the same upper bound.
+At equality each vertex used in a decomposition is symmetric
+and has uniform output. There is no room to split outputs.
+Every original active input must then be one of the $d$ symmetric
+rows, with total prior $1/d$ on each group of copies.
+\end{proof}
+
+\paragraph{Dependencies and scope.}
+The proof above the join uses elementary finite probability,
+calculus and asymptotic estimates. In particular it uses no
+numerical exclusion of priors or channels. Only the linear
+part of Corollary~\ref{full} uses the global bound of
+\cite{dimension,cone}. That corollary applies under an input
+bound alone. The linear part can require $d+1$ outputs and
+is not asserted for a square alphabet. Theorem~\ref{high}
+does apply to the square alphabet on its own interval.
+
+\begin{thebibliography}{9}
+\bibitem{endpoint} \emph{The optimal channel near full Shannon capacity},
+\file{uniform-highcap/highcap.tex}.
+\bibitem{dimension} \emph{A change of optimal channel at 425 symbols},
+\file{uniform/classification.tex}.
+\bibitem{cone} \emph{A sharp capacity bound when only one alphabet is small},
+\file{uniform/unrestricted.tex}.
+\end{thebibliography}
+\end{document}

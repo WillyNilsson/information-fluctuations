@@ -1,0 +1,4 @@
+PASS meeting 4.1812861047 < r < 4.1812861048, 11.0944213004 < t < 11.0944213010
+PASS meeting .6909620355750 < C < .6909620355756
+PASS series 32 order slabs, 32 total boxes
+PASS direct 4329 boxes

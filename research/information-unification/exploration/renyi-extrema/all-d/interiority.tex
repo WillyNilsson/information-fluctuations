@@ -1,0 +1,155 @@
+\section{Interior means and compatible saturated prices}\label{sec:interiority}
+
+Let $k\ge3$ and consider a maximizing saturated law with $k$ positive
+scales $a_j$, value $V=K_1(k+1)-2>0$, and all columns nonconstant.
+Write
+\[
+ u=\sum_j a_j,\qquad C_a(r)=\sum_j a_j\ph(r_j),\qquad
+ G_a(r)=\sum_j a_j h(r_j),\qquad h(r)=(r-1)^2-2\ph(r).
+\]
+Here $r\ge0$, $C_a(r)=1$ on every row, and $\E r=\mathbf1$.
+We may compare with arbitrary finite saturated laws. Indeed, keeping their
+rows and scales fixed, maximizing over weights under normalization and
+the $k$ means gives at least the same value on at most $k+1$ rows.
+Merge duplicate rows and write $p_\alpha>0$ for the supported masses.
+
+\paragraph{Interior mean.}
+Call a saturated row regular for this paragraph if some entry is
+positive and different from one. Such a row can be continued smoothly
+when the scales vary, by solving its cost equality in that entry.
+We prove that $\mathbf1$ is interior to the convex hull of finitely
+many such rows. For each $j$ the row with $j$th entry $H>1$ solving
+$a_j\ph(H)=1$ and all other entries one gives a positive displacement
+in that coordinate. It suffices to add a point of the convex hull
+strictly below one in every coordinate. If $u>1$, take $t\mathbf1$
+with $0<t<1$ and $u\ph(t)=1$.
+
+For $u\le1$ let $R_i>1$ solve
+$\ph(R_i)=1+(1-u)/a_i$. The axis rows $R_i e_i$ are saturated.
+Put $A=\sum_i1/R_i$. If $A>1$, the convex combination with weights
+$1/(A R_i)$ gives $\mathbf1/A$, as required. This includes $u=1$
+since $k\ge3$ and $R_i=e$. For $u<1$, strict convexity gives cost
+strictly below one on the simplex
+$\{r\ge0:\sum_i r_i/R_i\le1\}$ except at the axis vertices.
+Thus every saturated row has $\sum_i r_i/R_i\ge1$. Averaging gives
+$A\ge1$, with equality forcing the law to consist of the axis rows
+with masses $p_i=1/R_i$.
+
+This equality case cannot maximize. Keep its masses and on row $i$
+replace each off-diagonal zero by $\epsilon/(u-a_i)$. Decrease each
+diagonal entry by $O(\epsilon)$ to keep its column mean one.
+With $\delta=\epsilon\log(1/\epsilon)$, each row's cost at the old
+scales is $1-\delta+o(\delta)$, and its gain rises by
+$2\delta+o(\delta)$. Indeed at $v\downarrow0$ we have
+$\ph(v)=1+v\log v+O(v)$ and $h(v)=-1-2v\log v+O(v^2)$.
+The original matrix of costs before multiplication by the scales is
+\[
+ \bigl(\ph(r_{ij})\bigr)_{ij}
+ =\mathbf1\mathbf1^{\top}
+    +\operatorname{diag}\bigl((1-u)/a_i\bigr),
+\]
+which is invertible. The perturbed matrix still has bounded inverse
+for small $\epsilon$, so solving exactly for unit costs gives scales
+$(1+\delta)a+o(\delta)$, still positive. The gain rises by
+$(2+V)\delta+o(\delta)$, a contradiction.
+
+\paragraph{Preliminary prices.}
+The convex hull of the graph of $G_a$ on the compact saturated surface
+admits an affine upper support over the interior mean $\mathbf1$.
+Every supported row is a point of contact. Every price is positive.
+Indeed each nonconstant column has some supported ratio $r<1$.
+Replacing that one entry by the root $R>1$ of $\ph(R)=\ph(r)$
+preserves the cost and strictly raises $h$, so a nonpositive price
+would contradict contact. Once prices are positive, no supported
+entry equals one. Lowering a unit entry by $\epsilon$ improves the
+priced value by a positive linear term at cost $O(\epsilon^2)$.
+Pay this cost by moving a positive nonunit entry towards one, with
+loss $O(\epsilon^2)$. If no such entry exists, another entry must be
+zero, and increasing it slightly to pay that cost gives an additional
+strict gain since $h'(0+)=+\infty$.
+
+\paragraph{Compatible prices and cost multipliers.}
+We can choose prices $a_j\lambda_j$ with $\lambda_j>0$ and real
+multipliers $m_\alpha$ such that
+\begin{align}
+ G_a(r)-\sum_j a_j\lambda_j(r_j-1)&\le V
+     &&(C_a(r)=1,\ r\ge0),\label{int:support}\\
+ 2(r_{\alpha j}-1)-(2+m_\alpha)\log r_{\alpha j}&=\lambda_j
+     &&(r_{\alpha j}>0),\label{int:entry}\\
+ \sum_\alpha p_\alpha[h(r_{\alpha j})-m_\alpha\ph(r_{\alpha j})]&=0
+     &&(1\le j\le k).\label{int:scale}
+\end{align}
+Equality holds in \eqref{int:support} on the support. The only possible
+exception to the inequality is the isolated row $\mathbf0$ when
+$u=1$ and it is absent from the law. Each supported zero entry implies
+$m_\alpha\le-2$, and $\sum_\alpha p_\alpha m_\alpha=V$.
+
+To prove compatibility, append finitely many test rows of zero mass.
+Include the finite family spanning the interior mean just constructed.
+Each test row has a positive nonunit entry, so continue it smoothly
+with the scales as above. Its weight is constrained to be nonnegative.
+Vary the original entries, weights and scales as well. At each original
+zero entry use the variable $z=1-\ph(r)\ge0$ on the low branch.
+Its inverse is continuously differentiable up to $z=0$, with
+$dr/dz=-1/\log r\to0$. Also $dh/dz=2(r-1)\,dr/dz+2\to2$.
+These functions admit continuously differentiable extensions across
+zero, for example by continuing the inverse by zero for negative $z$
+and using $1-z$ for cost.
+
+The equality constraints are independent. In each original nonzero row
+one positive nonunit entry controls its cost. If the origin is supported,
+there is just one such row after merging duplicates, and the common
+scale direction controls its cost. Varying the test weights spans the
+means and normalization independently of the original costs.
+There is also a direction tangent to all equalities and strictly
+increasing every active nonnegative variable. Set $\dot z=1$ at every
+original zero and $\dot a=a$. At a supported origin the cost derivative
+is then $u-u=0$. Adjust one entry on each other original row to preserve
+its cost to first order. Any remaining derivative of the centered means
+can be canceled by strictly positive test weight derivatives. Indeed the
+centered test rows have zero in the interior of their convex hull,
+so their nonnegative cone is the whole space, and one may add a
+strictly positive combination giving zero. Restore total mass by
+changing the original weights proportionally, which does not affect
+the centered means.
+
+This verifies the Mangasarian--Fromovitz constraint qualification.
+Apply the multiplier rule, subtracting the centered means with prices
+$a_j\lambda_j$, normalization with multiplier $\eta$, and each original
+cost excess with multiplier $p_\alpha m_\alpha$ evaluated at the base
+point. For maximization the nonnegative variables enter the Lagrangian
+with nonnegative multipliers and a plus sign. Weight stationarity gives
+contact on the original rows and the upper bound on the test rows,
+with $\eta=V$ by averaging. Entry stationarity gives \eqref{int:entry}.
+At an original zero the derivative before the nonnegativity term is
+$p_\alpha a_j(2+m_\alpha)$, hence $m_\alpha\le-2$.
+Differentiation in the scales gives \eqref{int:scale}, since moving test
+entries have zero weight. Summation with weights $a_j$ gives
+$\sum_\alpha p_\alpha m_\alpha=V$.
+
+The spanning test inequalities bound the prices in a common compact
+box, since the convex hull of the centered tests contains a ball about
+zero. Equation \eqref{int:entry} then bounds the multipliers of nonzero
+rows, and their mean bounds the remaining multiplier if the origin
+is supported. All these conditions on prices and multipliers are closed
+at the fixed law. The finite intersection property gives a single choice
+satisfying the inequalities for all tests. A nonzero saturated row with
+entries only in $\{0,1\}$ is a limit of tests. Lower a unit entry slightly
+and increase a zero to offset its cost. This proves \eqref{int:support}
+with the stated convention at the origin. Switching a low ratio to its
+high cost mate still gives a tested nonzero row, so the compatible prices
+are strictly positive as well.
+
+\paragraph{Sign information.}
+Any positive entry below one forces $m_\alpha>-2$ by \eqref{int:entry}.
+There is at most one high entry on any supported row, since on $r>1$
+the priced gain in its cost $a_j\ph(r)$ has strictly positive second
+derivative $(2\ph(r)+\lambda_j)/(a_j r\log^3 r)$. Two such costs could
+vary oppositely. Thus $m_\alpha\le-2$ is possible only at the origin
+or a pure axis row. At a supported high entry $1<H\le e$, if switching
+to the low cost mate $L$ yields a tested row, the price satisfies
+$\lambda_j\le H+L-2$. Here $L<1/H$ since
+$\ph(H)-\ph(1/H)=2(w\cosh w-\sinh w)>0$ for $w=\log H>0$.
+Consequently $H-L>2\log H$, and \eqref{int:entry} yields $m_\alpha>0$.
+The switch can be unavailable only for $H=e$ on an axis when $u=1$
+and the origin is absent.

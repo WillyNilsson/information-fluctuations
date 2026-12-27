@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Two transitions in the maximum fourth likelihood moment\\[3pt]
+\large A flat departure from a channel with a zero entry}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a prescribed Shannon capacity, optimize the fourth likelihood
+moment of a binary-input channel over every finite output alphabet
+and every capacity-achieving prior. The optimizer starts as a
+Z-channel, becomes a strictly asymmetric channel with all entries
+positive, and finally becomes symmetric. At the second transition
+the value has a jump in its second derivative. At the first
+transition the value is infinitely differentiable, and its
+difference from the Z-channel value is smaller than every power
+of the distance to the transition. In particular it is not analytic
+there. A directed interval proof controls the full range of capacities.
+\end{abstract}
+
+\section{The optimum}
+
+Let $W$ have two inputs and an arbitrary finite output alphabet.
+Use a Shannon-capacity-achieving law $p$, the output law $q=pW$ and
+the likelihood ratio $R_{ij}=W_{ij}/q_j$ on used outputs. Under
+the product law $p\otimes q$ put $M_4=\E R^4$ and $C=\E R\log R$.
+Logs are natural. At each $0<C<\log2$ write
+\begin{equation}\label{cap}
+  y_0=1-e^{-C},\quad y_0\le y\le1/2,\qquad
+  D(u\Vert y)=D(v\Vert y)=C,\qquad 0\le v<y<u\le1 ,
+\end{equation}
+where $D$ is binary relative entropy. Each $y$ specifies unique
+roots $u,v$. These will be the first-column entries of a binary
+channel. Define
+\[
+  Y=y(1-y),\quad m=1-2y,\quad X=(u-y)/Y,\quad Z=(y-v)/Y,\quad
+  K=1-3Y .
+\]
+Set $a_0=X-Z$, $R_0=X^2-XZ+Z^2$ and
+\begin{equation}\label{value}
+             J_C(y)=1+YXZ[6+4m a_0+K R_0] .
+\end{equation}
+
+\begin{theorem}\label{main}
+There are two transition capacities with
+\[
+ .51404562607<C_0<.51404562609,\qquad
+ .65501369286<C_s<.65501369288 .
+\]
+The sharp upper value of $M_4$ is $J_C(y_C)$, where
+\[
+ y_C=\begin{cases}
+  y_0&0<C\le C_0,\\
+  \text{the unique critical point of }J_C\text{ in }(y_0,1/2)
+     &C_0<C<C_s,\\
+  1/2&C_s\le C<\log2 .
+ \end{cases}
+\]
+The unique optimizer up to relabeling and splitting outputs of the
+same posterior has rows $(u,1-u)$ and $(v,1-v)$ at $y=y_C$. The
+prior of the first row is $Z/(X+Z)$. The first branch has $v=0$.
+The middle branch has positive entries and unequal row error rates.
+On the final branch $u=1-v$, and the prior is uniform.
+\end{theorem}
+
+At capacity zero all moments are one. At $\log2$ the fourth
+moment is eight. In particular the first branch realizes the
+small-capacity coefficient $e^3-1$ of \cite{order}.
+
+\begin{theorem}\label{reg}
+The maximum is analytic on each open branch. At $C_s$ the bias
+$1/2-y_C$ vanishes from below as a positive constant times
+$\sqrt{C_s-C}$, and the gain over the symmetric value is
+asymptotic to a positive constant times $(C_s-C)^2$. The value
+is $C^1$ with unequal one-sided second derivatives there.
+
+At $C_0$ the optimal channel and the optimal value are $C^\infty$.
+For $C>C_0$ sufficiently close, the entry $v$ and the gain
+$J_C(y_C)-J_C(y_0)$ are strictly positive. Both vanish faster than
+every power of $C-C_0$. In particular neither is analytic at $C_0$.
+\end{theorem}
+
+\section{Reduction and derivative}
+
+By the fixed-prior theorem \cite[Theorem 1]{order}, two outputs
+suffice, and they determine the unique optimal posterior law for
+any fixed feasible prior. Ordering the outputs and then the rows
+gives exactly \eqref{cap} by the two active-row conditions. The
+converse follows from equality of row divergences at the displayed
+prior. To obtain \eqref{value}, $R-1$ under the product law is a
+product of independent variables, the first taking values $X,-Z$
+with mean zero and the second $1-y,-y$ with mean zero.
+This also covers the endpoint $v=0$. The analysis thus optimizes
+over all channels in the theorem.
+
+
+Set $\eta=\log(y/(1-y))$, $\xi=\log(u/(1-u))-\eta$ and
+$\rho=\eta-\log(v/(1-v))$. Define
+\[
+ b(s)=\tfrac12+1/(e^s-1)-1/s,\quad b(0)=0,\qquad
+ A=b(\rho),\quad B_0=b(\xi),\quad T_0=XB_0+ZA .
+\]
+In the interior at fixed capacity,
+$\partial_\eta u=(u-y)/\xi$ and $\partial_\eta v=(y-v)/\rho$
+by \eqref{cap}. Consequently
+\[
+  \partial_\eta\log X=-m/2-B_0,\qquad
+  \partial_\eta\log Z=-m/2+A,\qquad \partial_\eta Y=mY .
+\]
+Use $\partial_\eta a_0=-m a_0/2-T_0$ and $R_0=a_0^2+XZ$.
+Differentiating \eqref{value} now gives
+\begin{equation}\label{D}
+ \begin{split}
+ \partial_\eta J_C&=YXZ\,\mathcal D,\\
+ \mathcal D&=(A-B_0)[6+4m a_0+K(X^2+Z^2)]\\
+            &\hspace{10mm}{}-2a_0-mR_0-(4m+2K a_0)T_0 .
+ \end{split}
+\end{equation}
+
+We recall the coordinates from \cite{cubic} and the properties
+of the level sets needed here.
+\[
+ r=\log(u/v),\quad z=\log((1-v)/(1-u)),\qquad
+ a(s)=\frac{s}{e^s-1},\qquad g(s)=(1-e^{-s})e^{-a(s)}.
+\]
+Both functions extend analytically to zero, with $a(0)=1$,
+$g(0)=0$. Solving for $u,v$ and using equal divergence gives
+\begin{align}
+ u&=\frac{1-e^{-z}}{1-e^{-r-z}},\quad v=u e^{-r},\qquad
+ y=\frac{g(z)}{g(r)+g(z)},\quad
+ \mathcal E:=e^C=\frac{g(r)+g(z)}{g(r+z)}.\label{param}
+\end{align}
+For example the equal-divergence condition says that $\eta$ is
+the secant slope of $t\log t+(1-t)\log(1-t)$ on $[v,u]$.
+Substitution gives $\eta=\log(g(z)/g(r))$. In the first row
+divergence the remaining linear combination
+$u a(z)+(1-u)(a(r)-z)$ equals $a(r+z)$, proving \eqref{param}.
+The other quantities needed in \eqref{D} are
+\begin{align*}
+ \xi&=z+a(z)-a(r), &\rho&=r+a(r)-a(z),\\
+ X&=f(e^{a(z)}-e^{a(r)-z}),&
+ Z&=f(e^{a(r)}-e^{a(z)-r}),\qquad
+ f=\frac{g(r)+g(z)}{1-e^{-r-z}}.
+\end{align*}
+
+For positive $s$ put
+\[
+             T(s)=(\log g)'(s)=\frac{s}{2(\cosh s-1)}>0.
+\]
+We have $r\ge z$ since $y\le1/2$. For fixed $r$ the capacity
+increases strictly in $z$ on $(0,r]$. Indeed $g(s)/s$ decreases
+since $sT(s)<1$, while $sT(s)$ also decreases. Therefore
+\[
+ C_z=\frac{T(z)}{1+g(r)/g(z)}-T(r+z)>0.
+\]
+On a capacity level,
+\[
+ \frac{d\eta}{dr}=-\frac{T(r)T(z)-[T(r)+T(z)]T(r+z)}{C_z}<0
+\]
+since $1/T(s)=2(\cosh s-1)/s$ is strictly superadditive by its
+power series. Finally $C(r,r)$ increases from zero to $\log2$.
+Thus every interior capacity level starts on the diagonal, continues
+with increasing $r$ and strictly decreasing $y$, and ends as
+$r\to\infty$ at $y=1-e^{-C}$. The last assertion follows directly
+from \eqref{param} and $g(s)\to1$.
+
+\section{Signs and transitions}
+
+Use $w=(r+z)/2$, $h=(r-z)/2$ and $B=h^2$ near the diagonal.
+There $\mathcal F=\mathcal D/h$ and $\mathcal E$ are analytic
+functions of $w,B$ for $w>0$, by antisymmetry and symmetry
+respectively. At the opposite endpoint use $t=1/r$, so
+$t=0$ corresponds to $v=0$. The functions $\mathcal D,\mathcal E$
+are smooth in $t,z$ there for $z>0$. Indeed $e^{-1/t}$ and
+$t^{-1}e^{-1/t}$ extend smoothly by zero for $t\le0$, and one
+uses $1/\rho=t/[1+t(a(r)-a(z))]$. Thus at the endpoint
+\begin{equation}\label{edge}
+ \begin{split}
+ \mathcal E(0,z)&=1+g(z),\quad
+ \mathcal E_t(0,z)=0,\quad\mathcal E_z(0,z)=g'(z)>0,\\
+ \mathcal D_t(0,z)&=-[6+4m a_0+K(X^2+Z^2)]+(4m+2K a_0)Z .
+ \end{split}
+\end{equation}
+Only $A$ has a nonzero $t$ derivative in \eqref{D} at $t=0$.
+In these coordinates all $t$-derivative statements at zero
+refer to the smooth extension.
+
+\begin{lemma}\label{sign}
+The following signs hold.
+\begin{enumerate}
+\item $\mathcal F(w,0)$ has a unique positive root $w_s$ with
+$\mathcal F_w>0$ there. At this point
+$\mathcal F_B\mathcal E_w-\mathcal F_w\mathcal E_B>0$.
+\item At every zero of $\mathcal D$ for finite $r>z>0$,
+\[
+                 \mathcal D_r\mathcal E_z-
+                 \mathcal D_z\mathcal E_r>0 .
+\]
+\item $\mathcal D(0,z)$ in the endpoint coordinates has one positive
+zero $z_0$. There $\mathcal D_z>0$ and $\mathcal D_t<0$.
+\end{enumerate}
+In particular
+\[
+  5.06309771975<w_s<5.06309771978,\qquad
+  2.18115105242<z_0<2.18115105244 .
+\]
+The two capacities in Theorem~\ref{main} are
+\[
+  C_0=\log(1+g(z_0)),\qquad C_s=\log\frac{2g(w_s)}{g(2w_s)} .
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{reg} given Lemma~\ref{sign}]
+As $r$ increases at fixed capacity every zero of $\mathcal D$
+crosses from negative to positive by part 2 and $\mathcal E_z>0$.
+There can be at most one. Near the diagonal the sign is negative
+for $C<C_s$ and positive for $C>C_s$ by part 1. At $C=C_s$
+the derivative of $\mathcal F$ with respect to $B$ at fixed $C$
+is positive by the determinant and $\mathcal E_w>0$, so the sign
+just off the diagonal is positive here too.
+
+For large $r$ the sign is negative if $C<C_0$ and positive if
+$C>C_0$ by part 3. At $C=C_0$, the $t$ derivative of $\mathcal D$
+at fixed capacity is negative at zero by \eqref{edge} and part 3.
+Thus $\mathcal D<0$ for all sufficiently large finite $r$ there.
+Combining these signs, and recalling that $\eta$ decreases with
+$r$, gives precisely the three cases of Theorem~\ref{main}.
+
+On the asymmetric interior branch the determinant gives analytic
+dependence by the implicit function theorem. At $C_s$, write
+$\widehat F(C,B)$ for $\mathcal F$ expressed in terms of $C,B$.
+Both partials are positive at $(C_s,0)$ by part 1. Hence the
+optimal $B$ below $C_s$ is
+\[
+            \frac{\widehat F_C}{\widehat F_B}(C_s-C)+O((C_s-C)^2)
+\]
+with derivatives evaluated at that point. Also
+$\eta=-2T(w)h+O(h^3)$. Therefore $\partial_B J_C$ along the
+level is $-\widehat F(C,B)$ times a positive analytic factor that
+tends to $Y X Z T(w_s)$. Integration gives the positive quadratic
+gain and the asserted regularity at $C_s$.
+
+
+At $C_0$ solve $\mathcal E=e^C$ for $z$ in the smooth endpoint
+coordinates, and then $\mathcal D=0$ for $t=\tau(C)$. These
+solutions exist since $\mathcal E_z>0$ and the derivative of
+$\mathcal D$ at fixed $C$ in $t$ is strictly negative. In
+particular
+\[
+  \tau(C_0)=0,\qquad
+  \tau'(C_0)=-\frac{e^{C_0}\mathcal D_z}
+                        {\mathcal E_z\mathcal D_t}>0 .
+\]
+For positive $t=\tau(C)$ this gives the maximizing branch. For
+negative $t$ the smooth extensions of $e^{-1/t}$ and $t^{-1}e^{-1/t}$
+are identically zero, so the resulting $u,v,y$ describe exactly
+the maximizing Z-channel. The joint formulas are thus smooth at
+$C_0$. Analyticity on the open Z branch also follows from
+$g'(z)>0$. The departures from the Z-channel are smooth functions
+vanishing on a one-sided neighborhood and strictly positive on
+the other side for $v$ and for the gain. This proves Theorem~\ref{reg}.
+\end{proof}
+
+\section{The gain at the first transition}
+
+There is an exact leading term on the small scale missed by
+all Taylor coefficients. Put $D_Z(C)=\mathcal D(0,z)$ on
+$1+g(z)=e^C$ and $H_Z(C)=-\mathcal D_t(0,z)$ there. Let $X_Z(C)$
+denote $X$ on this same edge. These functions are analytic near
+$C_0$, with $D_Z(C_0)=0$, $D_Z'(C_0)>0$, $H_Z(C_0)>0$.
+
+
+\begin{corollary}\label{gain}
+As $C\downarrow C_0$ from above, writing $v_C$ for the
+smaller first-column entry at the optimum, we have
+\[
+ v_C\sim(e^C-1)\exp(-H_Z(C)/D_Z(C)),\qquad
+ J_C(y_C)-J_C(y_0)\sim X_Z(C) D_Z(C)\,v_C .
+\]
+\end{corollary}
+
+\begin{proof}
+At fixed capacity use $v$ as parameter and set
+$L=\log((e^C-1)/v)$. The row equation $D(v\Vert y)=C$ gives
+$y-y_0=O(vL)$ uniformly for $C$ near $C_0$ by the mean value
+theorem in $y$, since its derivative tends to $1/(1-y_0)$.
+The upper root $u$ is smooth in $y$ near these points. Thus
+$\rho=L+O(vL)$, $X=X_Z+O(vL)$ and
+$A=1/2-1/\rho+O(v)$. The expression for $\mathcal D$ is affine
+in $A$, with edge coefficient $H_Z$ by \eqref{edge}.
+Consequently
+\[
+        \partial_v J_C=X\rho\,\mathcal D
+                     = X_Z(D_Z L-H_Z)+O(vL^2).
+\]
+At $v=v_C$ the left side vanishes. We already know that
+$v_C=o((C-C_0)^k)$ for every $k$, and the same holds for
+$v_C L^2$ since $v^{1/2} L^2$ stays bounded. Thus
+$L=H_Z/D_Z+o(1)$ there. Integrating from zero to $v_C$ gives
+the stated gain since the integrated error is $O(v_C^2 L(v_C)^2)$.
+\end{proof}
+
+
+To state the constants explicitly set $h_0=C-C_0$ and use a
+star for evaluation at $C_0$. With
+\[
+  p_0=\frac{H_{Z,*}}{D'_{Z,*}},\quad
+  q_0=\frac{H'_{Z,*}}{D'_{Z,*}}
+              -\frac{H_{Z,*}D''_{Z,*}}{2(D'_{Z,*})^2},\quad
+  V=(e^{C_0}-1)e^{-q_0},\quad G=X_{Z,*}D'_{Z,*}V ,
+\]
+the expansion of $H_Z/D_Z$ gives
+\[
+ v_C\sim V e^{-p_0/h_0},\qquad
+ J_C(y_C)-J_C(y_0)\sim G h_0 e^{-p_0/h_0}.
+\]
+The checks in \file{edge.py} and the derivation in \file{edge.md}
+give $p_0\simeq .8805917342$, $V\simeq .8063584963$ and
+$G\simeq12.1098753008$. Keeping the constant term in the exponent
+is essential for both prefactors.
+
+\section{Proof of the signs in Lemma~\ref{sign}}
+
+\subsection{Two analytic regions}
+
+We use the elementary inequalities from the section on analytic
+regions in \cite{cubic}. They concern the coordinates alone,
+so they are independent of the moment. For $0<w\le1/4$ and
+$0<h\le w$ we have
+\[
+  0<A-B_0\le wh/18,\qquad
+  .28wh<a_0<1.1wh,\qquad X+Z\le2.2w .
+\]
+For the last upper bound, the sum formula there gives
+$X+Z\le 2\cdot2.05\cdot(w/2)\cdot1.01^3$.
+Using $0\le m\le1$ and $0<K\le1$ in \eqref{D} gives
+\[
+          \mathcal D/(wh)
+   \le \frac{6+(4.4+2.2^2)/16}{18}-.56<0 .
+\]
+This covers the small diagonal by continuity.
+
+For $r>z\ge9$ put $j=\min\{1,r-z\}$, $P=(z+1)e^{-z}j$. Then
+\[
+ A-B_0\ge .97(r-z)/(rz),\quad 0<a_0\le2.1P,\quad
+ 0<m\le .52P,\quad X+Z\le4.1.
+\]
+Use $R_0\le4.1^2$, $T_0\le 2.05$, $(r-z)/r\ge j/(1+z)$.
+We obtain
+\[
+ \mathcal D\ge j\left[\frac{5.82}{z(1+z)}-26(z+1)e^{-z}\right]>0,
+\]
+since $4.2+.52\cdot4.1^2+(4\cdot.52+4.2)2.05<26$
+and $z(1+z)^2e^{-z}$ decreases from below $.12$ at nine.
+This includes the large diagonal after division by $h$, and
+the endpoint $t=0$ by passage to the limit.
+
+
+\subsection{Finite verification}
+
+From the review directory run \file{sh uniform-fourth/replay.sh}.
+The code in \file{fourth.cpp} uses the directed primitives of
+\file{uniform-binary/directed.hpp}. The default sets
+\file{FULL\_MPFR} for all arithmetic. Each function is evaluated
+with both first partial derivatives by interval differentiation.
+A box can be accepted by a nonzero sign on the whole box, either
+directly or by the value at its center plus the derivative enclosures
+on the entire box times the coordinate displacements. Otherwise
+the determinant appropriate for this chart must have the strict
+sign specified below. Failed tests lead to bisection. An unresolved
+box makes the program fail.
+
+\paragraph{Finite separated arguments.}
+Use the chart $(r,z)$ on $0\le z\le9$, $z\le r\le14$,
+$r+z\ge1/2$, $r-z\ge1/4$. The initial boxes are the unit squares
+covering the region. As in \cite{cubic}, boxes strictly outside the
+two linear cutoffs may be skipped. For $0\le s\le5/8$ the removable
+singularity of $a(s)$ is handled by inverting
+$\sum_{j=0}^{20}s^j/(j+1)!$ with a nonnegative remainder bounded,
+along with its first derivative, by $2^{-62}$ via the geometric
+tail. The test for a box containing a possible root is part 2 of
+Lemma~\ref{sign}.
+
+\paragraph{Near the diagonal.}
+For $r-z\le1/4$, $z\le9$, $r+z\ge1/2$, use $1/4\le w\le9+1/8$,
+$0\le B\le1/64$. Work with pairs representing $e\pm h o$ exactly
+under the operations, using $h^2=B$. In exponentiation both
+$\cosh(ho)$ and $\sinh(ho)/(ho)$ are evaluated by power series
+in $B o^2$, through degree 12 when $|B o^2|\le1/2$. The tails
+and their derivatives in the argument are bounded by $2^{-76}$
+as in \cite{cubic}. Otherwise subdivide.
+
+
+Write $X,Z=U\pm hV$, $A,B_0=L\pm hN$ and $m=h\mu$. The exact
+formula used in the code is
+\begin{align*}
+ \mathcal F&=2N[6+8B\mu V+2K(U^2+B V^2)]-4V\\
+            &\qquad-\mu(U^2+3BV^2)-8(\mu+KV)(UL-BVN).
+\end{align*}
+Test $\mathcal F_B\mathcal E_w-\mathcal F_w\mathcal E_B>0$
+and, on boxes meeting $B=0$, also $\mathcal F_w>0$. At an
+off-diagonal zero the determinant in part 2 is $h^2$ times the
+tested one by the change of variables.
+
+\paragraph{The zero-entry end.}
+For $r\ge14$ and $0\le z\le9$ use $0\le t\le1/14$.
+The functions $E_k(t)=t^{-k}e^{-1/t}$ for $0\le k\le3$
+are increasing from zero on this interval. In particular evaluate
+at endpoints to enclose $E_0,E_1$, using $E_0'=E_2$,
+$E_1'=E_3-E_2$. With $a(r)=E_1/(1-E_0)$ the apparently singular
+quantities reduce to
+\[
+ a(r+z)=\frac{(E_1+zE_0)e^{-z}}{1-E_0e^{-z}},\qquad
+ A=\frac12+\frac{E_0e^{a(z)-a(r)}}{1-E_0e^{a(z)-a(r)}}
+                       -\frac{t}{1+t(a(r)-a(z))}.
+\]
+Test $\mathcal D_t\mathcal E_z-\mathcal D_z\mathcal E_t<0$
+and, for boxes touching $t=0$, also $\mathcal D_z>0$.
+This gives part 2 for $t>0$ and the strict derivative signs
+of part 3 at zero by \eqref{edge}.
+
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Domain & Direct sign & Midpoint sign & Determinant\\\midrule
+Near the diagonal &22&16,119&4\\
+Separated &80&5,666&1,137\\
+Zero-entry end &21&34&104\\
+\bottomrule
+\end{tabular}
+\end{center}
+The determinant signs force all diagonal and edge zeros to cross
+with positive derivative on their respective axes. The routine
+\file{critical} verifies opposite signs at the two pairs of rational
+endpoints and bounds the capacities there. Together with the two
+analytic regions this proves Lemma~\ref{sign}.
+
+\paragraph{Scope.}
+The interval certificate is part of the proof. Neither the contact
+reduction nor the interval verification has been formalized in
+this manuscript. These transitions are for the fourth product-law
+likelihood moment at a Shannon-optimal prior. Other objectives with
+optimized output references can behave differently.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{order} \emph{How many outputs maximize a binary likelihood
+moment?} Companion manuscript, \file{uniform-order/order.tex}.
+\bibitem{cubic} \emph{When does the symmetric binary channel cease
+to maximize the third moment?} Companion manuscript,
+\file{uniform-cubic/cubic.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{The exact analytic channel below the crossover\\[2pt]
+\large A local solution of bounded dimension for the global optimum}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the classical order-two moment at a Shannon-optimal prior we
+derive the exact structure of the optimizer at every sufficiently
+small positive capacity on the relaxed branch. The two large output
+probabilities are equal throughout that interval. One can recover
+the optimum by solving at most three stationary equations regardless
+of the number of symbols. The proof uses the limiting classification
+and an invertibility test on two matrices of order two. A change of
+coordinates handles common output probabilities whose ratio could
+initially be unbounded.
+\end{abstract}
+
+\section{Result and the three equations}
+
+Let $\ph(r)=r\log r-r+1,\ h(r)=(r-1)^2-2\ph(r)$ with natural
+logarithms and $\ph(0)=1$. For a channel with at most $d$ inputs and
+outputs, capacity $C$ in nats, capacity-achieving prior $p$ and
+$q=pW$, let $A_1(d,C)$ be the supremum of
+$\sum_{ij}p_iW_{ij}^2/q_j$, omitting unused outputs.
+Put $k=d-2$ with $1\le k\le422$.
+Assume the profile hypothesis of \texttt{curvature.pdf} at the given
+$k$. Explicitly, all maximizers of the limiting problem use $k$
+rare columns. Hence, by the relaxed classification in
+\texttt{uniform-small/relaxation.md}, the limiting optimizer is the
+symmetric witness there, with the slack row split into two equal
+masses carrying opposite quadratic coordinates. Use a star on the
+limiting values below.
+
+\begin{theorem}\label{main}
+There is $\varepsilon_k>0$ such that at every $0<C<\varepsilon_k$
+the maximizing channel and prior exist and are unique up to relabeling.
+They have the form below. All the displayed parameters
+$a,u,\ell,H,w,M$ are real analytic in $C$ at zero, with $u$ omitted
+when $k=1$. The optimum is real analytic in $C$ as well.
+\end{theorem}
+
+The channel has $k$ rare outputs with probabilities $Ca$ and two
+common outputs of probability $Q/2$ each, where $Q=1-kCa$.
+Put $t=\sqrt{2C/Q}$. The entries of the following table are likelihood
+ratios, so each column is to be multiplied by its output probability.
+The first line represents the $k$ different positions of the high.
+\[
+\begin{array}{c|c|cc|c}
+\text{inputs}&\text{rare ratios}&\multicolumn{2}{c|}{\text{common ratios}}
+ &\text{mass per input}\\\hline
+i=1,\ldots,k & (u,\ldots,H,\ldots,u)&R_H&R_H&M/k\\
++ &(\ell,\ldots,\ell)&R_\ell+tw&R_\ell-tw&(1-M)/2\\
+- &(\ell,\ldots,\ell)&R_\ell-tw&R_\ell+tw&(1-M)/2
+\end{array}
+\]
+Here
+\begin{align*}
+ z_H&=a[H-1+(k-1)(u-1)],& z_\ell&=ka(\ell-1),\\
+ R_j&=1-Cz_j/Q\quad(j=H,\ell),&
+ M&=\frac{k(1-\ell)}{H+(k-1)u-k\ell}.
+\end{align*}
+Given $(a,u,\ell)$ near the limiting parameters, solve the two scalar
+cost equations locally for $H$ and $w>0$:
+\begin{align*}
+ 1&=a[\ph(H)+(k-1)\ph(u)]+\frac QC\ph(R_H),\\
+ 1&=ka\ph(\ell)+\frac Q{2C}\left[\ph(R_\ell+tw)+\ph(R_\ell-tw)\right].
+\end{align*}
+The extensions at zero are analytic. The respective derivatives in
+$H,w$ at the limit are $a_*\log H_*>0$ and $2w_*>0$.
+Define
+\begin{align*}
+ V_H&=a[(H-1)^2+(k-1)(u-1)^2]+Cz_H^2/Q,\\
+ V_\ell&=ka(1-\ell)^2+Cz_\ell^2/Q+2w^2,\qquad
+ V=M V_H+(1-M)V_\ell .
+\end{align*}
+Then solve
+\[
+ \partial_a V=\partial_u V=\partial_\ell V=0 ,
+\]
+where the three symbols on the left mean the partial derivatives
+of $V$ in the three free parameters after solving for $H,w$.
+Omit the derivative in $u$ if $k=1$. The solution near the witness
+is unique, and $A_1(d,C)=1+C V$. In particular the expansion from
+\texttt{curvature.pdf} improves to
+\[
+ A_1(d,C)=1+E_kC-\Gamma_k C^2+O_k(C^3).
+\]
+The bound on capacity in this theorem is existential. The equations
+specify the branch while it is locally optimal and give the global
+value on some interval beginning at zero.
+
+\section{The even variables at zero capacity}
+
+For this section suppress stars and let $a,H,u,\ell$ denote the
+limiting values. The relaxed witness has high mass $p$ per high row,
+total $M=kp$, and slack mass $\rho=1-M$. Use its common multiplier
+$s=2+X$, price $\lambda$, and write
+\[
+ T=\ph(H)+(k-1)\ph(u)=1/a,\quad
+ Z=\log H,\quad v_0=-\log u,
+\]\[
+ D_H=\ph(H)-\ph(u),\quad Y=H-u,\quad \Delta=Y(H+u-s).
+\]
+For $k=1$ the quantity $u$ in derivative formulas is the hypothetical
+low root at $s$, so the same formulas apply.
+
+In the relaxed problem work on the manifold of $k$ binding high costs,
+one strictly slack low row, normalization and rare means. Local
+coordinates are the $k$ positive scales, the $k(k-1)$ off-diagonal
+lows in the high rows and the $k$ entries of the slack row. The high
+derivatives $a\log H$ are positive. After solving for the highs,
+the means and normalization uniquely determine the masses since the
+matrix of high rows minus the slack row is
+\[
+ (H-u) I+(u-\ell)\mathbf1\mathbf1^\top
+\]
+with positive eigenvalues. All masses stay positive. In particular
+the constraint derivatives are independent.
+
+\begin{lemma}\label{strict}
+The Hessian of the relaxed objective in these coordinates is
+negative definite at the witness.
+\end{lemma}
+
+\begin{proof}
+Use the gain $\sum_{ij}p_i a_j h(r_{ij})$, whose value at the
+witness is $b=E_k-2=MX$. Its Hessian is negative semidefinite by
+optimality. Suppose a tangent direction lies in its kernel. Then
+the first-order multiplier equations hold to first order in that
+direction, with suitable multiplier derivatives. Indeed, differentiating
+the constrained objective twice in local coordinates identifies its
+Hessian with the Lagrangian Hessian restricted to tangent vectors.
+The latter applied to a kernel direction annihilates the tangent
+space and is therefore a linear combination of constraint gradients.
+Those coefficients give the required multiplier derivatives.
+This argument needs no curve of stationary points.
+
+For clarity we record the system to be linearized. On each row use
+the weight times $s_i-2$ as cost multiplier, with $s_0=2$ on the
+slack row, and $a_j\lambda_j$ as mean multiplier. These are valid
+local multiplier coordinates by positivity. At each price $l$ use
+\[
+ 2(r-1)-t\log r=l,\qquad
+ W(l,t)=l+(2-t)(1-U)-(1-U)^2,\quad U=U(l,t)
+\]
+where $U$ is the subunit root. For a high at $(l,t)$ let $H(l,t)$
+be the high root and
+$\Delta(l,t)=(H-U)(H+U-t)$. This agrees at $(\lambda,s)$ with
+$\Delta$ above. The first equation is entry stationarity, with
+simple roots here. The following identities hold through first
+order:
+\begin{align}
+ P(l)&=\sum_{i=0}^k p_i W(l,s_i),&
+ P(\lambda_j)&=p_j\Delta(\lambda_j,s_j),&
+ P'(\lambda_j)&=p_j\Delta_l(\lambda_j,s_j),\label{pressure}\\
+ Q(t)&=t-2-b+\sum_{j=1}^k a_j W(\lambda_j,t),&
+ Q(s_i)&=a_i\Delta(\lambda_i,s_i),&
+ Q'(s_i)&=a_i\Delta_t(\lambda_i,s_i).\label{contact}
+\end{align}
+Here the last two equations of \eqref{contact} are for $1\le i\le k$.
+Also $Q(2)=0$ and $b=\sum_{i=1}^k p_i(s_i-2)$.
+To check the identities, evaluating the priced scalar expression
+$(r-1)^2-t\ph(r)-l(r-1)$ at the low root gives $W$, and replacing
+that low by the high subtracts $\Delta$. Scale stationarity and
+balance give \eqref{pressure}. Weight stationarity and the binding
+row costs give \eqref{contact}, since $W_t=-\ph(U)$ and
+$\Delta_t=\ph(H)-\ph(U)$. Summing the scale equations gives the
+last expression for $b$. Equivalently $b$ is the common priced
+gain on the rows, hence the objective value. Write a dot for the
+directional derivative. We have $\dot b=0$.
+
+Use overlines for arithmetic means over high indices, and a tilde
+for the zero-sum part of a vector. From $\dot b=0$ and $Q(2)=0$
+we get
+\[
+ \overline{\dot p}/p=-\overline{\dot s}/X,\qquad
+ \overline{\dot a}/a=-(1-\ell)\overline{\dot\lambda}/W(\lambda,2).
+\]
+In the value equations of \eqref{pressure} and \eqref{contact},
+the derivatives in the argument cancel since the argument derivatives
+agree. The remaining variations of the left sides are independent of
+the index at the symmetric witness. Subtracting their means gives
+\[
+ \widetilde{\dot p}/p=-(D_H/\Delta)\widetilde{\dot s},\qquad
+ \widetilde{\dot a}/a=-(Y/\Delta)\widetilde{\dot\lambda}.
+\]
+It remains to linearize the two derivative equations.
+Put
+\[
+ A=(2-s/H)^{-1},\qquad g=\frac{u}{s-2u},\qquad
+ j=\frac{\ell}{2-2\ell}.
+\]
+Implicit differentiation gives
+\[
+  \Delta_{ll}=A+g,\quad\Delta_{lt}=AZ-gv_0,\quad
+  \Delta_{tt}=AZ^2+gv_0^2,\quad
+  W_{ll}=g,\quad W_{lt}=-gv_0,\quad W_{tt}=gv_0^2
+\]
+at $(\lambda,s)$, with $W_{ll}(\lambda,2)=j$.
+Define
+\[
+ D_1=AZ^2-(k-1)gv_0^2,\qquad
+ D_2=A-(k-1)g-\rho j/p,\qquad L=AZ-gv_0.
+\]
+Differentiating $Q'$ and $P'$ and moving the high term to the
+positive side yields
+\begin{align*}
+ 0={}&D_1\dot s_i+L\dot\lambda_i+D_H\dot a_i/a
+       +\ph(u)\sum_j\dot a_j/a+gv_0\sum_j\dot\lambda_j,\\
+ 0={}&D_2\dot\lambda_i+L\dot s_i+Y\dot p_i/p
+       +(u-\ell)\sum_j\dot p_j/p+gv_0\sum_j\dot s_j .
+\end{align*}
+All sums here range over the high indices.
+
+Consequently the mean and zero-sum parts of $(\dot s,\dot\lambda)$
+are each annihilated by a matrix
+\[
+ \begin{pmatrix}D_1&B\\ B&D_2\end{pmatrix}
+ \quad\text{with}\quad
+ B_{\rm mean}=L+kgv_0-\frac{T(1-\ell)}{W(\lambda,2)},\qquad
+ B_{\rm diff}=L-\frac{D_H Y}{\Delta}
+\]
+respectively. The two mean off-diagonal entries agree because
+$W(\lambda,2)=pXT$ and $1-\ell=p[Y+k(u-\ell)]$ by the witness
+identities. The directed check below gives $D_1,D_2>0$ and strictly
+positive determinants for both choices in every case. Only the mean
+block is needed at $k=1$.
+
+It follows that $\dot s=\dot\lambda=0$ and then
+$\dot p=\dot a=0$. All ratio derivatives vanish by entry
+stationarity with simple roots. This proves the lemma.
+\end{proof}
+
+\section{An analytic chart containing all competitors near the limit}
+
+Return to variable $C$. Use the coordinates in \texttt{curvature.pdf}
+but allow either order of the common outputs. In particular set
+\[
+ Q=1-C\sum_j a_j,\quad \tau=2C/Q,\quad
+ v=\sqrt\tau\,\frac{1-2\theta}{\sqrt{\theta(1-\theta)}},
+\]
+where the two probabilities are $Q\theta,Q(1-\theta)$.
+If $C>0$, any real $v$ gives precisely one $\theta\in(0,1)$.
+Define a two-point variable $\zeta$ with mean zero on the two roots
+of $\zeta^2=v\zeta+\tau$, taking the positive root with probability
+$\theta$. Its variance is $\tau$. The two common ratios on row $i$
+are the two values of
+\[
+ R_i=1+w_i\zeta-\tau z_i/2,\qquad z_i=\sum_j a_j(r_{ij}-1).
+\]
+Thus row sums are automatic. The additional column constraint is
+$\sum p_i w_i=0$ given the rare means. Common cost and reward in
+units of $C$ are
+\[
+ e_i=\frac2\tau\E\ph(R_i),\qquad
+ F_i=\frac2\tau\E(R_i-1)^2=2w_i^2+\tau z_i^2/2.
+\]
+
+Both are jointly real analytic at $(\tau,v)=(0,0)$ for bounded
+$w_i,z_i$ in a neighborhood of the limiting values. To see the
+removability in $e_i$, use the power series for $\ph(1+y)$,
+starting in degree two. The moments obey
+$m_0=1,\ m_1=0,\ m_n=v m_{n-1}+\tau m_{n-2}$ and all $m_n$
+for $n\ge2$ are divisible by $\tau$. For $|v|\le r,\ |\tau|\le r^2$,
+one has $|m_n/\tau|\le(2r)^{n-2}$ by induction. After the binomial
+expansion of $(w_i\zeta-\tau z_i/2)^n$, this yields absolute locally
+uniform convergence also for sufficiently small complex arguments,
+which proves analyticity. In particular $e_i=w_i^2$ at the origin.
+
+Use the following free variables in a neighborhood of the limiting
+witness.
+\begin{itemize}
+\item Keep the rare scales and the off-diagonal entries on the
+high rows. Use the arithmetic means of the two low rows' rare
+entries as the remaining even variables.
+\item Use $v$, the $k$ high-row $w_i$ and the $k$ differences
+$\delta_j=r_{+j}-r_{-j}$ as the odd variables.
+\end{itemize}
+Solve each unit cost equation $\sum_j a_j\ph(r_{ij})+e_i=1$
+for the diagonal high or for $w_+,w_-$ on the low rows. The
+derivatives at the witness are $a_*\log H_*$ and $\pm 2\sqrt S$,
+respectively, with $S=1-ka_*\ph(\ell_*)>0$. Next solve linearly
+for all $k+2$ masses by normalization, the $k$ rare means and
+$\sum p_i w_i=0$. At the limit one can first merge the two low
+rows and then use the last mean to split them. This proves
+invertibility. All operations are analytic near the witness. For
+positive small $C$, every point of this chart gives genuine positive
+probabilities and ratios. Every row has divergence $C$ from the
+output law, so $I(v',W)=C-D(v'W\Vert q)$ for any prior $v'$.
+Thus the constructed prior achieves capacity.
+
+Let $\mathcal V$ be the full normalized moment in this chart, namely
+$\sum_i p_i[\sum_j a_j(r_{ij}-1)^2+F_i]$. At zero capacity on the
+even subspace it is precisely two plus the relaxed gain. Simultaneously
+interchanging the two common outputs and the two low inputs changes
+the signs of all odd variables while preserving everything else.
+The Hessian at the witness therefore has no mixed block.
+
+\section{Uniqueness and symmetry}
+
+The even block is negative definite by Lemma~\ref{strict}. For the
+odd block we use the completed squares in Section 4 of
+\texttt{curvature.pdf}. Here is the precise implication.
+For ease of reading use the unstarred limiting constants again.
+With $D=2(1/\ell-1)$ and
+\[
+ G=\frac{S^2(\rho-M/X)-2\rho S ka(\log\ell)^2/D}{9}>0 ,
+\]
+the negative of half the odd Hessian, as a quadratic form in a
+direction $(v,(w_i),(\delta_j))$, dominates
+\[
+ Gv^2
+ + Xp\sum_{i=1}^k\left(w_i+\frac{vS}{3X}\right)^2
+ + \frac{\rho aD}{8}\sum_{j=1}^k
+     \left(\delta_j+\frac{4v\sqrt S\log\ell}{3D}\right)^2 .
+\]
+Indeed, keep the even variables at the witness, multiply the
+direction by $h'>0$ and choose $C=(h')^4$. The completed-square
+upper bound applies along this curve since $C\to0$, $v h'\to0$
+and both common output probabilities divided by $C$ tend to
+infinity. For the last point use
+$\theta(1-\theta)=\tau/[(v h')^2+4\tau]$.
+Interchange labels for a negative $v$ if necessary. Divide the
+bound by $(h')^2$ after subtracting the witness value and use
+analyticity. The displayed form is positive on every nonzero
+direction. This verifies the remaining block.
+
+The chart gradient vanishes at zero capacity at the witness by
+relaxed optimality and the sign symmetry. The analytic implicit
+function theorem now gives a unique nearby stationary point
+depending analytically on $C$. On a fixed convex ball in the free
+variables the Hessian remains negative definite for all sufficiently
+small $C$. Thus this point is the unique maximizer there. The
+symmetry forces the odd variables to vanish. Simultaneous permutations
+of the rare outputs and their high rows force all scales to agree,
+all off-diagonal entries to agree and all low means to agree. The
+ball may be taken invariant under these symmetries. The restriction
+of the Hessian to the symmetric coordinates is again negative
+definite, proving local uniqueness for the equations in Section 1.
+
+Finally consider any sequence of capacities decreasing to zero with
+laws doing at least as well as this branch. Their normalized values
+converge to $E_k$ by the profile theorem and the branch value at
+zero. By the profile hypothesis and the compactness argument of
+\texttt{curvature.pdf}, Section 2, after passing to a subsequence
+and relabeling, all their free coordinates converge to the witness.
+In particular $v\to0$ already follows from the divergence of both
+common probabilities divided by $C$. All input masses have positive
+limits. The local solutions of the cost and mean equations therefore
+represent these laws in the same chart. Eventually they are in the
+ball of strict concavity and must coincide with the branch. This
+excludes a sequence of strict improvements or ties of a different
+form, proving Theorem~\ref{main}. Analyticity and the coefficient
+calculation of \texttt{curvature.pdf} give the stated remainder.
+
+\paragraph{Reproducibility and scope.}
+From the directory \texttt{uniform-finite} run
+\begin{verbatim}
+sh replay.sh > curvature.log
+sh blocks.sh > blocks.log
+\end{verbatim}
+The first script certifies the positive curvature and odd penalty.
+The second compiles \texttt{blocks.cpp} against the same witness
+enclosures using directed MPFR operations. The arithmetic follows
+\texttt{uniform-small/relaxation.md}. For all $k=1,\ldots,422$ it
+checks positivity of $D_1,D_2$ and both determinants. The integer
+columns after the dimension are downward bounds on these four
+quantities in units of $10^{-6}$, in the order $D_1,D_2$,
+mean determinant, zero-sum determinant. The proof is a written
+argument with interval checks. The analytic reduction is outside
+the Lean formalization.
+\end{document}

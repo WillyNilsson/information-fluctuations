@@ -1,0 +1,162 @@
+\section{The maximizing bias}\label{shape}
+
+We give the derivative argument for the function $k_t$ of
+Theorem~\ref{slope}. In this section $t$ is the order minus one.
+Primes in a single-variable formula denote differentiation in
+the displayed independent variable.
+
+\begin{lemma}\label{shapelemma}
+For $5/3\le t\le5/2$, every stationary point of $k_t$ on
+$0<w<\infty$ has strictly negative second derivative.
+\end{lemma}
+
+We first deduce the maximizer from the lemma and then prove it.
+Put $z=w^2/4$. Direct expansion at zero gives
+\begin{align*}
+ k_t(w)={}&t(t+1)+\frac{t^2(t+1)(3t-5)}{36}z\\
+          &+\frac{t^2(t+1)(18t^3-108t^2+33t+143)}{6480}z^2
+             +O(z^3).
+\end{align*}
+The quadratic coefficient in $z$ is strictly negative at $t=5/3$.
+Thus $k_{5/3}$ starts decreasing and decreases everywhere.
+For $5/3<t\le5/2$ the function starts increasing, and by the lemma
+its derivative can have at most one zero.
+
+For $s=e^{-w}$ put
+\[
+ j=w-1+s,\quad b=\frac{s j}{(1-s)^2},\quad
+ L=\log H=1-a,\quad v=\frac{s(1-s^t)}{1-s},\quad
+ l=\frac{1-(1+t)s^t+t s^{t+1}}{j}.
+\]
+Thus $L'=b>0$, $v'=-b l$. Write $k_t=N/C_0$, where
+\[
+ N=H^t F-1,\quad F=1-(H-1)v,\qquad C_0=1-Ha.
+\]
+We have $C_0'=HLb>0$ and
+\begin{equation*}
+ Q=\frac{N'}{C_0'}=\frac{H^{t-1}}{L} Z,\qquad
+ Z=t-[t(H-1)+H]v+(H-1)l.
+\end{equation*}
+In particular $k_t'$ has the sign of $Q-k_t$, whose limit at
+infinity is $e^{t-1}[t-e(1-e^{-t})]$. The bracket has just one
+positive zero $t_c$ by strict convexity. At that root $Q-k_t$
+is positive for large $w$, since
+\[
+       \lim_{w\to\infty} w(Q-k_t)=e^{t-1}(e-1)>0
+                       \qquad(t=t_c).
+\]
+Indeed $wl\to1$ and the other errors decay exponentially up to
+polynomial factors. Hence the unique interior maximum occurs for
+$5/3<t<t_c$, and the right endpoint maximizes for $t_c\le t\le5/2$.
+
+\paragraph{Variation in the order.}
+For each fixed $w>0$ consider $k_t'(w)$ as a function of $t$.
+It is a linear combination of
+\[
+           1,\quad H^t,\quad tH^t,\quad B^t,\quad tB^t .
+\]
+It has at most four real zeros counting multiplicity. Indeed,
+divide by an exponential of one of the rates and differentiate.
+This reduces by one the total number of coefficients in the
+exponential polynomial, so induction and Rolle's theorem prove
+the count. The coefficient of $t H^t$ is positive by $L'>0$,
+so there is no identically zero case. At $t=-1$ and $t=0$ the
+function vanishes, and at zero its first derivative in $t$
+also vanishes since $\partial_t k_t|_{t=0}=1$ for all $w$.
+There is one further zero between $5/3$ and $t_c$ by the opposite
+strict signs just proved. These exhaust the count. The sign
+is negative from $-1$ up to the further zero except at zero,
+and positive beyond. In particular for $-1<t\le5/3$, $t\ne0$,
+the maximum is at $w=0$.
+
+This argument also gives strict increase of $w_t$ in $t$.
+At the old maximizing $w$, increasing $t$ makes $k_t'$ positive.
+Continuity follows from Lemma~\ref{shapelemma} and the implicit
+function theorem. No positive finite limit is possible at either
+end because the endpoint derivatives have strict sign. This proves
+all the assertions about the maxima through order four, subject
+to the lemma.
+
+\subsection{Proof of Lemma~\ref{shapelemma} near the origin}
+
+Use $z=w^2/4$ on $0\le w\le2$. Put
+\[
+ S(z)=\sum_{n\ge0}\frac{z^n}{(2n+1)!},\quad
+ A(z)=\frac{2z S'(z)}{S(z)},\qquad D(z)=e^{-A(z)} .
+\]
+Thus $S(z)=\sinh(\sqrt z)/\sqrt z$, $A(z)=\sqrt z\coth(\sqrt z)-1$
+and $H=D(z)e^{\sqrt z}$. Multiplying the numerator and denominator
+of $k_t$ by $S(z)$ gives
+\begin{align*}
+ P(z)&=e^{-tA(z)}
+     \left[(t+1)S((t+1)^2 z)-tD(z)S(t^2z)\right]-S(z),\\
+ J(z)&=S(z)-D(z).
+\end{align*}
+Both vanish at zero. Write $P_1=P/z$, $J_1=J/z$ with removable
+values there. We have $J_1>0$. It suffices to check on each box
+in $(t,z)$ that
+\[
+ P_1'J_1-P_1J_1'\ne0\qquad\text{or}\qquad
+ P_1''J_1-P_1J_1''<0 ,
+\]
+where the derivatives are in $z$. Indeed the first expression is
+the numerator of the derivative, and the second is its derivative.
+The sign at a stationary point is unchanged when passing back
+to $w>0$.
+
+Here and in the next subsection the interval program is
+\file{uniform-order/shape.cpp}. It covers $1.65625\le t\le2.5$,
+a slight enlargement. It forms coefficients through degree 64
+of $P,J$, using the identity $AS=2zS'$ followed by
+$(e^{-tA})'=-tA' e^{-tA}$. The check after removing the zero
+constant uses simultaneous Horner evaluation for both functions
+and two derivatives.
+
+For the remainder, on the complex disk $|z|\le2$,
+$|S|\ge 2-S(2)>.63$ and
+$|2z S'|\le\cosh\sqrt2-S(2)<.82$. Thus $|A|<4/3$, $|D|<4$
+and $|e^{-tA}|<29$. The two scaled hyperbolic sines satisfy
+$(1+t)S(2(1+t)^2)<51$ and $t S(2t^2)<13$ by their series.
+Consequently $10^4$ bounds both $|P|$ and $|J|$ there. By Cauchy's
+estimate the discarded terms, even after division by $z$ and up
+to two differentiations on $[0,1]$, have absolute sum at most
+\[
+ 10^4\sum_{n\ge65}n^2 2^{-n}
+        =10^4(65^2+2\cdot65+3)2^{-64}<2^{-36}.
+\]
+This is included for every evaluation. The near-origin check
+used 753 closed order intervals and 8,111 final boxes.
+
+\subsection{The remaining range}
+
+At a stationary point the sign of $k_t''$ is the sign of $Q'$,
+by differentiation of $k_t'=(C_0'/C_0)(Q-k_t)$. From the formulas
+above,
+\begin{align*}
+ l'&=(1-s)[t(t+1)s^t-l]/j,\\
+ Z'&=b\big[(t(H-1)+2H)l-(t+1)Hv\big]+(H-1)l'.
+\end{align*}
+The interval check on $2\le w\le16$ proves at least one of
+\[
+ Z C_0-L(HF-H^{1-t})\ne0,\qquad
+                  Z'+b(t-1-1/L)Z<0.
+\]
+These are precisely nonstationarity or strict negativity of $Q'$.
+Subdividing the initial unit intervals in $w$ and the order interval
+as needed used 52,271 final boxes. Each operation in both tests
+is enclosed by directed MPFR operations with 53-bit endpoints.
+The printed brackets on $t_c$ and $w_2$ use strict endpoint signs
+and those on $K_3,p(w_2)$ use the whole bracket for $w_2$.
+
+For $w\ge16$ write $s=e^{-w}<1/8000000$. Then
+$b<2ws$, $L>.99$, $2<H<3$, $0<v<2s$,
+$.99/w<l<1/(w-1)$ and $0<Z<3$.
+Since $t(t+1)s^t\le9s<.01/w$, we have $l'<-1/(2w^2)$.
+The second test expression above is bounded by
+\[
+         b\left(\frac{11}{w-1}+3\right)-\frac1{2w^2}
+                   <8ws-\frac1{2w^2}<0,
+\]
+using decrease of $w^3e^{-w}$ in this range. This completes
+Lemma~\ref{shapelemma}.
+

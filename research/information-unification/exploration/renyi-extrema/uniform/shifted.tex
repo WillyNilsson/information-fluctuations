@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\ee}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{A shifted comparison for small-capacity optimizers\\[2pt]
+\large Uniform control of relaxed profiles and all-low rows}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A change of the reference multiplier allows the same comparison to
+control all relaxed optimizers and also a saturated profile containing a
+row with every entry below one. It gives a quantitative bound for
+arbitrary scales, uniform in the number of columns. A scalar inequality
+with a cancelling potential is checked analytically near equality and
+in the tails, and by directed interval arithmetic on the remaining
+range. No asymptotic existence threshold enters the estimate.
+\end{abstract}
+
+\section{Statement}
+Use the classical channel profile of \texttt{optimum.pdf}. Write
+$\ph(r)=r\log r-r+1$ and $H_0(r)=(r-1)^2-2\ph(r)$,
+with $0\log0=0$. Let $R(k)$ be the maximum of
+$\E\sum_{j=1}^k a_j H_0(r_j)$ with $a_j>0$, $r_j\ge0$, means one,
+arbitrary finite support and $\sum a_j\ph(r_j)\le1$ on every row.
+Write
+\[
+ L=\log k,\qquad B_*=\frac{k-1/k}{L}=B_{k+1}.
+\]
+The unrestricted slope $K_1(k+2)$ is two plus the best profile
+gain including centered extra coordinates that fill any unused cost,
+with at most $k+2$ rows and at most $k+1$ rare columns.
+
+\begin{theorem}\label{main}
+If $L\ge10$, then
+\[
+ 2+R(k)<B_*-\frac{.6}{L}.
+\]
+If $L\ge15$, the coefficient $.6$ improves to $.8$ and
+every unrestricted maximizer of $K_1(k+2)$ uses $k+1$ rare columns.
+After weight reduction it has a high entry on every row.
+
+\end{theorem}
+A high is an entry strictly greater than one. The second assertion still
+requires a separate all-high argument to obtain the exact value.
+These are statements about the limiting profile at order two.
+
+\paragraph{Inputs.}
+We use the growth and reduction theorem of \texttt{orders.pdf}, the
+support and price results of \texttt{interiority.tex} in the
+\texttt{all-d} folder, the relaxed multiplier argument in
+\texttt{rigidity.pdf} and the count in \texttt{unequal/counting.pdf}.
+The only signed-row estimate needed before the comparison is that at a
+saturated all-low row the shifted multiplier is below two and on the
+highs it is above two, with $\lambda_a\le s_a-2$ at a column of
+least price. See \texttt{support-audit.md}. For relaxed laws use
+\texttt{all-d/price-extension.md} even in the absence of slack.
+Here every shifted multiplier is at least two.
+
+\section{Counting after a change of origin}
+Write $s$ for the cost multiplier plus two. For price $\lambda>0$
+let $u(\lambda,t)\in(0,1)$ solve
+$2(u-1)-t\log u=\lambda$ when $t>0$, and put $u=0$ otherwise.
+The low maximum is
+\[
+ W_t=\max_{0\le r\le1}((r-1)^2-t\ph(r)-\lambda(r-1))
+ =\lambda+1-t+(t-u)u .
+\]
+This is decreasing, convex and 1-Lipschitz in $t$, and
+$\partial_\lambda W_t=1-u$. At a high $H$ one has
+\[
+ \lambda=2(H-1)-s\log H,\qquad
+ \Delta=(H-u)(H+u-s)>0,\qquad u=u(\lambda,s).
+\]
+Here positivity follows from the strict logarithmic mean inequality
+for $s>0$ and is immediate otherwise. At each price $P=\E W_t>0$
+equals the sum of $m_i\Delta_i$ over highs in that column, where $m_i$
+denotes row mass. Thus $\sum m_i\Delta_i/P_i$ over any set of high rows
+is at most the number of their columns, even with repeated highs.
+The mean of $s$ is two plus the gain.
+
+Set $B=B_*-\theta/L$, choose $h\ge2$ and let $b=B-h>0$, $c=b/k$.
+Suppose the mean $\bar s\ge B$. Retain the rows with $s_i>h$,
+all required to be highs. On them put $x_i=s_i-h$. Let
+\[
+ e=\sum_{s_i\le h}m_i(h-s_i),\quad v=\sum_{s_i>h}m_ix_i
+    =\bar s-h+e\ge b+e,\quad \pi_i=m_ix_i/v.
+\]
+At a retained partner $t$ set
+$D_t=(W_h-W_t)/(t-h)$, $K_t=W_h-bD_t$.
+By convexity and monotonicity of $W$, $D_t\in[0,1]$ is decreasing.
+For any first-row price,
+\[
+ P\le W_h-v\E_\pi D_t+e\le \E_\pi K_t+e.
+\]
+For a first row with $x=s-h$ put
+\[
+ p=b/x,\quad w=\min(1,b/(t-h)),\qquad
+ Y_*=x^2/(c\Delta),\qquad F(s,t)=xK_t/(c\Delta).
+\]
+Here $p$ is the reciprocal of a normalized multiplier, distinct from
+the row mass $m_i$. We will prove, with $\alpha$ allowed to
+depend on the first row,
+\begin{equation}\label{comp}
+ L(2\alpha-1-\alpha^2 F(s,t))
+      +G(w)(p-1)+U(w)-U(p)>0 .
+\end{equation}
+The functions $U,G$ vanish on $[1,\infty)$ and $G$ is nonnegative.
+As functions of $T=1/w$ on $T\ge1$ they have the following knots,
+with linear interpolation and a constant continuation, except
+$U=.08(T-1)^2$ through $T=1.5$.
+\[
+\begin{array}{c|rrrrrrr}
+ T&1&1.3&1.5&2.6&4&8&18\\\hline
+ 1000G&0&42&70&290&450&730&1100
+\end{array}
+\qquad
+\begin{array}{c|rrrrr}
+ T&1&1.5&2&2.7&4\\\hline
+ 1000U&0&20&65&170&350\\[2pt]
+ T&6&9&20&50&100\\\hline
+ 1000U&530&760&1000&1320&1460
+\end{array}
+\]
+In particular $G(w)\ge.14(1-w)$ for $w\le1$ and $G-U\le.22$.
+These follow directly on the knot intervals.
+
+Average \eqref{comp} over two independent draws with law $\pi$.
+The potentials cancel and $\E_\pi p\le b/v\le1$.
+Applying $T'\ge2\alpha x-\alpha^2 x^2/T'$ at $T'=c\Delta/P$ yields
+\begin{equation}\label{count}
+ \sum_{s_i>h}m_i T'_i
+ \ \ge\ v\,\E_{\pi\otimes\pi}(2\alpha-\alpha^2 F)
+                 - e\sum_{s_i>h}m_i\alpha_i^2 Y_{*i}
+ \ >\ b+e\left(1-\sum_{s_i>h}m_i\alpha_i^2 Y_{*i}\right).
+\end{equation}
+The left side is at most $c$ times the number of columns represented
+by the retained highs. This proves an obstruction even if some omitted
+multiplier is arbitrarily negative.
+
+\begin{lemma}\label{wide}
+For any $s,t>h$, $H>1$ with $\lambda=2(H-1)-s\log H>0$,
+\eqref{comp} holds with $\alpha=1$ throughout the following ranges.
+\[
+\begin{array}{c|ccc}
+ &L&h&\theta\\\hline
+ 0 &[10,15]&2&.6\\
+ 1 &[15,\infty)&2&.8\\
+ 2 &[15,\infty)&[2,20\exp((L-15)/6)]&[0,.6]\\
+ 3 &[10,\infty)&2&[0,.5]
+\end{array}
+\]
+In range 2 require also $H>12$. In range 3 the left hand side exceeds the stronger lower bound
+$J_0(p)=.12(1-p)_+^2+.1\mathbf1_{\{p\ge2\}}$.
+In all other ranges take $J_0=0$.
+\end{lemma}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Take a maximizing law in $R(k)$ and reduce the weights, so there
+are at most $k+1$ rows. The relaxation prices give $s\ge2$,
+and a slack row must have $s=2$ and no high. Each column has a
+high by strict growth. On a row with two highs the priced scalar
+function in each high has strictly positive second derivative after
+subtracting the cost multiplier, since $2-s/H>0$ by the entry equation.
+Varying them at constant total cost is impossible by the maximum
+condition. Thus a low row, if present, is unique. If it has $s>2$
+all rows are saturated and the low-row argument of
+\texttt{support-audit.md} applies verbatim. Indeed optimality among
+saturated laws, positive gain, nonconstant columns and compatible
+prices suffice there. This would give $s<2$, a contradiction.
+Therefore with $h=2$ all retained rows are highs and $e=0$.
+Apply ranges 0 or 1 of Lemma~\ref{wide}. Inequality \eqref{count}
+contradicts the upper bound $kc=b$.
+For the remaining assertions suppose $L\ge15$.
+The permutation witness realizes $B_*$ using $k+1$ columns. A
+profile with at most $k$ columns would be bounded by $2+R(k)$.
+If a reduced saturated optimizer in $k+1$ columns has a low row,
+take $h=20\exp((L-15)/6)$ and $\theta=0$.
+Each retained high has $H>37$ by the entry equation. Use range 2 of
+the lemma and the estimate in \texttt{uniform-low/signed-low.md}
+with $\alpha=.68$ on $Y_*>.9$. This gives \eqref{comp} and
+$\alpha^2 Y_*\le.9$. The count contradicts
+\eqref{count} unless every high is retained. Each column must have
+gain greater than $.6/L$, by deleting it and using the proved bound
+on $R(k)$. In the remaining case the least price therefore gives
+$.1e>1/L>c$ by the last section of \texttt{signed-low.md}. Hence
+even the upper bound $(k+1)c$ contradicts \eqref{count}.
+\end{proof}
+
+\section{Normalized scalar inequality}
+We prove Lemma~\ref{wide}. Write
+\[
+ \ee=e^{-L},\quad q=\ee(hL+\theta+\ee),\quad a=1-q,\quad
+ b=ak/L,\quad X=1/x=L\ee p/a,\quad Y=hX,
+\]
+\[
+ Z=\log H,\qquad z=H/s,\qquad r=H/(Lx),\quad
+ Z=L+\log(ar/p),\qquad C=ar(r-(1+Y)/L).
+\]
+Throughout $a>.999$, $Lq/a<.011$. For $H>12$ we have
+$2z>Z>\log 12>2.48$,
+and $\Delta\ge H(H-s)$. For $t\le B$ increase the partner to $B$,
+which only increases $K_t$ and leaves $w=1$. Henceforth
+$t=h+b/w$, so $K_t=(1-w)W_h+wW_t\ge0$. Put
+\[
+ M=\exp(-\lambda/t),\quad N=\exp(-\lambda/h),
+\]\[
+ A=G(w)(p-1)+U(w)-U(p)-J_0(p),\qquad J(v)=v-1-\log v.
+\]
+Use $u(\lambda,t)\le M$ and similarly at $h$.
+Then
+\[
+ K_t\le\lambda+1-B+(1-w)hN+(b+wh)M,\qquad
+ \lambda/x=2Lr-2X-(1+Y)Z.
+\]
+Multiplying the difference in \eqref{comp} at $\alpha=1$ after subtracting $J_0(p)$ by $C>0$
+and using $CLF\le K_t/x$ gives the lower bound
+\begin{align}
+ D={}&L(r-1)^2-J(r)+J(p)+CA-pM \notag\\
+ &+q(-Lr^2+r)+\log a
+      +X[1+h(1+Z-ar-wM-(1-w)N)].\label{D}
+\end{align}
+
+We also have $K_t\le\lambda$ and $K_t\le(1-w)\lambda+wW_B$.
+Set $F_\lambda=x\lambda/(c\Delta)$, $F_B=xW_B/(c\Delta)$.
+For $H>12$ we have
+\begin{align}
+ F_\lambda
+ &\le\frac{L}{a}\frac{x}{s}\frac{2z-Z}{z(z-1)}
+ \le\frac{L}{a}\frac{x/s}{Z-1.2},&
+ F_B&\le\frac{2L}{ap}.\label{cheap}
+\end{align}
+Indeed $z(z-1)-(2z-Z)(Z-1.2)$ has minimum
+$.2(Z-1.2)-.25>0$. Also $W_B\le\lambda^2/(2b)$
+by integrating $1-u\le\lambda/(B-2)$ and $b\le B-2$.
+Use $\lambda\le2(H-s)$ to obtain the last inequality.
+
+\paragraph{Small highs in ranges 0, 1 and 3.}
+Suppose $h=2$ and $H\le12$. Put $d=H-1$.
+From $\log H\ge2d/(H+1)$ one gets $0<x<d$ and
+$\lambda\le(d-x)\log H$. As in the support audit, the series
+for the inverse hyperbolic tangent gives
+\[
+ \Delta\ge\max\{H(H-s),d^3/[3(H+1)]\}.
+\]
+Indeed $s=2(H-u)/\log(H/u)$, and
+$\operatorname{arctanh}v\ge v/(1-v^2/3)$ at $v=(H-u)/(H+u)$.
+For $d\le1$ the quantities $x^2\lambda/\Delta$ and
+$x\lambda^2/\Delta$ are at most
+$4(H+1)\log H/9$ and $4(H+1)\log^2 H/9$ by maximizing cubics.
+For $2\le H\le12$ the function \texttt{mini} checks the two bounds
+$2.5$ and $5$ with the displayed lower bound on $\Delta$ over
+$0\le x\le11$. Nonpositive prices and $x>d$ can be skipped.
+Thus $F_B\le5/(2bc)$ by the quadratic bound for $W_B$,
+and $LF_\lambda\le2.5 L/(cx)<.14(p-1)$, since
+$2.5L^2/.999<.14(.999 e^L/L-11)$ from $L=10$ onward.
+The convex combination with weights $1-w,w$ proves the claim,
+including the extra $.1$ in range 3. Here $p>2$ and $F_B<.02$.
+We now assume $H>12$.
+
+\section{Removing both unbounded ends}
+For $p\le1/128$ use
+\[
+ Z=L-\log p+\log(a z/L)+\log(1+Y).
+\]
+First $z>1.24$ gives $Z>.75L$, then $z>.375L$ gives $Z>L$,
+then $z>L/2$ gives $Z>L+4.15$. Thus
+$L(1-F_\lambda)>2.25$ by \eqref{cheap}, while $A\ge-1.80$.
+For $p\ge1024$ we first show $L(F_\lambda-1)<.14(p-1)-.1$.
+If $L\le1.75\log p$ the left side is below
+$2.4\log^2p$ by $Z>2.48$, which suffices by monotonicity.
+Otherwise $L>12.1$. Using $z>1.24$ gives $Z>.22L$, and
+$z>.11L$ gives $Z>L-\log p-2.22$. Thus $Z-1.2>.12L$
+and $L(F_\lambda-1)<(\log p+3.44)/.12<.14(p-1)-.1$.
+It remains to show $L(1-F_B)>.1$. The convex combination with
+weights $1-w,w$ then suffices since $G(w)\ge.14(1-w)$.
+
+For $L\le p/2.1$ this follows from \eqref{cheap}. Otherwise $L>487$,
+$Y\le 20L\ee p\exp((L-15)/6)/.999<.001$,
+$Z>L-\log(2.1L)-2.22>.98L$ and $r>.49$.
+For $r\le.8$ use
+\[
+ F_B\le F_\lambda\le(2r-.98)/[.999 r(r-.002)]<.98.
+\]
+Indeed $.98(.999)r(r-.002)-(2r-.98)$ decreases on the
+interval and is positive at $.8$. For $r\ge4$ use
+$F_\lambda\le2r/C<.51$. For $.8\le r\le4$ take $w=1$ and
+$A=-.1$ in \eqref{D}. Here $Z\le L$,
+$\lambda/x>.59L$ and $M<.76$. Thus $J(p)-pM>.24p-1-\log p$,
+while $J(r)<1.62$, $.1C\le1.6$ and
+$q(-Lr^2+r)+\log a>-.18$. The square bracket is positive.
+This proves the assertion.
+
+\paragraph{The intermediate tail.}
+It remains to consider $1/128\le p\le1024$.
+When $L\le 2.5\log p$ we have $p>54$ and $10\le L<18$.
+Use $x/s\le1/(1+2pL\ee)$ in \eqref{cheap}.
+The function \texttt{mid} of \texttt{wide.cpp} starts with
+$Z_0=\log12$ and iterates eight times
+\[
+ Z_{i+1}=\max\{Z_i,L-\log(pL)+\log(.999Z_i/2)\}.
+\]
+Each gives a lower bound for $Z$ by $z>Z/2$. It verifies
+\[
+ G(w)(p-1)+wL(1-2.01L/p)-.1
+ >(1-w)L\left(\frac{L}{.999(Z_8-1.2)(1+2pL\ee)}-1\right)
+\]
+on closed boxes in $p,L,w$, with the constraint on $L$.
+This suffices by the same convex combination. It leaves $L\ge2.5\log p$.
+Here $Z\ge.6L-\log L+\log(.999\cdot1.24)>.38L$,
+$r\ge z/L>.19$ and $Y<.051$ by $p\le\exp(.4L)$.
+For $r\ge4$ now $F_\lambda\le2r/C<.52$ and $A\ge-2.68$.
+
+\section{An analytic neighborhood independent of dimension}
+Assume
+\[
+ P_0=|p-1|\le.02,\qquad T=1/w-1\le.02,\qquad R=|r-1|\le.005 .
+\]
+Then $.889<C<1.011$, $Y<.00093$ and $LY<.0093$.
+We have $J(r)\le.51R^2$, and $J(p)\ge P_0^2/2$ below one,
+$J(p)\ge.48 P_0^2$ above one, by the second derivative.
+As $U(p)\le.08 P_0^2/.98^2$ below one and is zero otherwise,
+the sum $J(p)-CU(p)$ is at least $.415P_0^2$.
+The two terms involving $w$ in $CA$ give at least
+$.071T^2-.142P_0 T$. Thus
+\begin{equation}\label{qua}
+ L(r-1)^2-J(r)+J(p)+CA
+ \ge (L-.51)R^2+dP_0^2+.071(T-P_0)^2 ,
+\end{equation}
+where $d=.344$ in ranges 0--2 and $d=.222$ in range 3,
+allowing for $CJ_0$.
+
+For the exponential term use
+\[
+ L-\lambda/t=
+ \frac{L(p-1)+LpT+2LY+2X+(1+Y)\log(ar/p)-2L(r-1)}
+ {p/w+Y}.
+\]
+The right side is at most $.020+L V$ with
+$V=1.14P_0+1.05T+2.16R<.058$.
+Indeed use $(2L+1)Y/.98<.020$ and
+$\log(ar/p)\le R+P_0/.98$. Hence, with $f=\exp(.058L)$,
+\[
+ pM\le \ee[1.05+Lf(1.3P_0+1.1T+2.3R)].
+\]
+This follows from $\exp(LV)\le1+LfV$.
+
+For the last line of \eqref{D} use
+$\log a\ge-q-q^2/a$ and $X\ge L\ee p$ since the bracket is positive.
+Use $N\le M$, $1+\log r-ar\ge-.51R^2$ and
+\[
+ pL(1+hL-h\log p)
+ \ge L(1+hL)-L(1+hL-.97h)P_0.
+\]
+For $p\le1$ use $-p\log p\ge.98 P_0$. Above one the
+expression increases. After cancellation of $hL^2\ee$, the last line
+of \eqref{D} is bounded below by
+\[
+ \ee[(1-\theta)L-.07
+       -(hL+.81)(2.01L+1)R
+       -L(1+hL-.97h)P_0].
+\]
+Indeed $r^2\le1+2.005R$ and the coefficient $2.01L$ absorbs
+$.51phL R^2$ in the bracket after factoring out $\ee$.
+The discarded constant costs are at most
+\[
+ 1.02hL(q/a+\ee f\exp(.020))+q^2/(a\ee)+\ee L<.07.
+\]
+
+Combining these estimates and completing three squares gives
+\[
+ D/\ee\ge(1-\theta)L-1.12
+ -\ee\left\{\frac{b_R^2}{4(L-.51)}
+       +\frac{(b_P+b_T)^2}{4d}+\frac{b_T^2}{.284}\right\},
+\]
+\[
+ b_R=(hL+.81)(2.01L+1)+2.3Lf,\quad
+ b_P=L(1+h(L-.97))+1.3Lf,\quad b_T=1.1Lf.
+\]
+Use the upper envelopes for $h,\theta$. The product of $\ee$ and
+the braces decreases on each ray. Indeed each $b$ has logarithmic
+derivative less than $.4$ by $L\ge10$ and $h'/h\le1/6$.
+The earlier upper bounds on $Y,LY,q$ and the discarded costs also
+decrease there by the same calculation with their explicit envelopes.
+The code \texttt{nearCenter} checks those bounds at the left endpoint
+and verifies the last lower bound exceeds $.27$ on each ray.
+This deals with the region of smallest slack as $L$ grows.
+
+\section{Interval proof off the center}
+For the remaining range \texttt{core} starts with
+$1/128\le p\le1024$, $11/64\le r\le4$, $0\le w\le1$ and the
+specified $L$ range, imposing $L\ge2.5\log p$.
+Write $Z'= \log(r/p)$. On a box with $l\le L\le l'$, including
+$l'=\infty$, bound $\ee$, $L\ee$, $hL\ee$, $hL^2\ee$
+by their endpoint envelopes. Use zero as the lower endpoint
+when $l'=\infty$. Write $v$ for a nonnegative lower bound on
+\[
+ \lambda/x\ge (2r-1)L-Z'-2X-LY-YZ' .
+\]
+Use zero alone when $2r-1$ can be negative and $l'=\infty$.
+Consequently
+\[
+ M\le\exp(-wv/(p+wY)),\qquad N\le\exp(-v/Y).
+\]
+Using $\log a\ge-q-q^2/a$ again, the last line of \eqref{D}
+is at least
+\begin{align*}
+ &hL^2\ee(p-r^2)
+  +hL\ee[r-1+p(1+\log a+Z'-ar-wM-(1-w)N)]\\
+ &\quad+L\ee[p-(\theta+\ee)r^2]+\ee(\theta+\ee)(r-1)-q^2/a .
+\end{align*}
+Here we replaced $X$ by $L\ee p$ in a nonnegative term,
+since $Z>.38L$ for $r\le1$ and $Z\ge.6L+\log a$ for $r\ge1$.
+For $J(p)-pM$ we may also use $p(1-M)-1-\log p$.
+
+There is a second test when $p\ge1$. Since
+$1-u(\lambda,t)\ge\lambda/(\lambda+t)$ and $W_h\le\lambda$,
+\[
+ K_t\le\lambda\left(1-\frac{w}{1+w(\lambda/x+Y)/p}\right).
+\]
+Thus one may instead prove
+\[
+ C(1+A/L)>
+ \frac{\lambda}{Lx}
+ \left(1-\frac{w}{1+w(\lambda/x+Y)/p}\right).
+\]
+Use $\lambda/x\le(2r-1)L-\log(ar/p)$ and its version divided
+by $L$. This test is especially useful for prices close to zero.
+
+\paragraph{Certificate.}
+All the tests in \texttt{wide.cpp} use the directed MPFR primitives
+from \texttt{unequal/pair.cpp}. Endpoints are binary64 dyadics, with
+elementary operations rounded outward. The interval hulls for $U,G$
+use monotonicity. The function $J$ is minimized at one. Boxes are
+accepted on positivity of a lower endpoint or containment in the
+analytic neighborhood. A lower endpoint of $L$ may be advanced only
+by the constraint $L\ge2.5\log p$. All other splits cover their input,
+including the infinite right interval. Ordinary floating-point
+heuristics choose a split only. The proof uses real $k$ through
+these scalar checks. No enumeration of the dimensions is required.
+
+The small-high test passed on 472 boxes and the intermediate tail passed on 1,520 boxes. For the other tests the
+counts are as follows. The last column is a rounded-down bound for
+the final square calculation in the analytic neighborhood.
+\[
+ \begin{array}{c|rrr}
+ \text{range}&\text{positive boxes}&\text{center boxes}
+    &D/\ee\text{ at center region}\\\hline
+ 0&84640&4467&.74\\
+ 1&78071&18837&1.81\\
+ 2&81233&19049&.27\\
+ 3&237742&27801&.75
+ \end{array}
+\]
+This completes the proof of Lemma~\ref{wide}.
+The replay command is \texttt{sh replay.sh} in this folder.
+The interval and analytic inequalities are external inputs to the
+ordered-field proofs in \texttt{uniform-lean}. Those proofs cover
+aggregation, the modified tangent, the least-price calculation and
+other algebraic steps. This is a working mathematical argument with
+AI review and partial formalization.
+\end{document}

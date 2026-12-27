@@ -1,0 +1,386 @@
+\section{How many outputs maximize a binary moment?}\label{sup:main}
+
+Let \(C\in(0,\log 2)\) be the Shannon capacity of a binary-input channel.
+Fix a feasible capacity-achieving prior \(p\le q=1-p\). Under its output
+law let \(Z\) denote the posterior probability of the first input.
+Under the product of the input and output marginals the likelihood
+ratio \(R\) equals \(Z/p\) or \((1-Z)/q\), respectively.
+Put \(M_\alpha=\mathbb E R^\alpha\), and let \(V\) be the variance
+of \(\log R\) under the joint law. We identify outputs with equal
+posteriors and delete unused outputs.
+
+\begin{theorem}\label{sup:thm}
+There is exactly one two-point posterior law at these data.
+It maximizes \(M_\alpha\) simultaneously for every \(0<\alpha\le4\),
+and maximizes \(V\). In each case it is the unique maximizer, except
+for the identity \(M_1=1\). For each \(\alpha>4\) the maximizing
+posterior law is still unique and has at most three points. For each such order some data
+require three points, even with a uniform prior.
+\end{theorem}
+
+Consequently, when the prior is free and \(0<\alpha\le4\), the maximum
+at capacity \(C\) is a function of just one scalar optimization.
+For \(1-e^{-C}\le y\le1/2\), let \(0\le v<y<u\le1\) solve
+\(D(u\Vert y)=D(v\Vert y)=C\) in binary relative entropy. Define
+\[
+ p_y=\frac{y-v}{u-v},\qquad A_\alpha(r,y)=
+ y(r/y)^\alpha+(1-y)((1-r)/(1-y))^\alpha .
+\]
+Then \(\max M_\alpha=\max_y[p_y A_\alpha(u,y)+(1-p_y)A_\alpha(v,y)]\).
+Indeed the rows \((u,1-u),(v,1-v)\) have equal divergences from
+the induced output law at \(p_y\), so the prior maximizes mutual
+information by concavity. Every two-output channel is obtained this
+way after putting the less likely output first and ordering the rows.
+The range for \(y\) follows from the endpoint divergences, and the roots
+are continuous even at the endpoints. For example, with
+\(d=u-y,\ e_0=y-v,\ Y=y(1-y)\), expansion yields
+\[
+ \max M_3=1+\max_y \frac{de_0}{Y}
+       \left[3+\frac{(d-e_0)(1-2y)}{Y}\right].
+\]
+This representation does not specify which \(y\) wins.
+
+\subsection{The two-node representation}\label{sup:nodes}
+
+Write \(h(z)=z\log z\), \(g(z)=(1-z)\log(1-z)\), using continuous
+endpoint values. The mean condition and the equal row divergences give
+\[
+ \mathbb E Z=p,\quad \mathbb E h(Z)=p(C+\log p),\quad
+ \mathbb E g(Z)=q(C+\log q).
+\]
+These are sufficient as well, since multiplying each posterior mass by
+\(z/p\) and \((1-z)/q\) gives the two channel rows.
+
+Write \(E_{ab}\) for expectation on \(a<p<b\) with mean \(p\).
+By strict convexity, \(E_{ab}h\) increases strictly in \(b\) and
+decreases strictly in \(a\). The target \(\mathbb E h\) lies strictly
+between \(h(p)\) and zero by positive capacity and the exclusion of
+noiseless transmission. Thus the pairs meeting this target form a
+continuous arc from \((0,b_0)\) to \((a_1,1)\).
+
+Along this arc \(E_{ab}g\) takes the target \(\mathbb E g\). Indeed
+subtract an affine function plus a multiple of \(h\) from \(g\)
+to make a residual with a zero at zero and a double zero at \(b_0\).
+Interpolation is possible by strict convexity of \(h\). The second
+derivative \([z/(1-z)-\lambda]/z\) has exactly one sign change,
+from negative to positive, between the nodes by Rolle's theorem.
+The residual is positive away from the nodes by strict convexity
+to the right of that change and strict concavity to its left.
+Thus \(E_{0 b_0}g\le\mathbb E g\). With a double zero at \(a_1\)
+and a zero at one, the same argument gives the opposite sign,
+hence \(\mathbb E g\le E_{a_1 1}g\). Equality at either end forces
+the full law to have just those two nodes.
+
+No nonzero combination of \(1,z,h,g\) has four distinct zeros, since
+its second derivative multiplied by \(z(1-z)\) is affine. Thus evaluation
+at four distinct points is invertible. Applying this to the union of
+two node pairs, padded if necessary, proves uniqueness.
+
+We will need their location. Put \(m=1-2p,\ H=-h-g,\ J=-h+g\),
+\(\varphi(r)=r\log r-r+1\), and
+\[
+ G(z)=\varphi(z/p)-\varphi((1-z)/q).
+\]
+Then \(E_{ab}G=0\). For \(p=1/2\) one has \(a+b=1\) by reflection.
+Otherwise \(G(p)=G'(p)=0\) and \(G''\) has the sign of \(q-z\).
+In particular \(G(a)>0\) and \(G(b)<0\), whence
+\(G(1)=(-1-\log p)/p<0\) and \(p>1/e\). Also
+\[
+ 2pq E_{a,1-a}G
+ =m\left[H(p)+\frac{J(p)}{1-2p}-H(a)-\frac{J(a)}{1-2a}\right]>0.
+\]
+Indeed \(H\) increases up to \(1/2\) and \(J\) is strictly concave
+there with \(J(1/2)=0\), so \(J(z)/(1-2z)\) increases.
+The sign of \(E_{ab}G\) is that of \(G(b)+(b-p)G(a)/(p-a)\).
+This is positive up to \(q\) for \(b>p\), concave thereafter,
+and positive at \(1-a>q\), so its zero occurs later. Thus \(a+b>1\).
+
+\subsection{A majorant through order three}\label{sup:small}
+
+Suppose \(0<a<b<1\), since endpoint cases are already settled.
+Write \(t=\alpha-1\) and
+\[
+ T_t(z)=p^{-t}z^{1+t}+q^{-t}(1-z)^{1+t},\qquad
+ L_p(z)=z\log(z/p)+(1-z)\log((1-z)/q).
+\]
+Since \(\mathbb E T_t=M_{1+t}\) and \(\mathbb E L_p=C\), it suffices
+to maximize the expectation of
+\[
+ N_t=\frac{T_t-1-tL_p}{t^2},\qquad
+ N_0(z)=\tfrac12[z\log^2(z/p)+(1-z)\log^2((1-z)/q)] .
+\]
+The continuous value at \(t=0\) follows by differentiation and gives
+\(2\mathbb E N_0=V+C^2\). The normalization preserves direction also
+for \(t<0\).
+
+Interpolate \(N_t\) by a combination of \(1,z,h,g\), matching values
+and derivatives at both nodes. The same zero count by Rolle's theorem
+gives invertibility. Subtract \(N_t\) from the interpolant to obtain
+\(R_0\). For \(t\ne0\),
+\[
+ W=z(1-z)R_0''=\text{affine}-\tfrac{1+t}t z(1-z)k(z),
+ \qquad k(z)=p^{-t}z^{t-1}+q^{-t}(1-z)^{t-1}.
+\]
+In particular, writing \(U(z)=z^{t-2}(1-t+(1+t)z)\),
+\[
+ W''=(1+t)[p^{-t}U(z)+q^{-t}U(1-z)].
+\]
+This identity also holds at \(t=0\) by smoothness and linearity.
+Both the integral and first moment of \(R_0''\) vanish on \([a,b]\).
+Thus \(W\) must change sign at least twice there, since otherwise
+multiplication by an affine function gives a nonnegative integrand
+with positive integral. The derivative formulas ensure it cannot
+vanish identically on any interval. For \(-1<t\le1\), strict convexity
+of \(W\) gives precisely the signs \(+,-,+\).
+
+For \(1<t\le2\) divide \(R_0''\) by \((1+t)/t\) to obtain
+\(A/z+B/(1-z)-k\). We show \(A,B>0\). By the two integral equations
+it suffices that the mean on \([a,b]\) weighted by \(k\) lie strictly
+between those weighted by \(1/z\) and \(1/(1-z)\).
+Write \(j=(a+b)/2,\ l=(b-a)/2\), so \(1/2\le j<3/4\).
+At the paired points \(z_\pm=j\pm x\) the two reciprocal weights
+give means \(j-x^2/j\) and \(j+x^2/(1-j)\). Their paired total weights
+increase strictly with \(x\) on \([0,l]\), so each increases the mean
+of \(x^2\) above \(l^2/3\). The paired total of \(k\) is nonincreasing
+by concavity. It suffices therefore to sandwich its paired means, or
+\[
+ z_- k(z_-)\le z_+ k(z_+),\qquad
+ (1-z_-)k(z_-)\ge(1-z_+)k(z_+).
+\]
+The second follows since \(k(z)/z\) is nonincreasing and
+\(z_-(1-z_-)\ge z_+(1-z_+)\). For the first take equal coefficients,
+since \(p^{-t}\ge q^{-t}\) and \(z^t\) increases.
+The function \(f(z)=z^t+z(1-z)^{t-1}\) has \(f'''\le0\).
+Its centered secant is the average of a concave derivative, so is
+smallest at \(x=1-j\). There \(f(1)=1\ge f(2j-1)\) since \(2j-1\le1/2\)
+and \(f(z)\le2z\). This proves the sandwich.
+
+Hence \(W\) is positive at both endpoints. It is cubic or lower
+at \(t=2\), and has negative fourth derivative for \(1<t<2\), since
+\[
+ [z^t(1-z)]^{(4)}
+ =t(t-1)(t-2)z^{t-4}[(t-3)-(t+1)z]>0.
+\]
+Four distinct zeros would contradict positivity to their right by
+cubic interpolation. Thus again \(W\) has signs \(+,-,+\), apart from
+possible isolated zeros.
+
+With these signs, \(R_0\) is strictly convex in both outer intervals,
+with minima at the respective nodes. It is concave in between with
+positive endpoint values, so is positive everywhere off the nodes.
+Taking expectations proves the assertion through order three.
+
+\subsection{Orders above three through four}\label{sup:quartic}
+
+Continue to write \(p\le q=1-p,\ m=1-2p\), so \(0\le m<1-2/e<.265\). Use the centered posterior coordinate \(s=2z-1\). The nodes \(a<p<b\) become \(-u,v\), with \(u>m,\ v\ge u\). Endpoint nodes already force uniqueness, so take \(u,v<1\). Put
+\[
+ t=\alpha-1,\qquad \beta=t-1\in(1,2],\qquad
+ n=\frac{q^t-p^t}{q^t+p^t}=\tanh(t\operatorname{atanh}m).
+\]
+We will use
+\[
+ v>\sqrt 2\, n,\qquad
+ 0\le n\le n_3:=\frac{m(3+m^2)}{1+3m^2}<N:=27/40.       \tag{Q1}
+\]
+The bound on \(n_3\) follows by monotonicity at \(m=.265\).
+
+For \(m=0\) the first inequality is immediate. Otherwise \(G\) from Section~\ref{sup:nodes} is negative at \(b\). Its expression in \(s\) vanishes doubly at \(-m\), with second derivative a positive constant times \((m-s)/(1-s^2)\). By convexity up to \(m\) and concavity thereafter, to prove (Q1) it suffices to show
+\[
+ I=\int_{-m}^w \frac{(w-s)(m-s)}{1-s^2}\,ds>0,\qquad w=\sqrt2\, n_3<1.
+\]
+Write \(r=m/w\), so \(.235+.61m^2<r<1/3\). Indeed
+\(r=1/(3\sqrt2)+8m^2/[3\sqrt2(3+m^2)]\).
+After scaling \(s=wx\), bound the denominator factor \(1/(1-w^2x^2)\) below by one on the negative part of the interval. Integrate its geometric series on \([0,1]\) to get
+\[
+ I/w^3\ \ge\
+ \frac{3r^2}{2}+\frac{5r^3}{6}+
+ \sum_{k\ge0} w^{2k}\left[
+ \frac{r}{(2k+1)(2k+2)}-\frac1{(2k+2)(2k+3)}\right].
+\]
+The first two terms together with \(k=0\) exceed \(.044+.8m^2\) by the tangent at \(r=.235\). All terms with \(k\ge1\) are negative. Replacing \(w^{2k}\) by \(w^2\) there gives the lower bound \(w^2[r(\log2-1/2)-(5/6-\log2)]>-.096w^2\), using \(\log2>.693\). Since \(w^2\le18m^2/(1+5m^2)\) by expansion, the resulting lower bound has positive numerator \(.044-.708m^2+4m^4\) over \(1+5m^2\). This proves (Q1).
+
+\paragraph{The Hermite residual as a linear regression.}
+
+Use \(R_0\) from Section~\ref{sup:small}, now composed with \(z=(1+s)/2\). Up to a positive constant,
+\[
+ (1-s^2)R_0''(s)=W(s)=F(s)-A-Qs,\quad
+ F(s)=1+\beta n s-(1-s^2)
+  \frac{(1+n)(1+s)^\beta+(1-n)(1-s)^\beta}{2}.
+\]
+The double zeros of \(R_0\) at \(-u,v\) imply that \(W\) has zero integral and first moment against \(d\mu=ds/(1-s^2)\) on that interval. Thus \(Q=\mathcal B(F)\), where
+\[
+ \mathcal B(f)=\frac{\operatorname{Cov}_\mu(s,f(s))}{\operatorname{Var}_\mu(s)}
+\]
+uses the normalized measure. The residual \(W\) must change sign at least twice there. Also \(W''>0\) for \(0<s<1\). Indeed \(F''\) is a positive constant times
+\[
+ (3-t)(U+V)+(t+1)s(U-V),\quad
+ U=(1+n)(1+s)^{t-2},\quad V=(1-n)(1-s)^{t-2}.
+\]
+If \(m=0\), symmetry also gives strict convexity to the left, and the proof is complete by the signs \(+,-,+\) from Section~\ref{sup:small}. For \(m>0\) we will show \(W'<0\) on \((-1,0]\). Strict decrease there followed by strict convexity on the right permits just the same signs, proving strict majorization.
+
+\paragraph{A lower bound on the slope \(Q\).}
+
+The key estimate is
+\[
+ \mathcal B(s^3)\ \ge\ 3j^2+3l^2/5\ \ge\ v^2/2\ > n^2,
+ \qquad j=(v-u)/2,\quad l=(v+u)/2.                         \tag{Q2}
+\]
+The middle step uses \(j+l=v\) and the last uses (Q1). To prove the first step, write \(s=j+lx,\ |x|\le1\). In the \(x\) coordinate the measure has density proportional to
+\[
+ w(x)=\frac1{1-(j+lx)^2}=\sum_{i\ge0} d_i x^i,\qquad
+ d_i=\frac12\left[\frac{l^i}{(1-j)^{i+1}}+
+              \frac{(-l)^i}{(1+j)^{i+1}}\right].
+\]
+These series converge absolutely since \(u,v<1\), and \(d_{2k}\ge d_{2k+1}\ge0\). The covariance of \(x\) and \(x^2\) is nonnegative, since the conditional mean of \(x\) at \(|x|=y\) is \(2jly^2/(1-j^2-l^2y^2)\), increasing in \(y\). Moreover the covariance of \(x\) with \(x^3-3x/5\) is nonnegative. Before normalization it is
+\[
+ 2\sum_{k\ge0}(d_{2k}-\mathbb E_\mu[x]d_{2k+1})
+   \left(\frac1{2k+5}-\frac{3}{5(2k+3)}\right)\ \ge0 .
+\]
+Expanding \((j+lx)^3\) proves (Q2).
+
+For even \(i\), \(\mathcal B(s^i)\ge0\) since the conditional mean of \(s\) at \(|s|=y\) is zero up to \(u\) and \(y\) above it. For odd \(i\ge3\), \(\mathcal B(s^i)\le(i/3)\mathcal B(s^3)\) by monotonicity of \((i/3)s^3-s^i\) on \([-1,1]\). Put
+\[
+ c_i=\left|\binom\beta i\right|,\qquad
+ A_2=c_2,\quad A_3=c_3,\quad A_4=c_4,\quad A_5=c_5 .
+\]
+The binomial expansion gives
+\[
+ F(s)=(1-A_2)s^2+n(\beta+A_3)s^3+
+ \sum_{\substack{i\ge4\\ i\ {\rm even}}}(c_{i-2}-c_i)s^i
+ -n\sum_{\substack{i\ge5\\ i\ {\rm odd}}}(c_{i-2}-c_i)s^i .
+\]
+The differences of coefficients are nonnegative. Discarding even powers and bounding the odd powers yields
+\[
+ Q\ \ge\
+ n\left[\beta+A_3-\tfrac13\sum_{i\ge5,\ i\ {\rm odd}} i(c_{i-2}-c_i)\right]\mathcal B(s^3)
+ = n\,\frac{\beta+2^\beta}{3}\,\mathcal B(s^3)
+ > n^3\,\frac{\beta+2^\beta}{3}.                            \tag{Q3}
+\]
+Here \(\sum_{i\ge3,\ i\ {\rm odd}} c_i=\beta-2^{\beta-1}\) follows by evaluating the binomial series at both endpoints. For clarity, substituting \(-x\) and increasing \(x\) to one shows \(\sum_{i\ge2} c_i=\beta-1\) by monotone convergence, giving absolute convergence. The remaining telescoping uses \(ic_i\to0\) since \(c_i\) is decreasing and summable.
+
+\paragraph{An upper bound on the derivative on the left.}
+
+For \(0\le x<1\), every omitted term of the differentiated series at \(-x\) has nonpositive sign, so
+\[
+ F'(-x)\le-2(1-A_2)x+3n(\beta+A_3)x^2
+       -4(A_2-A_4)x^3-5n(A_3-A_5)x^4.                  \tag{Q4}
+\]
+At the single order four, \(\beta=2\) and this reads \(6nx^2-4x^3\le 2n^3\), exactly what (Q3) requires.
+
+For the whole range let \(r=2-\beta,\ y=x/n\). Since \(\log2<.7\), a tangent bound gives
+\[
+ (\beta+2^\beta)/3\ge 2-19r/15 .
+\]
+Subtract the right side of (Q4) divided by \(n^3\) from this last lower bound. It suffices to show
+\[
+ D(n,r,y)=2-\tfrac{19}{15}r+\frac{2(1-A_2)y}{n^2}
+ -3(\beta+A_3)y^2+4(A_2-A_4)y^3+5n^2(A_3-A_5)y^4\ge0.       \tag{Q5}
+\]
+At fixed \(r,y\) this decreases weakly with \(n\) on \(0<n\le N,\ ny\le1\). Indeed
+\(5(A_3-A_5)n^4y^3\le5Nr/3\le2(1-A_2)\),
+using \(A_3=A_2r/3,\ 1-A_2=(\beta+1)r/2\). Thus use \(n=N\) for \(0\le y\le1/N\) and \(n=1/y\) thereafter.
+
+For \(n=1/y\) the resulting polynomial has the form
+\[
+ 2-19r/15+(2+2A_2-4A_4)y^3-(3\beta-2A_3+5A_5)y^2 .
+\]
+Its cubic coefficient is at least \(2+4A_2/3\ge3\beta/2\), since \(A_4=A_3(1+r)/4\le A_2/6\). The coefficient subtracted on \(y^2\) is at most \(3\beta\), since \(A_5=A_4(2+r)/5\le3A_3/10\). The polynomial is therefore increasing for \(y\ge1/N>4/3\).
+
+It remains to check \(D(N,r,y)\) on \([0,1]\times[0,40/27]\). Its bidegree is at most \((5,4)\). In the Bernstein basis on the four rectangles split at \(r=1/2,\ y=1\), the minima of its coefficient lists are
+\[
+ \begin{array}{c|cc}
+     &0\le y\le1 &1\le y\le40/27\\ \hline
+ 0\le r\le1/2 &0&0\\
+ 1/2\le r\le1 &11/15&134093/1476225 .
+ \end{array}
+\]
+These values are reproduced by running \texttt{python3 -B quartic.py} in this directory. The script uses only rational arithmetic. It recovers polynomial coefficients on each rescaled unit interval by Newton interpolation at \(i/d,\ 0\le i\le d\), then converts powers \(x^j\) to Bernstein coefficients \(\binom ij/\binom dj\) for \(i\ge j\), zero otherwise. The basis is nonnegative, so the four checks prove (Q5). Equations (Q3) and (Q4) give \(W'<0\) on the left as required.
+
+
+\subsection{Higher orders and sharpness}\label{sup:higher}
+
+Take \(t=\alpha-1>3\), and \(T(z)=p^{-t}z^{1+t}+q^{-t}(1-z)^{1+t}\). The convex hull of \((z,h(z),g(z),T(z))\) for \(0\le z\le1\) is compact by finite-dimensional convexity. Its points are exactly the means under finite posterior laws. The maximum in the last coordinate exists at the prescribed first three coordinates.
+
+Write \(a,b\) for the two-node representation of the constraints. If either is an endpoint, the entire law is already determined by Section~\ref{sup:nodes}. Otherwise the first three prescribed coordinates are interior to the projected convex hull. If there were a supporting plane, a nonzero combination of \(1,z,h,g\) of constant sign would vanish at both \(a,b\). Each zero would be double, impossible since the second derivative multiplied by \(z(1-z)\) is affine. The hull is full dimensional in the projection by the same independence.
+
+A supporting hyperplane at the upper value therefore gives a majorant
+\[
+ R_0(z)=A+Bz+Dh(z)+Eg(z)-T(z)\ge0
+\]
+whose zeros include the support of every maximizer. For example, separate the points directly above the maximum from the hull and take a limit of unit normals. The last coordinate of the limiting normal is nonnegative, and interiority of the projection excludes zero.
+
+Let \(W=z(1-z)R_0''\). Then \(W\) is affine minus \(t(1+t)[p^{-t}z^t(1-z)+q^{-t}(1-z)^t z]\). Put \(c=2/(t+1)\), \(d=(t-1)/(t+1)\), so \(0<c<d<1\). The sign of \(W''\) is that of
+\[
+ p^{-t}z^{t-2}(z-d)+q^{-t}(1-z)^{t-2}(c-z).
+\]
+It is negative on \([c,d]\). On \((0,c)\) its only zero solves
+\[
+ \left(\frac z{1-z}\right)^{t-2}\frac{d-z}{c-z}=(p/q)^t .
+\]
+The left side increases strictly from zero to infinity. Reflection deals with \((d,1)\). Hence the signs of \(W''\) are \(+,-,+\).
+
+If \(R_0\) had four distinct zeros, its second derivative would take the signs \(-,+,-,+,-\) at five successive interior points. Indeed, each interval between zeros contains a point with negative second derivative, since a convex function with zero endpoint values cannot be positive there. There is no interval of zeros by the formula for \(W''\). Near either of the two inner zeros the second derivative must be positive somewhere, since a nonnegative concave function with an interior zero would vanish locally. Thus \(W\) has the same five alternating signs. Two applications of the mean value theorem force \(W''\) to take signs \(-,+,-\) in order, a contradiction.
+
+All maximizing laws are consequently supported on one common set of at most three points. Their masses are determined uniquely by \(1,z,h\), by strict convexity of \(h\). This gives the three-point bound. A maximum over priors also exists. In a maximizing sequence with at most three outputs one may take limits of the priors, posterior values and masses. The prior bound \(1/e\le p\le1/2\) keeps the moment formulas continuous, and the limiting data satisfy the same channel constraints.
+
+
+At a uniform prior the two-node law must be the binary symmetric channel by uniqueness and reflection. Expanding the symmetric channel curve gives
+\[
+ b_t(C)=1+t(t+1)C+
+ \tfrac16t(t+1)t(t-3)C^2+O(C^3)
+\]
+by eliminating \(x^2\) between \(C=[h(1+x)+h(1-x)]/2\) and \(b_t(C)=[(1+x)^{t+1}+(1-x)^{t+1}]/2\). For \(t>3\), the curve is strictly convex close to zero. A revealed mixture of a constant output and a symmetric channel at a small fixed positive capacity therefore strictly improves the moment at every smaller positive capacity. It preserves the uniform optimal prior. Thus order four is the last order at which two outputs always suffice at every fixed prior and capacity.
+
+\paragraph{A two-parameter formula at a fixed prior.}
+
+
+
+There is a convenient exact search domain for the higher orders. Keep the two-node candidate. For every
+\[
+       0\le r<a,\qquad b<s\le1,
+\]
+construct a law on \(r,x,s\) as follows. For \(f=h,g\), write \(L_f\) for its chord on \([r,s]\), \(D_f(z)=L_f(z)-f(z)\), and let \(\Delta_f=L_f(p)-E_{ab}f\). The middle point is the unique solution in \((a,b)\) of
+\[
+ D_g(x)/D_h(x)=\Delta_g/\Delta_h .
+\]
+Indeed \(D_h>0\) in \((r,s)\), and the ratio is continuous and injective. Equal values at two distinct interior points would produce a nonzero combination of \(1,z,h,g\) with four zeros. The target ratio is a strictly weighted average of the values at \(a,b\), since \(\Delta_f=E_{ab}D_f\).
+
+Put mass \(\lambda=\Delta_h/D_h(x)\) at \(x\), then solve for the two remaining masses by total mass and mean. The resulting signed law has all four required moments, including the \(g\) moment by the ratio equation. Its endpoint masses are positive by interlacing, as proved below. Conversely every distinct three-node representation is obtained this way. Thus the exact upper value is the maximum of \(E_{ab}T\) and these three-point expectations of \(T\). The two-node boundary can equivalently be included at \(r=a\) or \(s=b\). Compactness and uniqueness of the boundary law show that the values extend continuously to these faces.
+
+For the interlacing assertion, evaluation of \(1,z,h,g\) on any four ordered distinct points has determinant of constant nonzero sign, by the zero count and connectedness. The null vector for evaluation on five ordered points therefore has strictly alternating signs, by the cofactor formula. A three-node representation different from \(E_{ab}\) must have five distinct points in their combined support by invertibility on four or fewer. Taking their difference, the three positive entries must occupy positions one, three and five. This proves interlacing. Applied to the signed construction above, it proves positivity of both endpoint masses and also justifies uniqueness of the boundary law when the support is confined to \([a,s]\) or \([r,b]\).
+
+\subsection{The equal-cost formula for slopes}\label{sup:slope}
+
+Fix \(0<\alpha\le4,\ \alpha\ne1\). For each fixed prior the upper value is strictly concave as a function of feasible capacity, including zero and the noiseless endpoint when feasible. Mixing two channel laws with a revealed independent choice preserves the same prior and mixes the two capacities and moments. The resulting posterior law has at least three points if the capacities differ, so the upper inequality is strict. The zero-capacity law is the single point \(p\). Hence the largest slope from \((0,1)\) occurs in the limit as capacity tends to zero.
+
+For every \(1/e<p<1/2\), \(G\) as above has a unique zero \(b_p>q\) beyond \(p\), by its curvature and \(G(1)=(-1-\log p)/p<0\). For \(a<p\) tending to \(p\), the equation
+\[
+ G(b)+(b-p)G(a)/(p-a)=0
+\]
+has a unique root \(b>q\) tending to \(b_p\). This follows by concavity above \(q\), negativity at one for \(a\) close enough to \(p\), and \(G(a)/(p-a)\to0\). Its two-node law has positive capacity tending to zero. The mass at \(b\) is \((p-a)/(b-a)\), and contributions from \(a\) to the row costs and to \(T_t-1\) are \(O((p-a)^2)\), since \(T_t(p)=1\) and \(T_t'(p)=0\). Thus the sharp slope for that prior is
+\[
+ \frac{pH_0^\alpha+qB_0^\alpha-1}{\varphi(H_0)},\qquad
+ H_0=b_p/p,\quad B_0=(1-b_p)/q,\quad
+ \varphi(H_0)=\varphi(B_0).
+\]
+For the uniform prior the slope is \(\alpha(\alpha-1)\) by the symmetric channel formula.
+
+Equivalently the sharp universal coefficient in \(M_\alpha\le1+K_\alpha C\) is
+\[
+ K_\alpha=\max_{0\le w\le\infty}
+ \frac{(1-B_0)H_0^\alpha+(H_0-1)B_0^\alpha-(H_0-B_0)}
+ {(H_0-B_0)\varphi(H_0)},\quad
+ H_0=\exp\left(1-\frac w{e^w-1}\right),\quad B_0=H_0 e^{-w}.
+\]
+The finite positive parameters are exactly the equal-cost pairs by taking \(w=\log(H_0/B_0)\). They correspond to \(p=(1-B_0)/(H_0-B_0)<1/2\) since \(\varphi(1-x)>\varphi(1+x)\) for \(0<x\le1\). Also \(p>1/e\) by the same curvature argument for \(G\) at the root \(b_p<1\). The endpoint limits are \(\alpha(\alpha-1)\) by Taylor expansion and \(e^{\alpha-1}-1\), respectively. The necessary prior bound \(p>1/e\) for positive capacity follows from the sign of \(G\) as in Section~\ref{sup:nodes}. At order three the maximand simplifies to
+\[
+ K_3(w)=\frac{(H_0-1)(1-B_0)(1+H_0+B_0)}{1-H_0 w/(e^w-1)} .
+\]
+
+At order one the unnormalized slope is zero. For the normalized objective \(\mathbb E N_t\), the slope at fixed prior is obtained by subtracting \(t\) from the above fixed-prior coefficient and dividing by \(t^2\). At \(t=0\) the same two-node argument, applied directly to \(N_0\), gives
+\[
+ \lim_{C\downarrow0}\max_{\text{prior fixed}}
+ \frac{V+C^2}{2C}=
+ \frac{pH_0\log^2 H_0+qB_0\log^2 B_0}{2\varphi(H_0)} .
+\]
+This is also the limit of the normalized coefficient by differentiation at \(t=0\), using \(pH_0\log H_0+qB_0\log B_0=\varphi(H_0)\). The value for the uniform prior is one. No interchange of limits and maximization over priors is needed.

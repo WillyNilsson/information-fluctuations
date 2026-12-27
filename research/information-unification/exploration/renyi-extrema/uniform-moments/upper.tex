@@ -1,0 +1,331 @@
+\section{Why the upper threshold cannot increase}
+
+Fix $t=\alpha-1>5/3$. For small positive $a$ take $H=1+a$ and
+$B=1-b$ with $0<b<1$ chosen by $\ph(H)=\ph(B)=\tau$. Put
+$p_*=b/(a+b)$. Taylor expansion gives
+$b=a-a^2/3+O(a^3)$, for instance by inverting
+$\sqrt{2\ph(1-b)}=b+b^2/6+O(b^3)$.
+
+Take a two-output channel with probabilities $uH,uB$ of the first
+output in the two rows. Write $uM$ for its output probability at
+the maximizing prior. Then $B\le M\le H$. Equality of row costs,
+expanded as $u\downarrow0$ with $a$ fixed, gives
+\[
+ 0=H\log(H/M)-H-B\log(B/M)+B+O(u)
+   =-(H-B)\log M+O(u).
+\]
+Thus $M=1+O(u)$, the high-row prior is $p_*+O(u)$, and
+$C=u\tau+O(u^2)$. Normalize the moment by
+\[
+ f_t(r)=\frac{r^{1+t}-(1+t)r+t}{t(1+t)} .
+\]
+On the common output both ratios differ from one by $O(u)$, hence
+\[
+ \E f_t(R)=u\,\E_* f_t(1+D)+O(u^2),
+\]
+where $D$ takes $a,-b$ with probabilities $p_*,1-p_*$. Now
+$\E_*D^3=ab(a-b)=a^4/3+O(a^5)$ and
+$\E_*D^4=a^4+O(a^5)$. Consequently
+\begin{align*}
+ \E_* f_t(1+D)-\tau
+ &=\frac t6\E_*D^3+\frac{t(t-3)}{24}\E_*D^4+O(a^5)\\
+ &=\frac{t(3t-5)}{72}a^4+O(a^5)>0
+\end{align*}
+for small enough $a$. The BSC has $\E f_t(R)=C+O(C^2)$.
+Fixing such an $a$ and then taking $u$ small proves a strict
+improvement. Continuity of capacity in $u$, starting at zero,
+gives all sufficiently small positive capacities.
+
+\subsection{One upper bound implies an entire family}\label{transfer}
+
+Here and below $f_t$ has the normalization just defined. Let $T=5/3$. We shall prove
+\begin{equation}\label{crit}
+ \E f_T(R)\le\frac{f_T(1+x)+f_T(1-x)}2
+\end{equation}
+with strict inequality except for the BSC up to the allowed changes.
+Here is the consequence for general functions $f$ continuous on
+$[0,e]$ and twice continuously differentiable in the interior.
+If $k(r)=r f''(r)$ is a nondecreasing concave function of $r^T$,
+then
+\[
+ \E f(R)\le [f(1+x)+f(1-x)]/2 .
+\]
+The same strictness holds when $k$ is strictly increasing.
+
+Indeed, let $R_*$ put equal masses on $1\pm x$ and let
+$H(v)=\E(R-v)_+-\E(R_*-v)_+$. By equal means it is nonnegative
+outside $[1-x,1+x]$, and inside that interval it is convex.
+Taylor integration from one gives
+\[
+ \int_0^e H(v)\frac{dv}v=0,\qquad
+ \int_0^e v^T H(v)\frac{dv}v\le0,\qquad
+ \E f(R)-\E f(R_*)=\int_0^e k(v)H(v)\frac{dv}v ,
+\]
+using $\ph$ and \eqref{crit}. Near zero $f''$ has constant weak
+sign and continuity of $f$ ensures integrability of the remainder.
+Unless $H\equiv0$, its negative set is a single nonempty interval.
+Choose $A+Bv^T$ matching $k$ at both ends of this interval.
+Concavity in $v^T$ gives $k\ge A+Bv^T$ inside and the reverse
+outside, with $B\ge0$. This proves the assertion and $B>0$ in
+the strict case. If $H\equiv0$, \eqref{crit} is an equality.
+For $f(r)=r^\alpha$, $k(r)=\alpha(\alpha-1)r^{\alpha-1}$ has these
+properties for $0<\alpha\le1+T$, with the trivial exception to
+strictness at one.
+
+\subsection{A posterior surface}
+Take a finite binary-input channel with any Shannon-capacity-achieving
+prior. Let $C$ be its capacity in nats, $Q$ its output law, and
+$R=W(j\mid i)/Q(j)$ under the product of the input and output laws.
+We work with $0<C<\log 2$, since the endpoint values follow from
+independence and noiseless recovery, respectively. Put
+\[
+ t=5/3,\quad \ph(r)=r\log r-r+1,\quad
+ F(r)=\frac{r^{1+t}-(1+t)r+t}{t(1+t)} .
+\]
+Use continuous values at zero. Write $p$ for the prior of input 1 and
+$Z$ for its posterior. Parametrize each output by
+\[
+ m=1-2p,\quad s=2Z-1,\quad
+ a=1-m,\quad b=1+m,\quad x=\frac{1+s}a,\quad y=\frac{1-s}b.
+\]
+We have $|m|<17/64$ and $\E_Q\ph(x)=\E_Q\ph(y)=C$ by the elementary
+prior argument in \eqref{post}. Define
+\begin{align*}
+ c&=\tfrac12[a\ph(x)+b\ph(y)],& j&=m(s+m),\\
+ M&=\tfrac12[aF(x)+bF(y)]-tm[\ph(x)-\ph(y)] .
+\end{align*}
+Here $c$ and $j$ are the two coordinates. Both the row-cost difference and $j$ vanish in expectation. Thus
+\[
+ \E_Q c=C,\quad \E_Q j=0,\quad \E_Q M=\E F(R).
+\]
+Our pointwise result permits both signs of $m$, also when both
+prior and posterior vary from point to point.
+
+\begin{theorem}\label{uppersurface}
+On $|m|<17/64,\ -1<s<1,\ s+m>0$ the map $(s,m)\mapsto(c,j)$
+has a smooth inverse on its image. In these coordinates
+$\mathcal M(c,j)=M(s,m)$ has negative definite Hessian. Every
+segment from $(C,0)$ to a point of the image stays in the image.
+Consequently
+\begin{equation}\label{tangent}
+ M(s,m)\le\mathcal M(C,0)+\mathcal M_c(C,0)(c-C)
+                         +\mathcal M_j(C,0)j
+\end{equation}
+for either sign of $s+m$, including zero, and including the endpoints
+$s=\pm1$. Equality requires and suffices that $m=0$ and $s^2=u^2$,
+where $0<u<1$ satisfies $[\ph(1+u)+\ph(1-u)]/2=C$.
+\end{theorem}
+
+Taking expectations in \eqref{tangent} gives $\E F(R)\le
+[F(1+u)+F(1-u)]/2$, equivalently the binary symmetric upper
+bound at order $8/3$. For equality the mean of $s$ gives the two
+posteriors equal probability, hence the binary symmetric channel up
+to splitting outputs with identical posteriors. This is the critical inequality \eqref{crit}.
+
+\subsection{Geometry of the coordinate map}
+
+Write $\delta=17/64$ and introduce the variables
+\[
+ v=\frac{s+m}{1+sm},\quad z=\at v,\quad U=1-mv,\quad w=ab,\quad
+ h=m+(1-2m^2)v .
+\]
+Then $0<v<1$, $s=(v-m)/U$, $x=(1+v)/U$, $y=(1-v)/U$,
+and $s+2m=h/U$. The Jacobian in $(s,m)$ has determinant $D/U$, where
+\[
+ c_s=z,\quad c_m=v/U,\qquad j_s=m,\quad j_m=h/U,\qquad D=hz-mv .
+\]
+Since $0\le 1-v/z\le v^2$ by $z\le v/(1-v^2)$,
+$D/z\ge(1-2m^2-|m|)v>0$.
+
+For $j\ne0$, its sign is that of $m$. Holding it fixed gives
+$s=j/m-m$ and $dc/dm=-D/(mU)$. Thus $c$ is largest at the limiting
+endpoint $s=1$, where $j=m(1+m)$, and smallest at the limiting
+$m=\pm\delta$ with the sign of $j$. For $j=0$ we have $m=0$
+and $c$ increases strictly with $s>0$. This proves injectivity and
+describes the image. Over $-\delta(1-\delta)<j<\delta(1+\delta)$
+the vertical section lies strictly between the two bounds just
+described. The lower bound, continued by zero at $j=0$, is convex
+on each side by convexity of $c$ at fixed $m$ and linearity of $s$
+in $j$ there. The upper bound is
+\[
+ H(j)=\log(2/(1-m)),\qquad j=m(1+m).
+\]
+It lies above the chord from $(0,\log 2)$ to every point on its
+graph. Indeed $H(j)-\log 2-jH'(j)\ge0$. For $m\le0$ this follows
+from $H''(j)=-(1-4m)/[(1+2m)^3(1-m)^2]\le0$.
+For $m\ge0$ use
+\[
+ -\log(1-m)\ge\frac{2m}{2-m}\ge
+ \frac{m(1+m)}{(1+2m)(1-m)}=jH'(j)
+\]
+since $m\le1/3$. Equivalently $(H(\theta j)-\log 2)/\theta$
+is nonincreasing for $0<\theta\le1$.
+
+It follows that the open part of the segment from $(C,0)$ to
+any point of the closed image lies in the image. The function
+$\mathcal M$ extends continuously there. Indeed on the part of the closed
+parameter rectangle with $s+m\ge0$ the only many-to-one fiber
+is over $(0,0)$, where $s=-m$ and $M=0$ for every such $m$.
+Compactness gives continuity. Negative definiteness now implies
+\eqref{tangent}, strictly away from $(C,0)$ even for the boundary,
+by restriction to the segment. Simultaneously negating $s,m$
+preserves all three functions and covers the opposite sign.
+It remains to prove negative definiteness.
+
+\subsection{A determinant in two variables}
+
+Write $f=x^t,\ g=y^t,\ l=\log x,\ r=\log y=l-2z$.
+Define
+\begin{align*}
+ A&=w(f-g)/(2t)-tm(bl+ar),\\
+ B&=w[(1+v)f-(1-v)g]/[2(t+1)]
+       -t[b(1+v)l-a(1-v)r-2vw],\\
+ L&=hA-mB,\qquad K=zB-vA .
+\end{align*}
+One has $A=wM_s,\ B=UwM_m$. Thus the slopes in the two coordinates
+are $\beta=L/(wD)$ and $\kappa=K/(wD)$. For the second derivatives put
+\begin{align*}
+ R_0 &=w[b(1-v)f+a(1+v)g]/2-tm[b^2(1-v)-a^2(1+v)],\\
+ S_0 &=w(bf+ag)/2-t[b^2l+a^2r+m(b^2-a^2)],\\
+ T_0 &=w[b(1+v)f+a(1-v)g]/2
+     -t[b^2(1+v)(2l+m)+a^2(1-v)(2r-m)] .
+\end{align*}
+These are $w^2(1-v^2)M_{ss}/U,\ w^2M_{sm},\ Uw^2 M_{mm}$,
+respectively. For example, with $G=\ph(x)-\ph(y)$,
+\[
+ G_s=l/a+r/b,\quad G+mG_m=x l/a-y r/b-x+y.
+\]
+Differentiate in $s,m$ before substituting $v$, using
+$x_s=1/a,\ y_s=-1/b,\ x_m=x/a,\ y_m=-y/b$.
+
+Set
+\begin{align*}
+ R_1&=UL-DR_0,\qquad S_1=L+wK-DS_0,\\
+ T_1&=(1+mv)L+2UwK-DT_0,\qquad
+ \mathcal F=R_1T_1-(1-v^2)S_1^2 .
+\end{align*}
+With $\beta,\kappa$ held fixed at their values at the given point,
+the Hessian of $\beta c+\kappa j-M$ in $(s,m)$ is
+\[
+ \frac1{w^2D}
+ \begin{pmatrix} UR_1/(1-v^2)& S_1\\ S_1 & T_1/U\end{pmatrix}.
+\]
+Indeed $c_{ss}=U^2/[w(1-v^2)],\ c_{sm}=1/w,\
+c_{mm}=(1+mv)/(Uw)$. By the chain rule this matrix is congruent
+to the negative Hessian of $\mathcal M$. Thus it suffices to show
+$\mathcal F>0$ everywhere, since the domain is connected and at
+$m=0$ the slope
+\[
+ \beta=\frac{(1+s)^t-(1-s)^t}{2t\,\at s}
+       =1-\frac{10}{27}s^2+O(s^4)
+\]
+decreases for small positive $s$ by analyticity. This supplies one
+strictly negative second derivative of $\mathcal M$.
+
+\subsection{Exact series check near the origin}
+
+For $0<v\le3/4$ let $p_{ij}$ be the coefficient of $v^i m^j$ in $\mathcal F$.
+The program \texttt{curvature.py} uses rational coefficients,
+truncating products only above degree 71 in $v$. It uses
+$z=\sum_{i\text{ odd}}v^i/i$, $l=\log(1+v)-\log(1-mv)$ and
+$f,g=(1\pm v)^t(1-mv)^{-t}$. The coefficients of $(1-X)^q$
+start at one and have consecutive ratio $(i-q)/(i+1)$.
+Only nonnegative exponents of $m,v$ occur. The exact computation
+checks that the terms through $i=71$ have
+$i\ge6,\ i+j\ge10$ and even $i+j$ whenever nonzero.
+
+\paragraph{Tail estimate.}
+Use the sum of absolute coefficients weighted at $v=.99,\ |m|=.27$.
+It is submultiplicative. The norms of $z,l,r$ are below $2.65,5,5$,
+respectively, from the logarithm series. The absolute binomial
+coefficient sum for $(1-X)^t$ is $2t$, since from degree two
+onward the coefficients are positive and their sum is $t-1$.
+Thus the norms of $f,g$ are at most $2t/(1-.27)^t<6.3$.
+For $a,b,U,w,h$ use $1.27,1.27,1.27,1.08,1.42$.
+Substitution gives the following upper bounds.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ &D&A&B&L&K&R_0&S_0&T_0&R_1&S_1&T_1\\ \hline
+ \text{bound}&4.1&10&52&29&148&21&38&130&124&345&980
+\end{array}
+\]
+Hence the norm of $\mathcal F$ is below $10^6$.
+The discarded terms have absolute sum at most
+$10^6(v/.99)^{72}<v^{10}/10$ for $0<v\le3/4$.
+
+\paragraph{Polynomial signs.}
+Put $P_i(M)=\sum_j p_{ij}M^{j-\max(0,10-i)}$ for $6\le i\le71$.
+On each of 64 equal subintervals of $[0,17/64]$, enclose these
+polynomials at $M=|m|$ by $[l_i,h_i]$ using the two endpoint values
+of each power. Write $b_i=\max(|l_i|,|h_i|)$. Even $i$ have only
+even powers of $m$ in the original coefficient. For every even
+$i=12,\ldots,70$, the script checks $l_i>(3/4)b_{i+1}$, so the pair
+of successive powers contributes positively for either sign of $m$.
+After dividing by $v^{10}$, the remaining terms through degree 11
+together with the tail are bounded below by
+\[
+ l_6 u^4-b_7u^3+l_8u^2-b_9u+l_{10}-(3/4)b_{11}-.1,
+ \qquad u=|m|/v .
+\]
+This quartic is positive on the whole nonnegative ray.
+The program checks positivity of every coefficient upon substituting
+$u=1+q$, and also upon substituting
+$u=(k+(k+1)q)/(8(1+q))$ and multiplying by $[8(1+q)]^4$
+for $k=0,\ldots,7$. Taking $q\ge0$ covers the required ray.
+This proves the determinant sign in the first region.
+
+\subsection{Check near the endpoint}
+
+For $3/4\le v<1$, avoid the logarithmic singularity by setting
+\[
+ o=1/(1+z),\qquad p_1=1-o,\qquad
+ E=(1-v)(1+z),\qquad E_3=(1-v^2)(1+z)^3 .
+\]
+Write $A_0,B_0,L_0,S_{00},T_{00}$ for the corresponding
+$A,B,L,S_0,T_0$ with $r$ replaced by $l$ (the constant terms
+after $r=l-2z$). Using
+\[
+ A=A_0+A_z z,\quad B=B_0-2ta(1-v)z,\quad L=L_0+L_z z,
+ \quad A_z=2tma,\quad L_z=2tma(h+1-v),
+\]
+we obtain formulas involving bounded factors.
+\begin{align*}
+ \widehat K&=oK=-vA_0o+(B_0-v A_z)p_1-2taE p_1^2,\\
+ \widehat D&=oD=hp_1-mvo,\\
+ R_1&=U L_0+mvR_0+E p_1 R_z,\\
+ R_z&=2tma(mh+U)
+    -h\big[w(bf+a(1+v)y^{t-1}/U)/2-2tm(1+m^2)\big],\\
+ \widehat S&=o^2 S_1=(L_0o+L_zp_1+w\widehat K)o
+                 -\widehat D(oS_{00}+2ta^2p_1),\\
+ \widehat T&=o T_1=(1+mv)(L_0o+L_zp_1)+2Uw\widehat K
+                  -\widehat D(T_{00}+4ta^2E p_1).
+\end{align*}
+In particular $(1-v)R_z=U L_z-hR_0$ follows by factoring
+$g=(1-v)y^{t-1}/U$ and $U(h+1-v)-ah=(1-v)(mh+U)$.
+Now test $o\mathcal F=R_1\widehat T-E_3\widehat S^2>0$.
+
+The program \texttt{curvature.cpp} starts with the whole prior range
+$[-17/64,17/64]$ and both closed intervals in $v$ cut by
+$3/4,15/16,1$. On boxes ending at one it uses the bound
+$0\le o\le 1/(1+\at v_{\min})$, and bounds $E,E_3$ between
+zero and their values at $v_{\min}\ge15/16$. Indeed the logarithmic
+derivatives in $z$ are $-(1+v)+1/(1+z)$ and $-2v+3/(1+z)$,
+both negative on this range. All other operations use ordinary
+closed interval extensions. Both powers $t,t-1$ are positive, so
+the base endpoints and the appropriate exponent endpoints suffice,
+including a zero base. Each operation is directed outward with MPFR
+at 75 bits and converted outward to binary64. Native subdivision
+decisions choose only between bisections. The two closed children
+share their midpoint. Acceptance requires a strictly positive lower
+bound, and reaching a recursion or visit cap aborts the verification.
+
+\paragraph{Replay and scope.}
+Run \texttt{sh curvature.sh} in \texttt{uniform-erasure} with Python 3,
+C++17, pkg-config, MPFR and GMP. The recorded check passed all 64
+prior intervals of the series test and 42,084 interval leaves overall
+at maximum depth 19, including 1,450 leaves for the last $v$ interval.
+This proves Theorem~\ref{uppersurface}. This argument removes a variable
+from the critical comparison and provides a curvature conclusion
+on the entire posterior surface. It still uses exact and directed
+computations and has not been formalized in a theorem prover.
+

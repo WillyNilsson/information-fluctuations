@@ -1,0 +1,240 @@
+\section{The lower bound through the erasure cutoff}
+
+We now prove the erasure lower bound through $1+t_*$, using
+\eqref{post}. Keep $q=1-p$.
+Put
+\[
+ m=1-2p,\quad s=2Z-1,\qquad
+ x=\frac{1+s}{1-m},\qquad y=\frac{1-s}{1+m}.
+\]
+Thus $x,y$ are the two likelihood ratios for this output. We will
+allow either sign of $m$ by symmetry, with $|m|\le1-2/e<17/64$.
+For $-1<t\le t_*$ use
+\begin{align}
+ f_t(r)&=\frac{r^{1+t}-(1+t)r+t}{t(1+t)},&
+ b&=\frac{2^t-1}{Lt(1+t)},\nonumber\\
+ A&=\frac{1+(t-1)2^t}{(1-L)t(1+t)},&
+ B&=A-b=\frac{1+(Lt-1)2^t}{L(1-L)t(1+t)}.\label{coeff}
+\end{align}
+The continuous values at $t=0$ are $\ph,1,1,0$, respectively.
+Consider the function of $s\in[-1,1]$
+\begin{equation}\label{tilt}
+ D(s)=\tfrac12\big[(1-m) f_t(x)+(1+m) f_t(y)
+                  -(b-Am)\ph(x)-(b+Am)\ph(y)\big].
+\end{equation}
+The two cost coefficients need not be positive. Equation
+\eqref{post} gives
+\[
+ t(1+t)\E_Q D=M_{1+t}-1-(2^t-1)C/L.
+\]
+We will show $D$ has the sign of $t$ except at $s=-m$, and also at
+$s=\pm1$ if $m=0$. At $t=0$ we use $\partial_t D|_0$.
+
+\paragraph{Coefficient signs.}
+One has
+\[
+ b=\frac{\int_0^L e^{tu}\,du}{L(1+t)},\qquad
+ B=\frac{t}{L(1-L)(1+t)}\int_0^L u e^{tu}\,du .
+\]
+Hence $B$ has the sign of $t$ and increases for positive $t$.
+The function $\log b$ is strictly convex, since its second derivative
+is the variance of $u$ under the density proportional to $e^{tu}$
+plus $(1+t)^{-2}$. Its derivative at zero is $L/2-1<0$. For $t\ge2$
+it is positive since the tilted mean is at least $L/2>1/3$.
+Since $b(1)=b(2)=1/(2L)<.73$ and $b$ tends to infinity, this proves
+uniqueness of $t_*$, with $b>1$ below zero and above $t_*$, and
+$b<1$ on $(0,t_*)$. The root enclosure is verified in Section~\ref{check}.
+
+Also $A$ increases through $A(0)=1$. Indeed $(1-L)A$ is the secant
+slope from $-1$ to $t$ of $e^{tL}-\int_0^L e^{tu}\,du$, a strictly
+convex function vanishing at $-1$. To check convexity, its second
+derivative is $L^2 e^{tL}-\int_0^L u^2 e^{tu}\,du>0$. Bound the
+integral by $L^3\max(1,e^{tL})/3$ and use $e^{tL}\ge1/2$.
+
+\paragraph{The endpoints.}
+Let $J(m)=(1-m)D(1)$. Directly,
+\begin{align*}
+ J(m)&=\frac{2^t(1-m)^{1-t}-(1-m)}{t(1+t)}
+ -(b-Am)\log\frac{2}{1-m}+(b-A)m,\\
+ (1-m)^2J''(m)&=(1-m)
+ \left[A-\frac{1-t}{1+t}\left(\frac2{1-m}\right)^t\right]+B .
+\end{align*}
+The choice of $A$ makes $J(0)=J'(0)=0$. For $|t|<1$ the logarithm
+of the quantity subtracted from $A$ is
+$-2\operatorname{atanh} t+t\log(2/(1-m))$. Since
+$\log(2/(1-m))\le1$, this has opposite sign to $t\ne0$.
+For $t\ge1$ the subtracted quantity is nonpositive.
+Thus $J''$ has the sign of $t$, and so does $J$ at every $m\ne0$.
+The other endpoint follows by replacing $m$ by $-m$.
+
+\subsection{Curvature and equality}
+
+With $t,m$ fixed, the weighted second derivative in $s$ is
+\begin{equation}\label{curv}
+ P_t(m,s)=(1-s^2)D''(s)
+ =\tfrac12\big[(1-s)x^t+(1+s)y^t\big]-b+B\frac{m(m-s)}{1-m^2}.
+\end{equation}
+One has $D(-m)=D'(-m)=0$ and
+\[
+ P_t(m,-m)=1-b+2B m^2/(1-m^2).
+\]
+For $-1<t\le1,\ t\ne0$, differentiate twice more:
+\[
+ \partial_{ss}P_t=\frac t2\left[
+ \frac{(1+s)^{t-2}}{(1-m)^t}(t-3-(t+1)s)
+ +\frac{(1-s)^{t-2}}{(1+m)^t}(t-3+(t+1)s)
+ \right].
+\]
+Both parentheses are negative on $-1<s<1$. Thus
+$P_t/t$ is strictly concave and positive at $s=-m$.
+At $t=0$ use the continuous limit. Indeed $D=0$ identically at
+$t=0$, so $D/t$ has limit $\partial_tD|_0$. The curvature statement
+holds there too, since $b'(0)<0$ and $B'(0)>0$, and the endpoint
+argument is strict for $m\ne0$ after division by $t$ because
+$B'(0)>0$.
+
+\begin{lemma}\label{shape}
+For $1\le t\le t_*$ and $|m|\le1-2/e$, $P_t>0$ on $|s|\le1/4$
+except possibly at $m=s=0$ when $t=t_*$. At $1/4\le |s|<1$, either
+$P_t>0$ or $s\partial_s P_t<0$.
+\end{lemma}
+
+We prove the lemma below. Consequently on either side of the
+center a zero outside the central interval can only cross from
+positive to negative as one goes outwards. Since $P_t(m,-m)>0$
+except in the stated central case, the function $D/t$ is strictly
+convex on an interval containing $-m$ in its interior, and concave
+on the two remaining tails, either of which may be empty. This also
+holds for $-1<t\le1$ by the preceding calculation. An isolated zero
+of the second derivative in the central interval preserves strict
+convexity. Hence $D/t$ is strictly positive in that interval except
+at $-m$. The endpoint tests and the chords on the tails imply strict
+positivity everywhere else in $(-1,1)$, with an endpoint zero only
+for $m=0$.
+
+For $t\ne0$ this proves the lower moment bound by expectation. At $t=0$,
+differentiating twice, or using the second Taylor coefficient, gives
+\[
+ \E_Q\partial_tD|_0
+ =\tfrac12\left(\E_{\rm joint}\log^2 R-LC\right),
+\]
+which proves the lower variance bound. The finite sums are differentiable through
+$t=0$, including at ratios zero by continuity of $r^{1+t}\log^j r$
+there. For $C>0$, equality forces $m=0$ and $s$ supported on
+$\{-1,0,1\}$. By \eqref{post}, the endpoints have mass
+$C/(2L)$ each and the middle has mass $1-C/L$. Merging identical
+posteriors gives exactly the BEC. Conversely these posteriors give
+equality, including after any such splitting.
+
+\subsection{Proof of Lemma~\ref{shape} and the finite check}\label{check}
+
+Write $T=119/32=3.71875>t_*$. All finite decimal constants used
+as bounds are rational. In the lemma's proof allow $|m|\le17/64$.
+
+\paragraph{Near the center.}
+Set $P=P_t(m,s)$ and take $|s|\le1/4$. We use a quadratic lower bound
+in $m$. Twice differentiating \eqref{curv} in $m$ and applying the
+arithmetic--geometric mean inequality to the power terms gives
+\begin{align*}
+ \tfrac12 P_{mm}
+ &\ge\frac{t(t+1)}2\frac{(1-s^2)^{(t+1)/2}}{(1-m^2)^{(t+2)/2}}
+ + B\frac{1+3m^2-ms(3+m^2)}{(1-m^2)^3}\\
+ &\ge .84\,t(t+1)/2+.78B .
+\end{align*}
+Indeed $(15/16)^{5/2}>.84$ and
+$1-(17/256)(3+(17/64)^2)>.78$.
+The linear coefficient at $m=0$ is
+\begin{equation}\label{lin}
+ P_m(0,s)=s\left[
+  t(1-s^2)\frac{(1+s)^{t-1}-(1-s)^{t-1}}{2s}-B
+ \right],
+\end{equation}
+using continuity at zero.
+
+For $1\le t\le2$ we have $b\le.73$ by log convexity, $B\le B(2)<2$,
+and
+\[
+ P_t(0,s)\ge(1-s^2)^{(t+1)/2}-b
+ \ge(16\cdot.27-1.5)s^2.
+\]
+Here the first inequality is arithmetic--geometric mean and the
+second uses Bernoulli's inequality. In \eqref{lin} the positive term
+in brackets is at most $t(t-1)\cdot4/3\le8/3$ by the mean value
+theorem. Thus $P\ge 2.82s^2-(8/3)|ms|+.84m^2$, positive away from
+the origin by the negative discriminant.
+
+For $2\le t\le t_*$ we claim
+\begin{align}
+ P_t(0,s)&\ge
+ \left[16(1-b)-1+.90(t-1)(t-2)/2\right]s^2,\label{p0}\\
+ .87t(t-1)-B&\le P_m(0,s)/s\le(49/48)t(t-1)-B.\label{p1}
+\end{align}
+For \eqref{p0} take the symmetric average of $(1\pm s)^{t-1}$.
+Its second derivative is at least $(t-1)(t-2)\sqrt{15/16}$ by
+arithmetic--geometric mean on the two powers of exponent $t-3\le1$.
+Integrate from zero and multiply by $1-s^2$, noting
+$(15/16)^{3/2}>.90$.
+For \eqref{p1} the difference quotient in \eqref{lin} is $t-1$
+times the average of $(1+v)^{t-2}$ over $[-|s|,|s|]$.
+Pairing $v,-v$, the symmetric average is at least
+$(1-v^2)^{(t-2)/2}\ge15/16$. It is at most $1+v^2$
+by convexity in the exponent between zero and two.
+Use $(15/16)^2>.87$ and $1+s^2/3\le49/48$.
+
+For a band $a\le t\le d$ define
+\begin{align*}
+ M&=.84a(a+1)/2+.78B(a),\\
+ C_0&=16(1-\min(1,b(d)))-1+.90(a-1)(a-2)/2,\\
+ g&=\max\{(49/48)d(d-1)-B(a),B(d)-.87a(a-1)\}.
+\end{align*}
+The upper cap at one uses $t\le t_*$. Monotonicity then gives
+$P\ge C_0s^2-g|ms|+Mm^2$. The routine \texttt{center} verifies
+positive coefficients and the following strict lower bounds.
+\[
+\begin{array}{c|rrrr}
+ [a,d]&[2,2.875]&[2.875,3.25]&[3.25,3.5]&[3.5,T]\\ \hline
+ 4C_0M-g^2 &>18&>28&>21&>2
+\end{array}
+\]
+At the origin the value is $1-b$. This proves the central assertion.
+
+\paragraph{Outer intervals.}
+By $(m,s)\mapsto(-m,-s)$ take $1/4\le s<1$. Write
+$J=B m/(1-m^2)$ and $w=y^{t-1}$. In addition to
+\eqref{curv} the routine \texttt{outer} uses
+\[
+ -\partial_s P_t=\tfrac12\left[
+ \left(1-\frac{t(1-s)}{1+s}\right)x^t+
+ \frac{t(1+s)-(1-s)}{1+m}\,w\right]+J .
+\]
+It starts with the closed boxes
+\[
+ [-17/64,17/64]\times[1/4,1]\times I,\qquad
+ I=[1,2]\ \text{or}\ [2,T].
+\]
+An interval for $B$ uses monotonicity at both order endpoints.
+For the subtracted $b$ use the upper bound $.73$ in the first
+order range, and $\min(1,b(\sup I'))$ on each subinterval $I'$
+in the second range. This covers the portion with $t\le t_*$.
+A box is accepted if the lower bound on $P_t$ is positive or
+the lower bound on $-\partial_sP_t$ is positive. Otherwise divide
+one interval at an interior point and verify both closed children.
+The program checks strict interiority of the cut and aborts at
+depth 60.
+
+\paragraph{Arithmetic and replay.}
+The standalone source \texttt{erasure.cpp} performs each interval
+operation using MPFR at 75 bits and converts back to binary64 in
+the same outward direction. Inputs to MPFR are exact binary64
+endpoints. For nonnegative bases and exponents, the power is
+nondecreasing in its base and is monotone in its exponent with
+the direction determined by the base relative to one. At base
+and exponent both zero the constant zeroth power has value one.
+Thus a box touching $s=1,\ t=1$ also covers the possible interior
+limits at that corner. Native arithmetic for subdivision
+chooses a cut and never accepts a box. The two decimal root tests
+use exact integers divided with outward rounding. The accompanying
+run accepted 1,337 boxes by positivity and 225 by the derivative,
+with maximum depth 17. This completes the proof.
+
+

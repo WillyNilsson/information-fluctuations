@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Excluding the all-low row at 425 symbols\\[2pt]
+\large An endpoint theorem for the unrestricted small-capacity slope}
+\author{Working proof for Willy Nilsson}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain the unrestricted optimum at 425 symbols. A weighted comparison
+forces all but one of the high rows to have large multipliers. The
+remaining column has negative gain if an all-low row is present.
+Deleting it contradicts a strict bound for the 423-column relaxation.
+The argument uses directed interval arithmetic. The one-dimension result
+leaves open whether the same formula holds at every larger alphabet.
+\end{abstract}
+
+\section{Statement and inputs}
+Use natural logarithms. For a classical channel with at most $d$ inputs
+and outputs, Shannon capacity $C$ in nats, capacity-achieving prior $p$
+and output law $q$, let $A_1(d,C)$ be the supremum of
+$\sum_{ij}p_iW_{ij}^2/q_j$ over these data, omitting unused outputs.
+Write $K_1(d)=\lim_{C\downarrow0}(A_1(d,C)-1)/C$ and
+$B_n=(n-1-1/(n-1))/\log(n-1)$ for $n\ge3$.
+
+\begin{theorem}
+$K_1(425)=B_{424}=(423-1/423)/\log 423$.
+After reduction at fixed scales the maximizing profile has 424
+equiprobable rows, each a different permutation of
+$(423,1/423,\ldots,1/423)$, with common scale $1/(422\log423)$.
+In conjunction with the earlier equal-scale witnesses,
+425 is the first $d\ge3$ at which $K_1(d)=B_{d-1}$, with $B_2=2$.
+\end{theorem}
+
+We give the last part of the proof, with dependencies included in this packet.
+By the profile theorem of \texttt{optimum.pdf} and the reduction theorem
+of \texttt{extreme/reduction.pdf}, at 425 any optimum has $k=424$ rare
+columns. The slope is $2+V$ with
+\[
+ V=\E\sum_{j=1}^k a_j h(r_j),\qquad \E r_j=1,\quad
+ \sum_{j=1}^k a_j\ph(r_j)=1,\qquad
+ h(r)=(r-1)^2-2\ph(r),\quad\ph(r)=r\log r-r+1 .
+\]
+Here $a_j>0$, $r_j\ge0$, $0\log0=0$ and there are at most 425 rows.
+Allowing arbitrary finite support and row costs at most one defines the
+relaxed gain $R(k)$. By the same reduction theorem
+$2+R(423)<69.94730712<B_{424}$. That theorem also proves the conclusion
+when every reduced row has an entry above one.
+
+Suppose then that a reduced maximizer has an all-low row $0$.
+There is exactly one high $H_i>1$ in each column $i$, on its own row $i$.
+The permutation witness gives $2+V\ge B=B_{424}$. In this note put
+\[
+ b=B-2,\qquad c=b/423,\qquad e_*=2+V-B\ge0 .
+\]
+The following identities use the compatible multipliers of
+\texttt{exact-large.pdf}, Sections 2--3, the counting identities of
+\texttt{unequal/counting.pdf}, and the low-row analysis of
+\texttt{support-audit.md}. The mass estimates appear in
+\texttt{low-support-review.md}. Write $p_i$ for row masses,
+$s_i=2+m_i$ for shifted cost multipliers, and $\lambda_j>0$ for prices.
+Then $\E s=2+V<83.7$, $s_i>2$ on highs and $-6.5<s_0<2$.
+For any price $\lambda$ write $U=U(\lambda,t)$ for the low root in
+$(0,1)$ of $2(U-1)-t\log U=\lambda$ when $t>0$, and zero otherwise.
+Put
+\[
+ z_t=1-U,\quad W_t=\lambda-(t-2)z_t-z_t^2,\quad
+ P=\E W_t,\qquad P'=\E z_t .
+\]
+Expectations without a subscript use all rows, with $t$ their shifted
+multiplier. At the high of column $i$, suppress indices and take $s=s_i$,
+$\lambda=\lambda_i$, $u=U(\lambda,s)$, $H=H_i$.
+Then
+\begin{equation}\label{high}
+ \lambda=2(H-1)-s\log H,\quad
+ X=H-u,\quad A=H+u-s,\quad \Delta=XA,\quad
+ P=p_i\Delta,\quad P'=p_i X .
+\end{equation}
+All other entries in this column are the corresponding low roots.
+In particular $A=P/P'$. The support argument gives
+$s>(H-1/H)/\log H$ and $0<s-2<H-1$.
+At a least price choose column $a$. We have
+\[
+ \lambda_a\le s_a-2,\quad H_a<18,\quad s_a<12,\qquad
+ p_0\le\begin{cases}
+ (.65+.10s_0)/(9.74-1.03s_0)&s_0\le0,\\
+ (.65+1.27s_0)/(9.74+.14s_0)&s_0>0 .
+ \end{cases}
+\]
+Thus $p_0<.32$ and $p_0h_0<.21$ for $h_0=2-s_0$ by maximizing the
+two numerator quadratics. By \texttt{range.md} and the mass review,
+$A-\lambda\le3.9$, improved to $1.8$ for $\lambda\ge4$, and
+$s\ge9$ implies $\lambda>3$. If $s\ge50$ then $H>4.2s$.
+Indeed $H>s$ by the entry equation and
+$H-s(\log H-1)=u+2+\lambda-A\ge-1.9$.
+At $4.2s$ the left side is smaller and is increasing above $s$.
+Consequently $\lambda\ge H-s-3.9>150$.
+
+\section{Separating the rows}
+Partition the highs other than $a$ into $M=\{i\ne a:s_i\ge9\}$ and
+$J=\{i\ne a:s_i<9\}$, with $N=|J|$. Set
+\[
+ x_i=s_i-2,\quad \gamma_i=p_ix_i,\quad
+ \delta=\gamma_a+\sum_J\gamma_i-p_0h_0,\quad
+ v=\sum_M\gamma_i=b+e_*-\delta,\quad \pi_i=\gamma_i/v\ (i\in M).
+\]
+Here and below indices in $M,J$ are high rows only. We have
+$-.21\le\delta\le10(q-p_0)$ for $q=1-\sum_M p_i$, so $57<v<83$.
+Define $I=\sum_M p_i/x_i$.
+
+For $r=H_a-1$ define the scalar function at price $\lambda_a$
+\[
+ T(t)=W_t+d z_t,\qquad d=\frac{x_a H_a+\lambda_a-r^2}{r}.
+\]
+The last section of \texttt{support-audit.md} gives
+$\gamma_a=\sum_{i\ne a}p_i T(s_i)$, including row zero.
+If $H_a<15/8$ it gives $T(s_0)-h_0\le.02$ and
+$x_iT(s_i)\le.125$ on highs other than $a$.
+Otherwise $T(s_0)-h_0\le0$. The new estimate of
+\texttt{charge.md} gives $T(t)\le\min(.235,.16/(t-2))$ for every $t>2$.
+In particular
+\begin{equation}\label{charge}
+ \delta\le\sum_J p_i(x_i+T(s_i))+L,\qquad
+ L=\max(.18 I,.125 I+.02p_0).
+\end{equation}
+We will use the same coefficient $G$ in two estimates. Define the
+continuous piecewise linear function $g$ by the knots
+\[
+\begin{array}{c|rrrrrrrr}
+ t&6&90&110&150&200&300&500&700\\ \hline
+ 1000g(t)&0&0&3&26&57&107&146&160
+\end{array}
+\]
+and keep it constant thereafter. Write $G=\E_\pi g$.
+
+\section{Charging each additional high}\label{extra}
+\begin{lemma}
+For every $i\in J$,
+\begin{equation}\label{each}
+ p_i[x_i+T(s_i)-G(b-x_i)]\le c-.0056 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $y=t-2$ on a high and $d_0=\sum_{\rm high}p_i\min(1,x_i/88)$.
+All excluded highs have $x_i<10$. Since the sum of all high $\gamma_i$
+is at least $b$,
+\[
+ d_0=v\E_\pi\min(1/88,1/y)+\sum_{J\cup\{a\}}\gamma_i/88
+ \ \ge\ \E_\pi\min(b/88,b/y).
+\]
+This holds also for $v>b$. For each pair $(i_0,j_0)$ given by a row of
+\texttt{lines} in \texttt{extra.cpp}, divided by 1000,
+$\min(b/88,b/y)\ge i_0-j_0 g(t)$ on $t\ge9$.
+The function \texttt{audit} checks both ends and maximizes the concave
+quadratic $y(i_0-j_0g(t))$ on each intermediate piece. Thus
+$d_0\ge i_0-j_0G$ for each such line.
+
+At fixed price $W_t$ is decreasing and convex, since
+$\partial_t W_t=-\ph(U)$. Also $z_t\le\lambda/(t-2)$ above two,
+so $W_{90}\le\lambda^2/176$ by integration in price.
+For $\lambda\le1.5$, $z_t$ too is convex on $t\ge2$.
+Indeed for $w=-\log U$,
+\[
+ \partial_{tt} z_t=\frac{Uw[(2-w)t-4U]}{(t-2U)^3}\ge0 .
+\]
+Here $w<1.55$ by testing the low equation at $t=2$, and
+$2-w-2e^{-w}\ge0$ by concavity on $[0,1.55]$.
+Take the chord from 2 to 90 and the constant upper bound afterwards.
+Then
+\begin{align*}
+ P&\le(1-d_0)W_2+d_0\lambda^2/176+p_0(W_{s_0}-W_2),\\
+ P'&\le(1-d_0)z_2+d_0\lambda/88+p_0(z_{s_0}-z_2)
+ \qquad(\lambda\le1.5).
+\end{align*}
+Divide by $\Delta$ or $X$ in \eqref{high}. This gives two upper bounds
+for $p_i$, allowing either one when both are available.
+
+Here are details of the certificate \texttt{extra.cpp}. Write $h=H-1$.
+The high bound on $s$ gives $H<32$ for $s<9$ and
+$\lambda<h^2/H$. If $H\le \exp(1)$ the cost-mate switch in
+\texttt{support-audit.md} gives $\lambda\le h^2/3$.
+For $H\ge\exp(1)$ compare the high row with row zero after subtracting
+the common shifted multiplier $t=\max(0,s_0)$ times cost.
+The other entries are bounded by their low maxima, giving
+$\lambda\le H-2-t(\log H-1)-U(\lambda,t)(t-U(\lambda,t))/H\le H-2$.
+Here $U<t$ on a positive low branch, and the origin has $U=t=0$.
+Hence $\lambda\le h^2/3$ throughout. Every low deficit is at most
+$\sqrt{3\lambda}$ by the reverse switch, as in the signed comparison.
+For $h\le1/32$, balance gives $p_i\le1/2$ and
+$p_i(x_i+.235)<.134$. For $h\ge1/32$ and $\lambda\le2^{-18}$ use
+$p_i(x_i+.235)\le\sqrt{3\lambda}(1+.235/h)<.029$.
+
+The remaining rectangle is covered by closed boxes in $h,\lambda$.
+The multiplier increases with $h$ and decreases with price.
+Use the larger endpoint of $x_i$ for both $x_i+\min(.235,.16/x_i)$
+and $x_i-b$, since both functions increase.
+Use the low root bounds to enclose $X,\Delta$, also using
+$\Delta\ge X^3/(3(H+u))$ by the logarithmic mean inequality in the
+support audit. For $p_0(W_{s_0}-W_2)$ one may use $.21$.
+At smaller prices the program subdivides $s_0$ in steps of $1/64$.
+It uses the upper price for the difference of the two $W$'s, whose
+price derivative is nonnegative, and opposite price endpoints for the
+difference of the deficits. Both differences decrease with $s_0$.
+The tightest allowed deficit $\sqrt{3\lambda_{\rm hi}}<1$, when
+available, gives a lower bound on $s_0=(\lambda+2z)/(-\log(1-z))$.
+The origin requires $\lambda\ge\exp(1)-2$.
+
+For either upper bound the code substitutes a line for $d_0$ only
+when the coefficient of $d_0$ is negative. The resulting product
+has the form $(a-jG)(p+q'G)$ with $j,q'>0$. A negative first
+factor already proves the desired bound. Otherwise use the upper
+product with the positive second factor. The program checks the maximum
+on the entire interval of $G$ using the endpoints or the vertex, with
+subdivision as needed. The directed tests accepted 5,884 boxes.
+\end{proof}
+
+\section{The comparison on the remaining rows}
+For a price $\lambda$ write $D_t=(W_2-W_t)/(t-2)$ with the limiting
+value at two. It is the average of $\ph(U)$ between 2 and $t$.
+Thus $0\le D_t\le1$ and it decreases. Let $\bar D=\E_\pi D_t$.
+By direct subtraction,
+\begin{equation}\label{error}
+ P-(W_2-b\bar D)
+ =-e_*\bar D+p_0h_0(D_{s_0}-\bar D)
+       +\sum_{j\in J\cup\{a\}}\gamma_j(\bar D-D_{s_j}).
+\end{equation}
+The terms on $J$ are nonpositive. If $s_a\le9$ the same holds at $a$.
+Otherwise $D_{s_a}\ge .7D_9\ge .7\bar D$ by nesting the integrals,
+and $H_a>12$ by the high equation. Then
+\[
+ \gamma_a\le x_a/H_a<2/\log H_a-2/H_a<.7
+\]
+using balance and $12<H_a<18$. Consequently \eqref{error} is at most
+$.21(1-\bar D)+.21\bar D=.21$.
+
+At $\lambda>150$ set $\rho_t=1-D_t$.
+Integration, or $W_{12}\le\lambda-11+12U(\lambda,12)$ and
+$W_2\ge\lambda-1$, gives $\rho_{12}\le1.2e^{-150/12}<.0000045$.
+If $1-\bar D\le\rho_{12}$, discard the terms on $J$ in
+\eqref{error} and use $\gamma_a\le1$. Otherwise bound each
+$\rho_{s_j}$ by $\rho_{12}$ on $J\cup\{a\}$ and combine the terms.
+In either case
+\[
+ P-(W_2-b\bar D)\le 1.21(.0000045)+(-\delta)_+ .
+\]
+On a row $s\ge50$, $x=s-2$ satisfies
+$x/(c\Delta)\le s/(cH(H-s))<.0094$ by $H>4.2s$.
+
+For $s,t\ge9$ write $x=s-2$, $y=t-2$ and
+\[
+ w(s)=.858-b/x,\quad
+ \ell(s)=\max\{0,1.3/x^2-.00025,-.004(w(s)+.025),
+                          .028(w(s)-.003)_+^2\}.
+\]
+Define
+\[
+ F(s,t)=\sup_{\lambda}
+ \frac{x}{c\Delta}\big[ W_2-bD_t+.24\ind_{s<50}\big].
+\]
+The supremum uses the high branch at $s$ and $\lambda\ge3$,
+with $\lambda\ge100$ required for $s\ge50$. Set $C=[50,100]$ and
+$L_0=[9,20]$. Write $J_0(s,t)$ for the indicator that one argument
+is in $L_0$ and the other in $C$.
+The certificate \texttt{local.cpp} proves
+\begin{align}
+ F(s,t)+F(t,s)&\le 2+g(s)(b/y-1)+g(t)(b/x-1)\notag\\
+ &\hspace{12mm}-\ell(s)-\ell(t)-.12J_0(s,t).\label{pair}
+\end{align}
+
+\paragraph{Certificate details.}
+The check is the slack comparison of \texttt{unequal/counting.pdf}
+with the following changes. Multiply by $xy$.
+At a corner the numerator kernel, apart from $x^2/c$, is
+\[
+ (t-B)(\lambda-1)+bW_t+\epsilon(t-B)_++
+ .24y\ind_{s<50}.
+\]
+This majorizes the exact kernel because $W_2=\lambda-z_2^2$
+and $1-z_2^2\le2e^{-\lambda/2}$ can be sharpened to $.20$ for
+$\lambda\ge3$ by testing $U(\lambda,2)<.1$ at three.
+Take $\epsilon=.20$ rounded up, or $2^{-40}$ above price 100.
+The new linear term preserves convexity in $t$, and leaves both
+price derivatives unchanged. The fallback still uses the bound
+$y\lambda$ since $W_t\le\lambda-1$ and $\epsilon+.24<1$.
+The peak tests use the same lower quadratic for $\Delta$, decreasing
+second derivative of the kernel and left interval checks.
+For interpolation the subtraction $xy(\ell(s)+\ell(t))$ is separately
+convex. Indeed $x\ell(s)$ is the maximum of convex terms including
+$.028(.855x-b)_+^2/x$. Thus subtracting it introduces no further
+loss in the lower bound. All jumps are checked from both sides.
+
+For $t\ge131072$ the bound of the tail calculation in the counting
+proof is $.52$ for $F(t,s)$ and $\ell(t)<.03$. The finite side is
+checked with a debit of $.55$ and $g(t)=.16$. For two such infinite
+arguments use $2-.32-.06>1.04$. The run used 3,146 rectangles,
+6,314 cached peak bounds and 2,079 tail boxes.
+
+\section{Combining the bounds}
+Put
+\[
+ S_2=\sum_M c(1-\gamma_i/c)^2,\quad D=\sum_M\gamma_i\ell(s_i),
+ \quad D_* = .12v\pi(L_0)\pi(C).
+\]
+Since $|M|=423-N$, expand the squares and use \eqref{high} to get
+\[
+ b-Nc=2v-v\E_\pi[xP/(c\Delta)]+S_2 .
+\]
+On $s<50$ the $.24$ in $F$ pays for \eqref{error}. On $s\ge50$
+the remaining error in the whole display is at most
+$83(.0094)(1.21(.0000045)+(-\delta)_+)
+ \le .000006+.79(-\delta)_+$.
+Now integrate \eqref{pair} over two independent draws from $\pi$.
+The correction is
+$vG\E_\pi[b/y-1]=G(b(1-q)-v)$.
+Therefore
+\begin{equation}\label{main}
+ S_2+D+D_*+e_*+Nc+G(bq-\delta+e_*)
+ \le\delta+.000006+.79(-\delta)_+ .
+\end{equation}
+The coefficient of $G$ is at least $\sum_J p_i(b-x_i)$.
+If $\delta<0$ the right side is at most $.000006$, which already
+forces $N=0$. Otherwise use \eqref{charge} and \eqref{each}.
+In both cases
+\begin{equation}\label{budget}
+ S_2+D+D_*+e_*+.0056N\le .000006+\max(.18 I,.125 I+.02p_0).
+\end{equation}
+
+We spell out the normalization needed to apply the scalar bound.
+First $I\le1/7$, so $e_*<.027$ by $p_0<.32$.
+Equation \eqref{main} gives $(-\delta)_+<.00003$.
+Thus $v<68$ and $1.3I\le D+.00025v<D+.0171$.
+In particular \eqref{budget} gives $D<.01$ by substituting $p_0<.32$.
+The last term in $\ell$ and Jensen give
+\[
+ q\le .145+\sqrt{D/(.028v)}+(b-v)(1-q)/v.
+\]
+To see this, $\E_\pi w=q-.142+(v-b)(1-q)/v$.
+Since $b-v\le10(q-p_0)$,
+\[
+ p_0\le.145+\sqrt{D/(.028v)}-(1-10/v)(q-p_0).
+\]
+For $v\ge67.15$ this implies $p_0\le.146+\sqrt{D/1.88}$.
+If $v<67.15$, then $q-p_0>.079$ and $v>57$. In this case the
+same conclusion follows from
+$\sqrt{1/(.028\cdot57)}-\sqrt{1/1.88}<.07$ and $D<.01$.
+
+Apply the inequalities with $D$ replaced by
+$D'=S_2+D+D_*+e_*$, which only relaxes the upper bounds on $I,p_0$.
+The ordered-field proof \texttt{stability-lean/Scalar.lean} now yields
+\[
+ N=0,\qquad D'<.006343,\qquad I<.018033 .
+\]
+For a direct verification set $u=\sqrt{D'/1.88}$ and apply
+$(50u-3)^2\ge0$. This gives
+$p_0\le .176+(625/141)D'$. Inserting this and the upper bound on
+$I$ into the two alternatives of \eqref{budget} first forces $N=0$,
+then gives $D'\le9477033/1494250000$.
+
+\section{Deleting the remaining column}
+We now have $q=p_0+p_a$, $\delta\le L<.009$ by \eqref{charge},
+and $67.93<v<68$. Every $\gamma_i$ on $M$ exceeds $.128$ by
+$S_2<.006343$. Off $C$ one has $\ell(s)>.0007$, so
+$\pi(C)>1-.006343/(.0007\cdot67.93)>.86$.
+Even one row in $L_0$ would contribute more than
+$.12(.128)(.86)>.006343$ to $D_*$. Thus all $s_i>20$ on $M$.
+The lower affine bound on $\ell$ gives
+\[
+ q\ge .117-D/(.004v)-(v-b)(1-q)/v>.09 ,
+\]
+using $v-b\le e_*+(-\delta)_+<.0064$.
+
+For $s>20$, the equation $H-s(\log H-1)\ge-1.9$ and $H>s$
+give $H>2.95s$ by testing $2.95s$.
+Thus $\lambda>35$ and using $A-\lambda\le1.8$ improves this to
+$\lambda>37$. The sum $S=\sum_M a_i$ is small.
+Indeed $P'\ge\lambda/(\lambda+85)$ by $z_t\ge\lambda/(\lambda+t_+)$,
+$\E t_+<85$ and Jensen. Hence
+\[
+ a_i\le1/\ph(H_i)\le
+ \frac{p_i}{P'_i(\log H_i-1)}
+\]
+by \eqref{high}. This gives $a_i<1.1p_i$ throughout $M$ and
+$a_i<.37p_i$ at $s_i\ge50$. The total probability on $M$ below
+50 is at most $D/[.004(b-.883\cdot48)]<.063$.
+Consequently $S<.45$.
+
+Put $r=H_a-1$, $z=1-U(\lambda_a,s_0)$.
+Compare costs on rows $a$ and $0$:
+\begin{align*}
+ a_a\ph(1-z)&\ge1-S>.55,\\
+ a_a[\ph(1+r)-\ph(1-z)]
+   &=\sum_{j\in M}a_j[\ph(U(\lambda_j,s_0))-\ph(U(\lambda_j,s_a))]\ge0 .
+\end{align*}
+Initially $s_a<12$. Each difference on the right is at most
+$(1+37/12)e^{-37/12}<.19$.
+Thus $\ph(1+r)\le1+.19(.45/.55)<\ph(3)$, whence
+$s_a<4/\log3<4$. For a low root at $\lambda>37$ and $0<t<4$
+put $w=-\log U\ge37/4$. The absolute derivative of its cost is
+\[
+ \frac{Uw^2}{t-2U}\le\frac{w^3e^{-w}}{\lambda}<.0021 ,
+\]
+because $w(t-2U)=\lambda+2\ph(U)$. The cost extends constantly
+below zero. This improves the cost difference in column $a$ to
+at most $4(.0021)(.45/.55)<.007$, so $H_a<2.73$.
+
+In fact $z\le\min(1,r)$ by cost comparison, and
+$2-\max(s_0,0)\le2z$ by the entry equation and
+$-\log(1-z)\le z/(1-z)$ when $z<1$. Since $s_a-2<r$ the interval
+of integration has length at most $3r$. Also
+$1/a_a\le\ph(1-z)/.55\le\ph(1+r)/.55\le r^2/1.10$.
+Consequently
+\[
+ 0\le\ph(1+r)-\ph(1-z)\le .45(.0021)(3r)r^2/1.10<.003r^3 .
+\]
+Balance and the price bound of Section~\ref{extra} give
+\[
+ p_a r\le p_0 z+\lambda_a I,\qquad
+ q\le2p_0+rI/3 .
+\]
+It follows that $p_0>.039$ and $I/p_0<.54$. Since $h$ is nonpositive
+below one, the scalar inequality of \texttt{deletion.md} applies:
+\[
+ \E h(r_a)\le p_0\left[h(1-z)+(z+.54\lambda_a)
+                  \frac{h(1+r)}r\right]<-.002p_0r^4<0 .
+\]
+Deleting this column leaves every other mean unchanged and only
+decreases costs. The resulting law is feasible for $R(423)$ and
+has gain strictly above $V\ge b$, contradicting $2+R(423)<B$.
+This completes the proof.
+
+\paragraph{Scope.}
+The numerical comparisons and the reductions to the scalar inequalities
+are outside Lean. The accompanying Lean files verify selected algebraic
+implications, with the hypotheses explicit. The new comparisons depend on
+the dimension. In particular neither the restriction on the number of
+columns through 552 nor the eventual formula for $\log(d-2)\ge1024$
+implies persistence of the endpoint equality. This is an unpublished
+research note prepared by Codex with AI checks, without a claim of
+independent human verification.
+\end{document}

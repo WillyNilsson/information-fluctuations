@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\title{At which order does a symmetric binary channel cease to maximize the likelihood moment?\\[3pt]
+\large Fixed-capacity thresholds and the two mechanisms of local failure}
+\author{Working proof for Willy Nilsson}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At every interior Shannon capacity the binary symmetric channel maximizes the likelihood moment up to a single finite order. We show that this global threshold is continuous. The local threshold is strictly increasing and is the smaller of two analytic curves. One comes from biasing a two-output channel, and the other from mixing symmetric channels. The two mechanisms exchange roles just once, at order approximately $12.0944213005$. A strictly negative fourth-order term controls the local two-output transition. We identify the global threshold for all capacities sufficiently near zero, the order-three transition, or full capacity. The proof combines analytic comparisons with directed interval verification.
+\end{abstract}
+\section{The critical orders}
+Consider a channel $W$ with two inputs and any finite output alphabet. Take a Shannon-capacity-achieving input law $P$ and set $Q=PW$ and $R(i,j)=W(j\mid i)/Q(j)$ on used outputs. Under the product law $P\otimes Q$ write
+\[
+           M_\alpha=\mathbb E R^\alpha,\qquad
+           C=\mathbb E R\log R,\qquad \alpha=1+t>0 .
+\]
+All logarithms are natural. We identify channels up to relabeling, deleting unused outputs and splitting outputs with identical posteriors. At capacity zero the moment equals one and at capacity $\log 2$ it equals $2^t$. Locality below uses the prior and weak convergence of the posterior law.
+\input{phase-body.tex}
+\begin{thebibliography}{9}
+\bibitem{order} W. Nilsson, working proof with Codex, \emph{How many outputs maximize a binary likelihood moment?} \file{uniform-order/order.tex}.
+\bibitem{moments} W. Nilsson, working proof with Codex, \emph{The lower envelope of binary likelihood moments}. \file{uniform-moments/sharp.tex}.
+\bibitem{cubic} W. Nilsson, working proof with Codex, \emph{When does the symmetric binary channel cease to maximize the third moment?} \file{uniform-cubic/cubic.tex}.
+\end{thebibliography}
+\paragraph{Scope.}
+This is an internal research supplement prepared by Codex for Willy Nilsson. The directed tests supplement the analytic proof. No external review, literature priority check or proof-assistant verification is implied.
+\end{document}

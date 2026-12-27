@@ -1,0 +1,7 @@
+PASS rational tests on 0 < sqrt(price) <= 28/125
+PASS the three ratios sum to more than 1.01
+k regular peaks rays mixed peaks weak price_checks regular_margin
+1 829 1421 34 534 542 495 527890 0.000243007
+72 2730 5277 47 532 537 36 76769 1.44668e-06
+422 2612 5024 49 400 400 36 20450 3.89184e-09
+PASS small ordinary price pair checks

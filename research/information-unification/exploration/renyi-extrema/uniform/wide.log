@@ -1,0 +1,10 @@
+small high: 472 boxes
+middle 1520, lower 0.001732367466
+case 0: loss < 2.135828771, margin/eps > 0.744171229
+case 0: leaves 84640, central 4467, pruned 2, lower 6.54998287e-10
+case 1: loss < 0.06793900023, margin/eps > 1.812061
+case 1: leaves 78071, central 18837, pruned 0, lower 2.207679885e-09
+case 2: loss < 4.602817532, margin/eps > 0.2771824678
+case 2: leaves 81233, central 19049, pruned 0, lower 3.748623305e-10
+case 3: loss < 3.12412441, margin/eps > 0.7558755898
+case 3: leaves 237742, central 27801, pruned 0, lower 1.683000184e-10
