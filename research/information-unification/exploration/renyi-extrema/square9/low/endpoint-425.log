@@ -1,0 +1,124 @@
+Chord margin 0.009734455445544554
+minimum cumulative gap per step 0.1379219269481388
+425 rational checks passed
+checking extreme/extend
+from 0: 49 leaves, 0 regular, 202 quadratic, 1231 extra, margin 0.009112473
+from 1: 93 leaves, 0 regular, 305 quadratic, 2338 extra, margin 0.009112473
+from 2: 135 leaves, 0 regular, 401 quadratic, 3273 extra, margin 0.009112473
+from 3: 180 leaves, 0 regular, 517 quadratic, 4223 extra, margin 0.009112473
+from 4: 228 leaves, 0 regular, 641 quadratic, 5160 extra, margin 0.009112473
+from 5: 285 leaves, 103 regular, 696 quadratic, 5292 extra, margin 0.004894837
+from 6: 359 leaves, 268 regular, 747 quadratic, 5292 extra, margin 0.004894837
+from 7: 401 leaves, 351 regular, 763 quadratic, 5292 extra, margin 0.002686434
+from 8: 1469 leaves, 3471 regular, 851 quadratic, 5292 extra, margin 0.002686434
+from 10: 1509 leaves, 3550 regular, 872 quadratic, 5292 extra, margin 0.002686434
+from 12: 1542 leaves, 3615 regular, 883 quadratic, 5292 extra, margin 0.002686434
+from 14: 2006 leaves, 4939 regular, 920 quadratic, 5292 extra, margin 0.002686434
+from 20: 2043 leaves, 5014 regular, 937 quadratic, 5292 extra, margin 0.002686434
+from 24: 2546 leaves, 6198 regular, 1639 quadratic, 5292 extra, margin 0.001247297
+from 50: 5801 leaves, 13560 regular, 7679 quadratic, 5292 extra, margin 1.47496e-10
+from 69.94: 7352 leaves, 17675 regular, 11763 quadratic, 5292 extra, margin 1.47496e-10
+from 69.955: 8397 leaves, 19079 regular, 13006 quadratic, 5292 extra, margin 1.47496e-10
+from 96: 8898 leaves, 19990 regular, 13553 quadratic, 5292 extra, margin 1.47496e-10
+from 220: 8919 leaves, 20028 regular, 13553 quadratic, 5292 extra, margin 1.47496e-10
+from 300: 9144 leaves, 20286 regular, 13553 quadratic, 5292 extra, margin 1.47496e-10
+lower slab margin 0.002686434
+checking extreme/ends
+clip ceiling .27 on 23 slabs, inactive in central band margin 0.10888418
+central endpoint spare after clipping 0.0015973075
+checking extreme/smallprice
+from 0: 434 leaves, 912 cached, 97972 visits, margin 0.000888326
+from 1: 815 leaves, 1730 cached, 119752 visits, margin 0.0002279936
+from 2: 1270 leaves, 1874 cached, 119752 visits, margin 0.0002279936
+from 3: 1441 leaves, 1931 cached, 119752 visits, margin 0.0002279936
+from 4: 1540 leaves, 1963 cached, 119752 visits, margin 0.0002279936
+from 5: 1620 leaves, 1988 cached, 119752 visits, margin 0.0002279936
+from 6: 1693 leaves, 2013 cached, 119752 visits, margin 0.0002279936
+from 7: 1757 leaves, 2013 cached, 119752 visits, margin 0.0002279936
+from 8: 1852 leaves, 2013 cached, 119752 visits, margin 0.0002279936
+from 10: 1920 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 12: 2085 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 14: 2181 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 20: 2237 leaves, 2015 cached, 119752 visits, margin 0.0002279936
+from 24: 2315 leaves, 2019 cached, 124198 visits, margin 0.0002279936
+from 40: 2365 leaves, 2021 cached, 124198 visits, margin 0.0002279936
+from 50: 2438 leaves, 2029 cached, 124198 visits, margin 0.0002279936
+from 96: 2525 leaves, 2041 cached, 124198 visits, margin 0.0002279936
+from 220: 2572 leaves, 2043 cached, 124198 visits, margin 0.0002279936
+from 300: 2936 leaves, 2103 cached, 124198 visits, margin 0.0002279936
+lower slab margin 0.0002279936
+checking extreme/signed
+floors 242, margin 0.0045936403
+from 0: 679 leaves, 1072 cached, 377110 visits, margin 0.0002457647
+from 1: 1689 leaves, 3100 cached, 687630 visits, margin 6.344022e-05
+from 2: 2461 leaves, 4569 cached, 796219 visits, margin 6.344022e-05
+from 3: 3127 leaves, 5741 cached, 884970 visits, margin 6.344022e-05
+from 4: 3728 leaves, 6751 cached, 967832 visits, margin 6.344022e-05
+from 5: 4212 leaves, 7513 cached, 1046379 visits, margin 6.344022e-05
+from 6: 4551 leaves, 8017 cached, 1096093 visits, margin 3.07952e-06
+from 7: 4878 leaves, 8463 cached, 1119679 visits, margin 3.07952e-06
+from 8: 5287 leaves, 8865 cached, 1119679 visits, margin 3.07952e-06
+from 10: 5682 leaves, 9205 cached, 1119679 visits, margin 3.07952e-06
+from 12: 6289 leaves, 9592 cached, 1119679 visits, margin 3.07952e-06
+from 14: 8144 leaves, 10613 cached, 1119679 visits, margin 3.07952e-06
+from 20: 9539 leaves, 11204 cached, 1119679 visits, margin 3.07952e-06
+from 24: 10928 leaves, 11750 cached, 1119679 visits, margin 3.07952e-06
+from 40: 11210 leaves, 11847 cached, 1119679 visits, margin 3.07952e-06
+from 50: 11649 leaves, 11984 cached, 1119679 visits, margin 3.07952e-06
+from 96: 11883 leaves, 12040 cached, 1119679 visits, margin 3.07952e-06
+lower slab margin 3.07952e-06
+checking unequal/small
+PASS R(423) with slack, deletion > .10863, H > 12, s > 6, lambda > 3.
+548 closed intervals, minimum directed gap 0x1.381e08d42p-19
+checking support-check
+PASS 16347 closed boxes, largest recorded bounds 0.399944715 and 0.0199977188
+checking low/charge
+PASS 6446 closed boxes (712 pruned), 39584 positive slices
+Largest recorded upper bounds 0.2349997427 and 0.1599993046
+checking low/extra
+through 0.01: 62 leaves, 15 price intervals, margin 0.00441767659
+through 0.0625: 98 leaves, 24 price intervals, margin 0.000790044431
+through 0.125: 134 leaves, 31 price intervals, margin 0.000790044431
+through 0.25: 248 leaves, 50 price intervals, margin 1.77113828e-06
+through 0.375: 1003 leaves, 149 price intervals, margin 4.79992108e-07
+through 0.5: 1427 leaves, 198 price intervals, margin 4.79992108e-07
+through 0.75: 1753 leaves, 243 price intervals, margin 4.79992108e-07
+through 1: 1930 leaves, 274 price intervals, margin 4.79992108e-07
+through 1.5: 2122 leaves, 297 price intervals, margin 4.79992108e-07
+through 2: 2475 leaves, 320 price intervals, margin 4.79992108e-07
+through 4: 3182 leaves, 371 price intervals, margin 4.79992108e-07
+through 8: 4069 leaves, 434 price intervals, margin 8.26242606e-08
+through 16: 5385 leaves, 561 price intervals, margin 8.26242606e-08
+through 32: 5884 leaves, 660 price intervals, margin 8.26242606e-08
+checking low/local
+2079 tail boxes, minimum lower margin 6.1589376e-05
+from 6: 70 leaves, 256 peaks, left 673, minimum 0.26220234 corner 0.026029181
+from 7: 129 leaves, 376 peaks, left 905, minimum 0.26220234 corner 0.026029181
+from 8: 294 leaves, 760 peaks, left 1245, minimum 0.26220234 corner 0.026029181
+from 10: 351 leaves, 876 peaks, left 1362, minimum 0.26220234 corner 0.026029181
+from 12: 472 leaves, 1152 peaks, left 1504, minimum 0.26220234 corner 0.021132729
+from 16: 601 leaves, 1442 peaks, left 1565, minimum 0.26220234 corner 0.014103452
+from 20: 856 leaves, 2000 peaks, left 1565, minimum 0.26220234 corner 0.0073050769
+from 30: 1119 leaves, 2567 peaks, left 1565, minimum 0.26220234 corner 0.0050620166
+from 40: 1312 leaves, 2981 peaks, left 1565, minimum 0.26220234 corner 0.0050620166
+from 50: 1429 leaves, 3290 peaks, left 1565, minimum 0.22141612 corner 0.0050620166
+from 60: 1560 leaves, 3567 peaks, left 1565, minimum 0.22141612 corner 0.0014384012
+from 70: 1657 leaves, 3775 peaks, left 1565, minimum 0.01863479 corner 0.0003509839
+from 75: 1760 leaves, 3996 peaks, left 1565, minimum 0.0039035366 corner 9.7859421e-05
+from 78: 1874 leaves, 4233 peaks, left 1565, minimum 0.0039035366 corner 2.2351501e-05
+from 80: 2013 leaves, 4512 peaks, left 1565, minimum 0.00010611488 corner 2.4033487e-06
+from 81: 2199 leaves, 4790 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 82: 2290 leaves, 4939 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 85: 2350 leaves, 5050 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 90: 2407 leaves, 5161 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 100: 2449 leaves, 5241 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 110: 2540 leaves, 5431 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 150: 2606 leaves, 5560 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 200: 2695 leaves, 5726 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 300: 2787 leaves, 5899 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 500: 2828 leaves, 5985 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+from 700: 3146 leaves, 6314 peaks, left 1565, minimum 0.00010611488 corner 1.3583349e-06
+PASS on 100 closed intervals
+Floors in units of 10^(-10), cost, derivative, deletion
+22983482 1402934599 21731096
+425 upstream comparisons replayed

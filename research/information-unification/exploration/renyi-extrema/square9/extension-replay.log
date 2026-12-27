@@ -1,0 +1,127 @@
+python3 -B high/extension.py
+A 5 prior lower 0.34624850439680704
+A 5 support gap 0.020321026496283486
+A 5 broad coefficients 0.155996 1.114859 1.673227 7.208383
+A 4 prior lower 0.34771696074535796
+A 4 support gap 0.026702639036305677
+A 4 broad coefficients 0.168773 1.147184 1.713634 7.506117
+A 3 prior lower 0.3310926927799616
+A 3 support gap 0.10946930553244895
+A 3 broad coefficients 0.061642 0.959293 1.811394 8.635907
+A 1 prior lower 0.35209269277996164
+A 5 peak 0.174 0.21220854982231244
+A 4 peak 0.198 0.18515200089603834
+A 3 peak 0.18 0.14547173640643582
+A 3 peak 0.285 0.18247394836278463
+A 1 peak 0.285 0.07310344252499362
+python3 -B high/capped.py
+400 small-coordinate cells, minimum margin 0.0001894956934662943
+A 2
+support gap 0.18962183958434572
+negative prior cells 49 minimum / .09 0.2626500356327402 small 0.31308448415922013
+drift margin 0.0010988739744947872
+broad coefficients 0.48231 2.560207 6.010839 9.068743
+peak 0.3 0.16369337630294856
+peak 0.317 0.15950212802289587
+A 3/2
+support gap 0.03396164002806683
+negative prior cells 140 minimum / .09 0.2605196864976996 small 0.27734253994042785
+drift margin 0.00020251448769602806
+broad coefficients 0.043929 1.861522 8.187511 13.349813
+peak 0.3 0.12649260480725136
+peak 0.4 0.1638821974964481
+peak 0.452 0.1906969461490492
+A 1
+drift margin 0.002709589539271171
+peak 0.3 0.0896920093131868
+peak 0.4 0.11729026040197893
+peak 0.452 0.13680178079141633
+python3 -B high/eight.py
+A 1
+prior 170 boxes 0.2403161096654666
+drift 0.00045215271326593063
+peak 0.3 0.08692 limit 0.122
+peak 0.4 0.112992 limit 0.1795
+peak 0.48 0.145224 limit 0.202
+peak 0.52 0.163722 limit 0.2212
+peak 0.551 0.181535 limit 0.2312
+flat test 0.8724164334079386
+A 32/25
+prior 262 boxes 0.2401249333768002
+support gap 0.1459371527158454
+drift 0.0005746384255901383
+peak 0.3 0.111539 limit 0.147
+peak 0.4 0.145293 limit 0.2045
+peak 0.48 0.189055 limit 0.227
+peak 0.52 0.213418 limit 0.2462
+peak 0.551 0.237813 limit 0.2562
+broad 0.14825 0.699217 10.698761 18.304051
+python3 -B high/one.py
+removal boxes 413 margin over affine 0.054010867440341365
+A 1
+prior 99 boxes 0.2098266202068755
+drift 0.0006478448901005004
+peak 0.25 0.078182 limit 0.155 middle cells 4 margin > 932383597 *10^-10
+peak 0.35 0.101719 limit 0.218844 middle cells 4 margin > 373908316 *10^-10
+peak 0.45 0.139534 limit 0.265278 middle cells 5 margin > 279117178 *10^-10
+peak 0.5 0.16269 limit 0.311048 middle cells 5 margin > 5612292 *10^-10
+peak 0.55 0.194974 limit 0.331124 middle cells 8 margin > 101978093 *10^-10
+peak 0.575 0.210305 limit 0.36679 middle cells 8 margin > 91962465 *10^-10
+peak 0.6 0.231039 limit 0.382108 middle cells 9 margin > 186519379 *10^-10
+peak 0.615 0.242166 limit 0.408918 middle cells 9 margin > 166756050 *10^-10
+peak 0.625 0.250108 limit 0.425749 middle cells 9 margin > 150366929 *10^-10
+peak 0.633 0.257119 limit 0.437305 middle cells 9 margin > 107686722 *10^-10
+A 6/5
+prior 375 boxes 0.20901513131608848
+support gap 0.2594143012700848
+drift 0.0008119364014221074
+peak 0.25 0.094676 limit 0.145 middle cells 4 margin > 537220508 *10^-10
+peak 0.35 0.123829 limit 0.208844 middle cells 6 margin > 608309640 *10^-10
+peak 0.45 0.172513 limit 0.255278 middle cells 8 margin > 115753778 *10^-10
+peak 0.5 0.201865 limit 0.301048 middle cells 10 margin > 224964870 *10^-10
+peak 0.55 0.245077 limit 0.321124 middle cells 12 margin > 64945403 *10^-10
+peak 0.575 0.263955 limit 0.35679 middle cells 14 margin > 5042864 *10^-10
+peak 0.6 0.291981 limit 0.372108 middle cells 20 margin > 29903024 *10^-10
+peak 0.615 0.305597 limit 0.398918 middle cells 22 margin > 29295758 *10^-10
+peak 0.625 0.315384 limit 0.415749 middle cells 23 margin > 5908932 *10^-10
+peak 0.633 0.324307 limit 0.427305 middle cells 26 margin > 8378785 *10^-10
+broad 0.007098 1.393284 20.156474 13.835927
+python3 -B root/wider.py
+low cells 1481 minimum certified margin > 228526 *10^-10
+high cells 700, minimum certified margin > 27517852 *10^-10
+python3 -B root/arc.py
+low cells 1930 minimum certified margin > 120025 *10^-10
+x<=1 cells 610, minimum certified margin > 140055634 *10^-10
+high cells 700, minimum certified margin > 28364377 *10^-10
+python3 -B root/band.py
+low cells 2467 minimum certified margin > 90437 *10^-10
+x<=1 cells 780, minimum certified margin > 261482083 *10^-10
+high cells 700, minimum certified margin > 94470258 *10^-10
+python3 -B counter/arc-audit.py
+example, actual [0.01665745420183, 0.01665745420183] former bound [0.01666427611272, 0.01666427611272]
+77 endpoint checks passed
+1976 low cells
+18 below-one cells
+37 above-one cells
+python3 -B low/check-upper.py
+A 5 support gap > 0.0203209 derivative > 1.3363 pair margin 0.06
+A 4 support gap > 0.0267025 derivative > 6.2194 pair margin 0.248
+A 3 support gap > 0.1094692 derivative > 5.6093 pair margin 0.357
+Independent auxiliary checks passed
+python3 -B low/endpoint-425.py
+Chord margin 0.009734455445544554
+minimum cumulative gap per step 0.1379219269481388
+425 rational checks passed
+python3 -B low/endpoint-neighbors.py
+k 424 chord gains 0.00012 0.00012 per-step gap 0.13799625698665394
+k 425 chord gains 0.00019132400396552313 0.0002829739754686834 per-step gap 0.13795311420808362
+k 426 chord gains 0.00031131244172310704 0.0004029319432496425 per-step gap 0.1379100982003959
+k 427 chord gains 0.00048 0.00048 per-step gap 0.1378672082893653
+neighbor rational checks passed
+python3 -B high/band-stress.py
+band-contact 3500 max normalized LHS = 4.20533e-16
+band-high 5538 max normalized LHS = -2.52089e-11
+band-high-v-large 880 max normalized LHS = -0.583467
+band-low-V<=1 3500 max normalized LHS = -0.372494
+band-low-V>1 345 max normalized LHS = -0.449974
+sampled admissible rows 13763

@@ -1,5 +1,7 @@
 # Locating the last transition for every square budget from 425 onward
 
+**[Later proof drafts and open cases](CHECKPOINT.md)** extend the upper argument to one nat of deficit and join it to the lower argument for very large dimensions.
+
 Research draft, 27 December 2026. Willy Nilsson directed the research. Codex and parallel AI reviewers developed the proofs, performed the calculations and wrote the notes. These are written arguments with rational interval checks. There is no end-to-end Lean proof or independent human review of this result. This draft makes no priority claim. It does not change any published edition.
 
 The proposed transition splits the problem in two. At high capacity the best channel treats all symbols equally. A little below the transition it is better to use one fewer input and sometimes erase the answer. The argument below proves where the symmetric channel first becomes globally optimal as capacity increases. Whether erasure remains best *everywhere* below the switch is a separate question.

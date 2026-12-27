@@ -31,3 +31,37 @@ The independent floating-point stress test evaluates the original row expression
 ## Application
 
 The bracket of [owner](owner.md) gives $A_\times<.955\log d$. In the remaining upper window the standard entropy bound yields $\log d-C<.154351$ at 425 and below $.138265$ from 500 onward by monotonicity. An active row of divergence $C$ attains likelihood at least $\exp C$ on any maximizing output, so such outputs have mass at most $\exp(-C)$. The large unassigned output is therefore exactly in the range of the window lemma once the distinct, multiple-collision and small unassigned cases have been treated. The line is strictly below symmetry above the crossing. At the crossing equality in these price bounds forces $a_i=1$ throughout, hence $q_i=C/(D+nb)=C/((k-1)L)$, and each informative location has equal total row weight. This argument alone gives no classification below the crossing.
+
+## Quarter-nat extension
+
+I also audited [wider.md](../root/wider.md) and [wider.py](../root/wider.py), including the newly activated common-output case. No substantive error found. Run
+
+```sh
+(cd ../root && python3 -B wider.py)
+```
+
+The exact certificate reported 1,481 low boxes with margin above $228526\cdot10^{-10}$ and 700 high intervals with margin above $27517852\cdot10^{-10}$. Its series bounds and monotonicities extend to $L\le16$ and $x\le8$ as written. In the high estimate I checked the new lower coefficient for $t^2$ via $.99998\cdot1.1-.11\cdot.04>1.095$. At $x=8$ the derivative coefficient exceeds $.2522$, and the expense derivative is below $.1156$. The split at $1.14$ has slack above $.0014$. At $x<1$ the minimum in the large-$y$ case is above $.02779$. The smaller-$y$ split has retained coefficients above $.2315,1.0915$ when $y>0$ and $.0959,1.0705$ when $y\le0$. In the low estimate the $Y<0$ curvature margin exceeds $1.82$ at $k=423$, and the two small-$t$ completion multipliers are below $.347$ and $.327$.
+
+The scaled mass and total bounds are below $1.352$ and $1.053$. The no-high, $V\le1$ case has $Z/k>.5238$ and final margin above $.0026$ in units $k^2$. The remaining $V>1$ comparison at $H$ has surplus above $.0025$ over $.63-.615h$ at both ends $h=0,.8$ and the low contribution costs below $.003983$. The endpoint differences after the common payment exceed $.069$ for $m\ge2$ or $.033$ for $v\le.87$. Finally $p_0>.87/1.055>.824$ and the weighted log-likelihood bound gives $x>.778\cdot1.24^{.82/.18}>2.07$ in the last case, more than the $1.5$ used. The residual first term exceeds $.94$.
+
+## One-nat shifted-cost comparison
+
+I audited [band.md](../root/band.md) and [band.py](../root/band.py) independently. I found no substantive error. For reproduction run
+
+```sh
+(cd ../root && python3 -B band.py)
+python3 -B band-stress.py
+```
+
+The exact certificate passed, with 2,467 low boxes and 780 and 700 intervals below and above $x=1$ respectively. The certified margins were above $90437,261482083,94470258$ times $10^{-10}$. I verified the outward bounds, the geometric remainder for the order-189 exponential, the atanh tail for the logarithm, the signs of both reciprocal substitutions in the low test and the orientation of the interval bounds in each high test. In particular $E/(E-1)$ decreases and the first upper endpoint for $s$ increases with $x$ while the second decreases. In the first interval above one the artificial cap $t/z\le1$ is harmless for minimizing the lower quadratics because both free minima are below $.503$.
+
+The independent [row-level diagnostic](band-stress.py) computes $C$ directly, solves for $\gamma$ by bisection and evaluates the original expression (1). Among 13,763 admissible rows over seven dimensions from 425 to $10^8$, including 880 with a high and $v>.50$, every noncontact had negative normalized excess. The largest positive contact discrepancy was $4.21\cdot10^{-16}$. These diagnostics do not substitute for the inequalities.
+
+The following details may help in preparing the proof for readers.
+
+* For $m$ retain the subtracted part of the shifted cost. The denominator for its lower bound at $q_0=7/d$ has correction over $L-1+.262$ at most $2/k+(1+L)/k+7(1-.262)/d<.03355$. This gives $m>6.57$. Also $(L-1+.00004)/(L-2)<1.248$. Direct expansion gives $nU=BD$ and (3), and the row average of (1) is precisely $\gamma(M_2-1-BC)$.
+* The common ratio at $1+.08k$ is below $.193B$. The cost of the $r\le1$ terms in (2) is below $.0195k^2$ by $n+1.25k/L+.10kB$. For $r>1$ and $c\le.78D$ the bracket divided by $k$ exceeds $.171$ in both ranges. For $a\le1$ use $.22-(.221+.06+1/k^2)/L-1/k$, and for $a\ge1$ use $.22-(.242+3.5/k^2)/L-3.5/k$. The corresponding $Z/k$ in the no-high case exceeds $.164$. The four corner tests in the $H$ comparison have slack exceeding $.017$ after rounding the $1/k$ loss up to $.003$.
+* For $Y<0$, the small positive $e$ bounds at $1.3$ give $2.2ad_0/e<1.302$ and $[p(1-l)-1.1d_0^2]/e^2>.0552$. The remaining large-$e$ margin at $1.3$ and $k=423$ exceeds $.00067$. At $e=1.5$ the ratio $1.1d_0^2/p<.699$ has small slack. The difference $.8d_0-.92p$ at $e=2.5$ is below $.130$. In the $Y>0$ case the function $b_1-t$ is decreasing since $.10996875/(1+.25e)^2<1/(1+e)^2$. Substitution in the test at small $w$ gives a square-completion factor below $.257$. In the remaining compact range, the use of $u^2\le.262u$ after expanding the full square is valid for both signs of $Y_*b_2-u$.
+* The new high expansion uses the unshifted $Y$ and the derivative ceiling of $f$ exactly once, with extra expense bounded by $.8\cdot.32/k<.000606$ times $e_+^2/(1+.25e_+)$. The lower bound $h>.779$ for $x\le1$ already implies $x>.22$. In the $Y<0$ extension the tail coefficient is below $.255$. For $x>1$ and $t=-Y>0$, $x\ge8$, the derivative coefficient for the first term is at least $.99995s(s+4)/(5+s)^2>.252$ for $s=\log x$. The last expense has derivative at most $.06(1+.2/x)^2<.064$. Equality requires the two original contacts, forcing $a_j=1$, $V=1$ and uniform total mass on the high positions. This gives the claimed equality family.
+
+Combined with [one.md](one.md), this settles the assignment and remaining large-output comparisons through an entropy deficit of one nat. This audit covers the price argument. The new posterior estimates still merit independent review.

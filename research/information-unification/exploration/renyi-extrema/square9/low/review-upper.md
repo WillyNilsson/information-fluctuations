@@ -1,0 +1,34 @@
+# Independent review of the upper comparison
+
+I read [extension.md](../high/extension.md) and [extension.py](../high/extension.py) against [owner](../high/owner.md), [four](../high/four.md), [single](../high/single.md), [multiple](../high/multiple.md) and the [conditional entropy estimate](../../uniform-prior/prior.tex). I found no mathematical counterexample, reversed bound or missing case in the extension as written. My review is of the argument on paper and its finite checks. The upstream upper arc, input reduction and uniqueness of the crossing are inherited results. I did not perform a full independent reconstruction of those theorems.
+
+**Scope.** The conclusion is a necessary condition on a square channel with all $d$ inputs positive at a Shannon-optimal prior and moment at least the reduced line. The proof leaves one unassigned output, of scaled mass above $2.1$ or $1.95$ according to the interval. The exception at the crossing for the symmetric optimizer is necessary. A separate estimate for large output mass is essential before calling this region settled. In this upper argument $L=\log d$, unlike the lower estimates here which use $\log(d-2)$.
+
+## Checks of the argument
+
+1. **Supporting lines.** Multiplication by $Q$ gives the stated coefficient of $Q$. It is negative since $2A-A^2/n+1+B_*L-d<2A-.65$ and $B_*\delta_0>10$. Replacing $Q$ by its upper bound therefore gives a lower bound. The cancellation uses $2A(q-L+\tfrac12\log A)=2A^2 q/n$, so the sign of the $A^2/n$ term in (2) is correct. The derivative estimates can be checked directly from
+   $$q'=\frac{1-AB/n}{1-A/n},\qquad B'=\frac{d}{d-1-A}\left(1-\frac{(A+1)B}{d}\right).$$
+   For the derivative of the negative term use $q'\le1$ on $1.003-1.98/L$, $q'\ge.9$ on $-A^2/n$, and $q\le L$ for $A>1$. The independent checks below give $1.3363$ as a lower bound on the derivative of the positive product in the closest case. This exceeds $1.279+.042$.
+
+2. **Priors.** For $D_i\le.36$ the conditional entropy estimate remains valid since the argument of the concave function there exceeds $900$. The transition to a tangent with denominator $1+(z+b)/5.23$ uses $z-.97-\log t>0$, $L/Q\le6.053/5.23$ and $1/Q\le1/5.23$. For $z\le0$, the denominator for $t=.005$ is at most two and positive. Dropping a negative numerator if needed and combining with $H\ge.5-2z/3$ gives the stated lower bound. The other intervals are monotone between their checked endpoints, using the lower Taylor bound for the positive squared denominator term of $H$ and the upper Taylor bound for its negative reciprocal term. The lowest rational lower bound on the negative-prior bracket was above $.33109$ at $A=3$. The moment assumption gives $D<1+d\delta/L$, sufficient for every stated $E$.
+
+3. **Small entries.** The positive slope test has a narrow but valid margin of $.000145$ in $.715\cdot.40-.285\cdot1.003$. For negative slope and negative deviation the proof of owner applies with $w=1$ since $Q\le1.014L$ and the stated bounds on $-b$ are stronger. For positive deviation the conjugate estimate at $B_0>3$ has maximum after subtraction equal to $2(.504)b e^{-.19-b}$ at $b=1+\sqrt{1+3.84/.504}$, below $.065$. The adjoining interval contributes at most $.058$. These checks give the quoted budgets after averaging.
+
+4. **Peaks.** Inequality (5) follows from the expansions of $G,\Delta$, using $cQ/[n(cQ-.5)]<.003$ for the quadratic term. In maximizing $P/a^2$ it is important to fix $\gamma$ on each band before varying $a$. With that choice $a\partial_aP-2P=(z+2)\log(1+z)-2z>0$ at the critical point. The endpoint at $\epsilon=.2$ remains strictly negative for the enlarged $B$ and $\gamma=1$, hence also for the actual bands. The compact-interval maximum argument in $L$ is valid despite the changing right endpoint since any positive maximum is interior in $z$. The derivative at $a_1$ is strictly negative using the checked bounds on $K$ and $h+h'=\gamma rB'$. The peak test bounds the full concave interval by a tangent plus an absolute slope error. The largest positive peak charge at $A=3$ in the second band was below $.18248$, which the available $.160+\log(1.18)/6$ covers.
+
+5. **Broad outputs.** The negative part of $\Delta/\lambda$ is bounded using $y-s\le y$ when the bracket is negative. The bound by $.003$ is valid, including the endpoints $y=s$ and $y=.04$. In the expansion at fixed $p$, $\delta_A-Q(2r-cr^2)=-\log v-cQr^2>0$. The finite error $(Q+pL)/n$ is below $.019$. The cubic coefficient tests use $\epsilon-.5\ge0$, with the smallest coefficient above $.06164$. The unassigned bounds $N$ include both the finite error and the loss on changing $a_j$ to $p$.
+
+6. **Deletion.** Adding the removed-coordinate $g$ term to its prior term gives $QD_i-\delta-Q\theta+a_i$ in the normalized units. The entropy remainder and the lower bound on $d\mathbb E t^2$ then add at least $-2x_i+x_i(1-D_i)$ per removed coordinate, recovering $(Q-x_i)D_i-1-\delta-Q\theta$. The common charge in (7) increases with $R$ and $\kappa$ by inclusion of the feasible sets and monotonicity of the original objective. After deletion the assigned entry can increase. Only $m_i\le z_i$ is needed for the nonwinner and broad cases, while $Y'z_i\le x_i$ controls the negative winner. At $t=1$ the residual weight is zero. No input budget is spent twice. For the one-pair case the residual lower bounds at $T=0$ are respectively $.060,.248,.357$. In the crossing range the analogous bound is $.036$.
+
+7. **Multiple collisions.** For the tangency row $A=1$ one has $g(y)=\lambda y\log(dy)-y^2$. On $[1/(2n),1/d]$ its derivative is positive and at most $\lambda-2/d$. Therefore $0\le d(m-g(s))\le c(\lambda-2/d)(y-1/d)\le\lambda(y-1/d)$. The right endpoint test for the broad-output bracket can also use $\log(d/2)-1-(B-.5)/2$, increasing since $B'\le1$. The extra winner charge for $z_0\le1.2$ fits the unspent $2V$ because the smaller-coordinate sum excludes its winner. In summing the other peak charges the total normalized winner weight is bounded by the barycenter $x_j$ divided by the lower bound on its posterior entry. Negative and positive peak losses belong to opposite signs of $a_j$. The resulting inequality $2-6.512/L>1-.9/L$ holds on $L>6$.
+
+## Reproduction
+
+Run from the present directory with assertions enabled.
+
+~~~sh
+(cd ../high && python3 -B owner.py && python3 -B extension.py)
+python3 -B check-upper.py
+~~~
+
+Both upstream scripts and my [auxiliary test](check-upper.py) passed. The latter uses separate rational logarithm enclosures with a geometric tail and no imports from the upper scripts. It checks the supporting-line endpoints and derivative margins, several close small-coordinate constants, the broad-output allowances and both deletion constants. Its three support margins exceeded $.0203209,.0267025,.1094692$ respectively. The checks are auxiliary to the analytic argument. No Lean proof or exhaustive optimization over channels is claimed.

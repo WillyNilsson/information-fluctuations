@@ -1,0 +1,86 @@
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math root-shift.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/root-shift
+$ verification-aqwn02q1/root-shift
+accepted 2379, analytic centers 36, lower 4.448618655e-08
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math fifty.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/fifty
+$ verification-aqwn02q1/fifty
+interval bound: 1253 boxes, margin > 2.36634091e-07
+p0 0.915, gain > 0.28987000, loss < 0.27874604, margin > 0.01112398
+p0 0.900, gain > 0.26209904, loss < 0.23582560, margin > 0.02627344
+p0 0.850, gain > 0.18887898, loss < 0.13312081, margin > 0.05575818
+p0 0.700, gain > 0.06826825, loss < 0.01829138, margin > 0.04997688
+p0 0.400, gain > 0.00367054, loss < 0.00003826, margin > 0.00363229
+fifty checks passed
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math hundred.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/hundred
+$ verification-aqwn02q1/hundred
+interval bound: 204 boxes, margin > 7.05154707e-06
+p0 0.950, gain > 0.27330585, loss < 0.26520171, margin > 0.00810415
+p0 0.900, gain > 0.17716926, loss < 0.12491598, margin > 0.05225329
+p0 0.800, gain > 0.08701487, loss < 0.00173723, margin > 0.08527765
+p0 0.450, gain > 0.00299322, loss < 0.00000045, margin > 0.00299278
+hundred checks passed
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math check-low.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/check-low
+$ verification-aqwn02q1/check-low
+H<=11: 5133 boxes
+verified 8441 total boxes
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math ../../uniform/wide.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/wide
+$ verification-aqwn02q1/wide
+small high: 472 boxes
+middle 1520, lower 0.001732367466
+case 0: loss < 2.135828771, margin/eps > 0.744171229
+case 0: leaves 84640, central 4467, pruned 2, lower 6.54998287e-10
+case 1: loss < 0.06793900023, margin/eps > 1.812061
+case 1: leaves 78071, central 18837, pruned 0, lower 2.207679885e-09
+case 2: loss < 4.602817532, margin/eps > 0.2771824678
+case 2: leaves 81233, central 19049, pruned 0, lower 3.748623305e-10
+case 3: loss < 3.12412441, margin/eps > 0.7558755898
+case 3: leaves 237742, central 27801, pruned 0, lower 1.683000184e-10
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math ../../support-check.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/support-check
+$ verification-aqwn02q1/support-check
+PASS 16347 closed boxes, largest recorded bounds 0.399944715 and 0.0199977188
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math ../../uniform-low/middle.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/middle
+$ verification-aqwn02q1/middle
+T 30 weak 2.117014 vs 2.5690235, gap 0.45200952
+H0 68.5, coefficient cap 3.84729422
+L 10 to 10.6: 693 cells, lower 0.153022074
+T 37 weak 2.4717058 vs 3.9610691, gap 1.4893633
+H0 88, coefficient cap 3.74587097
+L 10.6 to 11.8: 715 cells, lower 0.764353281
+T 50 weak 3.091124 vs 9.6364562, gap 6.5453322
+H0 126, coefficient cap 3.66368572
+L 11.8 to 13.8: 755 cells, lower 1.42342637
+T 62 weak 3.6299301 vs 44.835029, gap 41.205099
+H0 164, coefficient cap 3.52177234
+L 13.8 to 15: 767 cells, lower 3.08755806
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math ../../uniform-high/ten-small.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/ten-small
+$ verification-aqwn02q1/ten-small
+H<=11: 3910 boxes
+verified 7065 total boxes
+$ c++ -O2 -std=c++17 -ffp-contract=off -fno-fast-math ../../uniform-high/ten-guard.cpp -I/opt/homebrew/Cellar/mpfr/4.2.2/include -I/opt/homebrew/Cellar/gmp/6.3.0/include -L/opt/homebrew/Cellar/mpfr/4.2.2/lib -lmpfr -L/opt/homebrew/Cellar/gmp/6.3.0/lib -lgmp -o verification-aqwn02q1/ten-guard
+$ verification-aqwn02q1/ten-guard
+modified coefficients: 55 boxes
+loss guards: 1206 + 23 boxes
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 -B endpoints.py
+shift minimum margin 7.45191199e-10
+center minimum margin 0.0000631033962
+deletion minimum margin 0.000307692308
+ordered minimum margin 0.000990605816
+transfer minimum margin 0.000782949108
+A_*(26) = 0.22959177402 cutoff = 4.18133447544
+deletion to regular columns minimum margin 2.99979990e-8
+small-cell deficit minimum margin 8.43753962e-11
+weighted overlap minimum margin 2.9e-10
+exponential remainder minimum margin 0.00000340623186
+1000 deletion minimum margin 0.0000280010000
+1000 large columns minimum margin 0.0000886290972
+1000 first concentration minimum margin 0.001187
+1000 overlap minimum margin 0.0000165600000
+1000 sharp transfer minimum margin 7.83783011e-8
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 -B ../../uniform-high/guard.py
+Normalized guard: 151 closed rectangles.
+All rational checks passed.
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 -B ../../uniform-high/fifteen.py
+Small-row intervals: 77
+Off-center guard: 1516 closed rectangles.
+All rational checks passed.
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 -B ../../uniform-low/signed-low.py
+PASS: signed low-row bounds for L >= 15
