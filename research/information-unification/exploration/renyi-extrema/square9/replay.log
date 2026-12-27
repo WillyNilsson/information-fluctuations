@@ -1,0 +1,29 @@
+python3 -B high/four.py
+200 prior intervals, minimum lower bound 0.3614174230993147 and tail 0.7206296296296296
+python3 -B high/owner.py
+1000 prior intervals, minimum lower bound 0.33554362283211425 and tail 0.6950551917680075
+small error 420 boxes. Fourth root of worst bound 0.11938695748699048
+large error 2.212 worst bound 2.538382098403082
+large error 1.52 worst bound 1.1985990438783851
+python3 -B root/certificate.py
+low cells 251 minimum certified margin > 1424091 *10^-10
+high cells 500, minimum certified margin > 167160186 *10^-10
+python3 -B counter/audit.py
+prior 200 boxes, lower bound 0.3614174231, tail 0.7206296296
+prior 1000 boxes, lower bound 0.3355436228, tail 0.6950551918
+173 strict interval comparisons passed
+python3 -B crossing.py
+d = 425, the gap line minus symmetry changes from negative to positive
+5.70376501227 < A_cross < 5.70376501228
+5.899712004849 < C_cross < 5.899712004850
+python3 -B high/price-stress.py
+prices-contact 4200 max normalized LHS = 4.20533e-16
+prices-high 4482 max normalized LHS = -2.69029e-10
+prices-high-v-large 624 max normalized LHS = -1.25034
+prices-low-V<=1 4200 max normalized LHS = -0.828381
+window-contact 4200 max normalized LHS = 4.20533e-16
+window-high 4598 max normalized LHS = -4.32838e-12
+window-high-v-large 1344 max normalized LHS = -0.286396
+window-low-V<=1 4200 max normalized LHS = -0.745066
+window-low-V>1 1427 max normalized LHS = -0.553326
+sampled admissible rows 29275

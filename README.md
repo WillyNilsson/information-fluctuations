@@ -1,5 +1,7 @@
 # Information fluctuations under physical and alphabet constraints
 
+[Square channels — proof of the last transition for every budget from 425 onward](research/information-unification/exploration/renyi-extrema/square9/README.md) (research draft with interval checks, middle range still open)
+
 [Square channels — unique candidate crossing, comparison bounds and counterexample](research/information-unification/exploration/renyi-extrema/square8/README.md)
 
 [Research branch update — binary switch manuscript and square-alphabet bounds](research/information-unification/exploration/renyi-extrema/RESULTS.md)

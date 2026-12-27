@@ -1,0 +1,83 @@
+"""Rational bounds for the two compact parameter tests in prices.md.
+No transcendental software is used for the proof.
+"""
+from fractions import Fraction as F
+from functools import lru_cache
+
+scale=10**14
+def enclose(lo,hi):
+    return F(int(lo*scale),scale),F(int(hi*scale)+1,scale)
+
+@lru_cache(None)
+def expbox(x):
+    assert 0<=x<=14
+    term=total=F(1)
+    for i in range(1,72):
+        term=term*x/i
+        total+=term
+    return enclose(total,total+term)
+@lru_cache(None)
+def logbox(x):
+    assert 1<=x<=6
+    y=(x-1)/(x+1)
+    term=2*y
+    s=term
+    for i in range(1,65):
+        term*=y*y
+        s+=term/(2*i+1)
+    return enclose(s,s+term*y*y/(1-y*y))
+
+def quadratic(a,b,c,upper):
+    # strict positivity on [0,upper]
+    assert a>=0 and upper>=0
+    if b>=0: return c
+    if b+2*a*upper<=0:return c+upper*(b+a*upper)
+    return c-b*b/(4*a)
+
+def low(l,h,s,t):
+    # L in [l,h], log(kr) in [s,t], r<=1
+    E=expbox(s)[1]
+    m=s*E/(E-1)-1
+    Y=min(1,(expbox(t)[1]-1)/expbox(l)[0])
+    R=min(1,expbox(t)[1]/expbox(l)[0])
+    M=m-Y*(F('.015')+F('1.32')*(h-m)**2)
+    return quadratic(F('.08')*(1-R)/Y,M-(h-F('.9999')),M,F('.2'))
+
+def high(l,h):
+    # x in [l,h], y<=0 and t=-y<=1.2
+    P=(h*logbox(h)[0]-h+1)/(h-1)**2
+    p=F('.99995')*P
+    b=5+logbox(h)[1]
+    u=F('1.2')/(l-1) if l>1 else F(1)
+    # the unconstrained minimum in this first box is below u=1
+    w=logbox(l)[1]/(l-1) if l>1 else 1
+    expense=F('.08')/l*(1+F('.2')*w)**2
+    return min(quadratic(F('1.096'),-1,p,u),
+               quadratic(F('1.096'),-1+p*(l-1)/b,5*p/b,u))-expense
+
+def check():
+    assert __debug__
+    cells=[(F(6),F(14),F('.5'),F(14))]
+    n=0
+    minimum=F(1)
+    while cells:
+        l,h,s,t=cells.pop()
+        if s>h: continue
+        v=low(l,h,s,t)
+        if v>0:
+            minimum=min(minimum,v)
+            n+=1
+        else:
+            assert h-l>F('1e-6'),(l,h,s,t,v)
+            if h-l>t-s:
+                m=(l+h)/2
+                cells.extend([(l,m,s,t),(m,h,s,t)])
+            else:
+                m=(s+t)/2
+                cells.extend([(l,h,s,m),(l,h,m,t)])
+    print('low cells',n,'minimum certified margin >',int(minimum*10**10),'*10^-10')
+    v=min(high(1+F(i,100),1+F(i+1,100)) for i in range(500))
+    assert v>0,v
+    print('high cells 500, minimum certified margin >',int(v*10**10),'*10^-10')
+
+if __name__=='__main__': check()
